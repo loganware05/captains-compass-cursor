@@ -113,7 +113,10 @@ if [[ ${#conflicts[@]} -gt 0 && "$FORCE" -ne 1 ]]; then
   exit 1
 fi
 
-mkdir -p "$TARGET/.cursor" "$TARGET/.agent/evidence" "$TARGET/.agent/intent" "$TARGET/.agent/review" "$TARGET/.agent/budgets" "$TARGET/.agent/budgets/_templates" "$TARGET/.agent/budgets/private" "$TARGET/.agent/sessions" "$TARGET/.agent/sessions/private" "$TARGET/.agent/runs" "$TARGET/.agent/experience" "$TARGET/.agent/evaluations" "$TARGET/.agent/routing/proposals" "$TARGET/.agent/routing/applied" "$TARGET/.agent/agents/proficiency" "$TARGET/.agent/agents/promotions" "$TARGET/.agent/knowledge/items" "$TARGET/.agent/knowledge/ingest-log" "$TARGET/.agent/knowledge/procedures" "$TARGET/.agent/capabilities/compiled" "$TARGET/.agent/plans"
+mkdir -p "$TARGET/.cursor" "$TARGET/.agent/evidence" "$TARGET/.agent/intent" "$TARGET/.agent/review" "$TARGET/.agent/budgets" "$TARGET/.agent/budgets/_templates" "$TARGET/.agent/budgets/private" "$TARGET/.agent/sessions" "$TARGET/.agent/sessions/private" "$TARGET/.agent/runs" "$TARGET/.agent/experience" "$TARGET/.agent/evaluations" "$TARGET/.agent/routing/proposals" "$TARGET/.agent/routing/applied" "$TARGET/.agent/agents/proficiency" "$TARGET/.agent/agents/promotions" "$TARGET/.agent/knowledge/items" "$TARGET/.agent/knowledge/ingest-log" "$TARGET/.agent/knowledge/procedures" "$TARGET/.agent/capabilities/compiled" "$TARGET/.agent/plans" "$TARGET/.agent/attempts"
+# Ensure empty layout dirs stay in git for product installs
+touch "$TARGET/.agent/attempts/.gitkeep"
+touch "$TARGET/.agent/experience/.gitkeep" 2>/dev/null || true
 
 
 # Copy Cursor package
