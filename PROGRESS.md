@@ -2,15 +2,20 @@
 
 ## Current status
 
-**IN PROGRESS:** [#328](https://github.com/loganware05/captains-compass-cursor/issues/328)
-`sim-attempt-memory` on `feature/328-sim-attempt-memory` → **v1.99.0**.
+**MERGED:** [#329](https://github.com/loganware05/captains-compass-cursor/pull/329)
+for [#328](https://github.com/loganware05/captains-compass-cursor/issues/328)
+`sim-attempt-memory` → **v1.99.0** @ `8287ecc`.
 
 | Item | Value |
 |---|---|
-| Baseline | **v1.98.0** @ `2dc20ef` |
-| Plan | `sim-attempt-memory` **APPROVED** |
+| Baseline | **v1.98.0** / `2dc20ef` |
+| Plan | `sim-attempt-memory` **COMPLETE** |
 | Issue | [#328](https://github.com/loganware05/captains-compass-cursor/issues/328) |
+| PR | [#329](https://github.com/loganware05/captains-compass-cursor/pull/329) |
+| Merge | `8287ecc` |
+| Tag | [`v1.99.0`](https://github.com/loganware05/captains-compass-cursor/releases/tag/v1.99.0) @ `8287ecc` |
 | Rollback | `rollback/pre-sim-attempt-memory` @ `2dc20ef` |
+| Evidence | `.agent/evidence/sim-attempt-memory/` |
 
 ### Prior closeout
 
@@ -22,11 +27,13 @@
 
 Approve ⇒ implement → validate → commit → open PR. Merge remains Captain-only.
 
-## Validation (local)
+## Next
 
-- Unit `test_sim_attempt_memory.py`: 9 passed
-- `./scripts/doctor.sh`: 0 errors, 0 warnings
-- `./tests/run.sh`: 138 passed, 0 failed
+Pick the next product plan when ready:
+
+- XRV production / remote live deploy (Captain-gated; still deferred)
+- Specialized Model Level 3 (#237) — still paused
+- Or a new product objective from the Captain
 
 ## Blockers
 
