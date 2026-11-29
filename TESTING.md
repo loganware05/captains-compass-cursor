@@ -721,6 +721,17 @@ COMPASS_ATTEMPTS_ENABLED=1 ./scripts/northstar attempts append … --repo .
 
 Authority locks stay false. See `.agent/evidence/sim-attempt-memory/VALIDATION.md`.
 
+Attempts learning bridge (v1.100.0 / #331):
+
+```bash
+PYTHONPATH=. python3 -m unittest discover -s tests/orchestrator -p 'test_attempts_learning_bridge.py' -v
+
+COMPASS_CYCLE_ENABLED=1 ./scripts/northstar learning review --repo .
+COMPASS_BRAIN_ENABLED=1 ./scripts/northstar brain context --query "intake bitcoin" --include-attempts --repo .
+```
+
+See `.agent/evidence/attempts-learning-bridge/VALIDATION.md`.
+
 Bend policy-lifecycle proof spike (#278, opt-in):
 
 ```bash

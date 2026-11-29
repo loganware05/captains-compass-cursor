@@ -160,7 +160,7 @@ Commands:
   northstar brain status [--repo PATH]
   northstar brain show --snapshot-id ID [--repo PATH]
   northstar brain context --query TEXT [--mode hybrid|keyword|vector] [--top N]
-                         [--include-session-memory] [--repo PATH]
+                         [--include-session-memory] [--include-attempts] [--repo PATH]
   northstar brain memory ingest --path FILE [--repo PATH]
   northstar brain memory search --query TEXT [--top N] [--repo PATH]
   northstar brain memory timeline [--limit N] [--repo PATH]

@@ -90,6 +90,7 @@ def context(
     mode: str = "hybrid",
     top_n: int = 10,
     include_session_memory: bool = False,
+    include_attempts: bool = False,
 ) -> dict[str, Any]:
     """C2 memory/retrieval — compose project-state + knowledge + ADR links."""
     require_brain_enabled()
@@ -100,6 +101,7 @@ def context(
             mode=mode,
             top_n=top_n,
             include_session_memory=include_session_memory,
+            include_attempts=include_attempts,
         )
     except ValueError as exc:
         raise BrainServiceError(str(exc)) from exc

@@ -57,6 +57,67 @@ def _slim_hit(item: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+_ATTEMPT_CONTEXT_CAP = 10
+
+
+def _attempt_hits_for_query(
+    repo_root: Path, query: str, *, top_n: int
+) -> list[dict[str, Any]]:
+    """Keyword-filter attempts for brain context (ungated read)."""
+    from orchestrator.attempts.store import list_attempts
+
+    q_tokens = [t for t in (query or "").lower().split() if t]
+    items = list_attempts(Path(repo_root))
+    scored: list[tuple[float, dict[str, Any]]] = []
+    for doc in items:
+        blob = " ".join(
+            str(doc.get(k) or "")
+            for k in (
+                "attempt_id",
+                "problem_id",
+                "problem_hypothesis",
+                "candidate_change",
+                "prediction",
+                "observed_outcome",
+                "disposition",
+                "plan_id",
+                "notes",
+            )
+        ).lower()
+        if q_tokens:
+            hits = sum(1 for t in q_tokens if t in blob)
+            if hits == 0:
+                continue
+            score = float(hits) / float(len(q_tokens))
+        else:
+            score = 0.0
+        scored.append((score, doc))
+    scored.sort(
+        key=lambda pair: (pair[0], str(pair[1].get("created_at") or "")),
+        reverse=True,
+    )
+    out: list[dict[str, Any]] = []
+    for score, doc in scored[: min(top_n, _ATTEMPT_CONTEXT_CAP)]:
+        aid = str(doc.get("attempt_id") or "")
+        if not aid:
+            continue
+        out.append(
+            {
+                "item_id": aid,
+                "kind": "attempt",
+                "title": f"attempt {aid} ({doc.get('disposition')})",
+                "summary": (
+                    f"prediction: {doc.get('prediction') or ''} | "
+                    f"observed: {doc.get('observed_outcome') or ''}"
+                )[:2000],
+                "source_path": f".agent/attempts/{aid}.json",
+                "query_score": float(score),
+                "search_mode": "attempt_keyword",
+            }
+        )
+    return out
+
+
 def build_context(
     repo_root: Path,
     query: str,
@@ -64,6 +125,7 @@ def build_context(
     mode: str = "hybrid",
     top_n: int = 10,
     include_session_memory: bool = False,
+    include_attempts: bool = False,
 ) -> dict[str, Any]:
     """Return schema-validated brain context for a query (read-oriented)."""
     require_brain_enabled()
@@ -211,6 +273,27 @@ def build_context(
                 }
             )
 
+    attempt_hits: list[dict[str, Any]] = []
+    if include_attempts:
+        attempt_hits = _attempt_hits_for_query(
+            repo_root, q, top_n=min(5, top_n)
+        )
+        for hit in attempt_hits:
+            citations.append(
+                {
+                    "kind": "attempt",
+                    "ref": str(hit["item_id"]),
+                    "claim_kind": "observed",
+                }
+            )
+            citations.append(
+                {
+                    "kind": "file",
+                    "ref": str(hit["source_path"]),
+                    "claim_kind": "observed",
+                }
+            )
+
     # Deduplicate citations by (kind, ref)
     deduped: list[dict[str, str]] = []
     seen_cite: set[tuple[str, str]] = set()
@@ -222,7 +305,7 @@ def build_context(
         deduped.append(cite)
 
     # Query-grounded only: snapshot/git metadata alone is not evidence-linked.
-    evidence_linked = bool(hits or decision_links or session_hits)
+    evidence_linked = bool(hits or decision_links or session_hits or attempt_hits)
 
     notes = (
         "Cognitive Core C2 memory/retrieval context. "
@@ -238,6 +321,12 @@ def build_context(
             "for full observation bodies."
         )
         hits = hits + session_hits
+    if include_attempts:
+        notes += (
+            " SIM attempt hits included via --include-attempts "
+            "(ungated read of .agent/attempts/; never auto-applies)."
+        )
+        hits = hits + attempt_hits
 
     payload: dict[str, Any] = {
         "schema_version": "1",

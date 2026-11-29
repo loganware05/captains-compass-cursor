@@ -4,6 +4,15 @@
 
 ## Unreleased
 
+## 1.100.0 — 2026-11-29
+
+### Added
+
+- **Attempts learning bridge** (`attempts-learning-bridge` / #331):
+  - C4 `learning review` includes bounded `attempt_refs` + citation kind `attempt`
+  - C2 `brain context --include-attempts` (ungated read of `.agent/attempts/`)
+  - ADR-119; never auto-applies or promotes rejected attempts
+
 ## 1.99.0 — 2026-11-29
 
 ### Added
