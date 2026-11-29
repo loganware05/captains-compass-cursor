@@ -2,16 +2,20 @@
 
 ## Current status
 
-**IN PR:** `bend-ci-enable` / [#322](https://github.com/loganware05/captains-compass-cursor/issues/322)
-→ proposed **v1.98.0** (docs + verify for opt-in Bend CI var).
+**MERGED:** [#323](https://github.com/loganware05/captains-compass-cursor/pull/323)
+for [#322](https://github.com/loganware05/captains-compass-cursor/issues/322)
+`bend-ci-enable` → **v1.98.0** @ `9fcb4c3`.
 
 | Item | Value |
 |---|---|
 | Baseline | **v1.97.0** / `23464c7` |
-| Plan | `bend-ci-enable` **APPROVED** / implementing |
-| Issue | [#322](https://github.com/loganware05/captains-compass-cursor/issues/322) |
-| Branch | `feature/322-bend-ci-enable` |
-| Rollback | Unset var; `rollback/pre-bend-ci-enable` @ `23464c7` |
+| Plan | `bend-ci-enable` **COMPLETE** |
+| Issue | [#322](https://github.com/loganware05/captains-compass-cursor/issues/322) (closed) |
+| PR | [#323](https://github.com/loganware05/captains-compass-cursor/pull/323) |
+| Merge | `9fcb4c3` |
+| Tag | [`v1.98.0`](https://github.com/loganware05/captains-compass-cursor/releases/tag/v1.98.0) @ `9fcb4c3` |
+| Rollback | Unset `COMPASS_BEND_STRICT_LAWS_CI`; `rollback/pre-bend-ci-enable` @ `23464c7` |
+| Repo var | `COMPASS_BEND_STRICT_LAWS_CI=1` (set 2026-11-29) |
 
 ### Prior closeout
 
@@ -25,8 +29,12 @@ Approve ⇒ implement → validate → commit → open PR. Merge remains Captain
 
 ## Next
 
-After #322 merge: Captain sets `COMPASS_BEND_STRICT_LAWS_CI=1`, then XRV production deploy (deferred) or #237 (paused).
+Pick the next product plan when ready:
+
+- XRV production / remote live deploy (Captain-gated; still deferred)
+- Specialized Model Level 3 (#237) — still paused
+- Or a new product objective from the Captain
 
 ## Blockers
 
-None (var unset until Captain/ops enable — by design Q2).
+None.

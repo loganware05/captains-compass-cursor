@@ -1,0 +1,30 @@
+tag: v1.98.0
+1b833f5cf0d212b5cace79d17ee11a5935398eb4
+9fcb4c38588188715b35a3ca687e9499b58c1a92
+Merge pull request #323 from loganware05/feature/322-bend-ci-enable
+2026-11-29 15:06:27 -0600
+title:	v1.98.0 — Bend strict-laws CI enablement
+tag:	v1.98.0
+draft:	false
+prerelease:	false
+immutable:	false
+author:	loganware05
+created:	2026-11-29T21:07:55Z
+published:	2026-11-29T21:07:58Z
+url:	https://github.com/loganware05/captains-compass-cursor/releases/tag/v1.98.0
+--
+## Summary
+Bend strict-laws CI enablement via [#323](https://github.com/loganware05/captains-compass-cursor/pull/323) / [#322](https://github.com/loganware05/captains-compass-cursor/issues/322):
+
+- Ops guide `docs/ops/bend-strict-laws-ci.md`
+- `./scripts/verify-bend-ci-var.sh` + doctor surface
+- Repo var `COMPASS_BEND_STRICT_LAWS_CI=1` set (Captain-authorized)
+
+## Rollback
+`gh variable delete COMPASS_BEND_STRICT_LAWS_CI`  
+or `git checkout rollback/pre-bend-ci-enable` (@ `23464c7`)
+---
+ok: workflow gates bend-law-integrity on vars.COMPASS_BEND_STRICT_LAWS_CI == '1'
+var_state: present
+var_value: 1
+ok: variable enabled (job should not SKIP)
