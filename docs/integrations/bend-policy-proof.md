@@ -36,7 +36,7 @@ Project-local and git-ignored under `.agent/tools/` (never a global install). Be
 | `COMPASS_BEND_SHA256` | Optional Bend pin; mismatch is refused (checked at discovery and each `run`) |
 | `COMPASS_LEAN_VERSION` | Optional Lean version substring pin (e.g. `4.34.0`); fail-closed |
 | `COMPASS_LEAN_SHA256` | Optional Lean binary sha256 pin; fail-closed |
-| `COMPASS_BEND_STRICT_LAWS_CI` | Repository variable: set to `1` to enable the opt-in CI law-integrity job |
+| `COMPASS_BEND_STRICT_LAWS_CI` | Repository variable: set to `1` to enable the opt-in CI law-integrity job (see [ops enablement](../ops/bend-strict-laws-ci.md)) |
 
 The compiler runs with an environment **allowlist** (no tokens/keys forwarded), in its own process
 group with a timeout and clipped output, with `BEND_NO_TELEMETRY=1`.
@@ -93,6 +93,7 @@ P9a/b `run` · P10 outcome agrees · P11 liveness · **P12 entry-state** (`M.bir
 - P4′ / P5′ whole-history laws proved.
 - Lean pin (`COMPASS_LEAN_VERSION` / `COMPASS_LEAN_SHA256`) + Bend pin rechecked at exec.
 - Opt-in CI job `bend-law-integrity` (repo var `COMPASS_BEND_STRICT_LAWS_CI=1`).
+- Enablement procedure + verify script: `docs/ops/bend-strict-laws-ci.md` / `./scripts/verify-bend-ci-var.sh` (#322 / v1.98.0).
 
 ## Rollback
 

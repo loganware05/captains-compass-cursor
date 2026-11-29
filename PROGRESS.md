@@ -2,25 +2,22 @@
 
 ## Current status
 
-**MERGED:** [#317](https://github.com/loganware05/captains-compass-cursor/pull/317)
-for [#316](https://github.com/loganware05/captains-compass-cursor/issues/316)
-`xrv-ops-live-local` → **v1.97.0** @ `d22870e`.
+**IN PR:** `bend-ci-enable` / [#322](https://github.com/loganware05/captains-compass-cursor/issues/322)
+→ proposed **v1.98.0** (docs + verify for opt-in Bend CI var).
 
 | Item | Value |
 |---|---|
-| Baseline | **v1.96.0** / `4b51cee` |
-| Plan | `xrv-ops-live-local` **COMPLETE** |
-| Issue | [#316](https://github.com/loganware05/captains-compass-cursor/issues/316) (closed) |
-| PR | [#317](https://github.com/loganware05/captains-compass-cursor/pull/317) |
-| Merge | `d22870e` |
-| Tag | [`v1.97.0`](https://github.com/loganware05/captains-compass-cursor/releases/tag/v1.97.0) @ `d22870e` |
-| Rollback | `rollback/pre-xrv-ops-live-local` @ `08c897f` |
+| Baseline | **v1.97.0** / `23464c7` |
+| Plan | `bend-ci-enable` **APPROVED** / implementing |
+| Issue | [#322](https://github.com/loganware05/captains-compass-cursor/issues/322) |
+| Branch | `feature/322-bend-ci-enable` |
+| Rollback | Unset var; `rollback/pre-bend-ci-enable` @ `23464c7` |
 
 ### Prior closeout
 
-- PrizePicks Slack suggestions **v1.96.0** (#319 / #318) + PrizePicksBot #5
-- B4 supervised FIX→SUBMIT **v1.95.0** (#314 / #313) + docs (#315)
-- XRV ops-verified hermetic **v1.94.0** (#311 / #310) + docs (#312)
+- XRV live-local **v1.97.0** (#317 / #316) + docs (#321)
+- PrizePicks Slack **v1.96.0** (#319 / #318)
+- B4 supervised FIX→SUBMIT **v1.95.0** (#314 / #313)
 
 ## Standing order
 
@@ -28,12 +25,8 @@ Approve ⇒ implement → validate → commit → open PR. Merge remains Captain
 
 ## Next
 
-Pick the next product plan when ready:
-
-- Bend CI var enable (`COMPASS_BEND_STRICT_LAWS_CI=1`) — ops, not code
-- XRV production / remote live deploy (Captain-gated; still deferred)
-- Specialized Model Level 3 (#237) — still paused
+After #322 merge: Captain sets `COMPASS_BEND_STRICT_LAWS_CI=1`, then XRV production deploy (deferred) or #237 (paused).
 
 ## Blockers
 
-None.
+None (var unset until Captain/ops enable — by design Q2).

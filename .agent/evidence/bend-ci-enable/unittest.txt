@@ -1,0 +1,8 @@
+test_ops_doc_present (tests.orchestrator.test_bend_ci_enable.BendCiEnableTests.test_ops_doc_present) ... ok
+test_verify_script_workflow_check (tests.orchestrator.test_bend_ci_enable.BendCiEnableTests.test_verify_script_workflow_check) ... ok
+test_workflow_opt_in_gate (tests.orchestrator.test_bend_ci_enable.BendCiEnableTests.test_workflow_opt_in_gate) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.788s
+
+OK

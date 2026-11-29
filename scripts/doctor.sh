@@ -1007,6 +1007,30 @@ PY
   else
     fail "missing .agent/evidence/xrv/eer-ops-verified-hermetic.json"
   fi
+  if [[ -x "$ROOT/scripts/verify-bend-ci-var.sh" ]]; then
+    ok "scripts/verify-bend-ci-var.sh present"
+  else
+    fail "missing executable scripts/verify-bend-ci-var.sh"
+  fi
+  if [[ -f "$ROOT/docs/ops/bend-strict-laws-ci.md" ]]; then
+    ok "docs/ops/bend-strict-laws-ci.md present"
+  else
+    fail "missing docs/ops/bend-strict-laws-ci.md"
+  fi
+  if grep -q "vars.COMPASS_BEND_STRICT_LAWS_CI == '1'" "$ROOT/.github/workflows/ci.yml" 2>/dev/null; then
+    ok "ci.yml gates bend-law-integrity on COMPASS_BEND_STRICT_LAWS_CI"
+  else
+    fail "ci.yml missing COMPASS_BEND_STRICT_LAWS_CI gate"
+  fi
+  set +e
+  bend_ci_out="$("$ROOT/scripts/verify-bend-ci-var.sh" 2>&1)"
+  bend_ci_rc=$?
+  set -e
+  if [[ "$bend_ci_rc" -eq 0 ]]; then
+    ok "verify-bend-ci-var.sh (workflow gate)"
+  else
+    fail "verify-bend-ci-var.sh failed (rc=$bend_ci_rc)"
+  fi
   set +e
   eer_out="$(env -u COMPASS_XRV_EER_ENABLED "$ROOT/scripts/run-xrv-eer.sh" validate --repo-root "$ROOT" 2>&1)"
   eer_rc=$?
