@@ -4,7 +4,7 @@
 
 ## Unreleased
 
-## 1.96.0 — 2026-11-25
+## 1.97.0 — 2026-11-29
 
 ### Added
 
@@ -12,6 +12,15 @@
   - `northstar evidence live-local` / `run-xrv-live-local.sh` binds EER to authentic tip SHA
   - Doctor + reconstruct evidence; `live_deploy=false` (production refused)
   - Gate: `COMPASS_XRV_EER_ENABLED=1`
+
+## 1.96.0 — 2026-11-26
+
+### Added
+
+- **PrizePicks Slack suggestions orchestration** (`prizepicks-slack-suggestions` / #318):
+  - Procedure for T3 daily 17:00 America/Chicago + on-demand PrizePicksBot DM cards
+  - Docs: `docs/integrations/prizepicks-slack-suggestions.md` (+ Slack.md cross-link)
+  - Product companion: PrizePicksBot #4 (compact card CLI; research-only)
 
 ## 1.95.0 — 2026-11-25
 

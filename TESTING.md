@@ -69,7 +69,7 @@ PYTHONPATH=. python3 -m unittest tests.orchestrator.test_xrv_ops_verified -v
 ```
 
 
-XRV live-local ops smoke (v1.96.0):
+XRV live-local ops smoke (v1.97.0):
 
 ```bash
 COMPASS_XRV_EER_ENABLED=1 ./scripts/northstar evidence live-local --repo .
