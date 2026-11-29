@@ -1,8 +1,11 @@
 # Attempts Learning Bridge (durable plan copy)
 
-> **APPROVED** — plan ID `attempts-learning-bridge`. Issue [#331](https://github.com/loganware05/captains-compass-cursor/issues/331).
-> Proposed **v1.100.0**. Budget: `.agent/budgets/attempts-learning-bridge.md`.
-> ADR-119. Depends on `sim-attempt-memory` (v1.99.0).
+> **COMPLETE / MERGED** — plan ID `attempts-learning-bridge`.
+> Issue [#331](https://github.com/loganware05/captains-compass-cursor/issues/331) ·
+> PR [#332](https://github.com/loganware05/captains-compass-cursor/pull/332) @ `d3429e4` ·
+> Tag [`v1.100.0`](https://github.com/loganware05/captains-compass-cursor/releases/tag/v1.100.0).
+> Budget: `.agent/budgets/attempts-learning-bridge.md`. ADR-119.
+> Depends on `sim-attempt-memory` (v1.99.0).
 
 ## Goal
 

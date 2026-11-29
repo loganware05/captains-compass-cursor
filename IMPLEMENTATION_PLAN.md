@@ -1,36 +1,29 @@
-# Implementation Plan — Attempts Learning Bridge (v1.100.0)
+# Implementation Plan — Attempts Learning Bridge closeout
 
-- Status: **COMPLETE** (PR pending merge)
+- Status: **COMPLETE**
 - Plan ID: `attempts-learning-bridge`
 - Issue: [#331](https://github.com/loganware05/captains-compass-cursor/issues/331)
-- Branch: `feature/331-attempts-learning-bridge`
-- Baseline: `origin/main` @ `f573abb` / **v1.99.0**
+- PR: [#332](https://github.com/loganware05/captains-compass-cursor/pull/332) merged @ `d3429e4`
+- Tag: [`v1.100.0`](https://github.com/loganware05/captains-compass-cursor/releases/tag/v1.100.0)
+- Baseline: `origin/main` @ `d3429e4` / **v1.100.0**
 - Rollback: `rollback/pre-attempts-learning-bridge` @ `f573abb`
-- Release: **v1.100.0**
-- Durable copy: `docs/plans/ATTEMPTS_LEARNING_BRIDGE.md`
-- Budget: `.agent/budgets/attempts-learning-bridge.md`
-- Evidence: `.agent/evidence/attempts-learning-bridge/VALIDATION.md`
-- ADR: ADR-119
 
-## Approval Record
+## Closeout record
 
-| Field | Value |
-|---|---|
-| Approved by | Captain |
-| Approved at | 2026-11-29 |
-| Explicit reply | Approve |
+C4 Learning Review surfaces bounded `attempt_refs`; C2 supports
+`brain context --include-attempts`. ADR-119. Authority locks remain false.
+Rejected attempts (incl. Bitcoin intake-card) are never auto-promoted.
 
-## Acceptance Criteria
+## Next pick (Captain)
 
-- [x] Learning review includes `attempt_refs` + citation kind `attempt`
-- [x] `brain context --include-attempts`
-- [x] Locks false; Bitcoin fixture cited in review
-- [x] Unit + doctor + suite green
-- [x] ADR-119 + docs + VERSION 1.100.0
-- [ ] PR merged (Captain-only)
+After this closeout lands, replace this file with a new AWAITING APPROVAL plan.
+Candidates:
 
-## Validation
+1. XRV production / remote live deploy (deferred; needs `live_deploy=true`)
+2. Specialized Model Level 3 (#237) — paused
+3. New Captain-directed objective
 
-- Bridge unit: 3 passed; C4 lifecycle passed
-- Doctor: 0 errors
-- `./tests/run.sh`: 138 passed, 0 failed
+## Approval Boundary
+
+This document closes `#331` / `#332` / **v1.100.0** only. **No new product
+implementation** is authorized here.
