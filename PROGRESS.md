@@ -2,15 +2,20 @@
 
 ## Current status
 
-**IN PROGRESS:** [#331](https://github.com/loganware05/captains-compass-cursor/issues/331)
-`attempts-learning-bridge` on `feature/331-attempts-learning-bridge` → **v1.100.0**.
+**MERGED:** [#332](https://github.com/loganware05/captains-compass-cursor/pull/332)
+for [#331](https://github.com/loganware05/captains-compass-cursor/issues/331)
+`attempts-learning-bridge` → **v1.100.0** @ `d3429e4`.
 
 | Item | Value |
 |---|---|
-| Baseline | **v1.99.0** @ `f573abb` |
-| Plan | `attempts-learning-bridge` **APPROVED** |
+| Baseline | **v1.99.0** / `f573abb` |
+| Plan | `attempts-learning-bridge` **COMPLETE** |
 | Issue | [#331](https://github.com/loganware05/captains-compass-cursor/issues/331) |
+| PR | [#332](https://github.com/loganware05/captains-compass-cursor/pull/332) |
+| Merge | `d3429e4` |
+| Tag | [`v1.100.0`](https://github.com/loganware05/captains-compass-cursor/releases/tag/v1.100.0) @ `d3429e4` |
 | Rollback | `rollback/pre-attempts-learning-bridge` @ `f573abb` |
+| Evidence | `.agent/evidence/attempts-learning-bridge/` |
 
 ### Prior closeout
 
@@ -22,11 +27,13 @@
 
 Approve ⇒ implement → validate → commit → open PR. Merge remains Captain-only.
 
-## Validation (local)
+## Next
 
-- Bridge unit: 3 passed; C4 lifecycle passed
-- Doctor: 0 errors, 0 warnings
-- `./tests/run.sh`: 138 passed, 0 failed
+Pick the next product plan when ready:
+
+- XRV production / remote live deploy (Captain-gated; still deferred)
+- Specialized Model Level 3 (#237) — still paused
+- Or a new product objective from the Captain
 
 ## Blockers
 
