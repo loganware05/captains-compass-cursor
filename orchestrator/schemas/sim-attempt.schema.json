@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://captains-compass.dev/schemas/sim-attempt.schema.json",
+  "title": "SimAttempt",
+  "description": "Self-Improvement Memory style attempt record. Proposal/read-only; never grants authority or auto-applies routing.",
+  "type": "object",
+  "required": [
+    "attempt_id",
+    "schema_version",
+    "created_at",
+    "problem_id",
+    "problem_hypothesis",
+    "candidate_change",
+    "rationale",
+    "prediction",
+    "observed_outcome",
+    "disposition",
+    "evidence_refs",
+    "auto_apply",
+    "approved_for_execution",
+    "authority_mutation"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "attempt_id": { "type": "string", "minLength": 1 },
+    "schema_version": { "type": "string", "minLength": 1 },
+    "created_at": { "type": "string", "minLength": 1 },
+    "problem_id": { "type": "string", "minLength": 1 },
+    "problem_hypothesis": { "type": "string", "minLength": 1 },
+    "candidate_change": { "type": "string", "minLength": 1 },
+    "rationale": { "type": "string", "minLength": 1 },
+    "prediction": { "type": "string", "minLength": 1 },
+    "observed_outcome": { "type": "string", "minLength": 1 },
+    "disposition": {
+      "type": "string",
+      "enum": ["retain", "reject", "revise", "superseded", "pending"]
+    },
+    "evidence_refs": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "model": { "type": "string" },
+    "repository_sha": { "type": "string" },
+    "plan_id": { "type": "string" },
+    "notes": { "type": "string" },
+    "predicted_metric": {
+      "description": "Optional numeric prediction; null means unscored",
+      "type": ["number", "null"]
+    },
+    "observed_metric": {
+      "description": "Optional numeric observation; null means unscored",
+      "type": ["number", "null"]
+    },
+    "auto_apply": { "type": "boolean", "const": false },
+    "approved_for_execution": { "type": "boolean", "const": false },
+    "authority_mutation": { "type": "boolean", "const": false }
+  }
+}

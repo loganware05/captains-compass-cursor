@@ -1,0 +1,15 @@
+{
+  "content_hash": "70acbe5451875f525f96f900aaadb298cb031168088ba5a53b9395005019bc5c",
+  "lifecycle_stage": "AVAILABLE_SKILL",
+  "reputation": {
+    "captain_approved": true,
+    "carry_over_from": "skl-8ee88506b1017763"
+  },
+  "skill_inode_id": "skl-70acbe5451875f52",
+  "slug": "compass-evaluator",
+  "sources": [
+    "SKILL.md",
+    "capability.yaml"
+  ],
+  "store_version": "1.0.0"
+}

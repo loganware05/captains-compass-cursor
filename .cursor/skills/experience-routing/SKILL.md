@@ -26,6 +26,9 @@ routing improvements based on historical outcomes.
    ```
 
 3. Confirm `auto_apply` is `false` and `captain_approved` is `false` by default.
+   Optionally record a SIM-style attempt via `northstar attempts append` (requires
+   `COMPASS_ATTEMPTS_ENABLED=1`) so rationale → prediction → outcome is retained
+   without applying weights.
 4. Present skill confidence deltas and weight suggestions to the Captain.
 5. To apply weights (Milestone 4 Level 3), Captain sets `captain_approved: true`
    on the proposal JSON, then use Skill `bounded-autonomy` /
