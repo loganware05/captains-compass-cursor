@@ -71,6 +71,7 @@ class SchemaTests(unittest.TestCase):
             "review_id": "learning-review-test",
             "cycles_scanned": 0,
             "open_proposals": [],
+            "attempt_refs": [],
             "citations": [],
             "approved_for_execution": False,
             "authority_mutation": False,
@@ -156,8 +157,15 @@ class LifecycleTests(unittest.TestCase):
             self.assertFalse(review["approved_for_execution"])
             self.assertFalse(review["authority_mutation"])
             self.assertGreaterEqual(review["cycles_scanned"], 1)
+            self.assertIn("attempt_refs", review)
+            self.assertIsInstance(review["attempt_refs"], list)
             kinds = {p["kind"] for p in review["open_proposals"]}
             self.assertIn("learning_review", kinds)
+            # Control repo ships Bitcoin Phase 1 reject fixture
+            attempt_ids = {a["attempt_id"] for a in review["attempt_refs"]}
+            self.assertIn("attempt-bitcoin-phase1-intake-card", attempt_ids)
+            cite_kinds = {c["kind"] for c in review["citations"]}
+            self.assertIn("attempt", cite_kinds)
 
         # Cleanup cycle artifact written under control repo
         cycle_path = ROOT / ".agent" / "cycles" / f"{exec_id}.json"

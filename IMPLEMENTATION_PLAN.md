@@ -1,31 +1,36 @@
-# Implementation Plan — SIM Attempt Memory closeout
+# Implementation Plan — Attempts Learning Bridge (v1.100.0)
 
-- Status: **COMPLETE**
-- Plan ID: `sim-attempt-memory`
-- Issue: [#328](https://github.com/loganware05/captains-compass-cursor/issues/328)
-- PR: [#329](https://github.com/loganware05/captains-compass-cursor/pull/329) merged @ `8287ecc`
-- Tag: [`v1.99.0`](https://github.com/loganware05/captains-compass-cursor/releases/tag/v1.99.0)
-- Baseline: `origin/main` @ `8287ecc` / **v1.99.0**
-- Rollback: `rollback/pre-sim-attempt-memory` @ `2dc20ef`
+- Status: **COMPLETE** (PR pending merge)
+- Plan ID: `attempts-learning-bridge`
+- Issue: [#331](https://github.com/loganware05/captains-compass-cursor/issues/331)
+- Branch: `feature/331-attempts-learning-bridge`
+- Baseline: `origin/main` @ `f573abb` / **v1.99.0**
+- Rollback: `rollback/pre-attempts-learning-bridge` @ `f573abb`
+- Release: **v1.100.0**
+- Durable copy: `docs/plans/ATTEMPTS_LEARNING_BRIDGE.md`
+- Budget: `.agent/budgets/attempts-learning-bridge.md`
+- Evidence: `.agent/evidence/attempts-learning-bridge/VALIDATION.md`
+- ADR: ADR-119
 
-## Closeout record
+## Approval Record
 
-SIM attempt memory shipped: schema, `.agent/attempts/`, `northstar attempts`
-append/list/show/compare, Bitcoin Phase 1 reject fixture, ADR-118.
+| Field | Value |
+|---|---|
+| Approved by | Captain |
+| Approved at | 2026-11-29 |
+| Explicit reply | Approve |
 
-Authority locks remain false. No autonomous RSI. Operator intake card stays
-rejected from Phase 1 gate.
+## Acceptance Criteria
 
-## Next pick (Captain)
+- [x] Learning review includes `attempt_refs` + citation kind `attempt`
+- [x] `brain context --include-attempts`
+- [x] Locks false; Bitcoin fixture cited in review
+- [x] Unit + doctor + suite green
+- [x] ADR-119 + docs + VERSION 1.100.0
+- [ ] PR merged (Captain-only)
 
-After this closeout lands, replace this file with a new AWAITING APPROVAL plan.
-Candidates:
+## Validation
 
-1. XRV production / remote live deploy (deferred; needs `live_deploy=true`)
-2. Specialized Model Level 3 (#237) — paused
-3. New Captain-directed objective
-
-## Approval Boundary
-
-This document closes `#328` / `#329` / **v1.99.0** only. **No new product
-implementation** is authorized here.
+- Bridge unit: 3 passed; C4 lifecycle passed
+- Doctor: 0 errors
+- `./tests/run.sh`: 138 passed, 0 failed

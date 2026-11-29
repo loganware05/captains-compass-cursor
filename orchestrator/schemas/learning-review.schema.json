@@ -9,6 +9,7 @@
     "review_id",
     "cycles_scanned",
     "open_proposals",
+    "attempt_refs",
     "citations",
     "approved_for_execution",
     "authority_mutation",
@@ -19,6 +20,36 @@
     "schema_version": { "type": "string", "minLength": 1 },
     "review_id": { "type": "string", "minLength": 1 },
     "cycles_scanned": { "type": "integer", "minimum": 0 },
+    "attempt_refs": {
+      "type": "array",
+      "description": "Bounded read-only SIM attempt summaries; never grants authority.",
+      "items": {
+        "type": "object",
+        "required": [
+          "attempt_id",
+          "problem_id",
+          "disposition",
+          "prediction",
+          "observed_outcome",
+          "auto_apply"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "attempt_id": { "type": "string", "minLength": 1 },
+          "problem_id": { "type": "string", "minLength": 1 },
+          "disposition": { "type": "string", "minLength": 1 },
+          "prediction": { "type": "string" },
+          "observed_outcome": { "type": "string" },
+          "evidence_refs": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "plan_id": { "type": "string" },
+          "created_at": { "type": "string" },
+          "auto_apply": { "type": "boolean", "const": false }
+        }
+      }
+    },
     "open_proposals": {
       "type": "array",
       "items": {
@@ -60,7 +91,8 @@
               "assessment",
               "experience",
               "file",
-              "version"
+              "version",
+              "attempt"
             ]
           },
           "ref": { "type": "string", "minLength": 1 },

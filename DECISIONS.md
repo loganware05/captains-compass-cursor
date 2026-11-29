@@ -1,5 +1,24 @@
 # Decisions
 
+## ADR-119: Attempts Learning Bridge (v1.100.0)
+
+- **Status:** Accepted
+- **Date:** 2026-11-29
+- **Context:** After SIM attempt memory shipped (v1.99.0 / #328), Learning Review
+  and brain context ignored `.agent/attempts/`. Captain approved
+  `attempts-learning-bridge` (#331).
+- **Decision:**
+  1. Extend `learning-review.schema.json` with `attempt_refs` and citation kind
+     `attempt`; cap at 20 most recent by `created_at`.
+  2. Optionally include attempt hits in `brain context` via `--include-attempts`
+     (requires `COMPASS_BRAIN_ENABLED=1`; attempt reads remain ungated).
+  3. Never flip authority locks; never promote rejected attempts (incl. Bitcoin
+     intake-card reject fixture).
+  4. Release **v1.100.0**.
+- **Consequences:** Captains see SIM history beside cycle drafts. Rollback
+  `rollback/pre-attempts-learning-bridge` @ `f573abb`.
+
+
 ## ADR-118: SIM Attempt Memory (v1.99.0)
 
 - **Status:** Accepted

@@ -424,6 +424,42 @@ def json_load(path: Path) -> dict[str, Any]:
     return json.loads(Path(path).read_text(encoding="utf-8"))
 
 
+_ATTEMPT_REVIEW_CAP = 20
+
+
+def _attempt_refs_for_review(repo_root: Path) -> list[dict[str, Any]]:
+    """Bounded read-only SIM attempt summaries for Learning Review."""
+    from orchestrator.attempts.store import list_attempts
+
+    items = list_attempts(Path(repo_root))
+    items_sorted = sorted(
+        items,
+        key=lambda d: str(d.get("created_at") or ""),
+        reverse=True,
+    )[:_ATTEMPT_REVIEW_CAP]
+    refs: list[dict[str, Any]] = []
+    for doc in items_sorted:
+        refs.append(
+            {
+                "attempt_id": str(doc.get("attempt_id") or ""),
+                "problem_id": str(doc.get("problem_id") or ""),
+                "disposition": str(doc.get("disposition") or ""),
+                "prediction": str(doc.get("prediction") or ""),
+                "observed_outcome": str(doc.get("observed_outcome") or ""),
+                "evidence_refs": list(doc.get("evidence_refs") or []),
+                "plan_id": str(doc.get("plan_id") or "") or None,
+                "created_at": str(doc.get("created_at") or "") or None,
+                "auto_apply": False,
+            }
+        )
+        # Drop None optionals for schema cleanliness
+        if refs[-1]["plan_id"] is None:
+            refs[-1].pop("plan_id")
+        if refs[-1]["created_at"] is None:
+            refs[-1].pop("created_at")
+    return refs
+
+
 def learning_review(repo_root: Path) -> dict[str, Any]:
     """Aggregate draft proposals from closed/active cycles — advisory only."""
     require_cycle_enabled()
@@ -449,18 +485,32 @@ def learning_review(repo_root: Path) -> dict[str, Any]:
                 }
             )
 
+    attempt_refs = _attempt_refs_for_review(repo_root)
+    for ref in attempt_refs:
+        citations.append(
+            {
+                "kind": "attempt",
+                "ref": str(ref["attempt_id"]),
+                "claim_kind": "observed",
+            }
+        )
+
     digest = hashlib.sha256(
-        f"review|{len(cycles)}|{len(open_proposals)}".encode("utf-8")
+        f"review|{len(cycles)}|{len(open_proposals)}|{len(attempt_refs)}".encode(
+            "utf-8"
+        )
     ).hexdigest()[:12]
     payload: dict[str, Any] = {
         "schema_version": "1",
         "review_id": f"learning-review-{digest}-{uuid4().hex[:6]}",
         "cycles_scanned": len(cycles),
         "open_proposals": open_proposals,
+        "attempt_refs": attempt_refs,
         "citations": citations,
         "northstar_version": _version(repo_root),
         "notes": (
-            "Captain Learning Review — advisory packet of draft proposals. "
+            "Captain Learning Review — advisory packet of draft proposals and "
+            "bounded SIM attempt history. "
             "Does not install Skills, activate Policies, merge PRs, or grant authority."
         ),
         "approved_for_execution": False,

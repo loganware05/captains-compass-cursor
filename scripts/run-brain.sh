@@ -18,6 +18,7 @@ OBS_ID=""
 INGEST_PATH=""
 TIMELINE_LIMIT="20"
 INCLUDE_SESSION_MEMORY=0
+INCLUDE_ATTEMPTS=0
 
 usage() {
   cat <<'USAGE'
@@ -26,7 +27,8 @@ Usage:
   run-brain.sh status [--repo-root PATH]
   run-brain.sh show --snapshot-id ID [--repo-root PATH]
   run-brain.sh context --query TEXT [--mode hybrid|keyword|vector] [--top N]
-                       [--include-session-memory] [--repo-root PATH]
+                       [--include-session-memory] [--include-attempts]
+                       [--repo-root PATH]
   run-brain.sh memory ingest --path FILE [--repo-root PATH]
   run-brain.sh memory search --query TEXT [--top N] [--repo-root PATH]
   run-brain.sh memory timeline [--limit N] [--repo-root PATH]
@@ -35,6 +37,7 @@ Usage:
 Requires COMPASS_BRAIN_ENABLED=1.
 Session-memory commands and --include-session-memory also require
 COMPASS_SESSION_MEMORY_ENABLED=1.
+--include-attempts is an ungated read of .agent/attempts/ (never auto-applies).
 Read-oriented: never mutates authority or auto-writes canonical memory docs.
 C1 persists under .agent/project-state/; C2 context is ephemeral JSON.
 Session observations persist under .agent/session-memory/ (gitignored).
@@ -90,6 +93,10 @@ while [[ $# -gt 0 ]]; do
       ;;
     --include-session-memory)
       INCLUDE_SESSION_MEMORY=1
+      shift
+      ;;
+    --include-attempts)
+      INCLUDE_ATTEMPTS=1
       shift
       ;;
     -h|--help)
@@ -149,7 +156,7 @@ if [[ "$CMD" == "memory" ]]; then
 fi
 
 export PYTHONPATH="$ROOT${PYTHONPATH:+:$PYTHONPATH}"
-python3 - "$ROOT" "$REPO_ROOT" "$CMD" "$MEMORY_CMD" "$SNAPSHOT_ID" "$QUERY" "$MODE" "$TOP" "$OBS_ID" "$INGEST_PATH" "$TIMELINE_LIMIT" "$INCLUDE_SESSION_MEMORY" <<'PY'
+python3 - "$ROOT" "$REPO_ROOT" "$CMD" "$MEMORY_CMD" "$SNAPSHOT_ID" "$QUERY" "$MODE" "$TOP" "$OBS_ID" "$INGEST_PATH" "$TIMELINE_LIMIT" "$INCLUDE_SESSION_MEMORY" "$INCLUDE_ATTEMPTS" <<'PY'
 import json
 import sys
 from pathlib import Path
@@ -174,6 +181,7 @@ except ValueError:
     print("error: --limit must be an integer", file=sys.stderr)
     sys.exit(2)
 include_session_memory = sys.argv[12] == "1"
+include_attempts = sys.argv[13] == "1"
 
 sys.path.insert(0, str(control_root))
 
@@ -224,6 +232,7 @@ try:
             mode=mode,
             top_n=top_n,
             include_session_memory=include_session_memory,
+            include_attempts=include_attempts,
         )
     elif cmd == "memory":
         if memory_cmd == "ingest":
