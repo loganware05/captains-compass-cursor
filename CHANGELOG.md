@@ -4,6 +4,16 @@
 
 ## Unreleased
 
+## 1.101.0 — 2026-11-29
+
+### Added
+
+- **Attempts status/oversight bridge** (`attempts-status-oversight` / #334):
+  - Status snapshots include bounded `attempt_refs` (cap 10; read-only)
+  - Oversight compose surfaces `attempt_ref_count` on the snapshot step
+  - Installer creates `.agent/attempts/.gitkeep` for product layouts
+  - ADR-120; never auto-applies
+
 ## 1.100.0 — 2026-11-29
 
 ### Added

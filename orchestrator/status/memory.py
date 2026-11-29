@@ -62,6 +62,7 @@ def render_system_map(snapshot: dict[str, Any]) -> str:
         f"- Skills on disk (observed): `{snapshot.get('skill_count_fs')}`",
         f"- Skills in docs (documented): `{snapshot.get('skill_count_docs')}`",
         f"- Provenance refs (observed): `{len(snapshot.get('provenance_refs') or [])}`",
+        f"- Attempt refs (observed): `{len(snapshot.get('attempt_refs') or [])}`",
         f"- Incident refs (external): `{len(snapshot.get('incident_refs') or [])}`",
         f"- Conversation refs (external): `{len(snapshot.get('conversation_refs') or [])}`",
         f"- Execution refs (observed): `{len(snapshot.get('execution_refs') or [])}`",

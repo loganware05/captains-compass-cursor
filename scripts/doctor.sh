@@ -416,6 +416,11 @@ PY
   else
     fail "missing orchestrator/status/provenance_refs.py"
   fi
+  if [[ -f "$ROOT/orchestrator/status/attempt_refs.py" ]]; then
+    ok "status/attempt_refs.py present (v1.101.0)"
+  else
+    fail "missing orchestrator/status/attempt_refs.py"
+  fi
   if [[ -f "$ROOT/orchestrator/schemas/behavior-policy.schema.json" ]]; then
     ok "behavior-policy.schema.json present"
   else

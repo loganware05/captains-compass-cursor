@@ -1,5 +1,24 @@
 # Decisions
 
+## ADR-120: Attempts Status / Oversight Bridge (v1.101.0)
+
+- **Status:** Accepted
+- **Date:** 2026-11-29
+- **Context:** After C4/C2 attempt bridging (v1.100.0 / #331), Project Overseer
+  snapshots and product installs still ignored `.agent/attempts/`. Captain
+  approved `attempts-status-oversight` (#334).
+- **Decision:**
+  1. Extend `project-status-snapshot.schema.json` with bounded `attempt_refs`
+     (cap 10; `auto_apply` const false).
+  2. Attach refs on snapshot build; surface counts in status memory/compare and
+     oversight compose step details.
+  3. Installer ensures `.agent/attempts/.gitkeep` for product layouts.
+  4. Never flip authority locks; never auto-apply.
+  5. Release **v1.101.0**.
+- **Consequences:** Overseer and oversight see SIM history. Rollback
+  `rollback/pre-attempts-status-oversight` @ `8c5b9a0`.
+
+
 ## ADR-119: Attempts Learning Bridge (v1.100.0)
 
 - **Status:** Accepted

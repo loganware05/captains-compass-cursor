@@ -44,14 +44,14 @@ SIM attempts appear in C4 Learning Review and optional C2 brain context, but Pro
 
 ## Acceptance Criteria
 
-- [ ] project-status-snapshot.schema.json includes attempt_refs
-- [ ] Snapshots attach attempt_refs when store present; empty when absent
-- [ ] Status memory/compare reflect attempt counts
-- [ ] Oversight report/step details include attempt_ref_count
-- [ ] install.sh / templates / doctor create or assert .agent/attempts/.gitkeep
-- [ ] Unit tests (empty store, Bitcoin fixture on control, locks false)
-- [ ] Doctor + tests/run.sh green
-- [ ] ADR-120 + handbook/INDEX/TESTING + VERSION 1.101.0 + CHANGELOG
+- [x] project-status-snapshot.schema.json includes attempt_refs
+- [x] Snapshots attach attempt_refs when store present; empty when absent
+- [x] Status memory/compare reflect attempt counts
+- [x] Oversight report/step details include attempt_ref_count
+- [x] install.sh / templates / doctor create or assert .agent/attempts/.gitkeep
+- [x] Unit tests (empty store, Bitcoin fixture on control, locks false)
+- [x] Doctor + tests/run.sh green
+- [x] ADR-120 + handbook/INDEX/TESTING + VERSION 1.101.0 + CHANGELOG
 - [ ] PR opened; merge Captain-only
 
 ## Assumptions

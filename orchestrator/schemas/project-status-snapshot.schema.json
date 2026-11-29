@@ -81,6 +81,22 @@
         }
       }
     },
+    "attempt_refs": {
+      "type": "array",
+      "description": "Read-only refs to recent SIM attempts (v1.101.0).",
+      "items": {
+        "type": "object",
+        "required": ["attempt_id", "auto_apply"],
+        "additionalProperties": false,
+        "properties": {
+          "attempt_id": { "type": "string", "minLength": 1 },
+          "problem_id": { "type": "string" },
+          "disposition": { "type": "string" },
+          "path": { "type": "string" },
+          "auto_apply": { "type": "boolean", "const": false }
+        }
+      }
+    },
     "incident_refs": {
       "type": "array",
       "description": "Read-only refs to Sentry incident evidence packets (I1).",

@@ -113,15 +113,20 @@ def run_oversight(
     snap = snap_result.get("snapshot") or {}
     snapshot_id = str(snap.get("snapshot_id") or "") or None
     finding_count = len(snap.get("findings") or [])
+    attempt_ref_count = len(snap.get("attempt_refs") or [])
     head = git_sha(repo_root) or str(snap.get("repository_sha") or "")
     steps.append(
         _step(
             "status-snapshot",
             "pass",
-            f"snapshot {snapshot_id} findings={finding_count}",
+            (
+                f"snapshot {snapshot_id} findings={finding_count} "
+                f"attempt_refs={attempt_ref_count}"
+            ),
             {
                 "snapshot_id": snapshot_id,
                 "finding_count": finding_count,
+                "attempt_ref_count": attempt_ref_count,
                 "plan_status": snap.get("plan_status"),
                 "skill_count_fs": snap.get("skill_count_fs"),
             },

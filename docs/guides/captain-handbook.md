@@ -59,6 +59,7 @@ Launcher: `"$CONTROL/scripts/northstar" <surface> …`
 | `attempts` | SIM-style attempt memory (rationale → prediction → outcome) | Append: `COMPASS_ATTEMPTS_ENABLED=1`; list/show/compare ungated; `auto_apply: false` |
 | `learning review` + attempts | C4 review surfaces bounded `attempt_refs` | `COMPASS_CYCLE_ENABLED=1`; read-only |
 | `brain context --include-attempts` | C2 cites matching attempt records | `COMPASS_BRAIN_ENABLED=1`; ungated attempt read |
+| `status` / `oversight` + attempts | Overseer snapshots + oversight compose cite `attempt_refs` | `COMPASS_STATUS_ENABLED=1`; read-only; install lays out `.agent/attempts/` |
 | `conversation` | Ingest ChatGPT / Obsidian AI Exporter trajectories | `COMPASS_CONVERSATION_INGEST_ENABLED=1`; external evidence only |
 | `sentry` | Read-only Sentry incident evidence packets | `COMPASS_SENTRY_INGEST_ENABLED=1`; live needs `COMPASS_SENTRY_LIVE=1`; `--window-hours` → `lastSeen:-Nh` |
 | `profile` | Additive gate bundles (`core` / `integrations`) | `COMPASS_PROFILE=…`; individual flags win; never enables live dual-gates |

@@ -271,6 +271,7 @@ assert_true "installed pr-evidence hook" test -x "$TMP/.cursor/hooks/pr-evidence
 assert_true "installed hooks common" test -f "$TMP/.cursor/hooks/_common.sh"
 assert_true "created evidence dir" test -d "$TMP/.agent/evidence"
 assert_true "created budgets dir" test -d "$TMP/.agent/budgets"
+assert_true "created attempts layout" test -f "$TMP/.agent/attempts/.gitkeep"
 assert_true "installed budget ledger template" test -f "$TMP/.agent/budgets/_templates/BUDGET_LEDGER.md"
 assert_true "installed budget stop template" test -f "$TMP/.agent/budgets/_templates/BUDGET_STOP_REPORT.md"
 assert_true "installed plan-feature command" test -f "$TMP/.cursor/commands/plan-feature.md"

@@ -775,8 +775,13 @@ COMPASS_INSTRUCTIONS_ENABLED=1 COMPASS_PROVENANCE_ENABLED=1 \
   ./scripts/northstar instructions compose --execution-id exec-demo --repo .
 ```
 
-Status snapshots include bounded `provenance_refs` (read-only). See
-`.agent/evidence/m54-behavior-loop-closure/VALIDATION.md`.
+Status snapshots include bounded `provenance_refs` and `attempt_refs` (read-only).
+See `.agent/evidence/m54-behavior-loop-closure/VALIDATION.md` and
+`.agent/evidence/attempts-status-oversight/`.
+
+```bash
+PYTHONPATH=. python3 -B -m unittest tests.orchestrator.test_attempts_status_oversight -v
+```
 
 Fail-closed hook detectors — added-line / executable-hook scope (M42):
 
