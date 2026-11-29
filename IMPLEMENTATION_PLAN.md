@@ -1,38 +1,65 @@
-# Implementation Plan — Bend Strict-Laws CI Enable
+# Implementation Plan — Operator/Tuner Bitcoin Pilot B Retrospective
 
-- Status: **COMPLETE**
+- Status: **COMPLETE** (Phase 1 closed — retain baseline; Phase 2 not entered)
+- Plan ID: `operator-tuner-bitcoin-retro`
+- Issue: [#325](https://github.com/loganware05/captains-compass-cursor/issues/325)
+- Branch: `feature/325-operator-tuner-bitcoin-retro`
+- Baseline: `origin/main` @ `e0f2401` / **v1.98.0**
+- Rollback checkpoint: `rollback/pre-operator-tuner-bitcoin-retro` @ `e0f2401`
+- Durable copy: `docs/plans/OPERATOR_TUNER_BITCOIN_RETRO.md`
+- Budget: `.agent/budgets/operator-tuner-bitcoin-retro.md`
+- Design basis: `.agent/evidence/resource-utilization-synthesis/GPT62_ASTRA_UTILIZATION_MEMO.md`
+- Evidence: `.agent/evidence/operator-tuner-bitcoin-retro/`
 
-## Metadata
+## Approval Record
 
 | Field | Value |
 |---|---|
-| Status | **COMPLETE** |
-| Plan ID | `bend-ci-enable` |
-| Issue | [#322](https://github.com/loganware05/captains-compass-cursor/issues/322) |
-| PR | [#323](https://github.com/loganware05/captains-compass-cursor/pull/323) |
-| Merge | `9fcb4c3` |
-| Tag | [`v1.98.0`](https://github.com/loganware05/captains-compass-cursor/releases/tag/v1.98.0) @ `9fcb4c3` |
-| Baseline | `origin/main` @ `23464c7` / **v1.97.0** |
-| Branch | `feature/322-bend-ci-enable` (merged) |
-| Rollback | Unset `COMPASS_BEND_STRICT_LAWS_CI`; `rollback/pre-bend-ci-enable` @ `23464c7` |
-| Release | **v1.98.0** |
-| Approved | 2026-11-29 |
-| Merged | 2026-11-29 |
-| Repo var | `COMPASS_BEND_STRICT_LAWS_CI=1` (set after merge) |
+| Approved by | Captain |
+| Approved at | 2026-11-29 |
+| Scope authorized | Phase 1; Phase 2 only if Phase 1 advance gate fires |
+| Explicit reply | Approve |
+| Phase 1 gate | **RETAIN BASELINE** — see `review/GATE_DECISION.md` |
 
-Budget: `.agent/budgets/bend-ci-enable.md`  
-Durable copy: `docs/plans/BEND_CI_ENABLE.md`  
-Evidence: `.agent/evidence/bend-ci-enable/` · `.agent/evidence/release-v1.98.0/`
+## Captain pre-decisions (recorded 2026-11-29)
 
-## Delivered
+| # | Decision | Captain |
+|---|---|---|
+| 1 | Separate paper-only Bitcoin #18 retrospective plan | **Yes** |
+| 2 | Hold model fixed; A/B ordinary intake vs Operator card | **Yes** |
+| 3 | Reserve TrapHouse #37 as conditional transfer test | **Yes** (conditional — **not entered**) |
+| 4 | Require second independent transfer + Captain review before any instruction promotion | **Yes** |
 
-- Ops guide + `verify-bend-ci-var.sh` + doctor surface
-- Captain-authorized repo var enable (`=1`); `--expect-enabled` passes
+## Problem Statement
+
+Test whether a short Operator intake card improves First Mate judgment on Bitcoin Pilot B (PR #18) versus ordinary NorthStar intake, without product code changes or autonomous harness RSI.
+
+## Acceptance Criteria — Phase 1 results
+
+- [x] Protocol frozen under `.agent/evidence/operator-tuner-bitcoin-retro/protocol/`
+- [x] Six outputs saved (3 tasks × 2 arms)
+- [x] Blind/structured scores recorded (D1–D4)
+- [x] Gate decision recorded: **retain baseline** (0 omissions corrected)
+- [x] No product files modified; live trading remains denied
+- [x] Budget ledger updated
+
+### Phase 2
+
+- [ ] Not started — gate did not advance
+
+### Phase 3
+
+- [ ] Out of scope
+
+## Gate summary
+
+Both arms scored 4/4 on all tasks. Card improved structural clarity but did not correct a scored omission. Per plan: keep simpler baseline workflow. TrapHouse transfer deferred indefinitely under this plan.
+
+## Non-Goals (honored)
+
+No product edits, no RSI optimizer, no Level 3, no model comparison, no live trading, no instruction promotion.
 
 ## Rollback
 
-```bash
-gh variable delete COMPASS_BEND_STRICT_LAWS_CI --repo loganware05/captains-compass-cursor
-# or
-git checkout rollback/pre-bend-ci-enable
-```
+`git checkout main && git branch -D feature/325-operator-tuner-bitcoin-retro`  
+Tag: `rollback/pre-operator-tuner-bitcoin-retro` @ `e0f2401`
