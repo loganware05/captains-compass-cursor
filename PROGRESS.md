@@ -2,17 +2,18 @@
 
 ## Current status
 
-**IN PR:** `xrv-ops-live-local` / [#316](https://github.com/loganware05/captains-compass-cursor/issues/316)
-→ proposed **v1.97.0** via [#317](https://github.com/loganware05/captains-compass-cursor/pull/317)
-(local tip SHA ops smoke; `live_deploy=false`).
+**MERGED:** [#317](https://github.com/loganware05/captains-compass-cursor/pull/317)
+for [#316](https://github.com/loganware05/captains-compass-cursor/issues/316)
+`xrv-ops-live-local` → **v1.97.0** @ `d22870e`.
 
 | Item | Value |
 |---|---|
-| Baseline | **v1.96.0** / `4b51cee` (after PrizePicks closeout) |
-| Plan | `xrv-ops-live-local` **COMPLETE** / merge-ready |
-| Issue | [#316](https://github.com/loganware05/captains-compass-cursor/issues/316) |
+| Baseline | **v1.96.0** / `4b51cee` |
+| Plan | `xrv-ops-live-local` **COMPLETE** |
+| Issue | [#316](https://github.com/loganware05/captains-compass-cursor/issues/316) (closed) |
 | PR | [#317](https://github.com/loganware05/captains-compass-cursor/pull/317) |
-| Branch | `feature/316-xrv-ops-live-local` |
+| Merge | `d22870e` |
+| Tag | [`v1.97.0`](https://github.com/loganware05/captains-compass-cursor/releases/tag/v1.97.0) @ `d22870e` |
 | Rollback | `rollback/pre-xrv-ops-live-local` @ `08c897f` |
 
 ### Prior closeout
@@ -27,11 +28,11 @@ Approve ⇒ implement → validate → commit → open PR. Merge remains Captain
 
 ## Next
 
-After #317 merge/tag:
+Pick the next product plan when ready:
 
 - Bend CI var enable (`COMPASS_BEND_STRICT_LAWS_CI=1`) — ops, not code
 - XRV production / remote live deploy (Captain-gated; still deferred)
-- Specialized Model Level 3 (#237) — still paused (no paid GPU)
+- Specialized Model Level 3 (#237) — still paused
 
 ## Blockers
 
