@@ -2,15 +2,18 @@
 
 ## Current status
 
-**IN PROGRESS:** [#325](https://github.com/loganware05/captains-compass-cursor/issues/325)
-`operator-tuner-bitcoin-retro` on `feature/325-operator-tuner-bitcoin-retro`
-— Phase 1 **COMPLETE** (retain baseline; Phase 2 not entered). Evidence PR pending merge.
+**MERGED:** [#326](https://github.com/loganware05/captains-compass-cursor/pull/326)
+for [#325](https://github.com/loganware05/captains-compass-cursor/issues/325)
+`operator-tuner-bitcoin-retro` Phase 1 — retain baseline; Phase 2 not entered.
+Merge `ba4b29e` on **v1.98.0** (docs/evidence; no VERSION bump).
 
 | Item | Value |
 |---|---|
 | Baseline | **v1.98.0** @ `e0f2401` |
-| Plan | `operator-tuner-bitcoin-retro` Phase 1 **COMPLETE** |
+| Plan | `operator-tuner-bitcoin-retro` **COMPLETE** |
 | Issue | [#325](https://github.com/loganware05/captains-compass-cursor/issues/325) |
+| PR | [#326](https://github.com/loganware05/captains-compass-cursor/pull/326) |
+| Merge | `ba4b29e` |
 | Rollback | `rollback/pre-operator-tuner-bitcoin-retro` @ `e0f2401` |
 | Gate | RETAIN BASELINE — both arms 4/4; 0 omissions corrected |
 | Evidence | `.agent/evidence/operator-tuner-bitcoin-retro/` |
@@ -27,8 +30,11 @@ Approve ⇒ implement → validate → commit → open PR. Merge remains Captain
 
 ## Next
 
-- Merge evidence PR for #325 when ready
-- Pick next product plan: XRV production (deferred), Specialized L3 (paused), or new Captain objective
+Pick the next product plan when ready:
+
+- XRV production / remote live deploy (Captain-gated; still deferred)
+- Specialized Model Level 3 (#237) — still paused
+- Or a new product objective from the Captain
 
 ## Blockers
 

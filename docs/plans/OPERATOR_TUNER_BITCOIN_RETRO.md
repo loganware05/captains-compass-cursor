@@ -1,7 +1,7 @@
 # Operator/Tuner Bitcoin Pilot B Retrospective (durable plan copy)
 
-> **COMPLETE** (Phase 1) — plan ID `operator-tuner-bitcoin-retro`.
-> Issue [#325](https://github.com/loganware05/captains-compass-cursor/issues/325).
+> **COMPLETE / MERGED** (Phase 1) — plan ID `operator-tuner-bitcoin-retro`.
+> Issue [#325](https://github.com/loganware05/captains-compass-cursor/issues/325) · PR [#326](https://github.com/loganware05/captains-compass-cursor/pull/326) @ `ba4b29e`.
 > Budget: `.agent/budgets/operator-tuner-bitcoin-retro.md`.
 > Evidence: `.agent/evidence/operator-tuner-bitcoin-retro/`.
 > Design basis: `.agent/evidence/resource-utilization-synthesis/GPT62_ASTRA_UTILIZATION_MEMO.md`.
