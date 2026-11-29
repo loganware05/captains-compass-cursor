@@ -1,0 +1,24 @@
+tag: v1.97.0
+c64e2de0eedb7a0e97529c5bc7ab386edc433070
+d22870ea2dd2292e16a3203e4195a03aeaf4c1f9
+Merge pull request #317 from loganware05/feature/316-xrv-ops-live-local
+2026-11-29 14:52:21 -0600
+title:	v1.97.0 — XRV live-local ops smoke
+tag:	v1.97.0
+draft:	false
+prerelease:	false
+immutable:	false
+author:	loganware05
+created:	2026-11-29T20:53:27Z
+published:	2026-11-29T20:53:32Z
+url:	https://github.com/loganware05/captains-compass-cursor/releases/tag/v1.97.0
+--
+## Summary
+Live-local XRV ops smoke via [#317](https://github.com/loganware05/captains-compass-cursor/pull/317) / [#316](https://github.com/loganware05/captains-compass-cursor/issues/316):
+
+- `northstar evidence live-local` binds EER to authentic tip SHA
+- Doctor + reconstruct evidence; `live_deploy=false`
+- Production deploy remains deferred
+
+## Rollback
+`git checkout rollback/pre-xrv-ops-live-local` (@ `08c897f`)
