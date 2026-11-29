@@ -1,0 +1,4 @@
+ok: workflow gates bend-law-integrity on vars.COMPASS_BEND_STRICT_LAWS_CI == '1'
+var_state: present
+var_value: 1
+ok: variable enabled (job should not SKIP)
