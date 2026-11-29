@@ -1,37 +1,31 @@
-# Implementation Plan — SIM Attempt Memory (v1.99.0)
+# Implementation Plan — SIM Attempt Memory closeout
 
-- Status: **COMPLETE** (PR pending merge)
+- Status: **COMPLETE**
 - Plan ID: `sim-attempt-memory`
 - Issue: [#328](https://github.com/loganware05/captains-compass-cursor/issues/328)
-- Branch: `feature/328-sim-attempt-memory`
-- Baseline: `origin/main` @ `2dc20ef` / **v1.98.0**
+- PR: [#329](https://github.com/loganware05/captains-compass-cursor/pull/329) merged @ `8287ecc`
+- Tag: [`v1.99.0`](https://github.com/loganware05/captains-compass-cursor/releases/tag/v1.99.0)
+- Baseline: `origin/main` @ `8287ecc` / **v1.99.0**
 - Rollback: `rollback/pre-sim-attempt-memory` @ `2dc20ef`
-- Release: **v1.99.0**
-- Durable copy: `docs/plans/SIM_ATTEMPT_MEMORY.md`
-- Budget: `.agent/budgets/sim-attempt-memory.md`
-- Evidence: `.agent/evidence/sim-attempt-memory/VALIDATION.md`
-- ADR: ADR-118
 
-## Approval Record
+## Closeout record
 
-| Field | Value |
-|---|---|
-| Approved by | Captain |
-| Approved at | 2026-11-29 |
-| Explicit reply | Approve |
+SIM attempt memory shipped: schema, `.agent/attempts/`, `northstar attempts`
+append/list/show/compare, Bitcoin Phase 1 reject fixture, ADR-118.
 
-## Acceptance Criteria
+Authority locks remain false. No autonomous RSI. Operator intake card stays
+rejected from Phase 1 gate.
 
-- [x] Schema + `.agent/attempts/` store with authority locks
-- [x] CLI append/list/show/compare
-- [x] Bitcoin Phase 1 seed fixture (disposition=reject)
-- [x] Unit tests + doctor green
-- [x] ADR-118 + handbook/Skill cross-links
-- [x] VERSION 1.99.0 + CHANGELOG + evidence
-- [ ] PR merged (Captain-only)
+## Next pick (Captain)
 
-## Validation
+After this closeout lands, replace this file with a new AWAITING APPROVAL plan.
+Candidates:
 
-- Unit: 9 passed
-- Doctor: 0 errors
-- `./tests/run.sh`: 138 passed, 0 failed
+1. XRV production / remote live deploy (deferred; needs `live_deploy=true`)
+2. Specialized Model Level 3 (#237) — paused
+3. New Captain-directed objective
+
+## Approval Boundary
+
+This document closes `#328` / `#329` / **v1.99.0** only. **No new product
+implementation** is authorized here.

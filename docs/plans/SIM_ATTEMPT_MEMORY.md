@@ -1,8 +1,10 @@
 # SIM Attempt Memory (durable plan copy)
 
-> **APPROVED** — plan ID `sim-attempt-memory`. Issue [#328](https://github.com/loganware05/captains-compass-cursor/issues/328).
-> Proposed **v1.99.0**. Budget: `.agent/budgets/sim-attempt-memory.md`.
-> Active gate: root `IMPLEMENTATION_PLAN.md`. ADR-118.
+> **COMPLETE / MERGED** — plan ID `sim-attempt-memory`.
+> Issue [#328](https://github.com/loganware05/captains-compass-cursor/issues/328) ·
+> PR [#329](https://github.com/loganware05/captains-compass-cursor/pull/329) @ `8287ecc` ·
+> Tag [`v1.99.0`](https://github.com/loganware05/captains-compass-cursor/releases/tag/v1.99.0).
+> Budget: `.agent/budgets/sim-attempt-memory.md`. ADR-118.
 
 ## Goal
 
