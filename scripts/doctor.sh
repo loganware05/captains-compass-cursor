@@ -1425,6 +1425,39 @@ PY
   else
     fail "provenance should exit 2 mentioning COMPASS_PROVENANCE_ENABLED when unset (rc=$prov_rc)"
   fi
+  if [[ -f "$ROOT/orchestrator/schemas/sim-attempt.schema.json" ]]; then
+    ok "sim-attempt.schema.json present"
+  else
+    fail "missing orchestrator/schemas/sim-attempt.schema.json"
+  fi
+  if [[ -f "$ROOT/.agent/attempts/.gitkeep" ]]; then
+    ok ".agent/attempts layout"
+  else
+    fail "missing .agent/attempts/.gitkeep"
+  fi
+  if [[ -x "$ROOT/scripts/run-attempts.sh" ]]; then
+    ok "scripts/run-attempts.sh present"
+  else
+    fail "missing executable scripts/run-attempts.sh"
+  fi
+  set +e
+  att_out="$(env -u COMPASS_ATTEMPTS_ENABLED "$ROOT/scripts/run-attempts.sh" append --problem-id x --problem-hypothesis y --candidate-change z --rationale r --prediction p --observed-outcome o --disposition reject --repo-root "$ROOT" 2>&1)"
+  att_rc=$?
+  set -e
+  if [[ "$att_rc" -eq 2 && "$att_out" == *"COMPASS_ATTEMPTS_ENABLED"* ]]; then
+    ok "attempts append fail-closed when COMPASS_ATTEMPTS_ENABLED unset"
+  else
+    fail "attempts append should exit 2 mentioning COMPASS_ATTEMPTS_ENABLED when unset (rc=$att_rc)"
+  fi
+  set +e
+  att_list_out="$("$ROOT/scripts/run-attempts.sh" list --repo-root "$ROOT" 2>&1)"
+  att_list_rc=$?
+  set -e
+  if [[ "$att_list_rc" -eq 0 && "$att_list_out" == *'"status": "ok"'* ]]; then
+    ok "attempts list ungated"
+  else
+    fail "attempts list should succeed ungated (rc=$att_list_rc)"
+  fi
   if [[ -f "$ROOT/scripts/run-evaluation.sh" ]]; then
     ok "scripts/run-evaluation.sh present"
   else

@@ -1,32 +1,37 @@
-# Implementation Plan — Operator/Tuner Bitcoin Pilot B closeout
+# Implementation Plan — SIM Attempt Memory (v1.99.0)
 
-- Status: **COMPLETE**
-- Plan ID: `operator-tuner-bitcoin-retro`
-- Issue: [#325](https://github.com/loganware05/captains-compass-cursor/issues/325)
-- Evidence PR: [#326](https://github.com/loganware05/captains-compass-cursor/pull/326) merged @ `ba4b29e`
-- Baseline: `origin/main` @ `ba4b29e` / **v1.98.0**
-- Rollback: `rollback/pre-operator-tuner-bitcoin-retro` @ `e0f2401`
+- Status: **COMPLETE** (PR pending merge)
+- Plan ID: `sim-attempt-memory`
+- Issue: [#328](https://github.com/loganware05/captains-compass-cursor/issues/328)
+- Branch: `feature/328-sim-attempt-memory`
+- Baseline: `origin/main` @ `2dc20ef` / **v1.98.0**
+- Rollback: `rollback/pre-sim-attempt-memory` @ `2dc20ef`
+- Release: **v1.99.0**
+- Durable copy: `docs/plans/SIM_ATTEMPT_MEMORY.md`
+- Budget: `.agent/budgets/sim-attempt-memory.md`
+- Evidence: `.agent/evidence/sim-attempt-memory/VALIDATION.md`
+- ADR: ADR-118
 
-## Closeout record
+## Approval Record
 
-Phase 1 paper-only intake A/B **COMPLETE**. Gate: **RETAIN BASELINE** (both arms
-4/4; 0 scored omissions). Phase 2 TrapHouse transfer **not entered**. No product
-code changes. No VERSION bump (docs/evidence only).
+| Field | Value |
+|---|---|
+| Approved by | Captain |
+| Approved at | 2026-11-29 |
+| Explicit reply | Approve |
 
-Evidence: `.agent/evidence/operator-tuner-bitcoin-retro/`  
-Durable: `docs/plans/OPERATOR_TUNER_BITCOIN_RETRO.md`  
-Budget: `.agent/budgets/operator-tuner-bitcoin-retro.md`
+## Acceptance Criteria
 
-## Next pick (Captain)
+- [x] Schema + `.agent/attempts/` store with authority locks
+- [x] CLI append/list/show/compare
+- [x] Bitcoin Phase 1 seed fixture (disposition=reject)
+- [x] Unit tests + doctor green
+- [x] ADR-118 + handbook/Skill cross-links
+- [x] VERSION 1.99.0 + CHANGELOG + evidence
+- [ ] PR merged (Captain-only)
 
-After this closeout lands, replace this file with a new AWAITING APPROVAL plan for
-the next objective. Candidates:
+## Validation
 
-1. XRV production / remote live deploy (deferred; needs `live_deploy=true` opt-in)
-2. Specialized Model Level 3 (#237) — paused
-3. New Captain-directed objective
-
-## Approval Boundary
-
-This document closes `#325` / `#326` only. **No new product implementation** is
-authorized here.
+- Unit: 9 passed
+- Doctor: 0 errors
+- `./tests/run.sh`: 138 passed, 0 failed

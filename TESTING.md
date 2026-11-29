@@ -707,6 +707,20 @@ Default gate is off. Exemplars never auto-promote Skills/Policies
 (`auto_promoted: false`). See
 `.agent/evidence/m53-prompt-policy-provenance/VALIDATION.md`.
 
+SIM attempt memory (v1.99.0 / #328):
+
+```bash
+PYTHONPATH=. python3 -m unittest discover -s tests/orchestrator -p 'test_sim_attempt_memory.py' -v
+
+# list/show ungated; append fail-closed without gate:
+./scripts/northstar attempts list --repo .
+./scripts/northstar attempts show --attempt-id attempt-bitcoin-phase1-intake-card --repo .
+
+COMPASS_ATTEMPTS_ENABLED=1 ./scripts/northstar attempts append … --repo .
+```
+
+Authority locks stay false. See `.agent/evidence/sim-attempt-memory/VALIDATION.md`.
+
 Bend policy-lifecycle proof spike (#278, opt-in):
 
 ```bash

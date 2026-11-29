@@ -4,6 +4,16 @@
 
 ## Unreleased
 
+## 1.99.0 — 2026-11-29
+
+### Added
+
+- **SIM attempt memory** (`sim-attempt-memory` / #328):
+  - Schema `sim-attempt.schema.json` + store `.agent/attempts/`
+  - `northstar attempts append|list|show|compare` (`COMPASS_ATTEMPTS_ENABLED=1` for append)
+  - Bitcoin Phase 1 intake-card reject fixture; authority locks const false
+  - ADR-118
+
 ## 1.98.0 — 2026-11-29
 
 ### Added

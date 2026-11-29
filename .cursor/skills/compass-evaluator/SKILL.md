@@ -34,6 +34,8 @@ implementation.
    ```
 
 3. Store evidence under `.agent/evidence/<plan-id>/` when applicable.
+   When comparing instruction/routing changes, prefer also recording a
+   `northstar attempts` entry (append gated) so predictions and outcomes stay linked.
 4. Present the evaluation id and recommendation to the Captain.
 5. If a disagreement is high-cost or security-sensitive, escalate with alternatives.
 

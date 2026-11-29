@@ -1,0 +1,15 @@
+{
+  "content_hash": "923d3882d36f42e342dfb934feb49ec47178c00e117d8b4251726cf176d9f35c",
+  "lifecycle_stage": "AVAILABLE_SKILL",
+  "reputation": {
+    "captain_approved": true,
+    "carry_over_from": "skl-bceb9b9cf1bd96c3"
+  },
+  "skill_inode_id": "skl-923d3882d36f42e3",
+  "slug": "experience-routing",
+  "sources": [
+    "SKILL.md",
+    "capability.yaml"
+  ],
+  "store_version": "1.0.0"
+}

@@ -2,39 +2,31 @@
 
 ## Current status
 
-**MERGED:** [#326](https://github.com/loganware05/captains-compass-cursor/pull/326)
-for [#325](https://github.com/loganware05/captains-compass-cursor/issues/325)
-`operator-tuner-bitcoin-retro` Phase 1 — retain baseline; Phase 2 not entered.
-Merge `ba4b29e` on **v1.98.0** (docs/evidence; no VERSION bump).
+**IN PROGRESS:** [#328](https://github.com/loganware05/captains-compass-cursor/issues/328)
+`sim-attempt-memory` on `feature/328-sim-attempt-memory` → **v1.99.0**.
 
 | Item | Value |
 |---|---|
-| Baseline | **v1.98.0** @ `e0f2401` |
-| Plan | `operator-tuner-bitcoin-retro` **COMPLETE** |
-| Issue | [#325](https://github.com/loganware05/captains-compass-cursor/issues/325) |
-| PR | [#326](https://github.com/loganware05/captains-compass-cursor/pull/326) |
-| Merge | `ba4b29e` |
-| Rollback | `rollback/pre-operator-tuner-bitcoin-retro` @ `e0f2401` |
-| Gate | RETAIN BASELINE — both arms 4/4; 0 omissions corrected |
-| Evidence | `.agent/evidence/operator-tuner-bitcoin-retro/` |
+| Baseline | **v1.98.0** @ `2dc20ef` |
+| Plan | `sim-attempt-memory` **APPROVED** |
+| Issue | [#328](https://github.com/loganware05/captains-compass-cursor/issues/328) |
+| Rollback | `rollback/pre-sim-attempt-memory` @ `2dc20ef` |
 
 ### Prior closeout
 
+- Operator/Tuner Bitcoin Phase 1 (#325 / #326 / #327) — retain baseline
 - Bend CI enable **v1.98.0** (#323 / #322)
-- XRV live-local **v1.97.0** (#317 / #316) + docs (#321)
-- PrizePicks Slack **v1.96.0** (#319 / #318)
+- XRV live-local **v1.97.0** (#317 / #316)
 
 ## Standing order
 
 Approve ⇒ implement → validate → commit → open PR. Merge remains Captain-only.
 
-## Next
+## Validation (local)
 
-Pick the next product plan when ready:
-
-- XRV production / remote live deploy (Captain-gated; still deferred)
-- Specialized Model Level 3 (#237) — still paused
-- Or a new product objective from the Captain
+- Unit `test_sim_attempt_memory.py`: 9 passed
+- `./scripts/doctor.sh`: 0 errors, 0 warnings
+- `./tests/run.sh`: 138 passed, 0 failed
 
 ## Blockers
 

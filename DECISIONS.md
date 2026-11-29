@@ -1,5 +1,25 @@
 # Decisions
 
+## ADR-118: SIM Attempt Memory (v1.99.0)
+
+- **Status:** Accepted
+- **Date:** 2026-11-29
+- **Context:** After Operator/Tuner Bitcoin Phase 1 retained baseline (#325/#326),
+  Captain approved `sim-attempt-memory` (#328) to borrow Google SIM’s
+  rationale→prediction→outcome pattern without autonomous harness RSI or
+  re-promoting the Operator intake card.
+- **Decision:**
+  1. Ship JSON Schema `sim-attempt.schema.json` with authority locks const false
+     (`auto_apply`, `approved_for_execution`, `authority_mutation`).
+  2. Store attempts under `.agent/attempts/`; seed Bitcoin Phase 1 reject fixture.
+  3. CLI `northstar attempts append|list|show|compare` via `run-attempts.sh`.
+  4. Append requires `COMPASS_ATTEMPTS_ENABLED=1`; list/show/compare ungated.
+  5. Compare never invents metrics when null.
+  6. Release **v1.99.0**.
+- **Consequences:** Instruction/routing experiments leave reconstructable attempt
+  history. Rollback `rollback/pre-sim-attempt-memory` @ `2dc20ef`.
+
+
 ## ADR-117: PrizePicks Slack suggestions orchestration (v1.96.0)
 
 - **Status:** Accepted
