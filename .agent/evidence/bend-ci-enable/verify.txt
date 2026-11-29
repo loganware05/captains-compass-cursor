@@ -1,0 +1,4 @@
+ok: workflow gates bend-law-integrity on vars.COMPASS_BEND_STRICT_LAWS_CI == '1'
+var_state: absent
+var_value: (unset)
+status: SKIPPED path — set COMPASS_BEND_STRICT_LAWS_CI=1 to enable the job

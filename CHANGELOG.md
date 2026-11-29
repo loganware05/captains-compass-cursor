@@ -4,6 +4,15 @@
 
 ## Unreleased
 
+## 1.98.0 — 2026-11-29
+
+### Added
+
+- **Bend strict-laws CI enablement** (`bend-ci-enable` / #322):
+  - Ops guide `docs/ops/bend-strict-laws-ci.md` (set/unset `COMPASS_BEND_STRICT_LAWS_CI`)
+  - `./scripts/verify-bend-ci-var.sh` (+ doctor surface)
+  - Captain/ops sets the repo var; default CI still SKIPPED when unset
+
 ## 1.97.0 — 2026-11-29
 
 ### Added

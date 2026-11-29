@@ -1,0 +1,18 @@
+# Autonomy Budget — bend-ci-enable
+
+| Field | Value |
+|---|---|
+| Plan ID | `bend-ci-enable` |
+| Status | COMPLETE |
+| Max iterations | 8 |
+| Max wall time | 2 hours |
+| Iterations used | 1 |
+| Issue | #322 |
+
+## Ledger
+
+| Timestamp | Event | Iterations | Notes |
+|---|---|---:|---|
+| 2026-11-29 | Plan drafted | 0 | AWAITING APPROVAL |
+| 2026-11-29 | Captain Approve | 1 | #322; Captain sets var |
+| 2026-11-29 | Implementation complete | 3 | docs+verify; var unset |

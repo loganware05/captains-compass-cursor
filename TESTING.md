@@ -712,6 +712,14 @@ Bend policy-lifecycle proof spike (#278, opt-in):
 ```bash
 # Pure-Python tests always run; Bend-executing tests skip unless Bend + Lean + the gate are present.
 PYTHONPATH=. python3 -m unittest tests.orchestrator.test_formal_policy_lifecycle -v
+
+Bend strict-laws CI enable verify (v1.98.0):
+
+```bash
+./scripts/verify-bend-ci-var.sh
+PYTHONPATH=. python3 -m unittest tests.orchestrator.test_bend_ci_enable -v
+```
+
 COMPASS_BEND_PROOF_ENABLED=1 PYTHONPATH=. python3 -m unittest tests.orchestrator.test_formal_policy_lifecycle -v
 
 # Fail-closed without the gate (exit 2):
