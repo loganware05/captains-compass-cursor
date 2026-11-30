@@ -713,6 +713,8 @@ SIM attempt memory (v1.99.0 / #328):
 PYTHONPATH=. python3 -m unittest discover -s tests/orchestrator -p 'test_sim_attempt_memory.py' -v
 
 # list/show ungated; append fail-closed without gate:
+# Custom-ID import, filtered discovery and snapshot regression
+python3 -B -m unittest tests.orchestrator.test_sim_attempt_memory.CliTests.test_imported_id_is_discoverable
 ./scripts/northstar attempts list --repo .
 ./scripts/northstar attempts show --attempt-id attempt-bitcoin-phase1-intake-card --repo .
 

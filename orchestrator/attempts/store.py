@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+import stat
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -37,7 +38,7 @@ def ensure_layout(repo_root: Path) -> None:
 
 
 def _safe_id(value: str, *, label: str) -> str:
-    if not _SAFE_ID.match(value):
+    if not _SAFE_ID.fullmatch(value):
         raise AttemptStoreError(f"unsafe {label}: {value!r}")
     return value
 
@@ -102,12 +103,18 @@ def list_attempts(
     if not root.is_dir():
         return []
     out: list[dict[str, Any]] = []
-    for path in sorted(root.glob("attempt-*.json")):
+    for path in sorted(root.glob("*.json")):
+        if not _SAFE_ID.fullmatch(path.stem):
+            continue
         try:
+            if not stat.S_ISREG(path.lstat().st_mode):
+                continue
             with path.open(encoding="utf-8") as handle:
                 doc = json.load(handle)
             validate_document(doc, SCHEMA_NAME)
-        except (OSError, json.JSONDecodeError, ValidationError):
+        except (OSError, ValueError, RecursionError):
+            continue
+        if doc["attempt_id"] != path.stem:
             continue
         if problem_id and str(doc.get("problem_id")) != problem_id:
             continue

@@ -26,6 +26,7 @@ from orchestrator.attempts.service import (
 )
 from orchestrator.attempts.store import write_attempt
 from orchestrator.schemas.validate import ValidationError, validate_document
+from orchestrator.status.snapshot import build_snapshot
 
 
 class EnabledGateTests(unittest.TestCase):
@@ -164,6 +165,44 @@ class ServiceTests(unittest.TestCase):
 
 
 class CliTests(unittest.TestCase):
+    def test_imported_id_is_discoverable(self) -> None:
+        fixture = ROOT / ".agent/attempts/attempt-bitcoin-phase1-intake-card.json"
+        record = json.loads(fixture.read_text())
+        record["attempt_id"] = "pilot-review-01"
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp)
+            source = repo / "import.json"
+            source.write_text(json.dumps(record))
+
+            def run(*args: str) -> dict:
+                output = subprocess.check_output(
+                    [str(ROOT / "scripts/northstar"), "attempts", *args, "--repo", tmp],
+                    env={**os.environ, "COMPASS_ATTEMPTS_ENABLED": "1"},
+                )
+                return json.loads(output)
+
+            imported = run("append", "--from-file", str(source))
+            stored = Path(imported["path"])
+            original = stored.read_bytes()
+            directory = stored.parent
+            (directory / "duplicate.json").write_bytes(original)
+            (directory / "bad.json").write_bytes(b"\xff")
+            link_target = repo / "external.json"
+            link_target.write_text(json.dumps({**record, "attempt_id": "link"}))
+            (directory / "link.json").symlink_to(link_target)
+            (directory / "notes.json").write_text("{}")
+            self.assertEqual(run("show", "--attempt-id", record["attempt_id"])["attempt"], record)
+            with self.subTest("list"):
+                self.assertEqual(run("list")["attempts"], [record])
+                self.assertEqual(run("list", "--problem-id", record["problem_id"])["attempts"], [record])
+                self.assertEqual(run("list", "--problem-id", "other")["count"], 0)
+            with self.subTest("snapshot"):
+                refs = build_snapshot(repo)["attempt_refs"]
+                self.assertEqual([ref["attempt_id"] for ref in refs], [record["attempt_id"]])
+                self.assertEqual(refs[0]["disposition"], "reject")
+                self.assertFalse(refs[0]["auto_apply"])
+            self.assertEqual(stored.read_bytes(), original)
+
     def test_append_fail_closed_cli(self) -> None:
         env = os.environ.copy()
         env.pop("COMPASS_ATTEMPTS_ENABLED", None)
