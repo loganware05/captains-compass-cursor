@@ -1,96 +1,41 @@
-# Implementation Plan — Attempts Status / Oversight Bridge (v1.101.0)
+# Restore discovery of imported attempts
 
 - Status: **APPROVED**
-- Plan ID: `attempts-status-oversight`
-- Issue: #334
-- Branch: `feature/334-attempts-status-oversight`
-- Baseline: `origin/main` @ `8c5b9a0` / **v1.100.0** (+ #333 closeout)
-- Rollback: `rollback/pre-attempts-status-oversight` @ `8c5b9a0`
-- Proposed release: **v1.101.0**
-- Durable copy: `docs/plans/ATTEMPTS_STATUS_OVERSIGHT.md`
-- Budget: `.agent/budgets/attempts-status-oversight.md`
-- Depends on: `sim-attempt-memory` (v1.99.0), `attempts-learning-bridge` (v1.100.0)
+- Plan ID: `attempt-discovery-consistency`
+- Baseline: NorthStar v1.101.0, merged main at `ccdfbc3` (PR #336)
+- Proposed release: v1.101.1
+- Issue: #337
+- Approval: Captain replied “Approve” on November 29, 2026.
+- Owner: First Mate. Approval and merge: Captain.
 
-## Approval Record
+## Priority and evidence
 
-| Field | Value |
-|---|---|
-| Approved by | Captain |
-| Approval date | 2026-11-29T22:42:59Z |
-| Scope authorized | Status/oversight attempt_refs + product install layout; read-only; no RSI/XRV/L3 |
-| Explicit reply | Approve |
-| Defaults accepted | Cap 10; field attempt_refs; no CSV export this plan |
+Fix silent omission of accepted evidence before extending its use. On a clean export of the baseline, importing the Bitcoin fixture with only its ID changed to `pilot-review-01` returned `appended`. CLI `show` retrieved it, but CLI `list` reported zero attempts and the status reference collector returned an empty list. This is a demonstrated behavior on a scratch repository. The number of affected user records is unknown.
 
-## Problem Statement
+The writer accepts safe caller-supplied IDs and uses the ID as the filename stem. The shared list reader enumerates only `attempt-*.json`. The default generated IDs hide the mismatch. Issue #335 duplicates the shipped feature. The Bitcoin intake experiment retained its baseline, and Level 3 remains paused. This patch addresses a distinct defect.
 
-SIM attempts appear in C4 Learning Review and optional C2 brain context, but Project Overseer status snapshots only attach provenance_refs. Oversight compose therefore cannot summarize attempt history. Product installs also lack a guaranteed .agent/attempts/ layout.
+## Implementation sequence
 
-## Desired Outcome
+1. After approval, recheck main, open a defect issue, record the approved plan at the feature checkout root, and create the feature branch, isolated worktree, rollback checkpoint and budget ledger from the verified baseline.
+2. Add a regression case through the existing CLI using a temporary product repo and an imported record. Demonstrate that listing by problem and collecting snapshot references miss the stored ID on the baseline.
+3. Update enumeration in `orchestrator/attempts/store.py` to recognize files the writer can produce. Reuse the store's ID and schema validation. Require a direct JSON record with a safe filename stem matching the payload ID. Preserve deterministic ordering, skip unreadable or invalid candidates without suppressing valid neighbors, and retain the existing problem filter. Check existing consumers before adjusting any caller.
+4. Exercise the installed behavior through the existing CLI and Project Overseer snapshot path. Update TESTING, changelog, version references and progress for the patch. Record commands, results and review findings in the plan evidence directory and open one PR.
 
-1. Status snapshots gain bounded attempt_refs (mirror provenance_refs; newest-first; cap 10).
-2. Status memory summary / compare mention attempt ref counts without inventing scores.
-3. Oversight compose surfaces attempt_ref_count from the snapshot step details — read-only.
-4. Installer / doctor / templates ensure .agent/attempts/.gitkeep for product installs.
-5. Schema updates with authority locks unchanged.
-6. Unit tests + evidence; ADR-120; release v1.101.0.
+## Acceptance and evidence
 
-## Non-Goals
+- A safe custom ID imported before upgrading is visible immediately through show, list, matching problem filter and snapshot references. Each result cites the same ID exactly once. The record's bytes stay identical across all reads.
+- A generated ID and the existing prefixed Bitcoin fixture are still discoverable. A nonmatching problem filter excludes the custom record. Empty stores and unrelated, malformed or mismatched files yield only valid matching records.
+- Snapshot refs remain newest-first and bounded to ten on the public snapshot path. A rejected record remains visible as rejected. Authority flags stay false and append still requires its existing gate.
+- Run focused attempt store, learning bridge and status/oversight suites, CLI smoke in a temporary installed repo, doctor and the full test runner with the Captain approval environment unset. Inspect the diff and evidence for unintended writes, path handling, and compatibility. This local filesystem change has no browser, deployment or external service dependency.
 
-- Autonomous RSI; Operator-card promotion; TrapHouse transfer re-run
-- Auto-apply routing / policy promotion
-- XRV production deploy; L3; live trading
-- C2 vector indexing of attempts
-- Changing Learning Review / brain context behavior (already shipped)
+## Capabilities and budget
 
-## Acceptance Criteria
+Use the shared Python store, CLI wrappers, existing unittest fixtures and repository validation scripts. The capability planner found no gaps. The First Mate owns implementation, validation, adversarial review and PR preparation using GPT-6.2 Astra. No new dependencies, external research, training runs or delegated work are required.
 
-- [x] project-status-snapshot.schema.json includes attempt_refs
-- [x] Snapshots attach attempt_refs when store present; empty when absent
-- [x] Status memory/compare reflect attempt counts
-- [x] Oversight report/step details include attempt_ref_count
-- [x] install.sh / templates / doctor create or assert .agent/attempts/.gitkeep
-- [x] Unit tests (empty store, Bitcoin fixture on control, locks false)
-- [x] Doctor + tests/run.sh green
-- [x] ADR-120 + handbook/INDEX/TESTING + VERSION 1.101.0 + CHANGELOG
-- [ ] PR opened; merge Captain-only
+Track up to four implementation/validation cycles, two failed validation cycles, or 90 minutes from approval, with zero incremental paid services. Stop at the first limit and record a Budget Stop Report following the autonomy-budget skill. Archive the regression evidence under `.agent/evidence/attempt-discovery-consistency/`.
 
-## Assumptions
+## Rollback and approval
 
-- Attempt reads remain ungated
-- Cap default 10
+Record the starting commit as `rollback/pre-attempt-discovery-consistency`. To roll back, revert the patch PR and rerun the store and snapshot smoke tests. Existing files require no migration or cleanup. The rollback restores the earlier listing limitation.
 
-## Affected Systems
-
-| Area | Change |
-|---|---|
-| orchestrator/status/ | collect/attach attempt_refs; memory/compare |
-| orchestrator/schemas/project-status-snapshot.schema.json | attempt_refs |
-| orchestrator/oversight/ | surface counts in step details |
-| scripts/install.sh + templates | .agent/attempts/ layout |
-| Doctor / tests / docs / VERSION | Release |
-
-## Task Graph
-
-| Task ID | Objective | Dependencies |
-|---|---|---|
-| task-schema | Snapshot schema + collector | — |
-| task-status | Attach + memory/compare | task-schema |
-| task-oversight | Compose surface | task-status |
-| task-install | Product layout | — |
-| task-tests-docs | Tests, doctor, ADR, v1.101.0 | task-status, task-oversight, task-install |
-
-## Autonomy Budget
-
-| Limit | Value |
-|---|---|
-| Max iterations | 10 |
-| Max wall time | 4 hours |
-| Max cost | No paid GPU |
-
-## Rollback
-
-Tag rollback/pre-attempts-status-oversight at 8c5b9a0.
-
-## Approval Boundary
-
-Captain approved. Implementation may proceed within this scope.
+Approval authorizes this patch through PR preparation. Issue #335 housekeeping, Operator/Tuner experimentation and production operations are outside this plan.

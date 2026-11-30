@@ -4,6 +4,10 @@
 
 ## Unreleased
 
+## 1.101.1 — 2026-11-29
+
+- Attempt lists, learning reviews and status snapshots now discover existing imported records with custom IDs (#337). No migration is required.
+
 ## 1.101.0 — 2026-11-29
 
 ### Added
