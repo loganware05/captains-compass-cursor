@@ -785,6 +785,21 @@ See `.agent/evidence/m54-behavior-loop-closure/VALIDATION.md` and
 PYTHONPATH=. python3 -B -m unittest tests.orchestrator.test_attempts_status_oversight -v
 ```
 
+Attempts ↔ EER / experience coupling (v1.102.0 / #341) — optional `attempt_refs`
+on EER + citation-only routing `based_on_attempts`. Evidence:
+`.agent/evidence/attempts-eer-coupling/`.
+
+```bash
+PYTHONPATH=. python3 -B -m unittest tests.orchestrator.test_attempts_eer_coupling -v
+COMPASS_XRV_EER_ENABLED=1 ./scripts/northstar evidence validate --repo . \
+  --path .agent/evidence/xrv/eer-bitcoin-pilot-b-continuity.json
+COMPASS_XRV_EER_ENABLED=1 ./scripts/northstar evidence reconstruct --repo . \
+  --path .agent/evidence/xrv/eer-bitcoin-pilot-b-continuity.json
+./scripts/propose-experience-routing.sh \
+  --experiences tests/fixtures/experience/contact-counter.json \
+  --attempts attempt-bitcoin-phase1-intake-card
+```
+
 Fail-closed hook detectors — added-line / executable-hook scope (M42):
 
 ```bash

@@ -73,14 +73,20 @@ class OpsVerifiedEerTests(unittest.TestCase):
                 "review",
                 "merge",
                 "operationally_verified",
+                "attempts",
             ],
         )
-        ops_stage = result["stages"][-1]
+        ops_stage = next(
+            s for s in result["stages"] if s["stage"] == "operationally_verified"
+        )
         self.assertTrue(ops_stage["present"])
         self.assertEqual(
             ops_stage["ops_verification"]["smoke_id"], "hermetic-ops-smoke-310"
         )
         self.assertIs(ops_stage["ops_verification"]["live_deploy"], False)
+        attempt_stage = next(s for s in result["stages"] if s["stage"] == "attempts")
+        self.assertFalse(attempt_stage["present"])
+        self.assertEqual(result["attempt_ref_count"], 0)
         self.assertIs(result["approved_for_execution"], False)
 
     def test_reconstruct_merged_fixture_not_ops_verified(self) -> None:

@@ -1,0 +1,21 @@
+{
+  "approved_for_execution": false,
+  "attempt_ref_count": 1,
+  "attempt_refs": [
+    {
+      "attempt_id": "attempt-bitcoin-phase1-intake-card",
+      "auto_apply": false,
+      "disposition": "reject",
+      "path": ".agent/attempts/attempt-bitcoin-phase1-intake-card.json",
+      "problem_id": "intake-soft-label-merge-as-verified"
+    }
+  ],
+  "authority_mutation": false,
+  "auto_promoted": false,
+  "eer_id": "eer-bitcoin-pilot-b-59367ad",
+  "issues_auto_closed": false,
+  "lifecycle_state": "merged",
+  "path": ".agent/evidence/xrv/eer-bitcoin-pilot-b-continuity.json",
+  "status": "ok",
+  "validator": "jsonschema"
+}

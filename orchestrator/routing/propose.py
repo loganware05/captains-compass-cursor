@@ -44,8 +44,12 @@ def build_routing_proposal(
     *,
     proposal_id: str | None = None,
     notes: str = "",
+    based_on_attempts: list[str] | None = None,
 ) -> dict:
-    """Derive informational skill confidence deltas; matcher suggestions copy current WEIGHTS."""
+    """Derive informational skill confidence deltas; matcher suggestions copy current WEIGHTS.
+
+    ``based_on_attempts`` is citation-only and never changes deltas or weights.
+    """
     skill_counts: dict[str, dict[str, int]] = {}
     experience_ids: list[str] = []
     for exp in experiences:
@@ -83,10 +87,21 @@ def build_routing_proposal(
     decomposition_hints = build_decomposition_hints(experiences)
     weight_suggestions = merge_decomposition_hints(get_weights(), decomposition_hints)
 
+    attempt_ids: list[str] = []
+    for raw in based_on_attempts or []:
+        aid = str(raw or "").strip()
+        if not aid:
+            continue
+        if aid not in attempt_ids:
+            attempt_ids.append(aid)
+        if len(attempt_ids) >= 10:
+            break
+
     return {
         "proposal_id": proposal_id or f"route-{uuid4().hex[:12]}",
         "kind": "routing-proposal",
         "based_on_experiences": experience_ids,
+        "based_on_attempts": attempt_ids,
         "skill_confidence_deltas": deltas,
         "decomposition_hints": decomposition_hints,
         "matcher_weight_suggestions": weight_suggestions,

@@ -2,36 +2,32 @@
 
 ## Current status
 
-**CLOSEOUT:** [#339](https://github.com/loganware05/captains-compass-cursor/issues/339)
-`post-astra-wave-closeout` — tip **v1.101.1** @ `d9c09d5` tagged/released; #335 closed.
+**IN PROGRESS:** [#341](https://github.com/loganware05/captains-compass-cursor/issues/341)
+`attempts-eer-coupling` on `feature/341-attempts-eer-coupling` → **v1.102.0**.
 
 | Item | Value |
 |---|---|
-| Tip | **v1.101.1** @ `d9c09d5` ([release](https://github.com/loganware05/captains-compass-cursor/releases/tag/v1.101.1)) |
-| Prior product | **v1.101.0** @ `ccdfbc3` (#334 / #336) |
-| Plan | `post-astra-wave-closeout` **COMPLETE** |
-| Issue | [#339](https://github.com/loganware05/captains-compass-cursor/issues/339) |
-| Rollback | `rollback/pre-post-astra-wave-closeout` @ `d9c09d5` |
-| Evidence | `.agent/evidence/release-v1.101.1/` |
+| Baseline | **v1.101.1** @ `dcdc90c` |
+| Active plan | `attempts-eer-coupling` **APPROVED** |
+| Issue | [#341](https://github.com/loganware05/captains-compass-cursor/issues/341) |
+| Rollback | `rollback/pre-attempts-eer-coupling` @ `dcdc90c` |
+| Evidence | `.agent/evidence/attempts-eer-coupling/` |
 
-### Prior Astra product stack
+### Prior closeout
 
-- Attempt discovery consistency **v1.101.1** (#337 / #338)
-- Attempts status/oversight **v1.101.0** (#334 / #336); #335 closed as duplicate
-- Attempts learning bridge **v1.100.0** (#331 / #332 / #333)
-- SIM attempt memory **v1.99.0** (#328 / #329 / #330)
-- Operator/Tuner Bitcoin Phase 1 (#325–#327) — retain baseline
+- Post-Astra hygiene [#339](https://github.com/loganware05/captains-compass-cursor/issues/339) / [#340](https://github.com/loganware05/captains-compass-cursor/pull/340) — tags v1.101.0 + v1.101.1
+- Attempt discovery **v1.101.1** (#337 / #338)
+- Attempts status/oversight **v1.101.0** (#334 / #336)
 
 ## Standing order
 
 Approve ⇒ implement → validate → commit → open PR. Merge remains Captain-only.
 
-## Next
+## Validation (local)
 
-- Attempt → EER/experience coupling (separate Approve)
-- XRV production / remote live deploy (Captain-gated; deferred)
-- Specialized Model Level 3 (#237) — paused
-- Or a new Captain product objective
+- Coupling + XRV + attempt bridge unittests: pass
+- Bitcoin EER validate/reconstruct: attempt_ref_count=1 (reject; auto_apply false)
+- `./scripts/doctor.sh`: pass
 
 ## Blockers
 

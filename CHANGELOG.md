@@ -4,6 +4,17 @@
 
 ## Unreleased
 
+## 1.102.0 — 2026-12-02
+
+### Added
+
+- **Attempts ↔ EER / experience coupling** (`attempts-eer-coupling` / #341):
+  - Optional bounded `attempt_refs` on Experience Evidence Records (cap 10; `auto_apply` false)
+  - Validate / reconstruct surface attempt refs (auditor `attempts` stage)
+  - Bitcoin Pilot B EER cites reject SIM attempt without promotion
+  - Routing proposals may include citation-only `based_on_attempts` (`--attempts` on propose script; no score impact)
+  - ADR-121; never auto-applies
+
 ## 1.101.1 — 2026-11-29
 
 - Attempt lists, learning reviews and status snapshots now discover existing imported records with custom IDs (#337). No migration is required.
