@@ -1,35 +1,30 @@
-# Implementation Plan — Attempts ↔ EER / Experience Coupling
+# Implementation Plan — Attempts ↔ EER Coupling closeout
 
-- Status: **APPROVED**
+- Status: **COMPLETE**
+- Plan ID: `attempts-eer-coupling`
+- Issue: [#341](https://github.com/loganware05/captains-compass-cursor/issues/341)
+- PR: [#342](https://github.com/loganware05/captains-compass-cursor/pull/342) merged @ `e82b224`
+- Tag: [`v1.102.0`](https://github.com/loganware05/captains-compass-cursor/releases/tag/v1.102.0)
+- Baseline: `origin/main` @ `e82b224` / **v1.102.0**
+- Rollback: `rollback/pre-attempts-eer-coupling` @ `dcdc90c`
+- Approval: Captain **Approve** 2026-12-02; closeout tags authorized after merge
 
-## Metadata
+## Closeout record
 
-| Field | Value |
-|---|---|
-| Status | **APPROVED** |
-| Plan ID | `attempts-eer-coupling` |
-| Issue | [#341](https://github.com/loganware05/captains-compass-cursor/issues/341) |
-| Proposed release | **v1.102.0** |
-| Baseline | `origin/main` @ `dcdc90c` / **v1.101.1** |
-| Rollback | `rollback/pre-attempts-eer-coupling` @ `dcdc90c` |
-| Branch | `feature/341-attempts-eer-coupling` |
-| Approval | Captain replied **Approve** on 2026-12-02 (defaults Q1–Q3) |
+- EER optional `attempt_refs` + reconstruct `attempts` stage
+- Routing citation-only `based_on_attempts`; skill inodes refreshed
+- ADR-121; doctor green; release published
+- Evidence: `.agent/evidence/attempts-eer-coupling/` + `.agent/evidence/release-v1.102.0/`
 
-Budget: `.agent/budgets/attempts-eer-coupling.md`  
-Durable: `docs/plans/ATTEMPTS_EER_COUPLING.md`
+## Next pick (Captain)
 
-## Scope (approved)
+Replace this file with a new AWAITING APPROVAL plan. Candidates:
 
-1. Optional bounded `attempt_refs` on EER (cap 10; `auto_apply: false`)
-2. Validate / reconstruct surface those refs
-3. Bitcoin EER fixture cites reject attempt without promotion
-4. Optional routing `based_on_attempts[]` citation-only (no score impact)
-5. ADR-121; VERSION **1.102.0**
-
-## Out of scope
-
-Auto-apply, RSI, Operator-card promotion, production XRV / `live_deploy=true`, #237 L3.
+1. XRV production / remote live deploy (deferred)
+2. Specialized Model Level 3 (#237) — paused
+3. New Captain-directed objective
 
 ## Approval Boundary
 
-Approved for implementation through PR preparation. Merge remains Captain-only.
+This document closes `#341` / `#342` / **v1.102.0** only. **No new product
+implementation** is authorized here.
