@@ -1,5 +1,24 @@
 # Decisions
 
+## ADR-121: Attempts ↔ EER / Experience Coupling (v1.102.0)
+
+- **Status:** Accepted
+- **Date:** 2026-12-02
+- **Context:** After status/learning/oversight attempt bridges (v1.99–v1.101.1),
+  EER reconstruct and experience-routing proposals could not cite SIM attempts.
+  Captain approved `attempts-eer-coupling` (#341).
+- **Decision:**
+  1. Extend EER schema with optional bounded `attempt_refs` (cap 10;
+     `auto_apply` const false).
+  2. Validate and reconstruct surface those refs (pointer-only `attempts` stage).
+  3. Allow optional routing `based_on_attempts[]` as citation-only — never
+     changes skill deltas or matcher weight suggestions.
+  4. Never flip authority locks; never promote rejected attempts; no production
+     XRV / live_deploy in this wave.
+  5. Release **v1.102.0**.
+- **Consequences:** Auditors can reconstruct SIM↔EER linkage. Rollback
+  `rollback/pre-attempts-eer-coupling` @ `dcdc90c`.
+
 ## ADR-120: Attempts Status / Oversight Bridge (v1.101.0)
 
 - **Status:** Accepted

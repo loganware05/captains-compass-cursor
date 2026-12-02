@@ -91,6 +91,23 @@
       "type": "array",
       "items": { "type": "string" }
     },
+    "attempt_refs": {
+      "type": "array",
+      "description": "Optional bounded read-only SIM attempt pointers (v1.102.0). Never grants authority; auto_apply const false.",
+      "maxItems": 10,
+      "items": {
+        "type": "object",
+        "required": ["attempt_id", "auto_apply"],
+        "additionalProperties": false,
+        "properties": {
+          "attempt_id": { "type": "string", "minLength": 1 },
+          "problem_id": { "type": "string" },
+          "disposition": { "type": "string" },
+          "path": { "type": "string" },
+          "auto_apply": { "type": "boolean", "const": false }
+        }
+      }
+    },
     "notes": { "type": "string" },
     "ops_verification": {
       "type": "object",

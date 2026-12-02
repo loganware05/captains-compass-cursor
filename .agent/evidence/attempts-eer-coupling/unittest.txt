@@ -1,0 +1,51 @@
+test_attempt_refs_cap_and_auto_apply_lock (tests.orchestrator.test_attempts_eer_coupling.AttemptsEerCouplingTests.test_attempt_refs_cap_and_auto_apply_lock) ... /opt/anaconda3/lib/python3.12/site-packages/dateutil/tz/tz.py:37: DeprecationWarning: datetime.datetime.utcfromtimestamp() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.fromtimestamp(timestamp, datetime.UTC).
+  EPOCH = datetime.datetime.utcfromtimestamp(0)
+ok
+test_bitcoin_eer_validates_with_reject_attempt_ref (tests.orchestrator.test_attempts_eer_coupling.AttemptsEerCouplingTests.test_bitcoin_eer_validates_with_reject_attempt_ref) ... ok
+test_hermetic_ops_fixture_omits_attempt_refs (tests.orchestrator.test_attempts_eer_coupling.AttemptsEerCouplingTests.test_hermetic_ops_fixture_omits_attempt_refs) ... ok
+test_reconstruct_surfaces_attempt_stage (tests.orchestrator.test_attempts_eer_coupling.AttemptsEerCouplingTests.test_reconstruct_surfaces_attempt_stage) ... ok
+test_routing_based_on_attempts_citation_only (tests.orchestrator.test_attempts_eer_coupling.AttemptsEerCouplingTests.test_routing_based_on_attempts_citation_only) ... ok
+test_authority_lock_rejected (tests.orchestrator.test_xrv_release_integrity.EerValidationTests.test_authority_lock_rejected) ... ok
+test_disabled_gate (tests.orchestrator.test_xrv_release_integrity.EerValidationTests.test_disabled_gate) ... ok
+test_i6_fixture_validates (tests.orchestrator.test_xrv_release_integrity.EerValidationTests.test_i6_fixture_validates) ... ok
+test_matching_versions_ok (tests.orchestrator.test_xrv_release_integrity.ReleaseDriftTests.test_matching_versions_ok) ... ok
+test_mismatch_fails (tests.orchestrator.test_xrv_release_integrity.ReleaseDriftTests.test_mismatch_fails) ... ok
+test_ops_fixture_validates (tests.orchestrator.test_xrv_ops_verified.OpsVerifiedEerTests.test_ops_fixture_validates) ... ok
+test_ops_verified_requires_ops_verification (tests.orchestrator.test_xrv_ops_verified.OpsVerifiedEerTests.test_ops_verified_requires_ops_verification) ... ok
+test_reconstruct_merged_fixture_not_ops_verified (tests.orchestrator.test_xrv_ops_verified.OpsVerifiedEerTests.test_reconstruct_merged_fixture_not_ops_verified) ... ok
+test_reconstruct_ops_cycle_complete (tests.orchestrator.test_xrv_ops_verified.OpsVerifiedEerTests.test_reconstruct_ops_cycle_complete) ... ok
+test_gate_required (tests.orchestrator.test_xrv_ops_live_local.LiveLocalSmokeTests.test_gate_required) ... ok
+test_refuse_production_live_deploy (tests.orchestrator.test_xrv_ops_live_local.LiveLocalSmokeTests.test_refuse_production_live_deploy) ... ok
+test_smoke_binds_real_tip_sha (tests.orchestrator.test_xrv_ops_live_local.LiveLocalSmokeTests.test_smoke_binds_real_tip_sha) ... ok
+test_record_evaluation (tests.orchestrator.test_m3_evaluator_routing.EvaluationTests.test_record_evaluation) ... ok
+test_plan_renders_experience_signals_without_changing_rankings (tests.orchestrator.test_m3_evaluator_routing.ExperienceSignalsPlanTests.test_plan_renders_experience_signals_without_changing_rankings) ... ok
+test_rejects_empty_classifications (tests.orchestrator.test_m3_evaluator_routing.ProficiencyTests.test_rejects_empty_classifications) ... ok
+test_writes_draft_without_captain_approval (tests.orchestrator.test_m3_evaluator_routing.ProficiencyTests.test_writes_draft_without_captain_approval) ... ok
+test_advances_to_sandbox_tested_with_evidence (tests.orchestrator.test_m3_evaluator_routing.PromotionCeilingTests.test_advances_to_sandbox_tested_with_evidence) ... ok
+test_rejects_approved_without_captain_flag (tests.orchestrator.test_m3_evaluator_routing.PromotionCeilingTests.test_rejects_approved_without_captain_flag) ... ok
+test_security_requires_evidence (tests.orchestrator.test_m3_evaluator_routing.PromotionCeilingTests.test_security_requires_evidence) ... ok
+test_default_matcher_unchanged_by_proposal_build (tests.orchestrator.test_m3_evaluator_routing.RoutingProposalTests.test_default_matcher_unchanged_by_proposal_build) ... ok
+test_proposal_never_auto_applies (tests.orchestrator.test_m3_evaluator_routing.RoutingProposalTests.test_proposal_never_auto_applies) ... ok
+test_append_fail_closed_cli (tests.orchestrator.test_sim_attempt_memory.CliTests.test_append_fail_closed_cli) ... ok
+test_imported_id_is_discoverable (tests.orchestrator.test_sim_attempt_memory.CliTests.test_imported_id_is_discoverable) ... ok
+test_list_ungated_cli (tests.orchestrator.test_sim_attempt_memory.CliTests.test_list_ungated_cli) ... ok
+test_default_disabled (tests.orchestrator.test_sim_attempt_memory.EnabledGateTests.test_default_disabled) ... ok
+test_enabled_truthy (tests.orchestrator.test_sim_attempt_memory.EnabledGateTests.test_enabled_truthy) ... ok
+test_schema_locks (tests.orchestrator.test_sim_attempt_memory.SchemaTests.test_schema_locks) ... ok
+test_append_list_show_compare (tests.orchestrator.test_sim_attempt_memory.ServiceTests.test_append_list_show_compare) ... ok
+test_append_requires_gate (tests.orchestrator.test_sim_attempt_memory.ServiceTests.test_append_requires_gate) ... ok
+test_missing_required_fields (tests.orchestrator.test_sim_attempt_memory.ServiceTests.test_missing_required_fields) ... ok
+test_write_forces_locks (tests.orchestrator.test_sim_attempt_memory.ServiceTests.test_write_forces_locks) ... ok
+test_include_attempts_flag (tests.orchestrator.test_attempts_learning_bridge.BrainContextAttemptTests.test_include_attempts_flag) ... ok
+test_empty_attempts_dir (tests.orchestrator.test_attempts_learning_bridge.LearningReviewAttemptTests.test_empty_attempts_dir) ... ok
+test_includes_written_attempt (tests.orchestrator.test_attempts_learning_bridge.LearningReviewAttemptTests.test_includes_written_attempt) ... ok
+test_compare_includes_attempt_ref_count (tests.orchestrator.test_attempts_status_oversight.CompareAttemptCountTests.test_compare_includes_attempt_ref_count) ... ok
+test_snapshot_step_includes_count (tests.orchestrator.test_attempts_status_oversight.OversightAttemptCountTests.test_snapshot_step_includes_count) ... ok
+test_control_bitcoin_fixture (tests.orchestrator.test_attempts_status_oversight.StatusAttemptRefsTests.test_control_bitcoin_fixture) ... ok
+test_empty_store (tests.orchestrator.test_attempts_status_oversight.StatusAttemptRefsTests.test_empty_store) ... ok
+test_refs_after_write (tests.orchestrator.test_attempts_status_oversight.StatusAttemptRefsTests.test_refs_after_write) ... ok
+
+----------------------------------------------------------------------
+Ran 44 tests in 3.879s
+
+OK

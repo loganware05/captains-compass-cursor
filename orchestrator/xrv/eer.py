@@ -27,6 +27,40 @@ LIFECYCLE_ORDER = (
     "operationally_verified",
 )
 
+MAX_ATTEMPT_REFS = 10
+
+
+def normalize_attempt_refs(doc: dict[str, Any]) -> list[dict[str, Any]]:
+    """Return pointer-only attempt refs from an EER; empty when absent.
+
+    Never promotes disposition. Forces auto_apply false on every ref.
+    """
+    raw = doc.get("attempt_refs")
+    if raw is None:
+        return []
+    if not isinstance(raw, list):
+        raise ValueError("attempt_refs must be an array when present")
+    if len(raw) > MAX_ATTEMPT_REFS:
+        raise ValueError(f"attempt_refs exceeds cap of {MAX_ATTEMPT_REFS}")
+    out: list[dict[str, Any]] = []
+    for item in raw:
+        if not isinstance(item, dict):
+            raise ValueError("attempt_refs items must be objects")
+        aid = str(item.get("attempt_id") or "").strip()
+        if not aid:
+            raise ValueError("attempt_refs[].attempt_id is required")
+        if item.get("auto_apply") is not False:
+            raise ValueError("attempt_refs[].auto_apply must be false")
+        ref: dict[str, Any] = {
+            "attempt_id": aid,
+            "auto_apply": False,
+        }
+        for key in ("problem_id", "disposition", "path"):
+            if key in item and item[key] is not None:
+                ref[key] = str(item[key])
+        out.append(ref)
+    return out
+
 
 def _load_schema(repo_root: Path) -> dict[str, Any]:
     path = (
@@ -84,9 +118,11 @@ def validate_eer_document(repo_root: Path, doc: dict[str, Any]) -> dict[str, Any
     except ImportError:
         _authority_fallback(doc)
         _ops_verification_contract(doc)
+        normalize_attempt_refs(doc)
         return {"status": "ok", "validator": "authority-fallback"}
     jsonschema.validate(instance=doc, schema=_load_schema(repo_root))
     _ops_verification_contract(doc)
+    normalize_attempt_refs(doc)
     return {"status": "ok", "validator": "jsonschema"}
 
 
@@ -116,6 +152,9 @@ def validate_eer_path(
             "live_deploy": doc["ops_verification"].get("live_deploy"),
             "verified_at": doc["ops_verification"].get("verified_at"),
         }
+    refs = normalize_attempt_refs(doc)
+    result["attempt_refs"] = refs
+    result["attempt_ref_count"] = len(refs)
     result["approved_for_execution"] = False
     result["authority_mutation"] = False
     result["issues_auto_closed"] = False
@@ -196,6 +235,17 @@ def reconstruct_cycle(doc: dict[str, Any]) -> dict[str, Any]:
         }
     )
 
+    attempt_refs = normalize_attempt_refs(doc)
+    stages.append(
+        {
+            "stage": "attempts",
+            "present": bool(attempt_refs),
+            "attempt_refs": attempt_refs,
+            "attempt_ref_count": len(attempt_refs),
+            "auto_apply": False,
+        }
+    )
+
     required_keys = {"plan", "implement", "validate", "merge"}
     if state == "operationally_verified":
         required_keys.add("operationally_verified")
@@ -209,6 +259,8 @@ def reconstruct_cycle(doc: dict[str, Any]) -> dict[str, Any]:
         "lifecycle_state": state,
         "lifecycle_rank": LIFECYCLE_ORDER.index(state),
         "stages": stages,
+        "attempt_refs": attempt_refs,
+        "attempt_ref_count": len(attempt_refs),
         "cycle_complete_for_state": required_present,
         "ops_verified": state == "operationally_verified" and bool(ops_present),
         "approved_for_execution": False,

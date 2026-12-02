@@ -44,7 +44,16 @@
   "related_evidence_paths": [
     ".agent/evidence/xrv-pilot-b-paper-continuity/"
   ],
-  "notes": "XRV Pilot B. approved_for_execution stays false.",
+  "attempt_refs": [
+    {
+      "attempt_id": "attempt-bitcoin-phase1-intake-card",
+      "problem_id": "intake-soft-label-merge-as-verified",
+      "disposition": "reject",
+      "path": ".agent/attempts/attempt-bitcoin-phase1-intake-card.json",
+      "auto_apply": false
+    }
+  ],
+  "notes": "XRV Pilot B. approved_for_execution stays false. attempt_refs cite SIM reject fixture (v1.102.0); never promoted.",
   "approved_for_execution": false,
   "authority_mutation": false,
   "issues_auto_closed": false,

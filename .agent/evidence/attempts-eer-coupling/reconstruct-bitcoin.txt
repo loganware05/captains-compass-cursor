@@ -1,0 +1,83 @@
+{
+  "approved_for_execution": false,
+  "attempt_ref_count": 1,
+  "attempt_refs": [
+    {
+      "attempt_id": "attempt-bitcoin-phase1-intake-card",
+      "auto_apply": false,
+      "disposition": "reject",
+      "path": ".agent/attempts/attempt-bitcoin-phase1-intake-card.json",
+      "problem_id": "intake-soft-label-merge-as-verified"
+    }
+  ],
+  "authority_mutation": false,
+  "auto_promoted": false,
+  "cycle_complete_for_state": true,
+  "eer_id": "eer-bitcoin-pilot-b-59367ad",
+  "issues_auto_closed": false,
+  "lifecycle_rank": 2,
+  "lifecycle_state": "merged",
+  "ops_verified": false,
+  "path": ".agent/evidence/xrv/eer-bitcoin-pilot-b-continuity.json",
+  "plan_id": "xrv-pilot-b-paper-continuity",
+  "stages": [
+    {
+      "present": true,
+      "ref": "https://github.com/loganware05/bitcoin-data-collector/issues/17",
+      "stage": "issue"
+    },
+    {
+      "present": true,
+      "ref": "xrv-pilot-b-paper-continuity",
+      "stage": "plan"
+    },
+    {
+      "branch": "feature/17-xrv-pilot-b-paper-continuity",
+      "commit_sha": "59367ad5e2121d4c0b2e336c33f5abb69946e754",
+      "present": true,
+      "stage": "implement"
+    },
+    {
+      "present": true,
+      "refs": [
+        "PR #18 Cursor Approval + Security Review SUCCESS",
+        ".agent/evidence/xrv-pilot-b-paper-continuity/",
+        "DayClock / paper tick unit tests (7 passed on implement branch)"
+      ],
+      "stage": "validate"
+    },
+    {
+      "present": true,
+      "refs": [
+        "Cursor Security Agent SUCCESS on PR #18"
+      ],
+      "stage": "review"
+    },
+    {
+      "present": true,
+      "ref": "https://github.com/loganware05/bitcoin-data-collector/pull/18",
+      "stage": "merge"
+    },
+    {
+      "ops_verification": null,
+      "present": false,
+      "stage": "operationally_verified"
+    },
+    {
+      "attempt_ref_count": 1,
+      "attempt_refs": [
+        {
+          "attempt_id": "attempt-bitcoin-phase1-intake-card",
+          "auto_apply": false,
+          "disposition": "reject",
+          "path": ".agent/attempts/attempt-bitcoin-phase1-intake-card.json",
+          "problem_id": "intake-soft-label-merge-as-verified"
+        }
+      ],
+      "auto_apply": false,
+      "present": true,
+      "stage": "attempts"
+    }
+  ],
+  "status": "ok"
+}

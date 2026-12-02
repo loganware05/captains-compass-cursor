@@ -20,6 +20,12 @@
       "type": "array",
       "items": { "type": "string" }
     },
+    "based_on_attempts": {
+      "type": "array",
+      "description": "Optional citation-only SIM attempt IDs (v1.102.0). Never changes weight/delta math.",
+      "maxItems": 10,
+      "items": { "type": "string", "minLength": 1 }
+    },
     "skill_confidence_deltas": {
       "type": "array",
       "items": {

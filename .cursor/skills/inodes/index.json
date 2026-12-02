@@ -137,13 +137,13 @@
       "skill_inode_id": "skl-d1085cced82b23cb"
     },
     "experience-routing": {
-      "content_hash": "923d3882d36f42e342dfb934feb49ec47178c00e117d8b4251726cf176d9f35c",
+      "content_hash": "4fdd1bd25719f69dcca3bf1ea082cb640caee58f5301d5343e4fe159f524a080",
       "lifecycle_stage": "AVAILABLE_SKILL",
       "reputation": {
-        "captain_approved": true,
-        "carry_over_from": "skl-bceb9b9cf1bd96c3"
+        "captain_approved": false,
+        "carry_over_from": "skl-923d3882d36f42e3"
       },
-      "skill_inode_id": "skl-923d3882d36f42e3"
+      "skill_inode_id": "skl-4fdd1bd25719f69d"
     },
     "experience-skill-training": {
       "content_hash": "14b49d94b8854e156be99d10cceac2765fe7bfaadb13b77073f5de6c482773f2",
