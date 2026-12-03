@@ -2,6 +2,13 @@
 
 ## Current status
 
+Captain approved the reputation transfer for the experience-routing Skill on
+2026-12-03. Issue [#344](https://github.com/loganware05/captains-compass-cursor/issues/344)
+tracks review of the registry update. The existing v1.102.0 Skill content and
+its citation-only routing behavior remain the release baseline.
+
+## Last merged release
+
 **MERGED:** [#342](https://github.com/loganware05/captains-compass-cursor/pull/342)
 for [#341](https://github.com/loganware05/captains-compass-cursor/issues/341)
 `attempts-eer-coupling` → **v1.102.0** @ `e82b224`.
