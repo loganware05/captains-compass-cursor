@@ -1,26 +1,28 @@
-# Review experience-routing reputation after v1.102.0
+# Isolate validation writes from NorthStar’s own evidence
 
-Status: **APPROVED (2026-12-03)**
+Status: **APPROVED**
 
-Plan ID: `experience-routing-reputation-review`
+Plan ID: `oversight-test-isolation`
+Baseline: `4a0b058` (merged #345). Issue #346.
 
-Baseline: `e802ced` on main. Issue #344.
+## Finding and reproduction
 
-## Decision requested
+In a clean local clone, running unittest discovery separately for
+`test_attempts_learning_bridge.py`, `test_attempts_status_oversight.py` and
+`test_read_only_persistent_oversight.py` passed 3, 5 and 8 tests respectively.
+Afterward Git listed two new cognitive project-state summaries and one overseer
+summary under the checkout’s .agent/evidence directory. This reproduces part
+of audit finding BUG-02 on the current release. The affected tests pass the
+source checkout as the writable repository to sync or oversight. A temporary
+report directory covers only some of the output.
 
-Authorize the existing experience-routing reputation to carry from
-`skl-923d3882d36f42e3` to `skl-4fdd1bd25719f69d`. The prior inode had
-Captain approval. The only intervening Skill edit adds an optional attempt
-citation to the example and documents its effect. The release doctor report
-flags this pending decision, and the current inode consistency check passes.
+## Implementation after Captain approval
 
-## Implementation after approval
+1. Open the issue, create a rollback checkpoint at the verified baseline and start an isolated implementation worktree.
+2. Use existing temporary-repository fixture patterns to provide the memory documents, Git state and attempt data required by the affected tests. Direct all writable stores, including oversight snapshots, proposals and evidence, to the fixture. Keep the real service calls and the assertions on citations, authority flags and persisted records.
+3. Run the three modules twice in a clean checkout. Compare Git status before and after and check for changes in the checkout’s runtime stores, including ignored files. Assert the expected reports exist inside the fixture. Do not suppress evidence, broaden ignore rules or delete output to pass verification.
+4. Run doctor and the full suite. Record counts, evidence of isolation and any unrelated writes separately. Review the diff for test-only scope, update progress and open a PR for Captain merge.
 
-1. Open the issue and create the feature worktree and rollback checkpoint on the verified baseline. If either inode has changed, return for review.
-2. Run the scoped registry command `./scripts/build-skill-inodes.sh --captain-approved experience-routing`. Inspect the generated diff for unintended changes to other Skills.
-3. Verify the old and new IDs, lineage, and approved reputation in the registry. Run the inode consistency check, citation-only routing regression, doctor and applicable repository tests. Confirm the warning clears and that other approvals and routing defaults match baseline.
-4. Record validation and rollback evidence, update progress and open a PR for Captain merge. Roll back by reverting the scoped registry and closeout changes.
+Acceptance requires all 16 existing cases to pass on both runs and neither run to write evidence or runtime records to the source checkout. Scope covers these test paths and associated governance records. Production persistence behavior stays available to operators. Rollback by reverting the reviewed PR.
 
-## Scope and budget
-
-Scope is Skill reputation metadata and associated governance records. Proposed maximums are two iterations, one failed validation cycle, 45 minutes and zero paid external calls. Track usage under the plan ID at execution.
+Proposed budget: two implementation iterations, one failed validation cycle, 45 minutes and zero paid calls. Track usage in the plan ledger after approval.

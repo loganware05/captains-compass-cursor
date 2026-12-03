@@ -2,10 +2,9 @@
 
 ## Current status
 
-Captain approved the reputation transfer for the experience-routing Skill on
-2026-12-03. Issue [#344](https://github.com/loganware05/captains-compass-cursor/issues/344)
-tracks review of the registry update. The existing v1.102.0 Skill content and
-its citation-only routing behavior remain the release baseline.
+Issue [#346](https://github.com/loganware05/captains-compass-cursor/issues/346) isolates test writes to brain and oversight stores. The tests run the real services in temporary Git repositories. Local validation and rollback details are in [the isolation report](.agent/evidence/oversight-test-isolation/VALIDATION.md). Captain merge is pending.
+
+The experience-routing reputation transfer merged in [#345](https://github.com/loganware05/captains-compass-cursor/pull/345) at `4a0b058`, closing #344.
 
 ## Last merged release
 
