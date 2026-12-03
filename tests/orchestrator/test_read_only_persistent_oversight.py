@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import os
 import subprocess
+import tempfile
 import unittest
 from pathlib import Path
 from unittest import mock
@@ -134,14 +135,15 @@ class RunnerTests(unittest.TestCase):
         env = os.environ.copy()
         env.pop("COMPASS_STATUS_ENABLED", None)
         env.pop("COMPASS_BRAIN_ENABLED", None)
-        proc = subprocess.run(
-            [str(ROOT / "scripts" / "run-oversight.sh"), "--repo-root", str(ROOT)],
-            cwd=ROOT,
-            env=env,
-            capture_output=True,
-            text=True,
-            check=False,
-        )
+        with tempfile.TemporaryDirectory(prefix="oversight-gate-") as directory:
+            proc = subprocess.run(
+                [str(ROOT / "scripts" / "run-oversight.sh"), "--repo-root", directory],
+                cwd=directory,
+                env=env,
+                capture_output=True,
+                text=True,
+                check=False,
+            )
         self.assertEqual(proc.returncode, 2)
         self.assertIn("COMPASS_STATUS_ENABLED", proc.stderr)
 
