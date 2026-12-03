@@ -140,7 +140,7 @@
       "content_hash": "4fdd1bd25719f69dcca3bf1ea082cb640caee58f5301d5343e4fe159f524a080",
       "lifecycle_stage": "AVAILABLE_SKILL",
       "reputation": {
-        "captain_approved": false,
+        "captain_approved": true,
         "carry_over_from": "skl-923d3882d36f42e3"
       },
       "skill_inode_id": "skl-4fdd1bd25719f69d"
