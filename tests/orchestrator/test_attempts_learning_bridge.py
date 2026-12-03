@@ -9,10 +9,11 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-ROOT = Path(__file__).resolve().parents[2]
+from oversight_fixture import oversight_repo
 
 from orchestrator.attempts.store import write_attempt
 from orchestrator.cognitive.context import build_context
+from orchestrator.cognitive.service import sync
 from orchestrator.cycle.service import learning_review
 from orchestrator.schemas.validate import validate_document
 
@@ -64,19 +65,17 @@ class LearningReviewAttemptTests(unittest.TestCase):
 
 class BrainContextAttemptTests(unittest.TestCase):
     def test_include_attempts_flag(self) -> None:
-        # Use control ROOT which has project-state + bitcoin attempt fixture
-        with mock.patch.dict(os.environ, {"COMPASS_BRAIN_ENABLED": "1"}):
-            # Ensure a snapshot exists; sync if needed via load_latest path
-            from orchestrator.cognitive.service import sync
-
-            sync(ROOT)
+        with oversight_repo() as repo, mock.patch.dict(os.environ, {"COMPASS_BRAIN_ENABLED": "1"}):
+            result = sync(repo)
+            snapshot_id = result["snapshot"]["snapshot_id"]
+            self.assertTrue((repo / ".agent/project-state/snapshots" / f"{snapshot_id}.json").is_file())
             without = build_context(
-                ROOT,
+                repo,
                 "intake soft label merge verified bitcoin",
                 include_attempts=False,
             )
             with_flag = build_context(
-                ROOT,
+                repo,
                 "intake soft label merge verified bitcoin",
                 include_attempts=True,
             )

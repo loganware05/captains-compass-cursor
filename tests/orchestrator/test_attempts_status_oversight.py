@@ -9,6 +9,8 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
+from oversight_fixture import oversight_repo
+
 ROOT = Path(__file__).resolve().parents[2]
 
 from orchestrator.attempts.store import write_attempt
@@ -79,8 +81,7 @@ class StatusAttemptRefsTests(unittest.TestCase):
 
 class OversightAttemptCountTests(unittest.TestCase):
     def test_snapshot_step_includes_count(self) -> None:
-        evidence = Path(tempfile.mkdtemp(prefix="aso-ov-"))
-        try:
+        with oversight_repo() as repo:
             with mock.patch.dict(
                 os.environ,
                 {
@@ -90,9 +91,9 @@ class OversightAttemptCountTests(unittest.TestCase):
                 clear=False,
             ):
                 report = run_oversight(
-                    ROOT,
+                    repo,
                     include_brain=False,
-                    evidence_dir=evidence,
+                    evidence_dir=repo / "reports",
                     write_evidence=True,
                 )
             snap_step = next(
@@ -104,8 +105,7 @@ class OversightAttemptCountTests(unittest.TestCase):
             self.assertIn("attempt_refs=", snap_step["summary"])
             self.assertFalse(report["approved_for_execution"])
             self.assertFalse(report["authority_mutation"])
-        finally:
-            shutil.rmtree(evidence, ignore_errors=True)
+            self.assertTrue((repo / "reports" / f'{report["run_id"]}.json').is_file())
 
 
 class CompareAttemptCountTests(unittest.TestCase):

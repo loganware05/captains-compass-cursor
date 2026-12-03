@@ -4,15 +4,14 @@ from __future__ import annotations
 
 import json
 import os
-import shutil
 import subprocess
-import tempfile
 import unittest
 from pathlib import Path
 from unittest import mock
 
+from oversight_fixture import oversight_repo
+
 ROOT = Path(__file__).resolve().parents[2]
-_FIXTURE_ROOT = ROOT / ".agent" / "tmp-oversight-tests"
 
 from orchestrator.oversight.enabled import require_oversight_status_gate
 from orchestrator.oversight.service import OversightServiceError, run_oversight
@@ -23,11 +22,6 @@ GATES = {
     "COMPASS_STATUS_ENABLED": "1",
     "COMPASS_BRAIN_ENABLED": "1",
 }
-
-
-def _mk_dir(prefix: str) -> Path:
-    _FIXTURE_ROOT.mkdir(parents=True, exist_ok=True)
-    return Path(tempfile.mkdtemp(prefix=prefix, dir=str(_FIXTURE_ROOT)))
 
 
 class GateTests(unittest.TestCase):
@@ -89,11 +83,11 @@ class SchemaTests(unittest.TestCase):
 
 class RunnerTests(unittest.TestCase):
     def test_hermetic_run_control_repo(self) -> None:
-        evidence = _mk_dir("ov-ev-")
-        try:
+        with oversight_repo() as repo:
+            evidence = repo / "reports"
             with mock.patch.dict(os.environ, GATES):
                 report = run_oversight(
-                    ROOT,
+                    repo,
                     evidence_dir=evidence,
                     write_evidence=True,
                 )
@@ -116,20 +110,18 @@ class RunnerTests(unittest.TestCase):
             )
             validate_document(report, "oversight-run.schema.json")
             self.assertTrue((evidence / "SUMMARY.md").is_file())
-            runs = ROOT / ".agent" / "status" / "oversight-runs"
-            self.assertTrue(runs.is_dir())
-        finally:
-            shutil.rmtree(evidence, ignore_errors=True)
+            runs = repo / ".agent" / "status" / "oversight-runs"
+            self.assertTrue((runs / f'{report["run_id"]}.json').is_file())
 
     def test_skip_brain(self) -> None:
-        evidence = _mk_dir("ov-skip-")
-        try:
+        with oversight_repo() as repo:
+            evidence = repo / "reports"
             with mock.patch.dict(
                 os.environ, {"COMPASS_STATUS_ENABLED": "1"}, clear=False
             ):
                 os.environ.pop("COMPASS_BRAIN_ENABLED", None)
                 report = run_oversight(
-                    ROOT,
+                    repo,
                     include_brain=False,
                     evidence_dir=evidence,
                     write_evidence=True,
@@ -137,8 +129,6 @@ class RunnerTests(unittest.TestCase):
             self.assertFalse(report["brain_synced"])
             self.assertEqual(report["steps"][0]["status"], "skipped")
             self.assertFalse(report["proposal_applied"])
-        finally:
-            shutil.rmtree(evidence, ignore_errors=True)
 
     def test_cli_fail_closed(self) -> None:
         env = os.environ.copy()
@@ -156,8 +146,8 @@ class RunnerTests(unittest.TestCase):
         self.assertIn("COMPASS_STATUS_ENABLED", proc.stderr)
 
     def test_cli_enable_gates_smoke(self) -> None:
-        evidence = _mk_dir("ov-cli-")
-        try:
+        with oversight_repo() as repo:
+            evidence = repo / "reports"
             env = os.environ.copy()
             env.pop("COMPASS_STATUS_ENABLED", None)
             env.pop("COMPASS_BRAIN_ENABLED", None)
@@ -165,7 +155,7 @@ class RunnerTests(unittest.TestCase):
                 [
                     str(ROOT / "scripts" / "run-oversight.sh"),
                     "--repo-root",
-                    str(ROOT),
+                    str(repo),
                     "--enable-gates",
                     "--evidence-dir",
                     str(evidence),
@@ -180,8 +170,6 @@ class RunnerTests(unittest.TestCase):
             report = json.loads(proc.stdout)
             self.assertIn(report["overall_status"], {"pass", "warn"})
             self.assertFalse(report["proposal_applied"])
-        finally:
-            shutil.rmtree(evidence, ignore_errors=True)
 
     def test_northstar_aliases(self) -> None:
         help_out = subprocess.run(
