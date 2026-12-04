@@ -27,3 +27,18 @@ def oversight_repo():
             check=True,
         )
         yield repo
+
+
+@contextmanager
+def cognitive_repo():
+    with oversight_repo() as repo:
+        for name in ("AGENTS.md", "DECISIONS.md", "TESTING.md"):
+            shutil.copyfile(ROOT / name, repo / name)
+        for relative in (
+            ".cursor/skills",
+            "orchestrator/reference-profiles",
+            "tests/fixtures/experience",
+            "tests/fixtures/rea-evidence",
+        ):
+            shutil.copytree(ROOT / relative, repo / relative)
+        yield repo

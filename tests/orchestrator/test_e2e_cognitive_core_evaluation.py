@@ -4,15 +4,13 @@ from __future__ import annotations
 
 import json
 import os
-import shutil
 import subprocess
 import tempfile
 import unittest
-from contextlib import contextmanager
 from pathlib import Path
 from unittest import mock
 
-from oversight_fixture import oversight_repo
+from oversight_fixture import cognitive_repo
 
 from orchestrator.e2e.enabled import missing_gates, require_e2e_gates
 from orchestrator.e2e.service import run_cognitive_core_e2e
@@ -29,21 +27,6 @@ GATES = {
     "COMPASS_TRAIN_BRIDGE_ENABLED": "1",
     "COMPASS_TRAIN_BRIDGE_FIXTURE": "1",
 }
-
-
-@contextmanager
-def cognitive_repo():
-    with oversight_repo() as repo:
-        for name in ("AGENTS.md", "DECISIONS.md", "TESTING.md"):
-            shutil.copyfile(ROOT / name, repo / name)
-        for relative in (
-            ".cursor/skills",
-            "orchestrator/reference-profiles",
-            "tests/fixtures/experience",
-            "tests/fixtures/rea-evidence",
-        ):
-            shutil.copytree(ROOT / relative, repo / relative)
-        yield repo
 
 
 class GateTests(unittest.TestCase):
