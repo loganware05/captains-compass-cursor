@@ -2,7 +2,9 @@
 
 ## Current status
 
-Issue [#346](https://github.com/loganware05/captains-compass-cursor/issues/346) isolates test writes to brain and oversight stores. The tests run the real services in temporary Git repositories. Local validation and rollback details are in [the isolation report](.agent/evidence/oversight-test-isolation/VALIDATION.md). Captain merge is pending.
+Issue [#348](https://github.com/loganware05/captains-compass-cursor/issues/348) isolates the cognitive-core E2E service, CLI and N3 scorecard comparison in disposable Git repositories. The scorecard test exercises both cognitive sync calls and checks the persisted baseline, evidence and comparison reports. See the [validation and rollback record](.agent/evidence/cognitive-e2e-test-isolation/VALIDATION.md).
+
+Oversight test isolation merged in [#347](https://github.com/loganware05/captains-compass-cursor/pull/347) at `966d517`, closing #346.
 
 The experience-routing reputation transfer merged in [#345](https://github.com/loganware05/captains-compass-cursor/pull/345) at `4a0b058`, closing #344.
 
