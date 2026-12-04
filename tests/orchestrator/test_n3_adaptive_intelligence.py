@@ -5,15 +5,17 @@ from __future__ import annotations
 import json
 import os
 import subprocess
-import tempfile
+import shutil
 import unittest
 from pathlib import Path
 from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[2]
 
+from oversight_fixture import cognitive_repo
+from orchestrator.cognitive import service as brain
 from orchestrator.adaptive.enabled import adaptive_intel_enabled, require_adaptive_intel_gate
-from orchestrator.adaptive.service import AdaptiveServiceError, run_scorecard
+from orchestrator.adaptive.service import run_scorecard
 from orchestrator.schemas.validate import ValidationError, validate_document
 
 
@@ -79,15 +81,24 @@ class ScorecardTests(unittest.TestCase):
             "COMPASS_ROUTE_ENABLED": "1",
             "COMPASS_CONTROL_ROOT": str(ROOT),
         }
-        # Persist into a temp evidence dir so tracked LATEST_*.json stay clean.
-        with tempfile.TemporaryDirectory(prefix="n3-ev-") as tmp:
-            evidence = Path(tmp)
-            with mock.patch.dict(os.environ, env, clear=False), mock.patch(
-                "orchestrator.adaptive.service._evidence_dir",
-                return_value=evidence,
+        with cognitive_repo() as repo, mock.patch.dict(os.environ, env):
+            gold = Path("tests/fixtures/specialized-model-gold")
+            shutil.copytree(ROOT / gold, repo / gold)
+            with mock.patch.object(brain, "sync", wraps=brain.sync) as sync:
+                report = run_scorecard(repo, phase="compare", persist=True)
+            self.assertEqual(sync.call_args_list, [mock.call(repo.resolve())] * 2)
+            evidence = repo / ".agent/evidence"
+            cognitive = evidence / "c1-cognitive-core-source-of-truth"
+            self.assertTrue(any(cognitive.glob("pstate-*-summary.json")))
+            scorecards = evidence / "n3-adaptive-intelligence-validation"
+            for phase, report_id in (
+                ("baseline", report["baseline_report_id"]),
+                ("with_evidence", report["evidence_report_id"]),
+                ("compare", report["report_id"]),
             ):
-                report = run_scorecard(ROOT, phase="compare", persist=True)
-            self.assertTrue((evidence / "LATEST_compare.json").is_file())
+                saved = json.loads((scorecards / f"LATEST_{phase}.json").read_text())
+                self.assertEqual(saved["report_id"], report_id)
+                self.assertTrue((scorecards / f"{report_id}.json").is_file())
         self.assertEqual(report["phase"], "compare")
         self.assertFalse(report["auto_applied"])
         self.assertFalse(report["authority_mutation"])
