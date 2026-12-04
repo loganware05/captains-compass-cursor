@@ -11,7 +11,6 @@ from pathlib import Path
 from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[2]
-_FIXTURE_ROOT = ROOT / ".agent" / "tmp-c2-tests"
 GOLDSET = ROOT / "tests" / "fixtures" / "brain-goldset" / "questions.json"
 
 from orchestrator.cognitive.context import build_context
@@ -21,11 +20,6 @@ from orchestrator.knowledge.index import write_index
 from orchestrator.knowledge.ingest import items_from_decisions_md
 from orchestrator.knowledge.store import write_knowledge_item
 from orchestrator.schemas.validate import ValidationError, validate_document
-
-
-def _mk_fixture_dir(prefix: str) -> Path:
-    _FIXTURE_ROOT.mkdir(parents=True, exist_ok=True)
-    return Path(tempfile.mkdtemp(prefix=prefix, dir=str(_FIXTURE_ROOT)))
 
 
 _DECISIONS_MD = """# Decisions
@@ -256,8 +250,8 @@ def _expect_satisfied(doc: dict, expect: list[str]) -> bool:
 
 class DecisionLinkTests(unittest.TestCase):
     def test_load_and_rank_adrs(self) -> None:
-        repo = _mk_fixture_dir("c2-decisions-")
-        try:
+        with tempfile.TemporaryDirectory(prefix="c2-decisions-") as directory:
+            repo = Path(directory)
             (repo / "DECISIONS.md").write_text(_DECISIONS_MD, encoding="utf-8")
             entries = load_decision_entries(repo)
             self.assertGreaterEqual(len(entries), 5)
@@ -265,8 +259,6 @@ class DecisionLinkTests(unittest.TestCase):
             self.assertTrue(links)
             self.assertTrue(any("adr-077" in l["adr_id"] for l in links))
             self.assertEqual(links[0]["claim_kind"], "documented")
-        finally:
-            pass
 
 
 class ContextSchemaTests(unittest.TestCase):
@@ -294,14 +286,12 @@ class ContextSchemaTests(unittest.TestCase):
             validate_document(bad2, "brain-context-response.schema.json")
 
     def test_invalid_mode_rejected(self) -> None:
-        repo = _mk_fixture_dir("c2-mode-")
-        try:
+        with tempfile.TemporaryDirectory(prefix="c2-mode-") as directory:
+            repo = Path(directory)
             _seed_repo(repo)
             with mock.patch.dict(os.environ, {"COMPASS_BRAIN_ENABLED": "1"}):
                 with self.assertRaises(BrainServiceError):
                     context(repo, query="anything", mode="foobar")
-        finally:
-            pass
 
 
 class ContextServiceTests(unittest.TestCase):
@@ -312,8 +302,8 @@ class ContextServiceTests(unittest.TestCase):
                 context(ROOT, query="anything")
 
     def test_context_composes_state_knowledge_decisions(self) -> None:
-        repo = _mk_fixture_dir("c2-ctx-")
-        try:
+        with tempfile.TemporaryDirectory(prefix="c2-ctx-") as directory:
+            repo = Path(directory)
             _seed_repo(repo)
             with mock.patch.dict(os.environ, {"COMPASS_BRAIN_ENABLED": "1"}):
                 sync(repo)
@@ -331,12 +321,10 @@ class ContextServiceTests(unittest.TestCase):
             self.assertTrue(_is_evidence_linked(doc))
             cite_kinds = {c["kind"] for c in doc["citations"]}
             self.assertTrue(cite_kinds & {"decision", "knowledge", "git", "snapshot"})
-        finally:
-            pass
 
     def test_cli_context(self) -> None:
-        repo = _mk_fixture_dir("c2-cli-")
-        try:
+        with tempfile.TemporaryDirectory(prefix="c2-cli-") as directory:
+            repo = Path(directory)
             _seed_repo(repo)
             env = os.environ.copy()
             env["COMPASS_BRAIN_ENABLED"] = "1"
@@ -376,8 +364,6 @@ class ContextServiceTests(unittest.TestCase):
             payload = json.loads(proc.stdout)
             self.assertTrue(payload.get("decision_links"))
             self.assertFalse(payload.get("approved_for_execution"))
-        finally:
-            pass
 
     def test_cli_requires_query(self) -> None:
         env = os.environ.copy()
@@ -393,14 +379,12 @@ class ContextServiceTests(unittest.TestCase):
         self.assertEqual(proc.returncode, 2)
 
     def test_empty_query_errors(self) -> None:
-        repo = _mk_fixture_dir("c2-empty-")
-        try:
+        with tempfile.TemporaryDirectory(prefix="c2-empty-") as directory:
+            repo = Path(directory)
             _seed_repo(repo)
             with mock.patch.dict(os.environ, {"COMPASS_BRAIN_ENABLED": "1"}):
                 with self.assertRaises(BrainServiceError):
                     context(repo, query="   ")
-        finally:
-            pass
 
 
 class GoldSetTests(unittest.TestCase):
@@ -410,8 +394,8 @@ class GoldSetTests(unittest.TestCase):
         self.assertEqual(len(questions), 30)
         target = float(spec["target_evidence_linked_rate"])
 
-        repo = _mk_fixture_dir("c2-gold-")
-        try:
+        with tempfile.TemporaryDirectory(prefix="c2-gold-") as directory:
+            repo = Path(directory)
             _seed_repo(repo)
             with mock.patch.dict(os.environ, {"COMPASS_BRAIN_ENABLED": "1"}):
                 sync(repo)
@@ -444,15 +428,13 @@ class GoldSetTests(unittest.TestCase):
                 [],
                 f"expect citation kinds unmet: {expect_failures}",
             )
-        finally:
-            pass
 
     def test_negative_queries_not_evidence_linked(self) -> None:
         spec = json.loads(GOLDSET.read_text(encoding="utf-8"))
         negatives = spec.get("negatives") or []
         self.assertGreaterEqual(len(negatives), 3)
-        repo = _mk_fixture_dir("c2-neg-")
-        try:
+        with tempfile.TemporaryDirectory(prefix="c2-neg-") as directory:
+            repo = Path(directory)
             _seed_repo(repo)
             with mock.patch.dict(os.environ, {"COMPASS_BRAIN_ENABLED": "1"}):
                 sync(repo)
@@ -468,12 +450,10 @@ class GoldSetTests(unittest.TestCase):
                         f"{n['id']} unexpectedly evidence_linked",
                     )
                     self.assertFalse(_is_evidence_linked(doc))
-        finally:
-            pass
 
     def test_nonsense_query_after_sync_not_linked(self) -> None:
-        repo = _mk_fixture_dir("c2-nonsense-")
-        try:
+        with tempfile.TemporaryDirectory(prefix="c2-nonsense-") as directory:
+            repo = Path(directory)
             _seed_repo(repo)
             with mock.patch.dict(os.environ, {"COMPASS_BRAIN_ENABLED": "1"}):
                 sync(repo)
@@ -485,8 +465,6 @@ class GoldSetTests(unittest.TestCase):
                 )
             self.assertTrue(doc.get("snapshot_id"))
             self.assertFalse(doc.get("evidence_linked"))
-        finally:
-            pass
 
 
 if __name__ == "__main__":

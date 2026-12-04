@@ -2,7 +2,9 @@
 
 ## Current status
 
-Issue [#348](https://github.com/loganware05/captains-compass-cursor/issues/348) isolates the cognitive-core E2E service, CLI and N3 scorecard comparison in disposable Git repositories. The scorecard test exercises both cognitive sync calls and checks the persisted baseline, evidence and comparison reports. See the [validation and rollback record](.agent/evidence/cognitive-e2e-test-isolation/VALIDATION.md).
+Issue [#350](https://github.com/loganware05/captains-compass-cursor/issues/350) moves eight C2 retrieval fixtures into temporary directories that are cleaned at test exit. See [validation and rollback](.agent/evidence/c2-retrieval-fixture-cleanup/VALIDATION.md).
+
+Cognitive-core E2E and N3 scorecard isolation merged in [#349](https://github.com/loganware05/captains-compass-cursor/pull/349) at `e645e6d`, closing #348.
 
 Oversight test isolation merged in [#347](https://github.com/loganware05/captains-compass-cursor/pull/347) at `966d517`, closing #346.
 
