@@ -11,7 +11,6 @@ from pathlib import Path
 from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[2]
-_FIXTURE_ROOT = ROOT / ".agent" / "tmp-session-memory-tests"
 FIXTURE_OBS = ROOT / "tests" / "fixtures" / "session-memory" / "obs-design-gate-approved.json"
 
 from orchestrator.cognitive.session_memory import (
@@ -24,9 +23,10 @@ from orchestrator.cognitive.session_memory import (
 from orchestrator.schemas.validate import validate_document
 
 
-def _mk_repo() -> Path:
-    _FIXTURE_ROOT.mkdir(parents=True, exist_ok=True)
-    return Path(tempfile.mkdtemp(prefix="sessmem-", dir=str(_FIXTURE_ROOT)))
+def _mk_repo(case: unittest.TestCase) -> Path:
+    directory = tempfile.TemporaryDirectory(prefix="sessmem-")
+    case.addCleanup(directory.cleanup)
+    return Path(directory.name)
 
 
 class SessionMemoryTests(unittest.TestCase):
@@ -80,7 +80,7 @@ class SessionMemoryTests(unittest.TestCase):
         self.assertIn("COMPASS_SESSION_MEMORY_ENABLED", proc2.stderr)
 
     def test_ingest_search_show_progressive(self) -> None:
-        repo = _mk_repo()
+        repo = _mk_repo(self)
         with mock.patch.dict(
             os.environ,
             {
@@ -107,7 +107,7 @@ class SessionMemoryTests(unittest.TestCase):
             self.assertEqual(tl["results"][0]["observation_id"], "obs-fixture-design-gate")
 
     def test_secret_rejection(self) -> None:
-        repo = _mk_repo()
+        repo = _mk_repo(self)
         with mock.patch.dict(
             os.environ,
             {
@@ -128,7 +128,7 @@ class SessionMemoryTests(unittest.TestCase):
                 )
 
     def test_context_include_session_memory(self) -> None:
-        repo = _mk_repo()
+        repo = _mk_repo(self)
         # Minimal knowledge/decisions not required — session hits alone OK.
         (repo / "DECISIONS.md").write_text("# Decisions\n", encoding="utf-8")
         (repo / "VERSION").write_text("1.86.0\n", encoding="utf-8")

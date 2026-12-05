@@ -12,7 +12,6 @@ from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[2]
 FIXTURES = ROOT / "tests" / "fixtures" / "plan-waves"
-_TMP = ROOT / ".agent" / "tmp-plan-waves-tests"
 
 from orchestrator.plan_waves.errors import PlanWavesError
 from orchestrator.plan_waves.gh_pr import require_merged_pr
@@ -26,9 +25,10 @@ from orchestrator.plan_waves.service import (
 from orchestrator.schemas.validate import validate_document
 
 
-def _mk_repo() -> Path:
-    _TMP.mkdir(parents=True, exist_ok=True)
-    return Path(tempfile.mkdtemp(prefix="planwaves-", dir=str(_TMP)))
+def _mk_repo(case: unittest.TestCase) -> Path:
+    directory = tempfile.TemporaryDirectory(prefix="planwaves-")
+    case.addCleanup(directory.cleanup)
+    return Path(directory.name)
 
 
 def _gh_from_fixture(name: str):
@@ -51,7 +51,7 @@ class PlanWavesParseTests(unittest.TestCase):
 
 class PlanWavesServiceTests(unittest.TestCase):
     def test_init_status_advance_continue(self) -> None:
-        repo = _mk_repo()
+        repo = _mk_repo(self)
         plan = FIXTURES / "two-wave-plan.md"
         init = init_wave_ledger(
             repo, plan_id="fixture-two-wave", from_path=plan
@@ -110,7 +110,7 @@ class PlanWavesServiceTests(unittest.TestCase):
         self.assertIn("no remaining waves", final["resume_prompt"])
 
     def test_refuse_draft_plan(self) -> None:
-        repo = _mk_repo()
+        repo = _mk_repo(self)
         with self.assertRaises(PlanWavesError) as ctx:
             init_wave_ledger(
                 repo,
@@ -120,7 +120,7 @@ class PlanWavesServiceTests(unittest.TestCase):
         self.assertIn("never forge APPROVED", str(ctx.exception))
 
     def test_refuse_open_pr(self) -> None:
-        repo = _mk_repo()
+        repo = _mk_repo(self)
         plan = FIXTURES / "two-wave-plan.md"
         init_wave_ledger(repo, plan_id="fixture-two-wave", from_path=plan)
         with self.assertRaises(PlanWavesError) as ctx:
@@ -134,7 +134,7 @@ class PlanWavesServiceTests(unittest.TestCase):
         self.assertIn("not MERGED", str(ctx.exception))
 
     def test_refuse_no_remaining_waves(self) -> None:
-        repo = _mk_repo()
+        repo = _mk_repo(self)
         plan = FIXTURES / "two-wave-plan.md"
         init_wave_ledger(repo, plan_id="fixture-two-wave", from_path=plan)
         # Complete both waves
@@ -171,7 +171,7 @@ class PlanWavesServiceTests(unittest.TestCase):
         self.assertIn("no remaining waves", str(ctx.exception))
 
     def test_pause_between_waves(self) -> None:
-        repo = _mk_repo()
+        repo = _mk_repo(self)
         plan = FIXTURES / "two-wave-plan.md"
         init_wave_ledger(
             repo,
@@ -204,7 +204,7 @@ class PlanWavesServiceTests(unittest.TestCase):
 
 class PlanWavesCliTests(unittest.TestCase):
     def test_cli_init_and_status(self) -> None:
-        repo = _mk_repo()
+        repo = _mk_repo(self)
         plan = FIXTURES / "two-wave-plan.md"
         proc = subprocess.run(
             [
@@ -249,7 +249,7 @@ class PlanWavesCliTests(unittest.TestCase):
         self.assertEqual(status["remaining_count"], 2)
 
     def test_cli_refuse_open_via_continue(self) -> None:
-        repo = _mk_repo()
+        repo = _mk_repo(self)
         plan = FIXTURES / "two-wave-plan.md"
         init_wave_ledger(repo, plan_id="fixture-two-wave", from_path=plan)
         # Mock gh by patching PATH with a fake gh

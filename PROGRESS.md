@@ -2,7 +2,9 @@
 
 ## Current status
 
-Issue [#358](https://github.com/loganware05/captains-compass-cursor/issues/358) isolates the remaining milestone, file-provider and CLI smoke plan outputs. [Validation and rollback](.agent/evidence/remaining-plan-test-isolation/VALIDATION.md).
+Issue [#360](https://github.com/loganware05/captains-compass-cursor/issues/360) isolates temporary repositories in the difficulty assessment, session memory and plan-wave tests. [Validation and rollback](.agent/evidence/temporary-test-roots/VALIDATION.md).
+
+Milestone, file-provider and CLI smoke plan isolation merged in [#359](https://github.com/loganware05/captains-compass-cursor/pull/359) at `af12f41`, closing #358.
 
 Shell eval planning isolation merged in [#357](https://github.com/loganware05/captains-compass-cursor/pull/357) at `687566a`, closing #356.
 
