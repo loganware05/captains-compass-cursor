@@ -2,7 +2,9 @@
 
 ## Current status
 
-Issue [#350](https://github.com/loganware05/captains-compass-cursor/issues/350) moves eight C2 retrieval fixtures into temporary directories that are cleaned at test exit. See [validation and rollback](.agent/evidence/c2-retrieval-fixture-cleanup/VALIDATION.md).
+Issue [#352](https://github.com/loganware05/captains-compass-cursor/issues/352) isolates plan-writer unit tests and checks persisted JSON against the generated plan. See the [validation and rollback record](.agent/evidence/plan-writer-test-isolation/VALIDATION.md).
+
+C2 retrieval fixture cleanup merged in [#351](https://github.com/loganware05/captains-compass-cursor/pull/351) at `12b45ce`, closing #350.
 
 Cognitive-core E2E and N3 scorecard isolation merged in [#349](https://github.com/loganware05/captains-compass-cursor/pull/349) at `e645e6d`, closing #348.
 

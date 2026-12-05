@@ -1,20 +1,18 @@
-# Clean up C2 retrieval test fixtures
+# Isolate plan-writer unit test output
 
-Status: **APPROVED — issue #350**
+Status: **APPROVED — issue #352**
 
-Plan ID: `c2-retrieval-fixture-cleanup`. Baseline: `e645e6d`, merge of #349.
+Plan ID: `plan-writer-test-isolation`. Baseline: `12b45ce`, merge of #351.
 
-## Finding
+In a clean clone of merged main, all five tests in test_plan_writer.py passed and left 15 JSON files in five new directories under .agent/plans. Git status stayed clean because these outputs are ignored. Each test passes the source checkout as the repository supplied to build_capability_plan. Reusing fixed plan IDs also lets the artifact-existence test encounter files from an earlier run.
 
-In a fresh clone of merged main, all 11 cases in test_c2_cognitive_core_memory_retrieval.py passed. Eight cases called _mk_fixture_dir, which creates directories under the checkout's .agent/tmp-c2-tests. The module left 706 paths (files and directories, including the parent). Git status remained clean because the paths are ignored. The prior full-suite inventory also identified this directory as the largest source of new paths.
+## Implementation after approval
 
-## Work after Captain approval
+1. Open the issue, create the implementation worktree and rollback checkpoint, and start the budget ledger.
+2. Run each case against a fresh temporary repository containing the inputs required for real capability resolution and rendering. Use normal persistence and check the returned artifact paths and JSON contents inside the fixture. Preserve section, gap, React and TI assertions.
+3. Run all five tests twice in the same clean checkout. Require the Git status and the complete source .agent inventory to match the baseline after each run. Verify the five named test output directories are absent after doctor and the full suite. Record unrelated plan writers separately.
+4. Review the scoped diff, record validation and rollback evidence, and open a PR for Captain merge.
 
-1. Open an issue, create the implementation worktree and rollback checkpoint, and start the budget ledger.
-2. Give each fixture a system temporary directory with cleanup registered before seeding or assertions. Reuse the existing fixture contents, Git setup, service and CLI calls, and retrieval assertions.
-3. Run the 11 cases twice against one clean checkout. Compare Git status and the entire source .agent inventory before and after each run. Use a controlled external temporary parent to verify all eight fixture roots are removed after each run. Check cleanup when fixture initialization raises.
-4. Run doctor and the full suite, verify the checkout contains no newly created C2 retrieval fixture roots and record any other residual writes separately. Review, document rollback, and open a PR for Captain merge.
+Scope covers test_plan_writer.py, any necessary test fixture support and governance records. Existing checkout artifacts belong to their owner. Rollback by reverting the reviewed PR. Proposed limits are two iterations, one failed validation cycle, 45 minutes and zero paid calls.
 
-Scope covers the C2 retrieval test module and associated governance records. Leave existing user checkout artifacts in place. Rollback by reverting the reviewed PR. Proposed limits: two iterations, one failed validation cycle, 45 minutes and zero paid calls.
-
-Implementation and local validation complete. Captain merge pending. See [evidence](.agent/evidence/c2-retrieval-fixture-cleanup/VALIDATION.md).
+Implementation and local validation complete. Captain merge pending. See [validation evidence](.agent/evidence/plan-writer-test-isolation/VALIDATION.md).
