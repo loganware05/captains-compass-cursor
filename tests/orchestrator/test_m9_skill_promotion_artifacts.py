@@ -7,6 +7,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from planning_fixture import PlanningWorkspaceTestCase
+
 from orchestrator.plan_writer.build import build_capability_plan
 from orchestrator.plan_writer.render import render_capability_plan_sections
 from orchestrator.promotion.advance import (
@@ -158,10 +160,10 @@ class M9PromotionTests(unittest.TestCase):
             self.assertTrue(staging.is_file())
 
 
-class M9ArtifactContextTests(unittest.TestCase):
+class M9ArtifactContextTests(PlanningWorkspaceTestCase):
     def test_artifact_context_section_always_rendered(self) -> None:
         artifacts = build_capability_plan(
-            ROOT,
+            self.repo,
             "routing artifact evaluator proposal",
             plan_id="m9-artifact-section",
         )

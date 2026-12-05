@@ -8,6 +8,8 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
+from planning_fixture import PlanningWorkspaceTestCase
+
 from orchestrator.plan_writer.build import build_capability_plan
 from orchestrator.plan_writer.render import render_technology_intelligence_candidates
 from orchestrator.promotion.advance import (
@@ -34,7 +36,7 @@ FIXTURE_CANDIDATE = (
 EXPERIENCE_FIXTURE = ROOT / "tests" / "fixtures" / "experience" / "contact-counter.json"
 
 
-class FileTiProviderTests(unittest.TestCase):
+class FileTiProviderTests(PlanningWorkspaceTestCase):
     def test_file_provider_loads_redacted_stars_fixtures(self) -> None:
         provider = FileTechnologyIntelligenceProvider()
         candidates = provider.discover_candidates("accessible forms", {})
@@ -54,7 +56,7 @@ class FileTiProviderTests(unittest.TestCase):
     def test_plan_writer_file_provider_renders_candidates(self) -> None:
         with mock.patch.dict(os.environ, {"COMPASS_TI_PROVIDER": "file"}):
             artifacts = build_capability_plan(
-                ROOT,
+                self.repo,
                 "Build accessible React forms",
                 plan_id="test-file-ti",
             )

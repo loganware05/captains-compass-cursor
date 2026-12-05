@@ -7,6 +7,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from planning_fixture import PlanningWorkspaceTestCase
+
 from orchestrator.knowledge.index import build_index, tokenize, write_index
 from orchestrator.knowledge.ingest import ingest_path, ingest_store_roots, items_from_decisions_md
 from orchestrator.knowledge.promote import (
@@ -106,7 +108,7 @@ class ProcedurePromotionTests(unittest.TestCase):
             build_procedure_proposal([], procedure_title="Empty")
 
 
-class PlanKnowledgeContextTests(unittest.TestCase):
+class PlanKnowledgeContextTests(PlanningWorkspaceTestCase):
     def test_plan_renders_knowledge_context_section(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             repo = Path(tmp)
@@ -124,8 +126,8 @@ class PlanKnowledgeContextTests(unittest.TestCase):
             self.assertIn("## Knowledge Context", markdown)
 
     def test_empty_store_plan_unchanged_rankings(self) -> None:
-        first = build_capability_plan(ROOT, "Build a React dashboard", plan_id="m5-empty-a")
-        second = build_capability_plan(ROOT, "Build a React dashboard", plan_id="m5-empty-b")
+        first = build_capability_plan(self.repo, "Build a React dashboard", plan_id="m5-empty-a")
+        second = build_capability_plan(self.repo, "Build a React dashboard", plan_id="m5-empty-b")
         self.assertEqual(first.resolve["ranked_skills"], second.resolve["ranked_skills"])
 
 
