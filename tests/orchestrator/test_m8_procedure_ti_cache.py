@@ -9,6 +9,8 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
+from planning_fixture import PlanningWorkspaceTestCase
+
 from orchestrator.knowledge.ingest import (
     ingest_procedure_playbook,
     ingest_store_roots,
@@ -64,16 +66,16 @@ class ProcedureIngestTests(unittest.TestCase):
             self.assertEqual(first[0]["item_id"], second[0]["item_id"])
 
 
-class ProcedureContextTests(unittest.TestCase):
+class ProcedureContextTests(PlanningWorkspaceTestCase):
     def test_renders_empty_procedure_context(self) -> None:
-        artifacts = build_capability_plan(ROOT, "unrelated quantum objective", plan_id="m8-proc-empty")
+        artifacts = build_capability_plan(self.repo, "unrelated quantum objective", plan_id="m8-proc-empty")
         markdown = render_procedure_context(artifacts)
         self.assertIn("## Procedure Context", markdown)
         self.assertIn("No procedure knowledge items matched", markdown)
 
     def test_plan_includes_procedure_context_section(self) -> None:
         markdown = render_capability_plan_sections(
-            build_capability_plan(ROOT, "Build a React dashboard", plan_id="m8-proc-section")
+            build_capability_plan(self.repo, "Build a React dashboard", plan_id="m8-proc-section")
         )
         self.assertIn("## Procedure Context", markdown)
 

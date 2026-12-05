@@ -2,9 +2,12 @@
 
 from __future__ import annotations
 
+import shutil
 import tempfile
 import unittest
 from pathlib import Path
+
+from planning_fixture import PlanningWorkspaceTestCase
 
 from orchestrator.agents.proficiency import (
     ProficiencyError,
@@ -135,12 +138,17 @@ class ProficiencyTests(unittest.TestCase):
             build_proficiency_record(agent_id="x", classifications=[])
 
 
-class ExperienceSignalsPlanTests(unittest.TestCase):
+class ExperienceSignalsPlanTests(PlanningWorkspaceTestCase):
     def test_plan_renders_experience_signals_without_changing_rankings(self) -> None:
-        first = build_capability_plan(ROOT, "Build a React dashboard", plan_id="m3-sig-a")
-        second = build_capability_plan(ROOT, "Build a React dashboard", plan_id="m3-sig-b")
+        first = build_capability_plan(self.repo, "Build a React dashboard", plan_id="m3-sig-a")
+        self.assertEqual(first.experience_signals, [])
+        store = self.repo / ".agent" / "experience"
+        store.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(EXPERIENCE_FIXTURE, store / EXPERIENCE_FIXTURE.name)
+        second = build_capability_plan(self.repo, "Build a React dashboard", plan_id="m3-sig-b")
         self.assertEqual(first.resolve["ranked_skills"], second.resolve["ranked_skills"])
-        markdown = render_capability_plan_sections(first)
+        self.assertEqual([s["experience_id"] for s in second.experience_signals], ["exp-fixture-contact-counter"])
+        markdown = render_capability_plan_sections(second)
         self.assertIn("## Experience Signals", markdown)
         self.assertIn("Does not auto-adjust matcher weights", markdown)
 

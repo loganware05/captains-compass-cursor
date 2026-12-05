@@ -9,6 +9,8 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
+from planning_fixture import PlanningWorkspaceTestCase
+
 from orchestrator.knowledge.ingest import item_from_execution_run, item_from_experience, ingest_path
 from orchestrator.knowledge.index import write_index
 from orchestrator.knowledge.query import query_knowledge
@@ -72,16 +74,16 @@ class PerformanceIngestTests(unittest.TestCase):
             self.assertEqual(second[0]["kind"], "performance")
 
 
-class PerformanceContextTests(unittest.TestCase):
+class PerformanceContextTests(PlanningWorkspaceTestCase):
     def test_renders_empty_performance_context(self) -> None:
-        artifacts = build_capability_plan(ROOT, "quantum unrelated objective", plan_id="m7-perf-empty")
+        artifacts = build_capability_plan(self.repo, "quantum unrelated objective", plan_id="m7-perf-empty")
         markdown = render_performance_context(artifacts)
         self.assertIn("## Performance Context", markdown)
         self.assertIn("No performance knowledge items matched", markdown)
 
     def test_plan_includes_performance_context_section(self) -> None:
         markdown = render_capability_plan_sections(
-            build_capability_plan(ROOT, "Build a React dashboard", plan_id="m7-perf-section")
+            build_capability_plan(self.repo, "Build a React dashboard", plan_id="m7-perf-section")
         )
         self.assertIn("## Performance Context", markdown)
 

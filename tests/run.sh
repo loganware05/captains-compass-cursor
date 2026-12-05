@@ -384,7 +384,23 @@ assert_contains "manifest references implementation-agent" 'implementation-agent
 assert_contains "manifest includes react-engineering skill" 'react-engineering' "$manifest_out"
 
 echo "=== capability plan integration smoke ==="
-plan_out="$( "$ROOT/scripts/capability-plan.sh" --plan-id smoke-test "Build a React dashboard with tests" )"
+plan_repo="$TMP/planning-smoke"
+mkdir -p "$plan_repo/scripts" "$plan_repo/.cursor"
+cp "$ROOT/scripts/capability-plan.sh" "$plan_repo/scripts/"
+cp -R "$ROOT/orchestrator" "$plan_repo/"
+cp -R "$ROOT/.cursor/skills" "$plan_repo/.cursor/"
+plan_out="$( "$plan_repo/scripts/capability-plan.sh" --plan-id smoke-test "Build a React dashboard with tests" )"
+python3 - "$plan_repo/.agent/plans/smoke-test" <<'PYTHON'
+import json
+import sys
+from pathlib import Path
+
+output = Path(sys.argv[1])
+for filename, field in (("resolve.json", "ranked_skills"), ("task-graph.json", "tasks"), ("manifests.json", "manifests")):
+    doc = json.loads((output / filename).read_text(encoding="utf-8"))
+    assert doc["objective"] == "Build a React dashboard with tests"
+    assert doc[field], filename
+PYTHON
 assert_contains "plan has Required Capabilities" '## Required Capabilities' "$plan_out"
 assert_contains "plan has Task Graph" '## Task Graph' "$plan_out"
 assert_contains "plan has Approval Boundary" '## Approval Boundary' "$plan_out"
