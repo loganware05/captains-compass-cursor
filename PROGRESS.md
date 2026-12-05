@@ -2,7 +2,9 @@
 
 ## Current status
 
-Issue [#356](https://github.com/loganware05/captains-compass-cursor/issues/356) isolates planning in the shell eval harness. See the [validation and rollback record](.agent/evidence/eval-planning-isolation/VALIDATION.md).
+Issue [#358](https://github.com/loganware05/captains-compass-cursor/issues/358) isolates the remaining milestone, file-provider and CLI smoke plan outputs. [Validation and rollback](.agent/evidence/remaining-plan-test-isolation/VALIDATION.md).
+
+Shell eval planning isolation merged in [#357](https://github.com/loganware05/captains-compass-cursor/pull/357) at `687566a`, closing #356.
 
 Golden planning integration test isolation merged in [#355](https://github.com/loganware05/captains-compass-cursor/pull/355) at `94ccd67`, closing #354.
 
