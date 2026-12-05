@@ -3,10 +3,10 @@
 from __future__ import annotations
 
 import json
-import shutil
-import tempfile
 import unittest
 from pathlib import Path
+
+from planning_fixture import PlanningWorkspaceTestCase
 
 from orchestrator.plan_writer.build import build_capability_plan
 from orchestrator.plan_writer.render import render_capability_plan_sections
@@ -15,14 +15,7 @@ ROOT = Path(__file__).resolve().parents[2]
 FIXTURES = ROOT / "tests" / "fixtures" / "planning"
 
 
-class PlanWriterTests(unittest.TestCase):
-    def setUp(self) -> None:
-        workspace = tempfile.TemporaryDirectory(prefix="northstar-plan-writer-")
-        self.addCleanup(workspace.cleanup)
-        self.repo = Path(workspace.name)
-        for relative in (".cursor/skills", "orchestrator/reference-profiles"):
-            shutil.copytree(ROOT / relative, self.repo / relative)
-
+class PlanWriterTests(PlanningWorkspaceTestCase):
     def test_renders_all_required_sections(self) -> None:
         artifacts = build_capability_plan(
             self.repo,

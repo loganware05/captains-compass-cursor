@@ -6,6 +6,8 @@ import json
 import unittest
 from pathlib import Path
 
+from planning_fixture import PlanningWorkspaceTestCase
+
 from orchestrator.assembler.manifest import build_manifests_for_objective
 from orchestrator.plan_writer.build import build_capability_plan
 from orchestrator.plan_writer.render import render_capability_plan_sections
@@ -24,7 +26,7 @@ FIXTURE_NAMES = (
 )
 
 
-class GoldenFixturePipelineTests(unittest.TestCase):
+class GoldenFixturePipelineTests(PlanningWorkspaceTestCase):
     def _load_fixture(self, name: str) -> dict:
         return json.loads((FIXTURES / name).read_text(encoding="utf-8"))
 
@@ -39,8 +41,8 @@ class GoldenFixturePipelineTests(unittest.TestCase):
             context = fixture.get("context", {})
             plan_id = f"golden-{name.replace('.json', '')}"
 
-            first = build_capability_plan(ROOT, objective, context, plan_id=plan_id)
-            second = build_capability_plan(ROOT, objective, context, plan_id=plan_id)
+            first = build_capability_plan(self.repo, objective, context, plan_id=plan_id)
+            second = build_capability_plan(self.repo, objective, context, plan_id=plan_id)
 
             self.assertEqual(first.resolve, second.resolve, f"{name}: resolve drift")
             self.assertEqual(first.task_graph, second.task_graph, f"{name}: task graph drift")
@@ -49,7 +51,7 @@ class GoldenFixturePipelineTests(unittest.TestCase):
     def test_fixtures_match_expected_skill_rankings(self) -> None:
         for name in FIXTURE_NAMES:
             fixture = self._load_fixture(name)
-            result = resolve_capabilities(ROOT, fixture["objective"], fixture.get("context", {}))
+            result = resolve_capabilities(self.repo, fixture["objective"], fixture.get("context", {}))
             top_n = fixture.get("top_n", 5)
             top_ids = [item.skill_id for item in result.ranked_skills[:top_n]]
             for expected in fixture.get("expected_top_skills", []):
@@ -68,7 +70,7 @@ class GoldenFixturePipelineTests(unittest.TestCase):
         self.assertIn("task-security-review", task_ids)
 
         payload = build_manifests_for_objective(
-            ROOT, fixture["objective"], fixture.get("context", {})
+            self.repo, fixture["objective"], fixture.get("context", {})
         )
         security_manifest = next(
             m for m in payload["manifests"] if m["task_id"] == "task-security-review"
@@ -87,7 +89,7 @@ class GoldenFixturePipelineTests(unittest.TestCase):
     def test_capability_gap_fixture_surfaces_in_rendered_plan(self) -> None:
         fixture = self._load_fixture("capability-gap.json")
         artifacts = build_capability_plan(
-            ROOT,
+            self.repo,
             fixture["objective"],
             fixture.get("context", {}),
             plan_id="golden-gap",
@@ -100,7 +102,7 @@ class GoldenFixturePipelineTests(unittest.TestCase):
     def test_rendered_plan_contains_all_template_sections(self) -> None:
         fixture = self._load_fixture("frontend-ui.json")
         artifacts = build_capability_plan(
-            ROOT,
+            self.repo,
             fixture["objective"],
             fixture.get("context", {}),
             plan_id="golden-sections",
