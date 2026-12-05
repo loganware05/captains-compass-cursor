@@ -5,11 +5,10 @@ from __future__ import annotations
 import json
 import os
 import subprocess
+import tempfile
 import unittest
 from pathlib import Path
 from unittest import mock
-
-from temporary_repo_fixture import temporary_repo
 
 ROOT = Path(__file__).resolve().parents[2]
 BACKTEST = ROOT / "tests" / "fixtures" / "assess-backtest" / "cases.json"
@@ -164,7 +163,9 @@ class AssessServiceTests(unittest.TestCase):
 class ProductRepoControlFallbackTests(unittest.TestCase):
     def test_assess_product_repo_uses_control_reference_profiles(self) -> None:
         """N2: product checkouts lack orchestrator/; profiles come from control."""
-        product = temporary_repo(self, "c3-product-")
+        directory = tempfile.TemporaryDirectory(prefix="c3-product-")
+        self.addCleanup(directory.cleanup)
+        product = Path(directory.name)
         _seed_mini_repo(product)
         cursor = product / ".cursor"
         cursor.mkdir(parents=True, exist_ok=True)

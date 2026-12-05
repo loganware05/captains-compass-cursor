@@ -5,11 +5,10 @@ from __future__ import annotations
 import json
 import os
 import subprocess
+import tempfile
 import unittest
 from pathlib import Path
 from unittest import mock
-
-from temporary_repo_fixture import temporary_repo
 
 ROOT = Path(__file__).resolve().parents[2]
 FIXTURE_OBS = ROOT / "tests" / "fixtures" / "session-memory" / "obs-design-gate-approved.json"
@@ -22,6 +21,12 @@ from orchestrator.cognitive.session_memory import (
     timeline_observations,
 )
 from orchestrator.schemas.validate import validate_document
+
+
+def _mk_repo(case: unittest.TestCase) -> Path:
+    directory = tempfile.TemporaryDirectory(prefix="sessmem-")
+    case.addCleanup(directory.cleanup)
+    return Path(directory.name)
 
 
 class SessionMemoryTests(unittest.TestCase):
@@ -75,7 +80,7 @@ class SessionMemoryTests(unittest.TestCase):
         self.assertIn("COMPASS_SESSION_MEMORY_ENABLED", proc2.stderr)
 
     def test_ingest_search_show_progressive(self) -> None:
-        repo = temporary_repo(self, "sessmem-")
+        repo = _mk_repo(self)
         with mock.patch.dict(
             os.environ,
             {
@@ -102,7 +107,7 @@ class SessionMemoryTests(unittest.TestCase):
             self.assertEqual(tl["results"][0]["observation_id"], "obs-fixture-design-gate")
 
     def test_secret_rejection(self) -> None:
-        repo = temporary_repo(self, "sessmem-")
+        repo = _mk_repo(self)
         with mock.patch.dict(
             os.environ,
             {
@@ -123,7 +128,7 @@ class SessionMemoryTests(unittest.TestCase):
                 )
 
     def test_context_include_session_memory(self) -> None:
-        repo = temporary_repo(self, "sessmem-")
+        repo = _mk_repo(self)
         # Minimal knowledge/decisions not required — session hits alone OK.
         (repo / "DECISIONS.md").write_text("# Decisions\n", encoding="utf-8")
         (repo / "VERSION").write_text("1.86.0\n", encoding="utf-8")
