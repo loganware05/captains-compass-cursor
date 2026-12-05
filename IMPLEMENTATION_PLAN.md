@@ -1,22 +1,20 @@
-# Isolate the remaining planning test outputs
+# Isolate temporary test repositories for difficulty assessment, session memory and plan waves
 
-Status: **APPROVED — issue #358**
+Status: **APPROVED** by the Captain for issue #360.
 
-Plan ID: `remaining-plan-test-isolation`. Baseline: `687566a`, merge of #357.
+Plan ID: `temporary-test-roots`. Baseline: `af12f41`, merge of #359.
 
-In a fresh clone of merged main, six Python modules passed all 54 cases. Running those modules and the exact shell smoke command from tests/run.sh generated all 11 remaining plan IDs and 33 JSON documents under the source .agent/plans. Git status remained clean. Nine IDs originate in M3, M5, M7, M8 and M9 tests, one in the file TI provider test and one in the CLI smoke check.
+On a clean clone, all 27 tests across the three modules passed. Their helpers called mkdtemp under the source .agent directory. C3 difficulty assessment left one fixture root (11 paths including its parent), C2 session memory left three (14 paths), and plan waves left seven (34 paths). Git status was clean because the leftovers are ignored. Total: 11 fixture roots and 59 paths.
 
-## Approved-work boundary
+## Approved work
 
-After Captain approval, open an issue, create a rollback checkpoint and implementation worktree, and start the budget ledger. Scope covers the six test modules, their planning fixture support and the shell smoke check. Preserve the CLI's existing target selection and production behavior.
+1. Create an issue, rollback checkpoint, implementation worktree and budget ledger from the verified baseline.
+2. Give the affected cases system temporary directories with cleanup registered before seeding. Preserve CLI and service execution, product-to-control fallback, authority checks, and plan-wave filesystem assertions. Keep read-only control inputs reachable.
+3. Run all 27 cases twice from one clean checkout with a controlled external temporary parent. Verify all 11 fixture roots are allocated outside the checkout and removed after each pass. Exercise cleanup when initialization or an assertion raises. Compare source .agent inventory and Git status before and after each targeted pass.
+4. Run doctor and the full suite. Confirm the three named source directories remain absent and record unrelated writes separately. Review assertion parity, document evidence and rollback, and open a PR for Captain merge.
 
-## Implementation and verification
+Scope covers the three affected test modules and their test fixture support. Preserve existing user checkout artifacts. Roll back by reverting the reviewed PR. Proposed limits are two iterations, one failed validation cycle, 45 minutes and zero paid calls.
 
-1. Reuse the disposable planning workspace with the real registry inputs. Seed actual experience data for the M3 comparison and verify the expected experience signal appears alongside stable rankings. Preserve intentionally empty stores for negative cases, file-provider output and authority assertions, and checks of the rendered sections.
-2. Run the real capability-plan.sh entry point from a disposable copy or installation with its required inputs. The script derives its target from its own location. Verify its three generated JSON artifacts and existing markdown assertions inside the temporary workspace.
-3. Run all six modules and the isolated smoke probe twice. Compare the entire source plan inventory before and after each pass, including ignored paths. Run doctor and the full suite. Require all existing checks to pass, a clean Git status, and a source plan inventory identical to the clean starting inventory. Report unrelated runtime writes separately.
-4. Review the final diff for assertion and fixture parity. Record evidence and rollback instructions, update progress and open a PR for Captain merge.
+## Outcome
 
-Rollback by reverting the reviewed PR. Proposed limits: two iterations, one failed validation cycle, 45 minutes and zero paid calls.
-
-Local implementation and validation complete. See [evidence and rollback](.agent/evidence/remaining-plan-test-isolation/VALIDATION.md). Captain merge pending.
+Implementation and local validation are complete. [Results and rollback instructions](.agent/evidence/temporary-test-roots/VALIDATION.md) are ready for Captain review.
