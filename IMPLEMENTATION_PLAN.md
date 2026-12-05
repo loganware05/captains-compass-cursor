@@ -1,20 +1,18 @@
-# Isolate golden planning integration tests
+# Isolate planning output from the shell eval harness
 
-Status: **APPROVED — issue #354**
+Status: **APPROVED — issue #356**
 
-Plan ID: `golden-plan-test-isolation`. Baseline: `4089dc1`, merge of #353.
+Plan ID: `eval-planning-isolation`. Baseline: `94ccd67`, merge of #355.
 
-## Finding
+In a clean clone, tests/evals/run.sh passed all 43 checks and created eight eval-prefixed directories containing 24 files under the source .agent/plans. Git status stayed clean. The stub and file technology-intelligence checks each call the planner once. The determinism check runs it twice for each of six planning fixtures. All three sections pass the source checkout as the writable target.
 
-Running test_integration.py alone in a fresh clone passed all seven tests but created eight golden plan directories containing 24 files in the source .agent/plans. The tests pass the checkout to the planning pipeline. The separate eval harness uses its own eval-prefixed IDs.
+## Execution after Captain approval
 
-## Work after approval
+1. Open the issue, checkpoint the verified baseline, create the implementation worktree and start the budget ledger.
+2. Give the three planning sections a disposable target under the harness's existing cleanup lifecycle. Seed the real Skills and reference profiles. Keep code and scenario inputs readable from the source checkout. Ensure the six golden scenarios actually execute, both builds use the same target and plan ID, and the provider and authority assertions remain effective.
+3. Run the standalone harness twice against one clean checkout. Require all 43 checks to pass, verify all eight expected plans and their JSON artifacts are produced in the temporary target, and verify the source plan inventory stays identical. Check temporary target cleanup. Run doctor and the full suite and verify none of the eight eval plan IDs appear in the checkout.
+4. Document residual unrelated writers, validation and rollback, review the scoped diff and open a PR for Captain merge.
 
-1. Open the issue, prepare a rollback checkpoint and implementation worktree on the verified baseline, and start the budget ledger.
-2. Give the golden integration tests a disposable planning workspace seeded with the real Skills and reference profiles. Reuse the setup from #352 where practical. Keep both calls in each determinism comparison against the same fixture and plan ID. Preserve the six input scenarios, rankings, gap detection, security manifest, parallel task assertions and rendered sections.
-3. Run the seven integration tests twice in one clean checkout. Compare Git status and the complete source .agent inventory before and after each pass. If extracting shared fixture support, also run the five plan-writer tests. Run doctor and the full suite, check all eight golden directories are absent, and record unrelated outputs separately.
-4. Review the diff, update progress and validation evidence, and open a PR for Captain merge.
+Scope covers planning within tests/evals/run.sh and any necessary test fixture support. Roll back through a reviewed revert. Proposed budget: two iterations, one failed validation cycle, 45 minutes and zero paid calls.
 
-Scope covers the golden integration tests, necessary test fixture support and governance records. Roll back by reverting the reviewed PR. Proposed limits are two iterations, one failed validation cycle, 45 minutes and zero paid calls.
-
-Local implementation and verification complete. See [validation and rollback](.agent/evidence/golden-plan-test-isolation/VALIDATION.md). Captain merge pending.
+Implementation and local validation complete. Captain merge pending. See [validation evidence](.agent/evidence/eval-planning-isolation/VALIDATION.md).

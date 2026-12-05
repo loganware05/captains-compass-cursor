@@ -2,7 +2,9 @@
 
 ## Current status
 
-Issue [#354](https://github.com/loganware05/captains-compass-cursor/issues/354) isolates golden planning integration tests in the disposable workspace shared with the plan-writer tests. See the [validation and rollback record](.agent/evidence/golden-plan-test-isolation/VALIDATION.md).
+Issue [#356](https://github.com/loganware05/captains-compass-cursor/issues/356) isolates planning in the shell eval harness. See the [validation and rollback record](.agent/evidence/eval-planning-isolation/VALIDATION.md).
+
+Golden planning integration test isolation merged in [#355](https://github.com/loganware05/captains-compass-cursor/pull/355) at `94ccd67`, closing #354.
 
 Plan-writer test isolation merged in [#353](https://github.com/loganware05/captains-compass-cursor/pull/353) at `4089dc1`, closing #352.
 

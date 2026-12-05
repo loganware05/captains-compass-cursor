@@ -143,8 +143,13 @@ for schema in capability.schema.json task.schema.json agent-manifest.schema.json
   assert_true "schema $schema" test -f "$ROOT/orchestrator/schemas/$schema"
 done
 
+PLAN_REPO="$TMP/planning"
+mkdir -p "$PLAN_REPO/.cursor" "$PLAN_REPO/orchestrator"
+cp -R "$ROOT/.cursor/skills" "$PLAN_REPO/.cursor/"
+cp -R "$ROOT/orchestrator/reference-profiles" "$PLAN_REPO/orchestrator/"
+
 echo "=== eval: stub TI provider isolation ==="
-stub_out="$(PYTHONPATH="$ROOT" python3 - "$ROOT" <<'PY'
+stub_out="$(PYTHONPATH="$ROOT" python3 - "$PLAN_REPO" <<'PY'
 import os
 import sys
 from pathlib import Path
@@ -164,7 +169,7 @@ PY
 assert_contains "stub TI returns no candidates" '^ok$' "$stub_out"
 
 echo "=== eval: file TI provider isolation ==="
-file_out="$(COMPASS_TI_PROVIDER=file PYTHONPATH="$ROOT" python3 - "$ROOT" <<'PY'
+file_out="$(COMPASS_TI_PROVIDER=file PYTHONPATH="$ROOT" python3 - "$PLAN_REPO" <<'PY'
 import os
 import sys
 from pathlib import Path
@@ -218,15 +223,17 @@ assert_true "smoke experience json exists" test -n "$(find "$SMOKE/.agent/experi
 rm -rf "$SMOKE"
 
 echo "=== eval: golden fixture determinism ==="
-golden_out="$(PYTHONPATH="$ROOT" python3 - "$ROOT" <<'PY'
+golden_out="$(PYTHONPATH="$ROOT" python3 - "$PLAN_REPO" "$ROOT/tests/fixtures/planning" <<'PY'
 import json
 import sys
 from pathlib import Path
 from orchestrator.plan_writer.build import build_capability_plan
 
 root = Path(sys.argv[1])
-fixtures = root / "tests" / "fixtures" / "planning"
-for path in sorted(fixtures.glob("*.json")):
+fixtures = sorted(Path(sys.argv[2]).glob("*.json"))
+required = {"backend-api", "capability-gap", "frontend-ui", "ml-pipeline", "multi-domain", "security-sensitive"}
+assert required <= {path.stem for path in fixtures}, "missing golden planning fixture"
+for path in fixtures:
     fixture = json.loads(path.read_text(encoding="utf-8"))
     objective = fixture["objective"]
     context = fixture.get("context", {})
@@ -235,6 +242,10 @@ for path in sorted(fixtures.glob("*.json")):
     second = build_capability_plan(root, objective, context, plan_id=plan_id)
     assert first.resolve == second.resolve, path.name
     assert first.task_graph == second.task_graph, path.name
+for case in ["stub-ti", "file-ti", *(path.stem for path in fixtures)]:
+    plan = root / ".agent" / "plans" / f"eval-{case}"
+    for filename in ("resolve.json", "task-graph.json", "manifests.json"):
+        assert isinstance(json.loads((plan / filename).read_text(encoding="utf-8")), dict)
 print("ok")
 PY
 )"
