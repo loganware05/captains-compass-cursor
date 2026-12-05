@@ -5,24 +5,19 @@ from __future__ import annotations
 import json
 import os
 import subprocess
-import tempfile
 import unittest
 from pathlib import Path
 from unittest import mock
 
+from temporary_repo_fixture import temporary_repo
+
 ROOT = Path(__file__).resolve().parents[2]
-_FIXTURE_ROOT = ROOT / ".agent" / "tmp-c3-tests"
 BACKTEST = ROOT / "tests" / "fixtures" / "assess-backtest" / "cases.json"
 
 from orchestrator.assess.enabled import assess_enabled, require_assess_enabled
 from orchestrator.assess.scoring import WEIGHTS, band_for, combine_difficulty
 from orchestrator.assess.service import AssessServiceError, assess_project
 from orchestrator.schemas.validate import ValidationError, validate_document
-
-
-def _mk_fixture_dir(prefix: str) -> Path:
-    _FIXTURE_ROOT.mkdir(parents=True, exist_ok=True)
-    return Path(tempfile.mkdtemp(prefix=prefix, dir=str(_FIXTURE_ROOT)))
 
 
 def _seed_mini_repo(repo: Path) -> None:
@@ -169,7 +164,7 @@ class AssessServiceTests(unittest.TestCase):
 class ProductRepoControlFallbackTests(unittest.TestCase):
     def test_assess_product_repo_uses_control_reference_profiles(self) -> None:
         """N2: product checkouts lack orchestrator/; profiles come from control."""
-        product = _mk_fixture_dir("c3-product-")
+        product = temporary_repo(self, "c3-product-")
         _seed_mini_repo(product)
         cursor = product / ".cursor"
         cursor.mkdir(parents=True, exist_ok=True)
