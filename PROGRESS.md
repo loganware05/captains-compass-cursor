@@ -2,7 +2,9 @@
 
 ## Current status
 
-Issue [#352](https://github.com/loganware05/captains-compass-cursor/issues/352) isolates plan-writer unit tests and checks persisted JSON against the generated plan. See the [validation and rollback record](.agent/evidence/plan-writer-test-isolation/VALIDATION.md).
+Issue [#354](https://github.com/loganware05/captains-compass-cursor/issues/354) isolates golden planning integration tests in the disposable workspace shared with the plan-writer tests. See the [validation and rollback record](.agent/evidence/golden-plan-test-isolation/VALIDATION.md).
+
+Plan-writer test isolation merged in [#353](https://github.com/loganware05/captains-compass-cursor/pull/353) at `4089dc1`, closing #352.
 
 C2 retrieval fixture cleanup merged in [#351](https://github.com/loganware05/captains-compass-cursor/pull/351) at `12b45ce`, closing #350.
 
