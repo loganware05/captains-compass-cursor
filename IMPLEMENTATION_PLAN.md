@@ -14,3 +14,7 @@ In a clean detached worktree the single test `ResolveShadowIntegrationTests.test
 4. Run doctor and the full suite in a fresh checkout. Record actual before/after .agent inventory and Git status, review assertion coverage, document rollback and open a PR for Captain review. Acceptance requires the previously reproduced directory timestamp to remain unchanged; report any other observed differences.
 
 Proposed budget: two iterations, one failed validation cycle, 45 minutes, zero paid external calls. No production resolver or provider changes. Roll back by reverting the reviewed PR.
+
+## Execution status
+
+Paused after full-suite timestamp acceptance failed. The M41 case passes isolation checks. The M43 shadow-only regression also writes to the same directory. [Evidence and requested decision](.agent/evidence/decision-shadow-test-isolation/BUDGET_STOP_REPORT.md).
