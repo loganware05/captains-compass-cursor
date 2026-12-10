@@ -15,3 +15,7 @@ On a clean planning worktree, doctor passed with zero errors and warnings and cr
 5. Run the full suite in a fresh checkout. Verify the four named outputs remain absent, or byte-identical if seeded. Record any unrelated metadata changes separately. Review assertions, update testing guidance, and open a PR with evidence and rollback instructions.
 
 Scope is limited to these reproduced writes. Prefer existing output controls or a temporary fixture repository; any necessary optional compiler destination must preserve the no-argument workflow. Roll back by reverting the reviewed PR. Proposed limits are two iterations, one failed validation cycle, 45 minutes and zero paid external calls.
+
+## Outcome
+
+Local acceptance is complete. The assembler and resolver tests were additional writers of the same registry path. They now compile and consume real registries inside their temporary planning fixtures. [Results and rollback](.agent/evidence/validation-artifact-isolation/VALIDATION.md).

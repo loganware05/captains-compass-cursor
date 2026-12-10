@@ -1,0 +1,1 @@
+Issue #366. Astra completed the approved validation isolation plan, including the additional writers of the same registry found during review. Clean, seeded and deliberate-failure runs and the full-suite inventory are recorded in the validation evidence. Captain review pending.
