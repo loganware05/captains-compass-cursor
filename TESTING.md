@@ -30,8 +30,8 @@ PYTHONPATH=. python3 -m unittest discover -s tests/orchestrator -p 'test_*.py' -
 
 After orchestrator unit tests, tracked fixtures under `tests/fixtures/**/fixture-adapter/` and
 `.agent/evidence/n3-adaptive-intelligence-validation/LATEST_*.json` should remain unmodified
-(v1.87.1 / #280). Scratch dirs live under `.agent/tmp-*-tests/` and `.agent/tmp-specialized-dry-run/`
-(gitignored).
+(v1.87.1 / #280). The level 0–2 specialized-model tests write datasets, jobs, dry-run adapters and evidence inside per-case system temporary repositories
+that unittest removes after each case.
 
 Doctor Skill discovery is dynamic (`.cursor/skills/*/SKILL.md`); `northstar help` is buffered to a
 temp file before grepping (v1.87.2 / #284). UI package CI: `cd orchestrator/ui && npm ci && npm run typecheck && npm test`.

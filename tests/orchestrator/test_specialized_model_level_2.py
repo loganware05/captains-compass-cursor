@@ -4,18 +4,17 @@ from __future__ import annotations
 
 import json
 import os
-import shutil
 import subprocess
-import tempfile
 import unittest
 from pathlib import Path
 from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[2]
-_FIXTURE_ROOT = ROOT / ".agent" / "tmp-specialized-model-l2-tests"
-SAMPLE_DATASET = (
-    ROOT / "tests" / "fixtures" / "specialized-model-gpu" / "sample-dataset.json"
-)
+
+if __package__:
+    from .specialized_model_fixture import SpecializedModelTestCase
+else:
+    from specialized_model_fixture import SpecializedModelTestCase
 
 from orchestrator.schemas.validate import ValidationError, validate_document
 from orchestrator.specialized.enabled import require_specialized_model_gate
@@ -28,11 +27,6 @@ from orchestrator.specialized.gpu import (
 from orchestrator.specialized.service import SpecializedModelServiceError
 
 GATES = {"COMPASS_SPECIALIZED_MODEL_ENABLED": "1"}
-
-
-def _mk_dir(prefix: str) -> Path:
-    _FIXTURE_ROOT.mkdir(parents=True, exist_ok=True)
-    return Path(tempfile.mkdtemp(prefix=prefix, dir=str(_FIXTURE_ROOT)))
 
 
 class GateTests(unittest.TestCase):
@@ -92,79 +86,75 @@ class SchemaTests(unittest.TestCase):
                 validate_document(bad, "specialized-model-gpu-run.schema.json")
 
 
-class PipelineTests(unittest.TestCase):
+class PipelineTests(SpecializedModelTestCase):
     def test_prepare_submit_evaluate_dry_run(self) -> None:
-        evidence = _mk_dir("sm2-ev-")
-        try:
-            with mock.patch.dict(os.environ, GATES):
-                job = prepare_gpu_job(ROOT, dataset_path=SAMPLE_DATASET)
-                self.assertEqual(job["level"], 2)
-                self.assertTrue(job["qlora"])
-                path = Path(job["_path"])
-                self.assertTrue(path.is_file())
-                validate_document(
-                    {k: v for k, v in job.items() if k != "_path"},
-                    "specialized-model-gpu-job.schema.json",
-                )
+        with mock.patch.dict(os.environ, GATES):
+            job = prepare_gpu_job(self.repo, dataset_path=self.sample_dataset)
+            self.assertEqual(job["level"], 2)
+            self.assertTrue(job["qlora"])
+            path = Path(job["_path"])
+            self.assertTrue(path.is_file())
+            validate_document(
+                {k: v for k, v in job.items() if k != "_path"},
+                "specialized-model-gpu-job.schema.json",
+            )
 
-                submit = submit_gpu_job(
-                    ROOT, job_path=path, dry_run=True, cost_ack=False
-                )
-                self.assertTrue(submit["dry_run"])
-                self.assertFalse(submit["weights_committed"])
-                self.assertFalse(submit["auto_promoted"])
+            submit = submit_gpu_job(
+                self.repo, job_path=path, dry_run=True, cost_ack=False
+            )
+            self.assertTrue(submit["dry_run"])
+            adapter = Path(submit["adapter_root"])
+            self.assertTrue(adapter.is_relative_to(self.repo))
+            self.assertTrue((adapter / "adapter-manifest.json").is_file())
+            self.assertTrue((adapter / "train-metrics.json").is_file())
+            self.assertFalse(submit["weights_committed"])
+            self.assertFalse(submit["auto_promoted"])
 
-                report = evaluate_gpu(
-                    ROOT,
-                    job_path=path,
-                    dataset_path=SAMPLE_DATASET,
-                    adapter_root=Path(submit["adapter_root"]),
-                    dry_run=True,
-                    evidence_dir=evidence,
-                    write_evidence=True,
-                    train_metrics=submit.get("train_metrics"),
-                )
-            self.assertIn(report["overall_status"], {"pass", "warn"})
-            self.assertEqual(report["level"], 2)
-            self.assertFalse(report["weights_committed"])
-            self.assertFalse(report["auto_promoted"])
-            self.assertEqual(report["go_no_go"], "hold")
-            validate_document(report, "specialized-model-gpu-run.schema.json")
-            self.assertTrue((evidence / "SUMMARY.md").is_file())
-        finally:
-            shutil.rmtree(evidence, ignore_errors=True)
+            report = evaluate_gpu(
+                self.repo,
+                job_path=path,
+                dataset_path=self.sample_dataset,
+                adapter_root=Path(submit["adapter_root"]),
+                dry_run=True,
+                evidence_dir=self.evidence,
+                write_evidence=True,
+                train_metrics=submit.get("train_metrics"),
+            )
+        self.assertIn(report["overall_status"], {"pass", "warn"})
+        self.assertEqual(report["level"], 2)
+        self.assertFalse(report["weights_committed"])
+        self.assertFalse(report["auto_promoted"])
+        self.assertEqual(report["go_no_go"], "hold")
+        validate_document(report, "specialized-model-gpu-run.schema.json")
+        self.assertTrue((self.evidence / "SUMMARY.md").is_file())
 
     def test_cost_ack_required_for_live_submit(self) -> None:
         with mock.patch.dict(os.environ, GATES, clear=False):
             os.environ.pop("COMPASS_SPECIALIZED_GPU_RUNNER", None)
             os.environ.pop("COMPASS_SPECIALIZED_ADAPTER_ROOT", None)
-            job = prepare_gpu_job(ROOT, dataset_path=SAMPLE_DATASET)
+            job = prepare_gpu_job(self.repo, dataset_path=self.sample_dataset)
             with self.assertRaises(SpecializedModelServiceError) as ctx:
                 submit_gpu_job(
-                    ROOT,
+                    self.repo,
                     job_path=Path(job["_path"]),
                     dry_run=False,
                     cost_ack=False,
-                    adapter_root=_mk_dir("sm2-out-"),
+                    adapter_root=self.repo.parent / "adapter",
                 )
             self.assertIn("cost-ack", str(ctx.exception))
 
     def test_pipeline_convenience(self) -> None:
-        evidence = _mk_dir("sm2-pipe-")
-        try:
-            with mock.patch.dict(os.environ, GATES):
-                report = run_gpu_pipeline(
-                    ROOT,
-                    dataset_path=SAMPLE_DATASET,
-                    dry_run=True,
-                    evidence_dir=evidence,
-                    write_evidence=True,
-                )
-            self.assertFalse(report["weights_committed"])
-            self.assertFalse(report["auto_promoted"])
-            self.assertTrue(report["job_id"])
-        finally:
-            shutil.rmtree(evidence, ignore_errors=True)
+        with mock.patch.dict(os.environ, GATES):
+            report = run_gpu_pipeline(
+                self.repo,
+                dataset_path=self.sample_dataset,
+                dry_run=True,
+                evidence_dir=self.evidence,
+                write_evidence=True,
+            )
+        self.assertFalse(report["weights_committed"])
+        self.assertFalse(report["auto_promoted"])
+        self.assertTrue(report["job_id"])
 
     def test_cli_gpu_fail_closed(self) -> None:
         env = os.environ.copy()
@@ -175,11 +165,11 @@ class PipelineTests(unittest.TestCase):
                 "gpu",
                 "prepare",
                 "--repo-root",
-                str(ROOT),
+                str(self.repo),
                 "--dataset",
-                str(SAMPLE_DATASET),
+                str(self.sample_dataset),
             ],
-            cwd=ROOT,
+            cwd=self.repo,
             env=env,
             capture_output=True,
             text=True,
@@ -189,42 +179,38 @@ class PipelineTests(unittest.TestCase):
         self.assertIn("COMPASS_SPECIALIZED_MODEL_ENABLED", proc.stderr)
 
     def test_cli_pipeline_dry_run(self) -> None:
-        evidence = _mk_dir("sm2-cli-")
-        try:
-            env = os.environ.copy()
-            env.pop("COMPASS_SPECIALIZED_MODEL_ENABLED", None)
-            proc = subprocess.run(
-                [
-                    str(ROOT / "scripts" / "run-specialized-model.sh"),
-                    "gpu",
-                    "pipeline",
-                    "--repo-root",
-                    str(ROOT),
-                    "--enable-gates",
-                    "--dataset",
-                    str(SAMPLE_DATASET),
-                    "--dry-run",
-                    "--evidence-dir",
-                    str(evidence),
-                ],
-                cwd=ROOT,
-                env=env,
-                capture_output=True,
-                text=True,
-                check=False,
-            )
-            self.assertEqual(proc.returncode, 0, msg=proc.stderr + proc.stdout[-2000:])
-            report = json.loads(proc.stdout)
-            self.assertFalse(report["weights_committed"])
-            self.assertFalse(report["auto_promoted"])
-            self.assertTrue(report["cost_acknowledged"])
-        finally:
-            shutil.rmtree(evidence, ignore_errors=True)
+        env = os.environ.copy()
+        env.pop("COMPASS_SPECIALIZED_MODEL_ENABLED", None)
+        proc = subprocess.run(
+            [
+                str(ROOT / "scripts" / "run-specialized-model.sh"),
+                "gpu",
+                "pipeline",
+                "--repo-root",
+                str(self.repo),
+                "--enable-gates",
+                "--dataset",
+                str(self.sample_dataset),
+                "--dry-run",
+                "--evidence-dir",
+                str(self.evidence),
+            ],
+            cwd=self.repo,
+            env=env,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        self.assertEqual(proc.returncode, 0, msg=proc.stderr + proc.stdout[-2000:])
+        report = json.loads(proc.stdout)
+        self.assertFalse(report["weights_committed"])
+        self.assertFalse(report["auto_promoted"])
+        self.assertTrue(report["cost_acknowledged"])
 
     def test_northstar_gpu_help(self) -> None:
         help_out = subprocess.run(
             [str(ROOT / "scripts" / "northstar"), "help"],
-            cwd=ROOT,
+            cwd=self.repo,
             capture_output=True,
             text=True,
             check=False,
