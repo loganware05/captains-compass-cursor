@@ -19,3 +19,7 @@ Scope covers these two test modules and necessary test fixture support. Existing
 ## Budget and rollback
 
 Proposed limits are two iterations, one failed validation cycle, 45 minutes and zero paid external calls. Roll back by reverting the reviewed PR. This change requires local test and CLI validation only.
+
+## Outcome
+
+Implementation and local acceptance are complete. [Validation and rollback](.agent/evidence/c1-c4-test-isolation/VALIDATION.md) are ready for Captain review.

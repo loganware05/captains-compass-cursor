@@ -2,7 +2,9 @@
 
 ## Current status
 
-Issue [#360](https://github.com/loganware05/captains-compass-cursor/issues/360) isolates temporary repositories in the difficulty assessment, session memory and plan-wave tests. [Validation and rollback](.agent/evidence/temporary-test-roots/VALIDATION.md).
+Issue [#362](https://github.com/loganware05/captains-compass-cursor/issues/362) isolates C1 snapshot and C4 adaptive-cycle tests. [Validation and rollback](.agent/evidence/c1-c4-test-isolation/VALIDATION.md).
+
+Difficulty, session memory and wave fixture isolation merged in [#361](https://github.com/loganware05/captains-compass-cursor/pull/361) at `69cfd91`, closing #360.
 
 Milestone, file-provider and CLI smoke plan isolation merged in [#359](https://github.com/loganware05/captains-compass-cursor/pull/359) at `af12f41`, closing #358.
 
