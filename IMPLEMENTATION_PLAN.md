@@ -1,18 +1,17 @@
-# Check the source .agent inventory in NorthStar CI
+# Detect changes to tracked test fixtures during CI validation
 
-**Approved by the Captain for issue #370.** Plan ID `ci-agent-inventory`. Baseline `da8d64e`, the merge of PR #369.
+**Approved by the Captain for issue #372.** Plan ID `ci-tracked-fixture-integrity`. Baseline `95593c2`, the merge of PR #371.
 
-## Why this follows the isolation fixes
+## Finding
 
-PR #369 demonstrated that a full local suite can preserve the entire source .agent inventory. The doctor-and-tests CI job runs doctor, the automated suite and harness evaluations, but has no inventory comparison. In a disposable worktree an ignored registry file was added under .agent/capabilities/compiled. Git status including untracked files stayed clean. Removing the file also left Git status clean while the parent directory modification time changed.
+Both inventory steps passed in the [hosted PR run](https://github.com/loganware05/captains-compass-cursor/actions/runs/48600180250). The earlier audit also identified accidental writes to tracked adapter metrics under tests/fixtures. The existing guard inventories .agent only. In a disposable checkout, adding one newline to the tracked LoRA train-metrics.json left the inventory check green (1,392 entries matched), while Git reported the modified fixture. Restoring the file left the worktree clean. This reproduces a coverage gap, not a current write by the test suite.
 
-## Proposed work
+## Work after approval
 
-1. On approval, open an issue and create a feature branch, worktree, rollback checkpoint and budget ledger. Limit changes to CI, its test support and testing documentation.
-2. Add a standard-library inventory check for the source .agent tree. Snapshot relative paths, entry type and mode, modification time in nanoseconds, regular-file content digests and symlink targets. Include the root, ignore access time, and avoid following symlinks. Store the baseline outside the checkout in the runner's temporary directory. Compare snapshots only within the same job and checkout.
-3. Capture the baseline before doctor in the existing doctor-and-tests job. Check it after the final evaluation step, including when an earlier validation command failed and the baseline was captured. Preserve existing commands, exit statuses and diagnostics. Report changed paths and change types without printing file contents.
-4. Verify a clean run and deliberate regressions in disposable fixtures: retained ignored output, file edit, deletion, symlink retargeting and a directory timestamp change after a transient write. Verify useful failure diagnostics and that the checker itself leaves the source inventory untouched.
-5. Run the actual doctor, suite and standalone eval sequence with the guard enabled in a fresh checkout. Record local results and distinguish hosted Ubuntu CI evidence from local results. Document local reproduction and rollback, review the diff and open a PR for Captain review.
+1. Open an issue, feature branch, rollback checkpoint and implementation worktree. Start the approved budget ledger.
+2. Add a distinct end-of-job check for Git-tracked paths under tests/fixtures in the existing doctor-and-tests job. Compare the index and working tree with the checked-out commit so staged and unstaged changes are detected, including tracked additions, deletions and edits. Use path/status diagnostics without printing fixture contents. Keep the .agent check and earlier command results visible, including on validation failure. The check runs against a fresh CI checkout; document that local reproduction also compares with HEAD.
+3. In disposable checkouts, verify a clean pass and failures for an unstaged metrics edit, a staged edit, a deletion, and a staged new fixture. Verify an unrelated path outside the fixture tree does not trigger this specific check. Verify diagnostics and failure propagation.
+4. Run doctor, the automated suite and standalone evaluations in order on a fresh checkout; verify both guards afterward. Review the workflow conditions, update TESTING.md and record local versus hosted evidence. Open a PR for Captain review.
 
-Proposed budget: two iterations, one failed validation cycle, 45 minutes and zero paid external calls. Roll back by reverting the reviewed PR.
-Implementation and local acceptance complete. [Validation and rollback](.agent/evidence/ci-agent-inventory/VALIDATION.md).
+Scope covers the CI guard, its validation and testing documentation. No product changes or regeneration of fixture data. Proposed limits are two iterations, one failed validation cycle, 45 minutes and zero paid external calls. Roll back by reverting the reviewed PR.
+Implementation and local acceptance complete. [Results and rollback](.agent/evidence/ci-tracked-fixture-integrity/VALIDATION.md).

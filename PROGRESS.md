@@ -2,7 +2,9 @@
 
 ## Current status
 
-Issue [#370](https://github.com/loganware05/captains-compass-cursor/issues/370) adds a source .agent inventory check to CI. [Validation and rollback](.agent/evidence/ci-agent-inventory/VALIDATION.md).
+Issue [#372](https://github.com/loganware05/captains-compass-cursor/issues/372) checks tracked test fixtures after CI validation. [Validation and rollback](.agent/evidence/ci-tracked-fixture-integrity/VALIDATION.md).
+
+The source .agent inventory guard merged in [#371](https://github.com/loganware05/captains-compass-cursor/pull/371) at `95593c2`, closing #370.
 
 M41 and M43 decision-shadow test isolation merged in [#369](https://github.com/loganware05/captains-compass-cursor/pull/369) at `da8d64e`, closing #368.
 
