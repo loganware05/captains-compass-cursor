@@ -10,13 +10,18 @@ from orchestrator.registry.compiler import write_registry
 ROOT = Path(__file__).resolve().parents[2]
 
 
+def temporary_planning_repo(case: unittest.TestCase) -> Path:
+    workspace = tempfile.TemporaryDirectory(prefix="northstar-planning-")
+    case.addCleanup(workspace.cleanup)
+    repo = Path(workspace.name)
+    for relative in (".cursor/skills", "orchestrator/reference-profiles"):
+        shutil.copytree(ROOT / relative, repo / relative)
+    return repo
+
+
 class PlanningWorkspaceTestCase(unittest.TestCase):
     def setUp(self) -> None:
-        workspace = tempfile.TemporaryDirectory(prefix="northstar-planning-")
-        self.addCleanup(workspace.cleanup)
-        self.repo = Path(workspace.name)
-        for relative in (".cursor/skills", "orchestrator/reference-profiles"):
-            shutil.copytree(ROOT / relative, self.repo / relative)
+        self.repo = temporary_planning_repo(self)
 
 
 class CompiledRegistryTestCase(PlanningWorkspaceTestCase):

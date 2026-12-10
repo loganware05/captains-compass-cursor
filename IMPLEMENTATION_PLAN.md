@@ -18,3 +18,5 @@ Proposed budget: two iterations, one failed validation cycle, 45 minutes, zero p
 ## Execution status
 
 Paused after full-suite timestamp acceptance failed. The M41 case passes isolation checks. The M43 shadow-only regression also writes to the same directory. [Evidence and requested decision](.agent/evidence/decision-shadow-test-isolation/BUDGET_STOP_REPORT.md).
+
+The Captain approved extending iteration two to the M43 shadow-only regression and raising the maximum failed validation cycles to two total. Other limits stand.

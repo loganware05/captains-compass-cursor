@@ -27,6 +27,11 @@ from orchestrator.providers.decision.shadow import (
 from orchestrator.providers.decision.types import RankedSuggestion, SkillSuggestionResult
 from orchestrator.resolver.resolve import resolve_capabilities, resolve_to_dict
 
+if __package__:
+    from .planning_fixture import temporary_planning_repo
+else:
+    from planning_fixture import temporary_planning_repo
+
 ROOT = Path(__file__).resolve().parents[2]
 
 
@@ -198,31 +203,32 @@ class ApplyResolveIntegrationTests(unittest.TestCase):
         self.assertNotIn("decision_shadow", first)
 
     def test_shadow_only_still_non_mutating(self) -> None:
-        baseline = resolve_to_dict(ROOT, "Build accessible forms with React")
-        baseline_ids = list(baseline["recommended_skill_ids"])
+        repo = temporary_planning_repo(self)
+        objective = "Build accessible forms with React"
         env = {
             "COMPASS_DECISION_PROVIDER": "file",
-            "COMPASS_DECISION_SHADOW": "1",
-            "COMPASS_DECISION_APPLY": "",
+            "COMPASS_DECISION_FIXTURES_DIR": "",
+            "COMPASS_DECISION_SHADOW": "0",
         }
-        with mock.patch.dict(os.environ, env, clear=False):
+        with mock.patch.dict(os.environ, env):
             os.environ.pop("COMPASS_DECISION_APPLY", None)
-            shadowed = resolve_capabilities(
-                ROOT,
-                "Build accessible forms with React",
-                plan_id="m43-shadow-regression",
-            )
+            baseline = resolve_to_dict(repo, objective)
+            self.assertNotIn("decision_shadow", baseline)
+            os.environ["COMPASS_DECISION_SHADOW"] = "1"
+            shadowed = resolve_capabilities(repo, objective, plan_id="m43-shadow-regression")
+
+        baseline_ids = baseline["recommended_skill_ids"]
+        self.assertTrue(baseline_ids)
         self.assertEqual(shadowed.recommended_skill_ids, baseline_ids)
         self.assertIsNotNone(shadowed.decision_shadow)
         assert shadowed.decision_shadow is not None
-        self.assertFalse(shadowed.decision_shadow.get("applied"))
-        evidence_path = ROOT / shadowed.decision_shadow["evidence_path"]
-        if evidence_path.is_file():
-            evidence_path.unlink(missing_ok=True)
-            try:
-                evidence_path.parent.rmdir()
-            except OSError:
-                pass
+        self.assertFalse(shadowed.decision_shadow["applied"])
+        evidence_path = (repo / shadowed.decision_shadow["evidence_path"]).resolve()
+        self.assertTrue(evidence_path.is_relative_to(repo.resolve()))
+        payload = json.loads(evidence_path.read_text(encoding="utf-8"))
+        self.assertEqual(payload["plan_id_ref"], "m43-shadow-regression")
+        self.assertEqual(payload["matcher_ranking"], baseline_ids)
+        self.assertFalse(payload["applied"])
 
     def test_apply_file_may_change_rankings_and_writes_m43_evidence(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
