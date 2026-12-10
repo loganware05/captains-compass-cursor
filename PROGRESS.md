@@ -2,7 +2,9 @@
 
 ## Current status
 
-Issue [#366](https://github.com/loganware05/captains-compass-cursor/issues/366) isolates registry compilation, preview generation and export redaction checks. [Validation and rollback](.agent/evidence/validation-artifact-isolation/VALIDATION.md).
+Issue [#368](https://github.com/loganware05/captains-compass-cursor/issues/368) isolates decision-shadow evidence in both the M41 resolver and M43 shadow-only regression tests. [Validation and rollback](.agent/evidence/decision-shadow-test-isolation/VALIDATION.md).
+
+Registry, OpenUI and training-export validation isolation merged in [#367](https://github.com/loganware05/captains-compass-cursor/pull/367) at `8f412f5`, closing #366.
 
 Specialized-model test isolation merged in [#365](https://github.com/loganware05/captains-compass-cursor/pull/365) at `85b46f2`, closing #364.
 

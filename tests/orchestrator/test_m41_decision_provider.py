@@ -9,6 +9,11 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
+if __package__:
+    from .planning_fixture import PlanningWorkspaceTestCase
+else:
+    from planning_fixture import PlanningWorkspaceTestCase
+
 ROOT = Path(__file__).resolve().parents[2]
 
 from orchestrator.providers.decision import StubDecisionProvider
@@ -331,7 +336,7 @@ class ShadowTests(unittest.TestCase):
             self.assertEqual(baseline, ["react-engineering", "testing-validation"])
 
 
-class ResolveShadowIntegrationTests(unittest.TestCase):
+class ResolveShadowIntegrationTests(PlanningWorkspaceTestCase):
     def test_default_resolve_has_no_shadow_and_stable_rankings(self) -> None:
         with mock.patch.dict(
             os.environ,
@@ -339,45 +344,41 @@ class ResolveShadowIntegrationTests(unittest.TestCase):
             clear=False,
         ):
             os.environ.pop("COMPASS_DECISION_SHADOW", None)
-            first = resolve_to_dict(ROOT, "Build accessible forms with React")
-            second = resolve_to_dict(ROOT, "Build accessible forms with React")
+            first = resolve_to_dict(self.repo, "Build accessible forms with React")
+            second = resolve_to_dict(self.repo, "Build accessible forms with React")
         self.assertNotIn("decision_shadow", first)
         self.assertEqual(first["recommended_skill_ids"], second["recommended_skill_ids"])
 
     def test_shadow_file_does_not_change_recommended_ids(self) -> None:
-        with tempfile.TemporaryDirectory() as tmp:
-            repo = Path(tmp)
-            # Minimal registry so resolve can load skills from ROOT via patching
-            # is heavy; instead call maybe_run + compare to ROOT baseline resolve.
-            baseline = resolve_to_dict(ROOT, "Build accessible forms with React")
-            baseline_ids = list(baseline["recommended_skill_ids"])
-            env = {
-                "COMPASS_DECISION_PROVIDER": "file",
-                "COMPASS_DECISION_SHADOW": "1",
-            }
-            with mock.patch.dict(os.environ, env):
-                # Use ROOT registry but redirect evidence writes via a wrapper:
-                shadowed = resolve_capabilities(
-                    ROOT,
-                    "Build accessible forms with React",
-                    plan_id="m41-jev-decision-service",
-                )
-            self.assertEqual(shadowed.recommended_skill_ids, baseline_ids)
-            self.assertIsNotNone(shadowed.decision_shadow)
-            assert shadowed.decision_shadow is not None
-            self.assertFalse(shadowed.decision_shadow.get("applied"))
-            evidence_path = ROOT / shadowed.decision_shadow["evidence_path"]
-            self.assertTrue(evidence_path.is_file())
-            payload = json.loads(evidence_path.read_text(encoding="utf-8"))
-            self.assertEqual(payload["schema"], "northstar.decision_shadow.v1")
-            self.assertEqual(payload["matcher_ranking"], baseline_ids)
-            # Cleanup evidence written into the control repo during the test.
-            evidence_path.unlink(missing_ok=True)
-            try:
-                evidence_path.parent.rmdir()
-            except OSError:
-                pass
-            del repo
+        objective = "Build accessible forms with React"
+        env = {
+            "COMPASS_DECISION_PROVIDER": "file",
+            "COMPASS_DECISION_FIXTURES_DIR": "",
+            "COMPASS_DECISION_APPLY": "0",
+            "COMPASS_DECISION_SHADOW": "0",
+        }
+        with mock.patch.dict(os.environ, env):
+            baseline = resolve_to_dict(self.repo, objective)
+            self.assertNotIn("decision_shadow", baseline)
+            os.environ["COMPASS_DECISION_SHADOW"] = "1"
+            shadowed = resolve_capabilities(
+                self.repo, objective, plan_id="m41-jev-decision-service"
+            )
+
+        baseline_ids = baseline["recommended_skill_ids"]
+        self.assertTrue(baseline_ids)
+        self.assertEqual(shadowed.recommended_skill_ids, baseline_ids)
+        self.assertIsNotNone(shadowed.decision_shadow)
+        assert shadowed.decision_shadow is not None
+        self.assertEqual(shadowed.decision_shadow["provider"], "file")
+        self.assertFalse(shadowed.decision_shadow["applied"])
+        evidence_path = (self.repo / shadowed.decision_shadow["evidence_path"]).resolve()
+        self.assertTrue(evidence_path.is_relative_to(self.repo.resolve()))
+        self.assertTrue(evidence_path.is_file())
+        payload = json.loads(evidence_path.read_text(encoding="utf-8"))
+        self.assertEqual(payload["schema"], "northstar.decision_shadow.v1")
+        self.assertEqual(payload["matcher_ranking"], baseline_ids)
+        self.assertFalse(payload["applied"])
 
 
 class EvalHarnessTests(unittest.TestCase):
