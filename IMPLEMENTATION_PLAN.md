@@ -1,25 +1,25 @@
-# Isolate C1 snapshot and C4 adaptive-cycle tests
+# Isolate specialized-model test outputs at levels 0–2
 
-Status: **Approved by the Captain for issue #362**. Plan ID: `c1-c4-test-isolation`. Baseline: `69cfd91` (merged PR #361).
+**Approved by the Captain for issue #364.** Plan ID `specialized-model-test-isolation`. Baseline `2291213`, the merge of PR #363.
 
-## Baseline and scope
+## Reproduced behavior
 
-A fresh detached worktree passed all 10 C1 and 8 C4 tests. The run left .agent/tmp-c1-tests, .agent/tmp-c4-tests and a c4-life child in the checkout while ordinary Git status was clean. The C4 service and CLI lifecycle tests run against the control repository. Closing a cycle creates run and experience records, and both tests manually remove the cycle file. The service test allocates a temporary repository but never uses it. C1 seeds a Git repository during setUp, before its tearDown cleanup is guaranteed.
+All 26 cases passed in a fresh worktree (10 level 0, 8 level 1, 8 level 2). Git status was clean, but the checkout contained four generated dataset records, four GPU job records, and four adapter manifest/metrics files. The tests also create scratch directories under the source .agent tree. The job records come from local tests.
 
-Scope covers these two test modules and necessary test fixture support. Existing checkout data, specialized-model tests and production code are outside this plan.
+## Implementation and acceptance
 
-## Implementation after approval
+1. After approval, open an issue and create a feature worktree, rollback checkpoint and budget ledger from the verified baseline.
+2. Give each write-producing case a temporary repository with cleanup registered before seeding. Use the actual gold, export, LoRA and GPU fixtures where the service expects them. Run the existing CLI commands and direct their writable repo and evidence paths into that case's workspace. Keep production default output paths intact.
+3. Preserve the feature gates, schema and authority assertions, dry-run semantics and negative cases. Preserve each negative case's intended guard, including path containment and cost acknowledgement where relevant. Verify the expected records and adapter outputs before cleanup. Keep real training, GPU submission, paid calls and production code outside scope.
+4. Run all 26 cases twice in one fresh checkout. Compare recursive source .agent and specialized fixture inventories and Git status with the starting state after each pass. Verify temporary roots are removed even when a case is interrupted after persistence. Check assertion parity and the actual rejection reasons during review.
+5. Run doctor and the full suite, then identify any remaining source writes independently of the targeted runs. Update the relevant scratch-directory guidance in TESTING.md, record evidence and rollback instructions, and open a PR for Captain review.
 
-1. Open an issue, feature worktree and rollback checkpoint from the verified baseline. Record the budget before implementing.
-2. Move C1 fixture repositories to system temporary storage. Register cleanup before seeding. Preserve real Git operations, status changes, schema checks, CLI sync and local-only behavior.
-3. Give each C4 lifecycle case its own writable repository. Use the real assessment inputs and seed the existing rejected-attempt fixture required by learning review. Send every service and CLI lifecycle operation to that repository. Preserve authority checks, citations, idempotence and fail-closed behavior. Verify the cycle, run and experience records there before teardown.
-4. Run the 18 cases twice in one clean checkout. Compare Git status and recursive source .agent inventory before and after each pass. Inject a C1 seeding failure and a C4 failure after persistence and verify cleanup. Confirm the read-only control inputs survive and the source checkout receives no lifecycle writes.
-5. Run doctor and the full suite. Inspect source residue separately from targeted runs, compare test assertions with baseline, and record evidence and rollback instructions. Open a PR for Captain review.
+Proposed budget is two iterations, one failed validation cycle, 45 minutes and zero paid external calls. Roll back by reverting the reviewed PR. Leave existing checkout artifacts in place.
 
-## Budget and rollback
+## Execution status
 
-Proposed limits are two iterations, one failed validation cycle, 45 minutes and zero paid external calls. Roll back by reverting the reviewed PR. This change requires local test and CLI validation only.
+Paused at the approved failed-validation limit. [Budget stop and remaining acceptance checks](.agent/evidence/specialized-model-test-isolation/BUDGET_STOP_REPORT.md).
 
-## Outcome
+The Captain authorized a total of two failed validation cycles. All other limits stand. Iteration two resumes with fixture path canonicalization.
 
-Implementation and local acceptance are complete. [Validation and rollback](.agent/evidence/c1-c4-test-isolation/VALIDATION.md) are ready for Captain review.
+Iteration two completed local acceptance. [Results and rollback](.agent/evidence/specialized-model-test-isolation/VALIDATION.md) are ready for Captain review.

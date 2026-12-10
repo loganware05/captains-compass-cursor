@@ -4,18 +4,17 @@ from __future__ import annotations
 
 import json
 import os
-import shutil
 import subprocess
-import tempfile
 import unittest
 from pathlib import Path
 from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[2]
-_FIXTURE_ROOT = ROOT / ".agent" / "tmp-specialized-model-l1-tests"
-SAMPLE_EXPORT = (
-    ROOT / "tests" / "fixtures" / "specialized-model-gold" / "sample-export.json"
-)
+
+if __package__:
+    from .specialized_model_fixture import SpecializedModelTestCase
+else:
+    from specialized_model_fixture import SpecializedModelTestCase
 
 from orchestrator.schemas.validate import ValidationError, validate_document
 from orchestrator.specialized.enabled import require_specialized_model_gate
@@ -28,11 +27,6 @@ from orchestrator.specialized.lora import (
 from orchestrator.specialized.service import SpecializedModelServiceError
 
 GATES = {"COMPASS_SPECIALIZED_MODEL_ENABLED": "1"}
-
-
-def _mk_dir(prefix: str) -> Path:
-    _FIXTURE_ROOT.mkdir(parents=True, exist_ok=True)
-    return Path(tempfile.mkdtemp(prefix=prefix, dir=str(_FIXTURE_ROOT)))
 
 
 class GateTests(unittest.TestCase):
@@ -88,80 +82,78 @@ class SchemaTests(unittest.TestCase):
                 validate_document(bad, "specialized-model-lora-run.schema.json")
 
 
-class PipelineTests(unittest.TestCase):
+class PipelineTests(SpecializedModelTestCase):
     def test_prepare_train_evaluate_dry_run(self) -> None:
-        evidence = _mk_dir("sm1-ev-")
-        try:
-            with mock.patch.dict(os.environ, GATES):
-                dataset = prepare_dataset(
-                    ROOT, export_path=SAMPLE_EXPORT
-                )
-                self.assertGreaterEqual(dataset["sample_count"], 1)
-                self.assertTrue(dataset["permission_checklist"]["export_authorized"])
-                path = Path(dataset["_path"])
-                self.assertTrue(path.is_file())
-                validate_document(
-                    {k: v for k, v in dataset.items() if k != "_path"},
-                    "specialized-model-dataset.schema.json",
-                )
+        with mock.patch.dict(os.environ, GATES):
+            dataset = prepare_dataset(
+                self.repo, export_path=self.sample_export
+            )
+            self.assertGreaterEqual(dataset["sample_count"], 1)
+            self.assertTrue(dataset["permission_checklist"]["export_authorized"])
+            path = Path(dataset["_path"])
+            self.assertTrue(path.is_file())
+            validate_document(
+                {k: v for k, v in dataset.items() if k != "_path"},
+                "specialized-model-dataset.schema.json",
+            )
 
-                train = train_lora(
-                    ROOT, dataset_path=path, dry_run=True
-                )
-                self.assertTrue(train["dry_run"])
-                self.assertFalse(train["weights_committed"])
-                self.assertFalse(train["auto_promoted"])
-                metrics_path = Path(train["adapter_root"]) / "train-metrics.json"
-                self.assertTrue(metrics_path.is_file())
+            train = train_lora(
+                self.repo, dataset_path=path, dry_run=True
+            )
+            self.assertTrue(train["dry_run"])
+            adapter = Path(train["adapter_root"])
+            self.assertTrue(adapter.is_relative_to(self.repo))
+            self.assertTrue((adapter / "adapter-manifest.json").is_file())
+            self.assertFalse(train["weights_committed"])
+            self.assertFalse(train["auto_promoted"])
+            metrics_path = Path(train["adapter_root"]) / "train-metrics.json"
+            self.assertTrue(metrics_path.is_file())
 
-                report = evaluate_lora(
-                    ROOT,
-                    dataset_path=path,
-                    adapter_root=Path(train["adapter_root"]),
-                    dry_run=True,
-                    evidence_dir=evidence,
-                    write_evidence=True,
-                    train_metrics=train.get("train_metrics"),
-                )
-            self.assertIn(report["overall_status"], {"pass", "warn"})
-            self.assertEqual(report["level"], 1)
-            self.assertFalse(report["weights_committed"])
-            self.assertFalse(report["auto_promoted"])
-            self.assertTrue(report["dry_run"])
-            self.assertEqual(report["go_no_go"], "hold")  # dry-run → hold
-            validate_document(report, "specialized-model-lora-run.schema.json")
-            self.assertTrue((evidence / "SUMMARY.md").is_file())
-        finally:
-            shutil.rmtree(evidence, ignore_errors=True)
+            report = evaluate_lora(
+                self.repo,
+                dataset_path=path,
+                adapter_root=Path(train["adapter_root"]),
+                dry_run=True,
+                evidence_dir=self.evidence,
+                write_evidence=True,
+                train_metrics=train.get("train_metrics"),
+            )
+        self.assertIn(report["overall_status"], {"pass", "warn"})
+        self.assertEqual(report["level"], 1)
+        self.assertFalse(report["weights_committed"])
+        self.assertFalse(report["auto_promoted"])
+        self.assertTrue(report["dry_run"])
+        self.assertEqual(report["go_no_go"], "hold")  # dry-run → hold
+        validate_document(report, "specialized-model-lora-run.schema.json")
+        self.assertTrue((self.evidence / "SUMMARY.md").is_file())
 
     def test_pipeline_convenience(self) -> None:
-        evidence = _mk_dir("sm1-pipe-")
-        try:
-            with mock.patch.dict(os.environ, GATES):
-                report = run_lora_pipeline(
-                    ROOT,
-                    export_path=SAMPLE_EXPORT,
-                    dry_run=True,
-                    evidence_dir=evidence,
-                    write_evidence=True,
-                )
-            self.assertFalse(report["weights_committed"])
-            self.assertFalse(report["auto_promoted"])
-            self.assertTrue(report["dataset_id"])
-        finally:
-            shutil.rmtree(evidence, ignore_errors=True)
+        with mock.patch.dict(os.environ, GATES):
+            report = run_lora_pipeline(
+                self.repo,
+                export_path=self.sample_export,
+                dry_run=True,
+                evidence_dir=self.evidence,
+                write_evidence=True,
+            )
+        self.assertFalse(report["weights_committed"])
+        self.assertFalse(report["auto_promoted"])
+        self.assertTrue(report["dataset_id"])
 
     def test_refuse_live_train_without_trainer(self) -> None:
         with mock.patch.dict(os.environ, GATES, clear=False):
             os.environ.pop("COMPASS_SPECIALIZED_LORA_TRAINER", None)
             os.environ.pop("COMPASS_SPECIALIZED_ADAPTER_ROOT", None)
-            dataset = prepare_dataset(ROOT, export_path=SAMPLE_EXPORT)
-            with self.assertRaises(SpecializedModelServiceError):
+            dataset = prepare_dataset(self.repo, export_path=self.sample_export)
+            with self.assertRaisesRegex(SpecializedModelServiceError, "outside the control repo"):
+                train_lora(self.repo, dataset_path=Path(dataset["_path"]), dry_run=False,
+                           adapter_root=self.repo / "adapter")
+            with self.assertRaisesRegex(SpecializedModelServiceError, "requires COMPASS_SPECIALIZED_LORA_TRAINER"):
                 train_lora(
-                    ROOT,
+                    self.repo,
                     dataset_path=Path(dataset["_path"]),
                     dry_run=False,
-                    adapter_root=_mk_dir("sm1-out-"),  # outside? under .agent tmp
+                    adapter_root=self.repo.parent / "adapter",
                 )
 
     def test_cli_lora_fail_closed(self) -> None:
@@ -173,11 +165,11 @@ class PipelineTests(unittest.TestCase):
                 "lora",
                 "prepare",
                 "--repo-root",
-                str(ROOT),
+                str(self.repo),
                 "--export-path",
-                str(SAMPLE_EXPORT),
+                str(self.sample_export),
             ],
-            cwd=ROOT,
+            cwd=self.repo,
             env=env,
             capture_output=True,
             text=True,
@@ -187,41 +179,37 @@ class PipelineTests(unittest.TestCase):
         self.assertIn("COMPASS_SPECIALIZED_MODEL_ENABLED", proc.stderr)
 
     def test_cli_pipeline_dry_run(self) -> None:
-        evidence = _mk_dir("sm1-cli-")
-        try:
-            env = os.environ.copy()
-            env.pop("COMPASS_SPECIALIZED_MODEL_ENABLED", None)
-            proc = subprocess.run(
-                [
-                    str(ROOT / "scripts" / "run-specialized-model.sh"),
-                    "lora",
-                    "pipeline",
-                    "--repo-root",
-                    str(ROOT),
-                    "--enable-gates",
-                    "--export-path",
-                    str(SAMPLE_EXPORT),
-                    "--dry-run",
-                    "--evidence-dir",
-                    str(evidence),
-                ],
-                cwd=ROOT,
-                env=env,
-                capture_output=True,
-                text=True,
-                check=False,
-            )
-            self.assertEqual(proc.returncode, 0, msg=proc.stderr + proc.stdout[-2000:])
-            report = json.loads(proc.stdout)
-            self.assertFalse(report["weights_committed"])
-            self.assertFalse(report["auto_promoted"])
-        finally:
-            shutil.rmtree(evidence, ignore_errors=True)
+        env = os.environ.copy()
+        env.pop("COMPASS_SPECIALIZED_MODEL_ENABLED", None)
+        proc = subprocess.run(
+            [
+                str(ROOT / "scripts" / "run-specialized-model.sh"),
+                "lora",
+                "pipeline",
+                "--repo-root",
+                str(self.repo),
+                "--enable-gates",
+                "--export-path",
+                str(self.sample_export),
+                "--dry-run",
+                "--evidence-dir",
+                str(self.evidence),
+            ],
+            cwd=self.repo,
+            env=env,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        self.assertEqual(proc.returncode, 0, msg=proc.stderr + proc.stdout[-2000:])
+        report = json.loads(proc.stdout)
+        self.assertFalse(report["weights_committed"])
+        self.assertFalse(report["auto_promoted"])
 
     def test_northstar_lora_help(self) -> None:
         help_out = subprocess.run(
             [str(ROOT / "scripts" / "northstar"), "help"],
-            cwd=ROOT,
+            cwd=self.repo,
             capture_output=True,
             text=True,
             check=False,

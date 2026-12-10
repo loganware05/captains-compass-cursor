@@ -4,18 +4,17 @@ from __future__ import annotations
 
 import json
 import os
-import shutil
 import subprocess
-import tempfile
 import unittest
 from pathlib import Path
 from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[2]
-_FIXTURE_ROOT = ROOT / ".agent" / "tmp-specialized-model-tests"
-SAMPLE_EXPORT = (
-    ROOT / "tests" / "fixtures" / "specialized-model-gold" / "sample-export.json"
-)
+
+if __package__:
+    from .specialized_model_fixture import SpecializedModelTestCase
+else:
+    from specialized_model_fixture import SpecializedModelTestCase
 
 from orchestrator.schemas.validate import ValidationError, validate_document
 from orchestrator.specialized.enabled import (
@@ -26,11 +25,6 @@ from orchestrator.specialized.scoring import load_gold_set, score_gold_set
 from orchestrator.specialized.service import SpecializedModelServiceError, run_baseline
 
 GATES = {"COMPASS_SPECIALIZED_MODEL_ENABLED": "1"}
-
-
-def _mk_dir(prefix: str) -> Path:
-    _FIXTURE_ROOT.mkdir(parents=True, exist_ok=True)
-    return Path(tempfile.mkdtemp(prefix=prefix, dir=str(_FIXTURE_ROOT)))
 
 
 class GateTests(unittest.TestCase):
@@ -118,47 +112,39 @@ class ScorerTests(unittest.TestCase):
         self.assertEqual(scores["stub_student_passed"], 24)
 
 
-class RunnerTests(unittest.TestCase):
+class RunnerTests(SpecializedModelTestCase):
     def test_hermetic_baseline(self) -> None:
-        evidence = _mk_dir("sm0-ev-")
-        try:
-            with mock.patch.dict(os.environ, GATES):
-                report = run_baseline(
-                    ROOT,
-                    evidence_dir=evidence,
-                    write_evidence=True,
-                )
-            self.assertIn(report["overall_status"], {"pass", "warn"})
-            self.assertEqual(report["level"], 0)
-            self.assertFalse(report["weights_trained"])
-            self.assertFalse(report["auto_uploaded"])
-            self.assertFalse(report["approved_for_execution"])
-            self.assertFalse(report["authority_mutation"])
-            self.assertEqual(report["gold_task_count"], 24)
-            self.assertEqual(report["scores"]["task_total"], 24)
-            self.assertFalse(report["export_attach"]["attached"])
-            validate_document(report, "specialized-model-baseline-report.schema.json")
-            self.assertTrue((evidence / "SUMMARY.md").is_file())
-        finally:
-            shutil.rmtree(evidence, ignore_errors=True)
+        with mock.patch.dict(os.environ, GATES):
+            report = run_baseline(
+                self.repo,
+                evidence_dir=self.evidence,
+                write_evidence=True,
+            )
+        self.assertIn(report["overall_status"], {"pass", "warn"})
+        self.assertEqual(report["level"], 0)
+        self.assertFalse(report["weights_trained"])
+        self.assertFalse(report["auto_uploaded"])
+        self.assertFalse(report["approved_for_execution"])
+        self.assertFalse(report["authority_mutation"])
+        self.assertEqual(report["gold_task_count"], 24)
+        self.assertEqual(report["scores"]["task_total"], 24)
+        self.assertFalse(report["export_attach"]["attached"])
+        validate_document(report, "specialized-model-baseline-report.schema.json")
+        self.assertTrue((self.evidence / "SUMMARY.md").is_file())
 
     def test_attach_export_fixture(self) -> None:
-        evidence = _mk_dir("sm0-ex-")
-        try:
-            with mock.patch.dict(os.environ, GATES):
-                report = run_baseline(
-                    ROOT,
-                    export_path=SAMPLE_EXPORT,
-                    evidence_dir=evidence,
-                    write_evidence=True,
-                )
-            self.assertTrue(report["export_attach"]["attached"])
-            self.assertTrue(report["export_attach"]["checklist_complete"])
-            self.assertEqual(report["export_attach"]["trajectory_count"], 1)
-            self.assertFalse(report["export_attach"]["auto_uploaded"])
-            self.assertFalse(report["weights_trained"])
-        finally:
-            shutil.rmtree(evidence, ignore_errors=True)
+        with mock.patch.dict(os.environ, GATES):
+            report = run_baseline(
+                self.repo,
+                export_path=self.sample_export,
+                evidence_dir=self.evidence,
+                write_evidence=True,
+            )
+        self.assertTrue(report["export_attach"]["attached"])
+        self.assertTrue(report["export_attach"]["checklist_complete"])
+        self.assertEqual(report["export_attach"]["trajectory_count"], 1)
+        self.assertFalse(report["export_attach"]["auto_uploaded"])
+        self.assertFalse(report["weights_trained"])
 
     def test_cli_fail_closed(self) -> None:
         env = os.environ.copy()
@@ -168,9 +154,9 @@ class RunnerTests(unittest.TestCase):
                 str(ROOT / "scripts" / "run-specialized-model.sh"),
                 "baseline",
                 "--repo-root",
-                str(ROOT),
+                str(self.repo),
             ],
-            cwd=ROOT,
+            cwd=self.repo,
             env=env,
             capture_output=True,
             text=True,
@@ -180,40 +166,36 @@ class RunnerTests(unittest.TestCase):
         self.assertIn("COMPASS_SPECIALIZED_MODEL_ENABLED", proc.stderr)
 
     def test_cli_enable_gates_smoke(self) -> None:
-        evidence = _mk_dir("sm0-cli-")
-        try:
-            env = os.environ.copy()
-            env.pop("COMPASS_SPECIALIZED_MODEL_ENABLED", None)
-            proc = subprocess.run(
-                [
-                    str(ROOT / "scripts" / "run-specialized-model.sh"),
-                    "baseline",
-                    "--repo-root",
-                    str(ROOT),
-                    "--enable-gates",
-                    "--export-path",
-                    str(SAMPLE_EXPORT),
-                    "--evidence-dir",
-                    str(evidence),
-                ],
-                cwd=ROOT,
-                env=env,
-                capture_output=True,
-                text=True,
-                check=False,
-            )
-            self.assertEqual(proc.returncode, 0, msg=proc.stderr + proc.stdout[-2000:])
-            report = json.loads(proc.stdout)
-            self.assertIn(report["overall_status"], {"pass", "warn"})
-            self.assertFalse(report["weights_trained"])
-            self.assertTrue(report["export_attach"]["attached"])
-        finally:
-            shutil.rmtree(evidence, ignore_errors=True)
+        env = os.environ.copy()
+        env.pop("COMPASS_SPECIALIZED_MODEL_ENABLED", None)
+        proc = subprocess.run(
+            [
+                str(ROOT / "scripts" / "run-specialized-model.sh"),
+                "baseline",
+                "--repo-root",
+                str(self.repo),
+                "--enable-gates",
+                "--export-path",
+                str(self.sample_export),
+                "--evidence-dir",
+                str(self.evidence),
+            ],
+            cwd=self.repo,
+            env=env,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        self.assertEqual(proc.returncode, 0, msg=proc.stderr + proc.stdout[-2000:])
+        report = json.loads(proc.stdout)
+        self.assertIn(report["overall_status"], {"pass", "warn"})
+        self.assertFalse(report["weights_trained"])
+        self.assertTrue(report["export_attach"]["attached"])
 
     def test_northstar_alias(self) -> None:
         help_out = subprocess.run(
             [str(ROOT / "scripts" / "northstar"), "help"],
-            cwd=ROOT,
+            cwd=self.repo,
             capture_output=True,
             text=True,
             check=False,
@@ -225,7 +207,7 @@ class RunnerTests(unittest.TestCase):
         with mock.patch.dict(os.environ, GATES):
             with self.assertRaises(SpecializedModelServiceError):
                 run_baseline(
-                    ROOT,
+                    self.repo,
                     export_id="train-export-does-not-exist",
                     write_evidence=False,
                 )
