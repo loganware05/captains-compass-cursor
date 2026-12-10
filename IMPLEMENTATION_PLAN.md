@@ -15,3 +15,7 @@ All 26 cases passed in a fresh worktree (10 level 0, 8 level 1, 8 level 2). Git 
 5. Run doctor and the full suite, then identify any remaining source writes independently of the targeted runs. Update the relevant scratch-directory guidance in TESTING.md, record evidence and rollback instructions, and open a PR for Captain review.
 
 Proposed budget is two iterations, one failed validation cycle, 45 minutes and zero paid external calls. Roll back by reverting the reviewed PR. Leave existing checkout artifacts in place.
+
+## Execution status
+
+Paused at the approved failed-validation limit. [Budget stop and remaining acceptance checks](.agent/evidence/specialized-model-test-isolation/BUDGET_STOP_REPORT.md).

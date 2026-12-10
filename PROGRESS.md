@@ -2,6 +2,8 @@
 
 ## Current status
 
+Issue #364 paused after the first failed validation cycle. [Failure details and proposed correction](.agent/evidence/specialized-model-test-isolation/BUDGET_STOP_REPORT.md).
+
 Issue [#362](https://github.com/loganware05/captains-compass-cursor/issues/362) isolates C1 snapshot and C4 adaptive-cycle tests. [Validation and rollback](.agent/evidence/c1-c4-test-isolation/VALIDATION.md).
 
 Difficulty, session memory and wave fixture isolation merged in [#361](https://github.com/loganware05/captains-compass-cursor/pull/361) at `69cfd91`, closing #360.
