@@ -2,7 +2,7 @@
 
 ## Current status
 
-Issue [#368](https://github.com/loganware05/captains-compass-cursor/issues/368) isolates M41 resolver evidence. Work paused at the validation limit after the M43 shadow-only regression reproduced the residual timestamp change. [Validation and rollback](.agent/evidence/decision-shadow-test-isolation/VALIDATION.md).
+Issue [#368](https://github.com/loganware05/captains-compass-cursor/issues/368) isolates decision-shadow evidence in both the M41 resolver and M43 shadow-only regression tests. [Validation and rollback](.agent/evidence/decision-shadow-test-isolation/VALIDATION.md).
 
 Registry, OpenUI and training-export validation isolation merged in [#367](https://github.com/loganware05/captains-compass-cursor/pull/367) at `8f412f5`, closing #366.
 
