@@ -1,20 +1,25 @@
-# Isolate temporary test repositories for difficulty assessment, session memory and plan waves
+# Isolate C1 snapshot and C4 adaptive-cycle tests
 
-Status: **APPROVED** by the Captain for issue #360.
+Status: **Approved by the Captain for issue #362**. Plan ID: `c1-c4-test-isolation`. Baseline: `69cfd91` (merged PR #361).
 
-Plan ID: `temporary-test-roots`. Baseline: `af12f41`, merge of #359.
+## Baseline and scope
 
-On a clean clone, all 27 tests across the three modules passed. Their helpers called mkdtemp under the source .agent directory. C3 difficulty assessment left one fixture root (11 paths including its parent), C2 session memory left three (14 paths), and plan waves left seven (34 paths). Git status was clean because the leftovers are ignored. Total: 11 fixture roots and 59 paths.
+A fresh detached worktree passed all 10 C1 and 8 C4 tests. The run left .agent/tmp-c1-tests, .agent/tmp-c4-tests and a c4-life child in the checkout while ordinary Git status was clean. The C4 service and CLI lifecycle tests run against the control repository. Closing a cycle creates run and experience records, and both tests manually remove the cycle file. The service test allocates a temporary repository but never uses it. C1 seeds a Git repository during setUp, before its tearDown cleanup is guaranteed.
 
-## Approved work
+Scope covers these two test modules and necessary test fixture support. Existing checkout data, specialized-model tests and production code are outside this plan.
 
-1. Create an issue, rollback checkpoint, implementation worktree and budget ledger from the verified baseline.
-2. Give the affected cases system temporary directories with cleanup registered before seeding. Preserve CLI and service execution, product-to-control fallback, authority checks, and plan-wave filesystem assertions. Keep read-only control inputs reachable.
-3. Run all 27 cases twice from one clean checkout with a controlled external temporary parent. Verify all 11 fixture roots are allocated outside the checkout and removed after each pass. Exercise cleanup when initialization or an assertion raises. Compare source .agent inventory and Git status before and after each targeted pass.
-4. Run doctor and the full suite. Confirm the three named source directories remain absent and record unrelated writes separately. Review assertion parity, document evidence and rollback, and open a PR for Captain merge.
+## Implementation after approval
 
-Scope covers the three affected test modules and their test fixture support. Preserve existing user checkout artifacts. Roll back by reverting the reviewed PR. Proposed limits are two iterations, one failed validation cycle, 45 minutes and zero paid calls.
+1. Open an issue, feature worktree and rollback checkpoint from the verified baseline. Record the budget before implementing.
+2. Move C1 fixture repositories to system temporary storage. Register cleanup before seeding. Preserve real Git operations, status changes, schema checks, CLI sync and local-only behavior.
+3. Give each C4 lifecycle case its own writable repository. Use the real assessment inputs and seed the existing rejected-attempt fixture required by learning review. Send every service and CLI lifecycle operation to that repository. Preserve authority checks, citations, idempotence and fail-closed behavior. Verify the cycle, run and experience records there before teardown.
+4. Run the 18 cases twice in one clean checkout. Compare Git status and recursive source .agent inventory before and after each pass. Inject a C1 seeding failure and a C4 failure after persistence and verify cleanup. Confirm the read-only control inputs survive and the source checkout receives no lifecycle writes.
+5. Run doctor and the full suite. Inspect source residue separately from targeted runs, compare test assertions with baseline, and record evidence and rollback instructions. Open a PR for Captain review.
+
+## Budget and rollback
+
+Proposed limits are two iterations, one failed validation cycle, 45 minutes and zero paid external calls. Roll back by reverting the reviewed PR. This change requires local test and CLI validation only.
 
 ## Outcome
 
-Implementation and local validation are complete. [Results and rollback instructions](.agent/evidence/temporary-test-roots/VALIDATION.md) are ready for Captain review.
+Implementation and local acceptance are complete. [Validation and rollback](.agent/evidence/c1-c4-test-isolation/VALIDATION.md) are ready for Captain review.
