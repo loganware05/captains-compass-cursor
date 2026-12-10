@@ -30,6 +30,21 @@ PYTHONPATH=. python3 -m unittest discover -s tests/orchestrator -p 'test_*.py' -
 
 Control-repository doctor and suite smoke checks compile the registry and render the OpenUI plan preview in temporary locations. Running the compiler or preview directly still writes its normal repository output.
 
+The doctor-and-tests CI job captures the source `.agent` inventory before doctor and compares it after validation, including when an earlier validation step fails. To run the same check from the checkout root, keep the baseline in a fresh external temporary directory. An exit status of 1 from the comparison indicates differences; its output lists paths and changed fields.
+
+```bash
+(
+  set -e
+  inventory_dir=$(mktemp -d)
+  trap 'rm -rf "$inventory_dir"' EXIT
+  python3 tests/agent_inventory.py capture "$inventory_dir/before.json"
+  validation_status=0
+  ./scripts/doctor.sh && ./tests/run.sh && ./tests/evals/run.sh || validation_status=$?
+  python3 tests/agent_inventory.py check "$inventory_dir/before.json"
+  exit "$validation_status"
+)
+```
+
 After orchestrator unit tests, tracked fixtures under `tests/fixtures/**/fixture-adapter/` and
 `.agent/evidence/n3-adaptive-intelligence-validation/LATEST_*.json` should remain unmodified
 (v1.87.1 / #280). The level 0–2 specialized-model tests write datasets, jobs, dry-run adapters and evidence inside per-case system temporary repositories

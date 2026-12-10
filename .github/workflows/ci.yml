@@ -14,6 +14,10 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Capture source .agent inventory
+        id: inventory
+        run: python3 tests/agent_inventory.py capture "$RUNNER_TEMP/agent-inventory-${{ github.run_attempt }}.json"
+
       - name: Doctor
         run: ./scripts/doctor.sh
 
@@ -22,6 +26,10 @@ jobs:
 
       - name: Harness evals
         run: ./tests/evals/run.sh
+
+      - name: Check source .agent inventory
+        if: ${{ always() && steps.inventory.outcome == 'success' }}
+        run: python3 tests/agent_inventory.py check "$RUNNER_TEMP/agent-inventory-${{ github.run_attempt }}.json"
 
   openui-ui:
     name: OpenUI package (typecheck + tests)
