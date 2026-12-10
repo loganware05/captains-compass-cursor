@@ -2,7 +2,9 @@
 
 ## Current status
 
-Issue [#368](https://github.com/loganware05/captains-compass-cursor/issues/368) isolates decision-shadow evidence in both the M41 resolver and M43 shadow-only regression tests. [Validation and rollback](.agent/evidence/decision-shadow-test-isolation/VALIDATION.md).
+Issue [#370](https://github.com/loganware05/captains-compass-cursor/issues/370) adds a source .agent inventory check to CI. [Validation and rollback](.agent/evidence/ci-agent-inventory/VALIDATION.md).
+
+M41 and M43 decision-shadow test isolation merged in [#369](https://github.com/loganware05/captains-compass-cursor/pull/369) at `da8d64e`, closing #368.
 
 Registry, OpenUI and training-export validation isolation merged in [#367](https://github.com/loganware05/captains-compass-cursor/pull/367) at `8f412f5`, closing #366.
 

@@ -15,3 +15,4 @@ PR #369 demonstrated that a full local suite can preserve the entire source .age
 5. Run the actual doctor, suite and standalone eval sequence with the guard enabled in a fresh checkout. Record local results and distinguish hosted Ubuntu CI evidence from local results. Document local reproduction and rollback, review the diff and open a PR for Captain review.
 
 Proposed budget: two iterations, one failed validation cycle, 45 minutes and zero paid external calls. Roll back by reverting the reviewed PR.
+Implementation and local acceptance complete. [Validation and rollback](.agent/evidence/ci-agent-inventory/VALIDATION.md).
