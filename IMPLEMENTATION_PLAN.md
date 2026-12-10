@@ -1,23 +1,18 @@
-# Isolate decision-shadow resolver evidence in the M41 integration test
+# Check the source .agent inventory in NorthStar CI
 
-**Approved by the Captain for issue #368.** Plan ID `decision-shadow-test-isolation`. Baseline `8f412f5`, the merge of PR #367.
+**Approved by the Captain for issue #370.** Plan ID `ci-agent-inventory`. Baseline `da8d64e`, the merge of PR #369.
 
-## Reproduction
+## Why this follows the isolation fixes
 
-In a clean detached worktree the single test `ResolveShadowIntegrationTests.test_shadow_file_does_not_change_recommended_ids` passed. Before/after inventories of .agent showed exactly one difference: the modification time of .agent/evidence/m41-jev-decision-service/shadow. No paths were added or removed. The test creates a temporary directory but runs the resolver against the source checkout, reads the evidence there and manually deletes the output after its assertions. An earlier assertion failure bypasses that deletion.
+PR #369 demonstrated that a full local suite can preserve the entire source .agent inventory. The doctor-and-tests CI job runs doctor, the automated suite and harness evaluations, but has no inventory comparison. In a disposable worktree an ignored registry file was added under .agent/capabilities/compiled. Git status including untracked files stayed clean. Removing the file also left Git status clean while the parent directory modification time changed.
 
-## Work upon approval
+## Proposed work
 
-1. Create an issue, feature branch and worktree, rollback checkpoint and budget ledger. Limit implementation to the resolver integration test and its fixture setup.
-2. Use the existing test workspace pattern with real Skills and reference profiles. Run the baseline and file-backed shadow resolution against the same temporary repository with explicit shadow-off and shadow-on settings. Preserve the real matcher and offline provider path. Check that the evidence resolves inside the temporary repository, has the expected schema and matcher ranking, and is advisory. Keep the existing ranking-stability assertions.
-3. Run the focused case and its module twice in a clean worktree. Compare recursive source .agent inventories including file contents, directory modification times, modes and symlink targets. Verify cleanup after interrupting the case once evidence exists. Also verify that existing source shadow evidence survives a run with its contents and timestamps intact.
-4. Run doctor and the full suite in a fresh checkout. Record actual before/after .agent inventory and Git status, review assertion coverage, document rollback and open a PR for Captain review. Acceptance requires the previously reproduced directory timestamp to remain unchanged; report any other observed differences.
+1. On approval, open an issue and create a feature branch, worktree, rollback checkpoint and budget ledger. Limit changes to CI, its test support and testing documentation.
+2. Add a standard-library inventory check for the source .agent tree. Snapshot relative paths, entry type and mode, modification time in nanoseconds, regular-file content digests and symlink targets. Include the root, ignore access time, and avoid following symlinks. Store the baseline outside the checkout in the runner's temporary directory. Compare snapshots only within the same job and checkout.
+3. Capture the baseline before doctor in the existing doctor-and-tests job. Check it after the final evaluation step, including when an earlier validation command failed and the baseline was captured. Preserve existing commands, exit statuses and diagnostics. Report changed paths and change types without printing file contents.
+4. Verify a clean run and deliberate regressions in disposable fixtures: retained ignored output, file edit, deletion, symlink retargeting and a directory timestamp change after a transient write. Verify useful failure diagnostics and that the checker itself leaves the source inventory untouched.
+5. Run the actual doctor, suite and standalone eval sequence with the guard enabled in a fresh checkout. Record local results and distinguish hosted Ubuntu CI evidence from local results. Document local reproduction and rollback, review the diff and open a PR for Captain review.
 
-Proposed budget: two iterations, one failed validation cycle, 45 minutes, zero paid external calls. No production resolver or provider changes. Roll back by reverting the reviewed PR.
-
-## Execution status
-
-Paused after full-suite timestamp acceptance failed. The M41 case passes isolation checks. The M43 shadow-only regression also writes to the same directory. [Evidence and requested decision](.agent/evidence/decision-shadow-test-isolation/BUDGET_STOP_REPORT.md).
-
-The Captain approved extending iteration two to the M43 shadow-only regression and raising the maximum failed validation cycles to two total. Other limits stand.
-The approved second iteration passed full-suite timestamp acceptance. All 1,388 inventory entries matched. [Verification and rollback](.agent/evidence/decision-shadow-test-isolation/VALIDATION.md).
+Proposed budget: two iterations, one failed validation cycle, 45 minutes and zero paid external calls. Roll back by reverting the reviewed PR.
+Implementation and local acceptance complete. [Validation and rollback](.agent/evidence/ci-agent-inventory/VALIDATION.md).
