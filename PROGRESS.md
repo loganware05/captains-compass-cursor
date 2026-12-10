@@ -2,7 +2,9 @@
 
 ## Current status
 
-Issue [#374](https://github.com/loganware05/captains-compass-cursor/issues/374) fixes false early-match failures in both shell runners. [Validation and rollback](.agent/evidence/shell-assertion-pipefail/VALIDATION.md).
+Issue [#364](https://github.com/loganware05/captains-compass-cursor/issues/364) was verified and closed as completed after the level 0–2 specialized-model checks passed again. [Closeout verification](.agent/evidence/specialized-model-issue-closeout/VALIDATION.md).
+
+Shell assertion reliability merged in [#375](https://github.com/loganware05/captains-compass-cursor/pull/375) at `47232d3`, closing #374.
 
 Tracked test fixture CI validation merged in [#373](https://github.com/loganware05/captains-compass-cursor/pull/373) at `4fc8586`, closing #372.
 
@@ -12,7 +14,7 @@ M41 and M43 decision-shadow test isolation merged in [#369](https://github.com/l
 
 Registry, OpenUI and training-export validation isolation merged in [#367](https://github.com/loganware05/captains-compass-cursor/pull/367) at `8f412f5`, closing #366.
 
-Specialized-model test isolation merged in [#365](https://github.com/loganware05/captains-compass-cursor/pull/365) at `85b46f2`, closing #364.
+Specialized-model test isolation merged in [#365](https://github.com/loganware05/captains-compass-cursor/pull/365) at `85b46f2`. Issue #364 was closed separately after verification.
 
 C1 snapshot and C4 adaptive-cycle isolation merged in [#363](https://github.com/loganware05/captains-compass-cursor/pull/363) at `2291213`, closing #362.
 
