@@ -232,17 +232,23 @@ def write_registry(repo_root: Path, output_path: Path | None = None) -> CompileR
 
 
 def main() -> int:
+    import argparse
     import sys
 
-    repo_root = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else Path.cwd().resolve()
+    parser = argparse.ArgumentParser(description="Compile the capability registry")
+    parser.add_argument("repo_root", nargs="?", type=Path, default=Path.cwd())
+    parser.add_argument("--output", type=Path, help="Destination for the compiled JSON")
+    args = parser.parse_args()
+    repo_root = args.repo_root.resolve()
+    output = args.output or repo_root / ".agent/capabilities/compiled/registry.json"
     try:
-        result = write_registry(repo_root)
+        result = write_registry(repo_root, output)
     except (RegistryCompileError, RegistryLoadError, ValidationError) as exc:
         print(f"registry compile failed: {exc}", file=sys.stderr)
         return 1
     for warning in result.warnings:
         print(f"warning: {warning}", file=sys.stderr)
-    print(f"registry written: {repo_root / '.agent/capabilities/compiled/registry.json'}")
+    print(f"registry written: {output}")
     return 0
 
 

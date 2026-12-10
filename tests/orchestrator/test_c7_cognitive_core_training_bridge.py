@@ -250,19 +250,23 @@ class ServiceTests(unittest.TestCase):
                 return_value=([secret_exp], "recorded"),
             ):
                 manifest = train_export(
-                    ROOT,
+                    self.tmp,
                     source="experiences",
                     checklist=COMPLETE_CHECKLIST,
                     out_dir=self.tmp / "redact",
                 )
-            traj = manifest["trajectories"][0]
-            blob = json.dumps(traj)
-            self.assertIn("[REDACTED]", blob)
-            self.assertNotIn("sk-abcdefghijklmnopqrstuvwxyz012345", blob)
-            self.assertNotIn("supersecretvalue123", blob)
-            self.assertNotIn("wJalrXUtnFEMI/K7MDENG", blob)
-            self.assertNotIn("xoxb-1234567890-abcdefghij", blob)
-            self.assertNotIn("eyJhbGciOiJIUzI1NiJ9.payload.sig", blob)
+            filename = manifest["export_id"] + ".json"
+            copies = (self.tmp / ".agent/training-exports" / filename, self.tmp / "redact" / filename)
+            for path in copies:
+                saved = json.loads(path.read_text(encoding="utf-8"))
+                self.assertEqual(saved["trajectories"], manifest["trajectories"])
+                blob = json.dumps(saved)
+                self.assertIn("[REDACTED]", blob)
+                self.assertNotIn("sk-abcdefghijklmnopqrstuvwxyz012345", blob)
+                self.assertNotIn("supersecretvalue123", blob)
+                self.assertNotIn("wJalrXUtnFEMI/K7MDENG", blob)
+                self.assertNotIn("xoxb-1234567890-abcdefghij", blob)
+                self.assertNotIn("eyJhbGciOiJIUzI1NiJ9.payload.sig", blob)
 
 
 class CliTests(unittest.TestCase):

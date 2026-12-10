@@ -28,6 +28,8 @@ Orchestrator schema unit tests (included in `tests/run.sh`):
 PYTHONPATH=. python3 -m unittest discover -s tests/orchestrator -p 'test_*.py' -v
 ```
 
+Control-repository doctor and suite smoke checks compile the registry and render the OpenUI plan preview in temporary locations. Running the compiler or preview directly still writes its normal repository output.
+
 After orchestrator unit tests, tracked fixtures under `tests/fixtures/**/fixture-adapter/` and
 `.agent/evidence/n3-adaptive-intelligence-validation/LATEST_*.json` should remain unmodified
 (v1.87.1 / #280). The level 0–2 specialized-model tests write datasets, jobs, dry-run adapters and evidence inside per-case system temporary repositories

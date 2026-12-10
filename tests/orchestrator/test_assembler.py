@@ -7,20 +7,21 @@ import unittest
 from pathlib import Path
 
 from orchestrator.assembler.manifest import build_manifests_for_objective
-from orchestrator.registry.compiler import write_registry
 from orchestrator.schemas.validate import validate_document
+
+if __package__:
+    from .planning_fixture import CompiledRegistryTestCase
+else:
+    from planning_fixture import CompiledRegistryTestCase
 
 ROOT = Path(__file__).resolve().parents[2]
 FIXTURES = ROOT / "tests" / "fixtures" / "planning"
 
 
-class ManifestAssemblerTests(unittest.TestCase):
-    @classmethod
-    def setUpClass(cls) -> None:
-        write_registry(ROOT)
+class ManifestAssemblerTests(CompiledRegistryTestCase):
 
     def _manifest_for_task(self, objective: str, context: dict, task_id: str) -> dict:
-        payload = build_manifests_for_objective(ROOT, objective, context)
+        payload = build_manifests_for_objective(self.repo, objective, context)
         for manifest in payload["manifests"]:
             if manifest["task_id"] == task_id:
                 return manifest
@@ -57,7 +58,7 @@ class ManifestAssemblerTests(unittest.TestCase):
     def test_manifest_count_matches_tasks(self) -> None:
         objective = "Ship React UI and Node API with tests"
         context = {"stacks": ["react", "node"]}
-        payload = build_manifests_for_objective(ROOT, objective, context)
+        payload = build_manifests_for_objective(self.repo, objective, context)
         from orchestrator.planner.build import build_task_graph
 
         graph = build_task_graph(objective, context)
@@ -65,7 +66,7 @@ class ManifestAssemblerTests(unittest.TestCase):
 
     def test_manifests_validate_against_schema(self) -> None:
         payload = build_manifests_for_objective(
-            ROOT,
+            self.repo,
             "Build a React dashboard",
             {"stacks": ["react"]},
         )
@@ -87,10 +88,10 @@ class ManifestAssemblerTests(unittest.TestCase):
     def test_fixture_manifests_are_deterministic(self) -> None:
         fixture = json.loads((FIXTURES / "frontend-ui.json").read_text(encoding="utf-8"))
         first = build_manifests_for_objective(
-            ROOT, fixture["objective"], fixture.get("context", {})
+            self.repo, fixture["objective"], fixture.get("context", {})
         )
         second = build_manifests_for_objective(
-            ROOT, fixture["objective"], fixture.get("context", {})
+            self.repo, fixture["objective"], fixture.get("context", {})
         )
         self.assertEqual(first["manifests"], second["manifests"])
 

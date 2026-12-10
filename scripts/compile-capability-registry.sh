@@ -5,4 +5,4 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 
-PYTHONPATH="$ROOT" python3 -m orchestrator.registry.compiler "$ROOT"
+PYTHONPATH="$ROOT" python3 -m orchestrator.registry.compiler "$ROOT" "$@"
