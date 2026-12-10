@@ -45,6 +45,8 @@ The doctor-and-tests CI job captures the source `.agent` inventory before doctor
 )
 ```
 
+CI also checks tracked paths under `tests/fixtures` after validation. To reproduce that check locally, run `git status --porcelain=v1 --untracked-files=no -- tests/fixtures` from the checkout root. CI requires empty output. The two status columns show changes from HEAD to the index and from the index to the working tree. Local edits that predate validation appear too, so use a clean checkout to attribute changes to a test run.
+
 After orchestrator unit tests, tracked fixtures under `tests/fixtures/**/fixture-adapter/` and
 `.agent/evidence/n3-adaptive-intelligence-validation/LATEST_*.json` should remain unmodified
 (v1.87.1 / #280). The level 0–2 specialized-model tests write datasets, jobs, dry-run adapters and evidence inside per-case system temporary repositories

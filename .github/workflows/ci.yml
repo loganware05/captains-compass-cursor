@@ -12,6 +12,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
+        id: checkout
         uses: actions/checkout@v4
 
       - name: Capture source .agent inventory
@@ -30,6 +31,15 @@ jobs:
       - name: Check source .agent inventory
         if: ${{ always() && steps.inventory.outcome == 'success' }}
         run: python3 tests/agent_inventory.py check "$RUNNER_TEMP/agent-inventory-${{ github.run_attempt }}.json"
+
+      - name: Check tracked test fixtures
+        if: ${{ always() && steps.checkout.outcome == 'success' }}
+        run: |
+          changes=$(git status --porcelain=v1 --untracked-files=no -- tests/fixtures)
+          if [[ -n "$changes" ]]; then
+            printf '%s\n' "$changes"
+            exit 1
+          fi
 
   openui-ui:
     name: OpenUI package (typecheck + tests)
