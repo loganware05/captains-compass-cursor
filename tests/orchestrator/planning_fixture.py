@@ -5,6 +5,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from orchestrator.registry.compiler import write_registry
+
 ROOT = Path(__file__).resolve().parents[2]
 
 
@@ -15,3 +17,9 @@ class PlanningWorkspaceTestCase(unittest.TestCase):
         self.repo = Path(workspace.name)
         for relative in (".cursor/skills", "orchestrator/reference-profiles"):
             shutil.copytree(ROOT / relative, self.repo / relative)
+
+
+class CompiledRegistryTestCase(PlanningWorkspaceTestCase):
+    def setUp(self) -> None:
+        super().setUp()
+        write_registry(self.repo)

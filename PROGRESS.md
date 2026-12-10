@@ -2,7 +2,9 @@
 
 ## Current status
 
-Issue [#364](https://github.com/loganware05/captains-compass-cursor/issues/364) isolates specialized-model test outputs. [Validation and rollback](.agent/evidence/specialized-model-test-isolation/VALIDATION.md).
+Issue [#366](https://github.com/loganware05/captains-compass-cursor/issues/366) isolates registry compilation, preview generation and export redaction checks. [Validation and rollback](.agent/evidence/validation-artifact-isolation/VALIDATION.md).
+
+Specialized-model test isolation merged in [#365](https://github.com/loganware05/captains-compass-cursor/pull/365) at `85b46f2`, closing #364.
 
 C1 snapshot and C4 adaptive-cycle isolation merged in [#363](https://github.com/loganware05/captains-compass-cursor/pull/363) at `2291213`, closing #362.
 

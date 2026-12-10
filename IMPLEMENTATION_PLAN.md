@@ -1,25 +1,21 @@
-# Isolate specialized-model test outputs at levels 0–2
+# Isolate registry, OpenUI preview and C7 validation outputs
 
-**Approved by the Captain for issue #364.** Plan ID `specialized-model-test-isolation`. Baseline `2291213`, the merge of PR #363.
+**Approved by the Captain for issue #366.** Plan ID `validation-artifact-isolation`. Baseline `85b46f2`, the merge of PR #365.
 
-## Reproduced behavior
+## Reproduction
 
-All 26 cases passed in a fresh worktree (10 level 0, 8 level 1, 8 level 2). Git status was clean, but the checkout contained four generated dataset records, four GPU job records, and four adapter manifest/metrics files. The tests also create scratch directories under the source .agent tree. The job records come from local tests.
+On a clean planning worktree, doctor passed with zero errors and warnings and created three ignored files: .agent/capabilities/compiled/registry.json, .agent/ui/plan.openui and .agent/ui/preview.html. Running the C7 redaction case alone added one training-export manifest. Git status stayed clean after both checks. The full-suite shell runner separately invokes the registry compiler and checks its output in the source checkout.
 
-## Implementation and acceptance
+## Approved scope requested
 
-1. After approval, open an issue and create a feature worktree, rollback checkpoint and budget ledger from the verified baseline.
-2. Give each write-producing case a temporary repository with cleanup registered before seeding. Use the actual gold, export, LoRA and GPU fixtures where the service expects them. Run the existing CLI commands and direct their writable repo and evidence paths into that case's workspace. Keep production default output paths intact.
-3. Preserve the feature gates, schema and authority assertions, dry-run semantics and negative cases. Preserve each negative case's intended guard, including path containment and cost acknowledgement where relevant. Verify the expected records and adapter outputs before cleanup. Keep real training, GPU submission, paid calls and production code outside scope.
-4. Run all 26 cases twice in one fresh checkout. Compare recursive source .agent and specialized fixture inventories and Git status with the starting state after each pass. Verify temporary roots are removed even when a case is interrupted after persistence. Check assertion parity and the actual rejection reasons during review.
-5. Run doctor and the full suite, then identify any remaining source writes independently of the targeted runs. Update the relevant scratch-directory guidance in TESTING.md, record evidence and rollback instructions, and open a PR for Captain review.
+1. After approval, create the issue, implementation branch, rollback checkpoint, worktree and budget ledger.
+2. Run the doctor registry and OpenUI smoke checks with disposable output locations. Exercise the real registry compiler against the checkout's Skills, and the real OpenUI CLI against representative plan input. Verify newly produced registry content and preview artifacts. Keep source layout checks, feature gates, failure diagnostics and the control/installed-product distinction. Preserve normal user-facing compiler and preview output defaults.
+3. Isolate the shell suite's separate registry compile and output assertion. Direct the C7 redaction case's repository store and explicit export directory into its temporary workspace. Assert that persisted content is redacted in both locations and retain all existing secret-pattern checks.
+4. Run doctor twice, the shell compile smoke and the C7 case on a clean baseline. Compare recursive source .agent inventories and Git status after each run. Repeat with pre-existing sentinel outputs to detect overwrite, deletion or stale-file false positives. Exercise a failing probe to verify error reporting and temporary cleanup.
+5. Run the full suite in a fresh checkout. Verify the four named outputs remain absent, or byte-identical if seeded. Record any unrelated metadata changes separately. Review assertions, update testing guidance, and open a PR with evidence and rollback instructions.
 
-Proposed budget is two iterations, one failed validation cycle, 45 minutes and zero paid external calls. Roll back by reverting the reviewed PR. Leave existing checkout artifacts in place.
+Scope is limited to these reproduced writes. Prefer existing output controls or a temporary fixture repository; any necessary optional compiler destination must preserve the no-argument workflow. Roll back by reverting the reviewed PR. Proposed limits are two iterations, one failed validation cycle, 45 minutes and zero paid external calls.
 
-## Execution status
+## Outcome
 
-Paused at the approved failed-validation limit. [Budget stop and remaining acceptance checks](.agent/evidence/specialized-model-test-isolation/BUDGET_STOP_REPORT.md).
-
-The Captain authorized a total of two failed validation cycles. All other limits stand. Iteration two resumes with fixture path canonicalization.
-
-Iteration two completed local acceptance. [Results and rollback](.agent/evidence/specialized-model-test-isolation/VALIDATION.md) are ready for Captain review.
+Local acceptance is complete. The assembler and resolver tests were additional writers of the same registry path. They now compile and consume real registries inside their temporary planning fixtures. [Results and rollback](.agent/evidence/validation-artifact-isolation/VALIDATION.md).

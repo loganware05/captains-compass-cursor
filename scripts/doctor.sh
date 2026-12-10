@@ -182,6 +182,8 @@ fi
 
 # Control-repo-only checks
 if [[ -d "$ROOT/templates/docs" ]]; then
+  doctor_tmp="$(mktemp -d "${TMPDIR:-/tmp}/northstar-doctor.XXXXXX")"
+  trap 'rm -rf "$doctor_tmp"' EXIT
   for f in AGENTS.md PROJECT_CONTEXT.md IMPLEMENTATION_PLAN.md DECISIONS.md PROGRESS.md TESTING.md CHANGELOG.md; do
     if [[ -f "$ROOT/templates/docs/$f" ]]; then
       ok "template $f"
@@ -241,7 +243,8 @@ if [[ -d "$ROOT/templates/docs" ]]; then
     else
       fail "orchestrator catalog validation failed"
     fi
-    if "$ROOT/scripts/compile-capability-registry.sh" >/dev/null 2>&1; then
+    if "$ROOT/scripts/compile-capability-registry.sh" --output "$doctor_tmp/registry.json" >/dev/null &&
+       python3 -c 'import json, sys; sys.exit(0 if json.load(sys.stdin)["skills"] else 1)' < "$doctor_tmp/registry.json"; then
       ok "capability registry compiles"
     else
       fail "capability registry compile failed"
@@ -1149,12 +1152,15 @@ PY
   fi
   set +e
   ou_prev="$(
+    cp "$ROOT/IMPLEMENTATION_PLAN.md" "$doctor_tmp/IMPLEMENTATION_PLAN.md" &&
     COMPASS_OPENUI_ENABLED=1 "$ROOT/scripts/run-openui.sh" preview \
-      --repo-root "$ROOT" --enable-gates 2>&1
+      --repo-root "$doctor_tmp" --enable-gates 2>&1
   )"
   ou_prev_rc=$?
   set -e
-  if [[ "$ou_prev_rc" -eq 0 && "$ou_prev" == *"preview_written"* && -f "$ROOT/.agent/ui/preview.html" ]]; then
+  if [[ "$ou_prev_rc" -eq 0 && "$ou_prev" == *"preview_written"* ]] &&
+     grep -Fq 'PlanApprovalCard' "$doctor_tmp/.agent/ui/plan.openui" &&
+     grep -Fq 'Live Open UI surfaces' "$doctor_tmp/.agent/ui/preview.html"; then
     ok "openui preview writes .agent/ui/preview.html"
   else
     fail "openui preview failed (rc=$ou_prev_rc)"

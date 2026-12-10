@@ -365,8 +365,8 @@ echo "=== orchestrator schema tests ==="
 assert_true "orchestrator unittest" bash -c "cd '$ROOT' && PYTHONPATH='$ROOT' python3 -m unittest discover -s tests/orchestrator -p 'test_*.py' -q"
 
 echo "=== capability registry compile ==="
-assert_true "registry compiles" "$ROOT/scripts/compile-capability-registry.sh"
-assert_true "registry output exists" test -f "$ROOT/.agent/capabilities/compiled/registry.json"
+assert_true "registry compiles" "$ROOT/scripts/compile-capability-registry.sh" --output "$TMP/smoke-registry.json"
+assert_true "registry contains compiled skills" python3 -c 'import json, sys; from pathlib import Path; sys.exit(0 if json.loads(Path(sys.argv[1]).read_text())["skills"] else 1)' "$TMP/smoke-registry.json"
 
 echo "=== capability resolve smoke ==="
 chmod +x "$ROOT/scripts/capability-resolve.sh" "$ROOT/scripts/plan-task-graph.sh" "$ROOT/scripts/build-agent-manifests.sh" "$ROOT/scripts/capability-plan.sh"

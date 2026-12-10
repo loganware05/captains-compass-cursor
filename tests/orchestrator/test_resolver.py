@@ -8,8 +8,12 @@ from pathlib import Path
 
 from orchestrator.intent.infer_capabilities import infer_capabilities
 from orchestrator.matcher.score import is_eligible_skill, rank_skills, score_skill
-from orchestrator.registry.compiler import write_registry
 from orchestrator.resolver.resolve import resolve_capabilities
+
+if __package__:
+    from .planning_fixture import CompiledRegistryTestCase
+else:
+    from planning_fixture import CompiledRegistryTestCase
 
 ROOT = Path(__file__).resolve().parents[2]
 FIXTURES = ROOT / "tests" / "fixtures" / "planning"
@@ -30,15 +34,12 @@ class IntentInferenceTests(unittest.TestCase):
         self.assertIn("auth-review", intent.required_capabilities)
 
 
-class MatcherScoreTests(unittest.TestCase):
-    @classmethod
-    def setUpClass(cls) -> None:
-        write_registry(ROOT)
+class MatcherScoreTests(CompiledRegistryTestCase):
 
     def test_react_skill_scores_higher_for_ui_objective(self) -> None:
         from orchestrator.registry.load import load_registry, registry_skills
 
-        skills = registry_skills(load_registry(ROOT))
+        skills = registry_skills(load_registry(self.repo))
         react = next(s for s in skills if s["id"] == "react-engineering")
         harness = next(s for s in skills if s["id"] == "harness-gc")
         required = ["react-component-development", "typescript-ui"]
@@ -61,22 +62,19 @@ class MatcherScoreTests(unittest.TestCase):
     def test_scoring_breakdown_present(self) -> None:
         from orchestrator.registry.load import load_registry, registry_skills
 
-        skills = registry_skills(load_registry(ROOT))
+        skills = registry_skills(load_registry(self.repo))
         node = next(s for s in skills if s["id"] == "node-engineering")
         ranked = score_skill(node, ["node-api-development"], stacks=["node"])
         self.assertEqual(len(ranked.scoring_breakdown), 5)
         self.assertAlmostEqual(sum(item["score"] for item in ranked.scoring_breakdown), ranked.score)
 
 
-class FixtureResolverTests(unittest.TestCase):
-    @classmethod
-    def setUpClass(cls) -> None:
-        write_registry(ROOT)
+class FixtureResolverTests(CompiledRegistryTestCase):
 
     def _run_fixture(self, name: str) -> None:
         fixture = json.loads((FIXTURES / name).read_text(encoding="utf-8"))
         result = resolve_capabilities(
-            ROOT,
+            self.repo,
             fixture["objective"],
             fixture.get("context", {}),
         )
@@ -108,21 +106,18 @@ class FixtureResolverTests(unittest.TestCase):
 
     def test_capability_gap_fixture(self) -> None:
         fixture = json.loads((FIXTURES / "capability-gap.json").read_text(encoding="utf-8"))
-        result = resolve_capabilities(ROOT, fixture["objective"], fixture.get("context", {}))
+        result = resolve_capabilities(self.repo, fixture["objective"], fixture.get("context", {}))
         self.assertGreater(len(result.capability_gaps), 0)
         self.assertEqual(result.capability_gaps, fixture["expected_gaps"])
 
 
-class DeterminismTests(unittest.TestCase):
-    @classmethod
-    def setUpClass(cls) -> None:
-        write_registry(ROOT)
+class DeterminismTests(CompiledRegistryTestCase):
 
     def test_same_input_same_ranking(self) -> None:
         objective = "Build React UI with Playwright e2e tests"
         context = {"stacks": ["react"]}
-        first = resolve_capabilities(ROOT, objective, context)
-        second = resolve_capabilities(ROOT, objective, context)
+        first = resolve_capabilities(self.repo, objective, context)
+        second = resolve_capabilities(self.repo, objective, context)
         self.assertEqual(
             [item.skill_id for item in first.ranked_skills[:5]],
             [item.skill_id for item in second.ranked_skills[:5]],
