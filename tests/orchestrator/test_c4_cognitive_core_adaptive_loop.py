@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import os
+import shutil
 import subprocess
 import tempfile
 import unittest
@@ -11,7 +12,6 @@ from pathlib import Path
 from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[2]
-_FIXTURE_ROOT = ROOT / ".agent" / "tmp-c4-tests"
 
 from orchestrator.cycle.enabled import cycle_enabled, require_cycle_enabled
 from orchestrator.cycle.service import (
@@ -24,9 +24,22 @@ from orchestrator.cycle.service import (
 from orchestrator.schemas.validate import ValidationError, validate_document
 
 
-def _mk_tmp(prefix: str) -> Path:
-    _FIXTURE_ROOT.mkdir(parents=True, exist_ok=True)
-    return Path(tempfile.mkdtemp(prefix=prefix, dir=str(_FIXTURE_ROOT)))
+def _lifecycle_repo(case: unittest.TestCase) -> Path:
+    directory = tempfile.TemporaryDirectory(prefix="c4-life-")
+    case.addCleanup(directory.cleanup)
+    repo = Path(directory.name)
+    for relative in (".cursor/skills", "orchestrator/reference-profiles"):
+        shutil.copytree(ROOT / relative, repo / relative)
+    attempt = Path(".agent/attempts/attempt-bitcoin-phase1-intake-card.json")
+    (repo / attempt.parent).mkdir(parents=True)
+    shutil.copyfile(ROOT / attempt, repo / attempt)
+    return repo
+
+
+def _assert_persisted(case: unittest.TestCase, repo: Path, closed: dict) -> None:
+    for folder, key in (("cycles", "execution_id"), ("runs", "execution_run_id"), ("experience", "experience_id")):
+        path = repo / ".agent" / folder / f"{closed[key]}.json"
+        case.assertTrue(path.is_file(), str(path))
 
 
 class EnabledGateTests(unittest.TestCase):
@@ -96,16 +109,13 @@ class LifecycleTests(unittest.TestCase):
                 cycle_begin(ROOT, "Add gated cycle begin for adaptive loop")
 
     def test_full_lifecycle(self) -> None:
-        tmp = _mk_tmp("c4-life-")
-        # Use control ROOT for assess (Skills/registry) but store cycle under tmp
-        # by pointing repo_root to a hybrid: symlink key dirs is heavy — use ROOT
-        # and write into ROOT/.agent/cycles then clean via unique execution id.
+        repo = _lifecycle_repo(self)
         with mock.patch.dict(
             os.environ,
             {"COMPASS_CYCLE_ENABLED": "1", "COMPASS_ASSESS_ENABLED": "1"},
         ):
             begun = cycle_begin(
-                ROOT,
+                repo,
                 "Add hermetic adaptive cycle controller for Cognitive Core C4",
                 plan_id="c4-cognitive-core-adaptive-loop",
             )
@@ -119,7 +129,7 @@ class LifecycleTests(unittest.TestCase):
             exec_id = begun["execution_id"]
 
             cp1 = cycle_checkpoint(
-                ROOT,
+                repo,
                 exec_id,
                 checkpoint_key="impl-1",
                 outcome="in_progress",
@@ -131,7 +141,7 @@ class LifecycleTests(unittest.TestCase):
 
             # Idempotent checkpoint
             cp2 = cycle_checkpoint(
-                ROOT,
+                repo,
                 exec_id,
                 checkpoint_key="impl-1",
                 outcome="failed",
@@ -140,7 +150,7 @@ class LifecycleTests(unittest.TestCase):
             self.assertEqual(len(cp2["checkpoints"]), 1)
             self.assertEqual(cp2["checkpoints"][0]["retries"], 1)
 
-            closed = cycle_close(ROOT, exec_id, outcome="success")
+            closed = cycle_close(repo, exec_id, outcome="success")
             self.assertEqual(closed["phase"], "closed")
             self.assertEqual(closed["status"], "closed")
             self.assertTrue(closed["execution_run_id"])
@@ -149,11 +159,13 @@ class LifecycleTests(unittest.TestCase):
             for draft in closed["draft_proposals"]:
                 self.assertFalse(draft["auto_promoted"])
 
+            _assert_persisted(self, repo, closed)
+
             # Idempotent close
-            closed2 = cycle_close(ROOT, exec_id, outcome="failed")
+            closed2 = cycle_close(repo, exec_id, outcome="failed")
             self.assertEqual(closed2["execution_run_id"], closed["execution_run_id"])
 
-            review = learning_review(ROOT)
+            review = learning_review(repo)
             self.assertFalse(review["approved_for_execution"])
             self.assertFalse(review["authority_mutation"])
             self.assertGreaterEqual(review["cycles_scanned"], 1)
@@ -166,13 +178,6 @@ class LifecycleTests(unittest.TestCase):
             self.assertIn("attempt-bitcoin-phase1-intake-card", attempt_ids)
             cite_kinds = {c["kind"] for c in review["citations"]}
             self.assertIn("attempt", cite_kinds)
-
-        # Cleanup cycle artifact written under control repo
-        cycle_path = ROOT / ".agent" / "cycles" / f"{exec_id}.json"
-        if cycle_path.is_file():
-            cycle_path.unlink()
-        # leave runs/experience gitignored
-        _ = tmp
 
 
 class CliTests(unittest.TestCase):
@@ -190,6 +195,7 @@ class CliTests(unittest.TestCase):
         self.assertIn("COMPASS_CYCLE_ENABLED", proc.stderr)
 
     def test_cli_lifecycle_smoke(self) -> None:
+        repo = _lifecycle_repo(self)
         env = os.environ.copy()
         env["COMPASS_CYCLE_ENABLED"] = "1"
         env["COMPASS_ASSESS_ENABLED"] = "1"
@@ -203,7 +209,7 @@ class CliTests(unittest.TestCase):
                 "--plan-id",
                 "c4-cli-smoke",
                 "--repo",
-                str(ROOT),
+                str(repo),
             ],
             capture_output=True,
             text=True,
@@ -213,65 +219,62 @@ class CliTests(unittest.TestCase):
         self.assertEqual(begin.returncode, 0, begin.stderr)
         payload = json.loads(begin.stdout)
         exec_id = payload["execution_id"]
-        try:
-            cp = subprocess.run(
-                [
-                    str(ROOT / "scripts" / "northstar"),
-                    "cycle",
-                    "checkpoint",
-                    "--execution-id",
-                    exec_id,
-                    "--checkpoint-key",
-                    "cli-1",
-                    "--repo",
-                    str(ROOT),
-                ],
-                capture_output=True,
-                text=True,
-                env=env,
-                check=False,
-            )
-            self.assertEqual(cp.returncode, 0, cp.stderr)
-            close = subprocess.run(
-                [
-                    str(ROOT / "scripts" / "northstar"),
-                    "cycle",
-                    "close",
-                    "--execution-id",
-                    exec_id,
-                    "--outcome",
-                    "success",
-                    "--repo",
-                    str(ROOT),
-                ],
-                capture_output=True,
-                text=True,
-                env=env,
-                check=False,
-            )
-            self.assertEqual(close.returncode, 0, close.stderr)
-            closed = json.loads(close.stdout)
-            self.assertEqual(closed["status"], "closed")
-            review = subprocess.run(
-                [
-                    str(ROOT / "scripts" / "northstar"),
-                    "learning",
-                    "review",
-                    "--repo",
-                    str(ROOT),
-                ],
-                capture_output=True,
-                text=True,
-                env=env,
-                check=False,
-            )
-            self.assertEqual(review.returncode, 0, review.stderr)
-            packet = json.loads(review.stdout)
-            self.assertFalse(packet["authority_mutation"])
-        finally:
-            path = ROOT / ".agent" / "cycles" / f"{exec_id}.json"
-            if path.is_file():
-                path.unlink()
+        cp = subprocess.run(
+            [
+                str(ROOT / "scripts" / "northstar"),
+                "cycle",
+                "checkpoint",
+                "--execution-id",
+                exec_id,
+                "--checkpoint-key",
+                "cli-1",
+                "--repo",
+                str(repo),
+            ],
+            capture_output=True,
+            text=True,
+            env=env,
+            check=False,
+        )
+        self.assertEqual(cp.returncode, 0, cp.stderr)
+        close = subprocess.run(
+            [
+                str(ROOT / "scripts" / "northstar"),
+                "cycle",
+                "close",
+                "--execution-id",
+                exec_id,
+                "--outcome",
+                "success",
+                "--repo",
+                str(repo),
+            ],
+            capture_output=True,
+            text=True,
+            env=env,
+            check=False,
+        )
+        self.assertEqual(close.returncode, 0, close.stderr)
+        closed = json.loads(close.stdout)
+        self.assertEqual(closed["status"], "closed")
+        _assert_persisted(self, repo, closed)
+        review = subprocess.run(
+            [
+                str(ROOT / "scripts" / "northstar"),
+                "learning",
+                "review",
+                "--repo",
+                str(repo),
+            ],
+            capture_output=True,
+            text=True,
+            env=env,
+            check=False,
+        )
+        self.assertEqual(review.returncode, 0, review.stderr)
+        packet = json.loads(review.stdout)
+        self.assertFalse(packet["authority_mutation"])
+
 
 
 if __name__ == "__main__":

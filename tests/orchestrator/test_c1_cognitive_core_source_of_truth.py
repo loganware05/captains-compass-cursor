@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import json
 import os
-import shutil
 import subprocess
 import tempfile
 import unittest
@@ -12,7 +11,6 @@ from pathlib import Path
 from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[2]
-_FIXTURE_ROOT = ROOT / ".agent" / "tmp-c1-tests"
 
 from orchestrator.cognitive.enabled import brain_enabled, require_brain_enabled
 from orchestrator.cognitive.git_facts import git_sha
@@ -22,9 +20,10 @@ from orchestrator.cognitive.sync import build_project_state, sync_project_state
 from orchestrator.schemas.validate import ValidationError, validate_document
 
 
-def _mk_fixture_dir(prefix: str) -> Path:
-    _FIXTURE_ROOT.mkdir(parents=True, exist_ok=True)
-    return Path(tempfile.mkdtemp(prefix=prefix, dir=str(_FIXTURE_ROOT)))
+def _mk_fixture_dir(case: unittest.TestCase, prefix: str) -> Path:
+    directory = tempfile.TemporaryDirectory(prefix=prefix)
+    case.addCleanup(directory.cleanup)
+    return Path(directory.name)
 
 
 def _seed_repo(repo: Path, *, version: str = "1.60.0") -> None:
@@ -118,11 +117,8 @@ class SchemaTests(unittest.TestCase):
 
 class SyncFreshnessTests(unittest.TestCase):
     def setUp(self) -> None:
-        self.tmp = _mk_fixture_dir("c1-brain-")
+        self.tmp = _mk_fixture_dir(self, "c1-brain-")
         _seed_repo(self.tmp)
-
-    def tearDown(self) -> None:
-        shutil.rmtree(self.tmp, ignore_errors=True)
 
     def test_sync_writes_fresh_snapshot(self) -> None:
         with mock.patch.dict(os.environ, {"COMPASS_BRAIN_ENABLED": "1"}):
@@ -194,49 +190,43 @@ class CliGateTests(unittest.TestCase):
         self.assertIn("COMPASS_BRAIN_ENABLED", proc.stderr)
 
     def test_northstar_brain_sync(self) -> None:
-        tmp = _mk_fixture_dir("c1-cli-")
-        try:
-            _seed_repo(tmp)
-            env = os.environ.copy()
-            env["COMPASS_BRAIN_ENABLED"] = "1"
-            env["PYTHONPATH"] = str(ROOT)
-            proc = subprocess.run(
-                [
-                    str(ROOT / "scripts" / "northstar"),
-                    "brain",
-                    "sync",
-                    "--repo",
-                    str(tmp),
-                ],
-                capture_output=True,
-                text=True,
-                env=env,
-                check=False,
-            )
-            self.assertEqual(proc.returncode, 0, proc.stderr)
-            doc = json.loads(proc.stdout)
-            self.assertEqual(doc["status"], "synced")
-            self.assertEqual(doc["freshness"], "fresh")
-        finally:
-            shutil.rmtree(tmp, ignore_errors=True)
+        tmp = _mk_fixture_dir(self, "c1-cli-")
+        _seed_repo(tmp)
+        env = os.environ.copy()
+        env["COMPASS_BRAIN_ENABLED"] = "1"
+        env["PYTHONPATH"] = str(ROOT)
+        proc = subprocess.run(
+            [
+                str(ROOT / "scripts" / "northstar"),
+                "brain",
+                "sync",
+                "--repo",
+                str(tmp),
+            ],
+            capture_output=True,
+            text=True,
+            env=env,
+            check=False,
+        )
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        doc = json.loads(proc.stdout)
+        self.assertEqual(doc["status"], "synced")
+        self.assertEqual(doc["freshness"], "fresh")
 
 
 class BuildWithoutStatusComposeTests(unittest.TestCase):
     def test_local_git_only_when_status_disabled(self) -> None:
-        tmp = _mk_fixture_dir("c1-local-")
-        try:
-            _seed_repo(tmp)
-            with mock.patch.dict(os.environ, {}, clear=False):
-                os.environ.pop("COMPASS_STATUS_ENABLED", None)
-                doc = build_project_state(tmp)
-            self.assertEqual(doc["sources"], ["local_git"])
-            self.assertIsNone(doc["composed_status_snapshot_id"])
-            sync_project_state(tmp, persist=True)
-            latest = load_latest(tmp)
-            assert latest is not None
-            self.assertEqual(latest["sources"], ["local_git"])
-        finally:
-            shutil.rmtree(tmp, ignore_errors=True)
+        tmp = _mk_fixture_dir(self, "c1-local-")
+        _seed_repo(tmp)
+        with mock.patch.dict(os.environ, {}, clear=False):
+            os.environ.pop("COMPASS_STATUS_ENABLED", None)
+            doc = build_project_state(tmp)
+        self.assertEqual(doc["sources"], ["local_git"])
+        self.assertIsNone(doc["composed_status_snapshot_id"])
+        sync_project_state(tmp, persist=True)
+        latest = load_latest(tmp)
+        assert latest is not None
+        self.assertEqual(latest["sources"], ["local_git"])
 
 
 if __name__ == "__main__":
