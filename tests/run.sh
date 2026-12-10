@@ -43,14 +43,17 @@ assert_false() {
 
 assert_contains() {
   local name="$1" needle="$2" haystack="$3"
-  if echo "$haystack" | grep -Eq "$needle"; then
+  if grep -Eq -- "$needle" <<< "$haystack"; then
     echo "PASS: $name"
     PASS=$((PASS + 1))
   else
-    echo "FAIL: $name (missing '$needle' in: $haystack)" >&2
+    echo "FAIL: $name (missing '$needle' in: ${haystack:0:1024})" >&2
     FAIL=$((FAIL + 1))
   fi
 }
+
+# An early grep match must pass even when the remaining output exceeds a pipe buffer.
+assert_contains "early match in large output" '^MATCH$' "$(awk 'BEGIN { print "MATCH"; for (i=0; i<90000; i++) print "remaining data" }')"
 
 chmod +x "$ROOT/scripts/install.sh" "$ROOT/scripts/doctor.sh" "$ROOT/scripts/compile-capability-registry.sh" "$ROOT/.cursor/hooks/"*.sh
 
