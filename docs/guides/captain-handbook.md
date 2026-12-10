@@ -103,7 +103,7 @@ COMPASS_BRAIN_ENABLED=1 COMPASS_SESSION_MEMORY_ENABLED=1 \
   northstar brain memory capture --repo "$PRODUCT_REPO" --path .agent/sessions/my-plan.md
 ```
 
-Capture keeps the full UTF-8 note and its repository-relative path. Repeating it returns the same observation ID; editing the note creates a new observation. Use `brain memory search` or `brain memory show --id` with the same gates and repository to retrieve it. Secret-shaped content is rejected. Captured notes are advisory.
+Capture keeps the full UTF-8 note and its repository-relative path. Repeating it returns the same observation ID; editing the note creates a new observation. With the same gates and repository, use `brain memory search --query` to match words in the title or summary, then `brain memory show --id` to read the full note. Secret-shaped content is rejected. Captured notes are advisory.
 
 ### Multi-wave plans (T3 settle ≠ stop)
 

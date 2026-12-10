@@ -17,3 +17,7 @@ Add an explicit `northstar brain memory capture --path .agent/sessions/<note>.md
 5. Update CLI help and the Captain handbook with a closeout example. Run targeted tests, doctor, the full suite, standalone evals and both CI integrity guards. Record validation and rollback; open a PR for Captain review.
 
 Proposed budget: two iterations, one failed validation cycle, 45 minutes and zero paid external calls. Roll back the command through a reviewed revert; preserve existing observations and source notes.
+
+## Outcome
+
+Implemented for Captain review. All acceptance checks passed on the public CLI, including concurrent repeat capture, retrieval and rejected inputs. The [validation record](.agent/evidence/c2-closeout-note-capture/VALIDATION.md) contains the local suite results, storage review and rollback procedure.

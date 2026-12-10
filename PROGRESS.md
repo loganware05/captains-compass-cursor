@@ -2,6 +2,10 @@
 
 ## Current status
 
+Issue [#377](https://github.com/loganware05/captains-compass-cursor/issues/377) adds an explicit closeout step for C2 session memory. The Captain can capture one Markdown session note and retrieve it by search or ID. [Validation and rollback](.agent/evidence/c2-closeout-note-capture/VALIDATION.md).
+
+The issue #364 closeout record merged in [#376](https://github.com/loganware05/captains-compass-cursor/pull/376) at `50b994f`.
+
 Issue [#364](https://github.com/loganware05/captains-compass-cursor/issues/364) was verified and closed as completed after the level 0–2 specialized-model checks passed again. [Closeout verification](.agent/evidence/specialized-model-issue-closeout/VALIDATION.md).
 
 Shell assertion reliability merged in [#375](https://github.com/loganware05/captains-compass-cursor/pull/375) at `47232d3`, closing #374.
