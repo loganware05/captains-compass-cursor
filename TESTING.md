@@ -779,8 +779,7 @@ COMPASS_BEND_PROOF_ENABLED=1 ./scripts/northstar formal check policy-lifecycle -
 `--strict-laws` fails while the Captain-owned laws differ from (or are absent at) the base ref; that is
 expected on the introducing PR. `tests/run.sh` and `doctor.sh` behave identically with or without Bend.
 Never `git add -A` after `tests/run.sh` — it leaves generated evidence files; stage explicit paths.
-Note: `doctor.sh` can flake on `northstar help missing Surfaces map (C1)` (pre-existing `grep -q` +
-`pipefail` SIGPIPE race; measured on `origin/main` too). Re-run to confirm.
+Doctor buffers `northstar help` before checking the Surfaces map. Both shell runners exercise their output assertions with an early match in large multiline output under `pipefail`.
 
 Behavior Loop Operator Closure (M54):
 
