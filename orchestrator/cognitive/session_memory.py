@@ -6,8 +6,11 @@ Never rewrites canonical project memory docs. Authority locks always false.
 
 from __future__ import annotations
 
+import hashlib
 import json
+import os
 import re
+import tempfile
 import uuid
 from datetime import datetime, timezone
 from pathlib import Path
@@ -132,6 +135,49 @@ def ingest_observation(
         source.setdefault("type", "manual")
         doc["source"] = source
 
+    return _store_observation(repo_root, doc, capture=False)
+
+
+def capture_note(repo_root: Path, path: Path) -> dict[str, Any]:
+    """Capture the selected Markdown note, preserving its full text."""
+    require_session_memory_enabled()
+    repo = Path(repo_root).resolve()
+    sessions = repo / ".agent" / "sessions"
+    try:
+        note = (repo / path).resolve()
+        store = observations_dir(repo)
+        if store.resolve() != store:
+            raise SessionMemoryError("session-memory destination must not be redirected")
+    except RuntimeError as exc:
+        raise SessionMemoryError("cannot resolve session path") from exc
+    if not note.is_relative_to(sessions) or sessions.resolve() != sessions:
+        raise SessionMemoryError("capture requires a note inside .agent/sessions")
+    if note.suffix.lower() != ".md" or not note.is_file():
+        raise SessionMemoryError("capture requires an existing Markdown file")
+    relative = note.relative_to(repo).as_posix()
+    _reject_secrets(relative)
+    body = note.read_bytes().decode("utf-8")
+    if not body.strip() or "\x00" in body:
+        raise SessionMemoryError("capture requires nonempty Markdown text")
+    heading = re.search(r"^#{1,6}[ \t]+(.+?)\s*$", body, re.MULTILINE)
+    title = heading.group(1).strip() if heading else note.stem
+    # The closeout template puts administrative fields before the intent.
+    intent = re.search(r"^## Intent[ \t]*\r?\n(.*?)(?=^#|\Z)", body, re.MULTILINE | re.DOTALL)
+    excerpt = intent.group(1).strip() if intent else ""
+    lines = (line.strip() for line in (excerpt or body).splitlines())
+    summary = next((line for line in lines if line and not line.startswith("#")), title)
+    identity = hashlib.sha256((relative + "\0" + body).encode("utf-8")).hexdigest()
+    doc = _ensure_locks({
+        "observation_id": f"obs-note-{identity}",
+        "source": {"type": "cli", "path": relative},
+        "title": title,
+        "summary": summary[:500],
+        "body": body,
+    })
+    return _store_observation(repo, doc, capture=True)
+
+
+def _store_observation(repo_root: Path, doc: dict[str, Any], *, capture: bool) -> dict[str, Any]:
     if not doc.get("observation_id"):
         doc["observation_id"] = _new_observation_id()
     if not doc.get("created_at"):
@@ -147,11 +193,27 @@ def ingest_observation(
     out_dir = observations_dir(repo_root)
     out_dir.mkdir(parents=True, exist_ok=True)
     out_path = _observation_path(repo_root, str(doc["observation_id"]))
-    with out_path.open("w", encoding="utf-8") as handle:
-        json.dump(doc, handle, indent=2, sort_keys=True)
-        handle.write("\n")
+    payload = json.dumps(doc, indent=2, sort_keys=True) + "\n"
+    status = "ingested"
+    if capture:
+        # Publish a complete file once, including across concurrent captures.
+        with tempfile.NamedTemporaryFile(mode="w", dir=out_dir, encoding="utf-8") as tmp:
+            tmp.write(payload)
+            tmp.flush()
+            try:
+                os.link(tmp.name, out_path)
+            except FileExistsError:
+                if out_path.is_symlink() or not out_path.is_file():
+                    raise SessionMemoryError("invalid existing capture destination")
+                existing = json.loads(out_path.read_text(encoding="utf-8"))
+                validate_document(existing, "session-observation.schema.json")
+                if existing != dict(doc, created_at=existing["created_at"]):
+                    raise SessionMemoryError("existing observation conflicts with this capture")
+                status = "already_captured"
+    else:
+        out_path.write_text(payload, encoding="utf-8")
     return {
-        "status": "ingested",
+        "status": status,
         "observation_id": doc["observation_id"],
         "path": str(out_path),
         "approved_for_execution": False,
