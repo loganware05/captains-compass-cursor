@@ -14,3 +14,4 @@ Both inventory steps passed in the [hosted PR run](https://github.com/loganware0
 4. Run doctor, the automated suite and standalone evaluations in order on a fresh checkout; verify both guards afterward. Review the workflow conditions, update TESTING.md and record local versus hosted evidence. Open a PR for Captain review.
 
 Scope covers the CI guard, its validation and testing documentation. No product changes or regeneration of fixture data. Proposed limits are two iterations, one failed validation cycle, 45 minutes and zero paid external calls. Roll back by reverting the reviewed PR.
+Implementation and local acceptance complete. [Results and rollback](.agent/evidence/ci-tracked-fixture-integrity/VALIDATION.md).

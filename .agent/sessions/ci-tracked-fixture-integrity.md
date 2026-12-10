@@ -1,0 +1,1 @@
+The Captain approved issue #372. Astra implemented the tracked-fixture CI check on a dedicated feature worktree and exercised the actual workflow shell body in a disposable checkout. See the validation record for probe results and rollback.
