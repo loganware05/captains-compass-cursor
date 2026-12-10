@@ -15,3 +15,4 @@ Both integrity guards passed in the hosted CI run for PR #373. Separately, the t
 5. Run doctor, the automated suite, standalone evaluations and both CI integrity guards. Record local results, rollback instructions and hosted CI status separately, then open a PR for Captain review.
 
 Proposed limits: two iterations, one failed validation cycle, 45 minutes and zero paid external calls. Roll back by reverting the reviewed PR.
+Local implementation and acceptance complete. [Validation results and rollback](.agent/evidence/shell-assertion-pipefail/VALIDATION.md).

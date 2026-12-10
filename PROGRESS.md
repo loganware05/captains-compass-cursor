@@ -2,7 +2,9 @@
 
 ## Current status
 
-Issue [#372](https://github.com/loganware05/captains-compass-cursor/issues/372) checks tracked test fixtures after CI validation. [Validation and rollback](.agent/evidence/ci-tracked-fixture-integrity/VALIDATION.md).
+Issue [#374](https://github.com/loganware05/captains-compass-cursor/issues/374) fixes false early-match failures in both shell runners. [Validation and rollback](.agent/evidence/shell-assertion-pipefail/VALIDATION.md).
+
+Tracked test fixture CI validation merged in [#373](https://github.com/loganware05/captains-compass-cursor/pull/373) at `4fc8586`, closing #372.
 
 The source .agent inventory guard merged in [#371](https://github.com/loganware05/captains-compass-cursor/pull/371) at `95593c2`, closing #370.
 
