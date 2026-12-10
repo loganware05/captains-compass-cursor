@@ -7,3 +7,4 @@ The first clean-worktree pass ran 26 cases. Twenty-four passed. Two new adapter 
 The two interrupted cases reached adapter creation. Their later evaluation assertions, two complete targeted passes, deliberate post-persistence interruptions, full-suite validation and PR preparation remain pending. The production modules were untouched. Estimated incremental external cost was USD 0.
 
 Recommended Captain decision: allow one additional failed validation cycle (two total). Use the remaining implementation iteration to canonicalize the temporary fixture path before service calls and verify the original containment checks with both macOS path spellings.
+Captain decision: approved the increase to two failed validation cycles. Iteration two authorized.

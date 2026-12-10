@@ -19,3 +19,5 @@ Proposed budget is two iterations, one failed validation cycle, 45 minutes and z
 ## Execution status
 
 Paused at the approved failed-validation limit. [Budget stop and remaining acceptance checks](.agent/evidence/specialized-model-test-isolation/BUDGET_STOP_REPORT.md).
+
+The Captain authorized a total of two failed validation cycles. All other limits stand. Iteration two resumes with fixture path canonicalization.

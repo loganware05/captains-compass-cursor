@@ -12,7 +12,7 @@ class SpecializedModelTestCase(unittest.TestCase):
     def setUp(self) -> None:
         workspace = tempfile.TemporaryDirectory(prefix="northstar-specialized-")
         self.addCleanup(workspace.cleanup)
-        self.repo = Path(workspace.name) / "repo"
+        self.repo = Path(workspace.name).resolve() / "repo"
         self.repo.mkdir()
         source = Path(__file__).resolve().parents[2]
         shutil.copyfile(source / "VERSION", self.repo / "VERSION")
