@@ -161,6 +161,7 @@ Commands:
   northstar brain show --snapshot-id ID [--repo PATH]
   northstar brain context --query TEXT [--mode hybrid|keyword|vector] [--top N]
                          [--include-session-memory] [--include-attempts] [--repo PATH]
+  northstar brain memory capture --path .agent/sessions/NOTE.md [--repo PATH]
   northstar brain memory ingest --path FILE [--repo PATH]
   northstar brain memory search --query TEXT [--top N] [--repo PATH]
   northstar brain memory timeline [--limit N] [--repo PATH]

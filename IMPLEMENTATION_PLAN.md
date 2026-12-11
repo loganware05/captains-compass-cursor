@@ -1,17 +1,23 @@
-# Reconcile the tracker and completion record for issue #364
+# Capture a selected session closeout note in C2 memory
 
-**Approved by the Captain.** Plan ID `specialized-model-issue-closeout`. Planning baseline `47232d3`, merge of PR #375.
+**Approved by the Captain for issue #377.** Plan ID `c2-closeout-note-capture`. Baseline `50b994f`, the merge of PR #376. This proposes the opt-in closeout step identified in audit finding UF-10.
 
-## Finding
+## Current behavior and proposed interface
 
-GitHub lists issue #364 as open. PROGRESS.md says PR #365 closed it, and the issue body still contains the original pending-approval plan. Git identifies `85b46f2` as the merge of PR #365. The committed validation record documents the approved second iteration, both rejection guards, interruption probes and full-suite results. On the current merged baseline the 26 specialized-model tests passed again, with matching source .agent inventories and clean tracked fixtures.
+NorthStar already stores and retrieves local session observations. The public ingest command takes structured JSON, while the existing closeout template and session records are Markdown. With both feature gates enabled, invoking `northstar brain memory capture` on a disposable repository returned exit 2 (unknown memory subcommand) and created no files.
 
-## Requested closeout
+Add an explicit `northstar brain memory capture --path .agent/sessions/<note>.md --repo <checkout>` closeout command. The operator selects one completed note. Capture should work with both the session-note template and short historical notes. No automatic ingestion, directory scanning or model call is proposed.
 
-1. Use existing issue #364 as the work item. After approval create a narrow documentation branch, worktree, rollback checkpoint and budget ledger. Recheck issue state, merge ancestry and recent comments for any newly reported unmet criterion.
-2. Reconcile the progress entry with the verified merge and acceptance evidence. Preserve the original issue body as history. Prepare a closeout PR referencing the existing issue and its validation record; the Captain retains merge authority.
-3. Once completion is verified, close the existing GitHub issue as completed if it is still open, with a short comment linking PR #365 and its evidence. Approval of this plan authorizes that external update. Re-read the issue to verify the resulting state. If already closed, avoid a duplicate comment. If new evidence shows work remains, document it and leave the issue open.
-4. Check documentation links, the staged diff and whitespace. Record the targeted run, issue state and rollback. No product or workflow implementation is proposed; #237 remains paused. To reverse the closeout, reopen #364 and revert the documentation change through review.
+## Work after approval
 
-Proposed limits are one implementation iteration, one failed verification cycle, 20 minutes and zero paid external calls.
-Outcome: issue #364 closed as completed after verification. [Evidence and rollback](.agent/evidence/specialized-model-issue-closeout/VALIDATION.md).
+1. Create the issue, rollback checkpoint, branch, worktree and budget ledger from the verified baseline.
+2. Read the selected Markdown note relative to the target repository. Accept a regular note within its .agent/sessions tree; reject missing, empty or escaping paths. Build a schema-valid observation using its heading or filename, a short summary and the note body. Record the repository-relative source reference. Respect schema bounds and fail clearly on unsupported input rather than silently dropping evidence.
+3. Reuse the existing ingest validation, secret rejection, feature gates and authority locks. Keep writes confined to local session memory. Repeating capture for the same note and content should return the same observation without adding another timeline entry. Preserve the original note and existing JSON ingest behavior.
+4. Exercise the public CLI in temporary repositories: capture template-style and short notes, repeat capture, retrieve via search and show, verify source provenance and false authority flags. Verify rejection with either gate disabled, a synthetic secret-bearing note, empty content and an outside-tree target including a symlink. Check for partial writes on rejected inputs.
+5. Update CLI help and the Captain handbook with a closeout example. Run targeted tests, doctor, the full suite, standalone evals and both CI integrity guards. Record validation and rollback; open a PR for Captain review.
+
+Proposed budget: two iterations, one failed validation cycle, 45 minutes and zero paid external calls. Roll back the command through a reviewed revert; preserve existing observations and source notes.
+
+## Outcome
+
+Implemented for Captain review. All acceptance checks passed on the public CLI, including concurrent repeat capture, retrieval and rejected inputs. The [validation record](.agent/evidence/c2-closeout-note-capture/VALIDATION.md) contains the local suite results, storage review and rollback procedure.

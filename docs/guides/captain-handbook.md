@@ -94,6 +94,17 @@ commit → open PR. It does **not** authorize merge, deploy, or authority mutati
 
 Agents must stop at the approval gate. Saying “just implement” does not override it.
 
+### Capture a session closeout
+
+To make a completed Markdown note searchable in the product repository's local memory, select it explicitly at closeout. Paths are relative to the repository supplied with `--repo`.
+
+```bash
+COMPASS_BRAIN_ENABLED=1 COMPASS_SESSION_MEMORY_ENABLED=1 \
+  northstar brain memory capture --repo "$PRODUCT_REPO" --path .agent/sessions/my-plan.md
+```
+
+Capture keeps the full UTF-8 note and its repository-relative path. Repeating it returns the same observation ID; editing the note creates a new observation. With the same gates and repository, use `brain memory search --query` to match words in the title or summary, then `brain memory show --id` to read the full note. Secret-shaped content is rejected. Captured notes are advisory.
+
 ### Multi-wave plans (T3 settle ≠ stop)
 
 When an APPROVED plan has Wave A, B, … N and an intermediate PR merges, T3 may

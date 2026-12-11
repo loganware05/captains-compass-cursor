@@ -29,6 +29,7 @@ Usage:
   run-brain.sh context --query TEXT [--mode hybrid|keyword|vector] [--top N]
                        [--include-session-memory] [--include-attempts]
                        [--repo-root PATH]
+  run-brain.sh memory capture --path .agent/sessions/NOTE.md [--repo-root PATH]
   run-brain.sh memory ingest --path FILE [--repo-root PATH]
   run-brain.sh memory search --query TEXT [--top N] [--repo-root PATH]
   run-brain.sh memory timeline [--limit N] [--repo-root PATH]
@@ -124,9 +125,9 @@ fi
 
 if [[ "$CMD" == "memory" ]]; then
   case "$MEMORY_CMD" in
-    ingest)
+    ingest|capture)
       if [[ -z "$INGEST_PATH" ]]; then
-        echo "error: --path is required for memory ingest" >&2
+        echo "error: --path is required for memory $MEMORY_CMD" >&2
         usage >&2
         exit 2
       fi
@@ -195,6 +196,7 @@ from orchestrator.cognitive.service import (
 )
 from orchestrator.cognitive.session_memory import (
     SessionMemoryError,
+    capture_note,
     ingest_observation,
     search_observations,
     show_observation,
@@ -237,6 +239,8 @@ try:
     elif cmd == "memory":
         if memory_cmd == "ingest":
             result = ingest_observation(repo_root, path=Path(ingest_path))
+        elif memory_cmd == "capture":
+            result = capture_note(repo_root, Path(ingest_path))
         elif memory_cmd == "search":
             result = search_observations(repo_root, query, top_n=top_n)
         elif memory_cmd == "timeline":
@@ -249,7 +253,7 @@ try:
     else:
         print(f"error: unknown command: {cmd}", file=sys.stderr)
         sys.exit(2)
-except (BrainServiceError, SessionMemoryError, PermissionError, ValueError) as exc:
+except (BrainServiceError, SessionMemoryError, OSError, ValueError) as exc:
     print(f"error: {exc}", file=sys.stderr)
     sys.exit(1)
 
