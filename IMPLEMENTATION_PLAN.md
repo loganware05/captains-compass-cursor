@@ -1,23 +1,30 @@
-# Capture a selected session closeout note in C2 memory
+# Measure engineering quality on a completed pull request
 
-**Approved by the Captain for issue #377.** Plan ID `c2-closeout-note-capture`. Baseline `50b994f`, the merge of PR #376. This proposes the opt-in closeout step identified in audit finding UF-10.
+**Status** Approved by the Captain for issue #379. Plan ID `pr-quality-evidence`. Baseline `c6de910`. The first subject is NorthStar PR #378 for issue #377. The implementation issue will be created after approval.
 
-## Current behavior and proposed interface
+## Decision this supports
 
-NorthStar already stores and retrieves local session observations. The public ingest command takes structured JSON, while the existing closeout template and session records are Markdown. With both feature gates enabled, invoking `northstar brain memory capture` on a disposable repository returned exit 2 (unknown memory subcommand) and created no files.
+Can the Captain trace what a workflow was asked to deliver, which acceptance criteria have evidence, and what remains unknown? The first deliverable is one reproducible report on a real PR. One recorded outcome is a baseline for a future matched comparison.
 
-Add an explicit `northstar brain memory capture --path .agent/sessions/<note>.md --repo <checkout>` closeout command. The operator selects one completed note. Capture should work with both the session-note template and short historical notes. No automatic ingestion, directory scanning or model call is proposed.
+## Deliverable
 
-## Work after approval
+Add a read-only `northstar review quality` command to the existing review launcher. Accept a local Git checkout and a saved, bounded JSON evidence manifest. The manifest identifies the repository, issue, PR, head and merge commits, source artifacts, and an exported snapshot of hosted check and review outcomes. Print a schema-validated JSON report to stdout. Provide a documented example for #378 and a readable evidence summary. Running the report from saved inputs requires no network or model call.
 
-1. Create the issue, rollback checkpoint, branch, worktree and budget ledger from the verified baseline.
-2. Read the selected Markdown note relative to the target repository. Accept a regular note within its .agent/sessions tree; reject missing, empty or escaping paths. Build a schema-valid observation using its heading or filename, a short summary and the note body. Record the repository-relative source reference. Respect schema bounds and fail clearly on unsupported input rather than silently dropping evidence.
-3. Reuse the existing ingest validation, secret rejection, feature gates and authority locks. Keep writes confined to local session memory. Repeating capture for the same note and content should return the same observation without adding another timeline entry. Preserve the original note and existing JSON ingest behavior.
-4. Exercise the public CLI in temporary repositories: capture template-style and short notes, repeat capture, retrieve via search and show, verify source provenance and false authority flags. Verify rejection with either gate disabled, a synthetic secret-bearing note, empty content and an outside-tree target including a symlink. Check for partial writes on rejected inputs.
-5. Update CLI help and the Captain handbook with a closeout example. Run targeted tests, doctor, the full suite, standalone evals and both CI integrity guards. Record validation and rollback; open a PR for Captain review.
+## Implementation steps
 
-Proposed budget: two iterations, one failed validation cycle, 45 minutes and zero paid external calls. Roll back the command through a reviewed revert; preserve existing observations and source notes.
+1. After approval, create the implementation issue, feature branch, worktree, baseline rollback checkpoint and budget ledger. Inspect existing review intent, report, schema and CLI helpers before adding code.
+2. Define the minimal manifest and report format. Read tracked artifacts at the named commit. Validate repository-relative paths, commit identity and the link between the reported head and hosted check evidence. Reject malformed input and inconsistent identity with actionable errors.
+3. Record the approved plan and approval source, each acceptance criterion and its supporting artifact, local validation totals and skips, individual hosted check conclusions, submitted reviews, documented defects and rework, and workflow/model/effort attribution. Record timings and usage only when the evidence establishes their meaning and units. Each material claim needs a source. Represent missing evidence explicitly. A green suite alone cannot mark every criterion verified. Preserve the distinction between zero submitted reviews, zero known findings and unavailable review evidence.
+4. Build the #378 example from the committed plan, validation record and session note at head `6631878`, plus GitHub metadata for the merged PR. Its plan lists numbered work items under “Work after approval.” Use explicitly mapped criteria with source references if the existing intent parser cannot extract them. Document any manual mappings. Attribute the model setting to the session note. Preserve neutral checks and report missing token or quota data as unknown.
+5. Document reproduction and inspect the rendered example against its original sources. Add a short matched-pilot protocol specifying identical task, starting commit, acceptance tests and review rubric in separate checkouts. Record correctness, defects, rework, elapsed time and available usage separately. Running model sessions, changing N4 scoring, and adding session-memory search fields are separate follow-ups.
 
-## Outcome
+## Acceptance and validation
 
-Implemented for Captain review. All acceptance checks passed on the public CLI, including concurrent repeat capture, retrieval and rejected inputs. The [validation record](.agent/evidence/c2-closeout-note-capture/VALIDATION.md) contains the local suite results, storage review and rollback procedure.
+- The public command can reproduce the #378 report offline from the documented inputs. Running it twice with identical inputs produces the same data. Run it against a checkout with later or uncommitted plan changes and verify that cited content still comes from the pinned revision.
+- The report identifies #377, #378, the full head and merge SHAs, the source of Astra/high attribution, local skips, and hosted check outcomes. A reader can follow each criterion to evidence or see where evidence is missing.
+- Exercise missing optional evidence, neutral and failing checks, zero submitted reviews, a mismatch between PR and check head, invalid paths, and a second minimal PR fixture without model or usage fields. Confirm Git status is unchanged after report generation.
+- Run focused CLI and schema tests, existing review regressions, doctor, the full suite, standalone evals and both CI integrity guards. Inspect the final diff for sensitive data and verify the new command cannot post reviews or mutate repository state. Record local results and open a PR for Captain review.
+
+## Budget and rollback
+
+Proposed limits are two implementation iterations, one failed validation cycle, 60 elapsed minutes and zero paid external calls. Track usage in the plan ledger. Roll back through a reviewed revert of the command, schema and example. The report reads existing evidence and requires no data migration.

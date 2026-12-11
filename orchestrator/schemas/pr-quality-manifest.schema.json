@@ -1,0 +1,211 @@
+{
+  "type": "object",
+  "properties": {
+    "repository": {"type": "string", "minLength": 1},
+    "issue": {"type": "integer", "minimum": 1},
+    "pr": {"type": "integer", "minimum": 1},
+    "head": {"type": "string", "minLength": 1},
+    "merge": {"type": "string", "minLength": 1},
+    "pr_url": {"type": "string", "minLength": 1},
+    "approval": {
+      "type": "object",
+      "properties": {"path": {"type": "string", "minLength": 1}, "quote": {"type": "string", "minLength": 1}},
+      "required": ["path", "quote"],
+      "additionalProperties": false
+    },
+    "criteria": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "requirement": {
+            "type": "object",
+            "properties": {"path": {"type": "string", "minLength": 1}, "quote": {"type": "string", "minLength": 1}},
+            "required": ["path", "quote"],
+            "additionalProperties": false
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {"path": {"type": "string", "minLength": 1}, "quote": {"type": "string", "minLength": 1}},
+              "required": ["path", "quote"],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": ["requirement", "evidence"],
+        "additionalProperties": false
+      }
+    },
+    "observations": {
+      "type": "object",
+      "properties": {
+        "workflow": {
+          "anyOf": [
+            {"enum": [null]},
+            {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {"path": {"type": "string", "minLength": 1}, "quote": {"type": "string", "minLength": 1}},
+                "required": ["path", "quote"],
+                "additionalProperties": false
+              }
+            }
+          ]
+        },
+        "model": {
+          "anyOf": [
+            {"enum": [null]},
+            {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {"path": {"type": "string", "minLength": 1}, "quote": {"type": "string", "minLength": 1}},
+                "required": ["path", "quote"],
+                "additionalProperties": false
+              }
+            }
+          ]
+        },
+        "effort": {
+          "anyOf": [
+            {"enum": [null]},
+            {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {"path": {"type": "string", "minLength": 1}, "quote": {"type": "string", "minLength": 1}},
+                "required": ["path", "quote"],
+                "additionalProperties": false
+              }
+            }
+          ]
+        },
+        "local_validation": {
+          "anyOf": [
+            {"enum": [null]},
+            {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {"path": {"type": "string", "minLength": 1}, "quote": {"type": "string", "minLength": 1}},
+                "required": ["path", "quote"],
+                "additionalProperties": false
+              }
+            }
+          ]
+        },
+        "defects": {
+          "anyOf": [
+            {"enum": [null]},
+            {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {"path": {"type": "string", "minLength": 1}, "quote": {"type": "string", "minLength": 1}},
+                "required": ["path", "quote"],
+                "additionalProperties": false
+              }
+            }
+          ]
+        },
+        "rework": {
+          "anyOf": [
+            {"enum": [null]},
+            {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {"path": {"type": "string", "minLength": 1}, "quote": {"type": "string", "minLength": 1}},
+                "required": ["path", "quote"],
+                "additionalProperties": false
+              }
+            }
+          ]
+        },
+        "elapsed_time": {
+          "anyOf": [
+            {"enum": [null]},
+            {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {"path": {"type": "string", "minLength": 1}, "quote": {"type": "string", "minLength": 1}},
+                "required": ["path", "quote"],
+                "additionalProperties": false
+              }
+            }
+          ]
+        },
+        "tokens": {
+          "anyOf": [
+            {"enum": [null]},
+            {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {"path": {"type": "string", "minLength": 1}, "quote": {"type": "string", "minLength": 1}},
+                "required": ["path", "quote"],
+                "additionalProperties": false
+              }
+            }
+          ]
+        },
+        "session_usage": {
+          "anyOf": [
+            {"enum": [null]},
+            {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {"path": {"type": "string", "minLength": 1}, "quote": {"type": "string", "minLength": 1}},
+                "required": ["path", "quote"],
+                "additionalProperties": false
+              }
+            }
+          ]
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "checks": {
+      "anyOf": [
+        {"enum": [null]},
+        {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {"type": "string", "minLength": 1},
+              "conclusion": {"type": "string", "minLength": 1},
+              "head": {"type": "string", "minLength": 1},
+              "url": {"type": "string", "minLength": 1}
+            },
+            "required": ["name", "conclusion", "head", "url"],
+            "additionalProperties": false
+          }
+        }
+      ]
+    },
+    "reviews": {
+      "anyOf": [
+        {"enum": [null]},
+        {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {"state": {"type": "string", "minLength": 1}, "url": {"type": "string", "minLength": 1}},
+            "required": ["state", "url"],
+            "additionalProperties": false
+          }
+        }
+      ]
+    }
+  },
+  "required": ["repository", "issue", "pr", "head", "merge", "pr_url", "approval", "criteria"],
+  "additionalProperties": false
+}
