@@ -1,6 +1,6 @@
 # Measure engineering quality on a completed pull request
 
-**Status** Approved by the Captain for issue #379. Plan ID `pr-quality-evidence`. Baseline `c6de910`. The first subject is NorthStar PR #378 for issue #377. The implementation issue will be created after approval.
+**Status** Approved by the Captain for issue #379. Plan ID `pr-quality-evidence`. Baseline `c6de910`. The first subject is NorthStar PR #378 for issue #377. Implementation issue [#379](https://github.com/loganware05/captains-compass-cursor/issues/379).
 
 ## Decision this supports
 
@@ -28,3 +28,7 @@ Add a read-only `northstar review quality` command to the existing review launch
 ## Budget and rollback
 
 Proposed limits are two implementation iterations, one failed validation cycle, 60 elapsed minutes and zero paid external calls. Track usage in the plan ledger. Roll back through a reviewed revert of the command, schema and example. The report reads existing evidence and requires no data migration.
+
+## Outcome
+
+Implemented and locally verified in one iteration. The [worked example](.agent/evidence/pr-quality-evidence/README.md) and [validation record](.agent/evidence/pr-quality-evidence/VALIDATION.md) document reproduction, limitations, regression checks and rollback. The matched model pilot remains future work.
