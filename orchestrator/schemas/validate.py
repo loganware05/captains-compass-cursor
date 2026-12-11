@@ -25,6 +25,8 @@ SCHEMA_FILES = (
     "vector-index.schema.json",
     "embedding-index.schema.json",
     "code-review-report.schema.json",
+    "pr-quality-report.schema.json",
+    "pr-quality-manifest.schema.json",
     "intent-pack.schema.json",
     "github-allowlist.schema.json",
     "agentic-security-allowlist.schema.json",

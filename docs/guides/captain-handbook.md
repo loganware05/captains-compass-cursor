@@ -207,3 +207,11 @@ Details: `TESTING.md` (Behavior / Overseer sections).
 - [`AGENT_INSTALL_PROMPT.md`](../AGENT_INSTALL_PROMPT.md)
 - Skill: `.cursor/skills/skill-learning-loop/SKILL.md`
 - Skill: `.cursor/skills/project-overseer/SKILL.md`
+
+## Compare engineering quality across workflows
+
+Use `northstar review quality --repo PATH --manifest FILE` to print a JSON report from a local Git checkout and saved PR evidence. The [worked example](../../.agent/evidence/pr-quality-evidence/README.md) includes a reusable manifest. Export the PR head, merge SHA, repository, URL, check runs for that head, and all pages of submitted reviews from GitHub. Keep only the fields shown in the example. Use an explicit issue number and cite the approved plan. The checkout must contain both commits. For squash or rebase merges, the saved PR metadata supplies their association.
+
+Map each requirement to a unique verbatim excerpt at the head and list specific evidence excerpts. An empty evidence list marks a requirement with missing support. Optional observations use quotes with units and context. An unavailable measure or missing hosted export appears as JSON null. An empty hosted array records a completed export with zero entries. The saved manifest is an operator-curated record. Preserve the original check conclusions and dates in the evidence summary.
+
+For a matched pilot, choose one bounded task and starting commit. Freeze acceptance tests and the review rubric before running either workflow. Use separate checkouts with the same repository instructions, tools and budget. Record model/effort when disclosed, criteria met, evidenced defects and rework for each run. Compare timing over the same interval and usage in the same units where available. Keep the individual reports so a reviewer can trace differences back to evidence. Repeat on additional task types before generalizing from a single pair.

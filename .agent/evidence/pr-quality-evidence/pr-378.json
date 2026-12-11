@@ -1,0 +1,189 @@
+{
+  "repository": "loganware05/captains-compass-cursor",
+  "pr_url": "https://github.com/loganware05/captains-compass-cursor/pull/378",
+  "pr": 378,
+  "issue": 377,
+  "head": "6631878612b754b53f3ac2a9ab7644c5f09e2259",
+  "merge": "c6de910676b039b942beb4b7536d9c6a1e4a1a96",
+  "approval": {
+    "path": "IMPLEMENTATION_PLAN.md",
+    "quote": "Approved by the Captain for issue #377."
+  },
+  "criteria": [
+    {
+      "requirement": {
+        "path": "IMPLEMENTATION_PLAN.md",
+        "quote": "1. Create the issue, rollback checkpoint, branch, worktree and budget ledger from the verified baseline."
+      },
+      "evidence": [
+        {
+          "path": ".agent/budgets/c2-closeout-note-capture.md",
+          "quote": "Issue #377 \u00b7 branch `feat/377-closeout-note-capture` \u00b7 2026-12-10"
+        },
+        {
+          "path": ".agent/evidence/c2-closeout-note-capture/VALIDATION.md",
+          "quote": "The checkpoint `rollback/pre-c2-closeout-note-capture` identifies the previous code at `50b994f`."
+        }
+      ]
+    },
+    {
+      "requirement": {
+        "path": "IMPLEMENTATION_PLAN.md",
+        "quote": "2. Read the selected Markdown note relative to the target repository. Accept a regular note within its .agent/sessions tree; reject missing, empty or escaping paths. Build a schema-valid observation using its heading or filename, a short summary and the note body. Record the repository-relative source reference. Respect schema bounds and fail clearly on unsupported input rather than silently dropping evidence."
+      },
+      "evidence": [
+        {
+          "path": ".agent/evidence/c2-closeout-note-capture/VALIDATION.md",
+          "quote": "Eight focused tests passed across the capture and existing JSON ingest suites. Three simultaneous captures of a template note produced one timeline entry. Search and show returned the note with its Intent summary, complete body, relative source and both authority flags false. Editing and recapturing the note created a second entry."
+        },
+        {
+          "path": ".agent/evidence/c2-closeout-note-capture/VALIDATION.md",
+          "quote": "Disabling either feature gate blocked capture. Tests also covered a missing note, a directory, outside-tree paths, a symlink escape, empty content, invalid UTF-8, NUL bytes and a synthetic secret. The rejected inputs created no observation store, and stderr omitted the synthetic secret."
+        }
+      ]
+    },
+    {
+      "requirement": {
+        "path": "IMPLEMENTATION_PLAN.md",
+        "quote": "3. Reuse the existing ingest validation, secret rejection, feature gates and authority locks. Keep writes confined to local session memory. Repeating capture for the same note and content should return the same observation without adding another timeline entry. Preserve the original note and existing JSON ingest behavior."
+      },
+      "evidence": [
+        {
+          "path": ".agent/evidence/c2-closeout-note-capture/VALIDATION.md",
+          "quote": "Eight focused tests passed across the capture and existing JSON ingest suites. Three simultaneous captures of a template note produced one timeline entry. Search and show returned the note with its Intent summary, complete body, relative source and both authority flags false. Editing and recapturing the note created a second entry."
+        },
+        {
+          "path": ".agent/evidence/c2-closeout-note-capture/VALIDATION.md",
+          "quote": "Disabling either feature gate blocked capture. Tests also covered a missing note, a directory, outside-tree paths, a symlink escape, empty content, invalid UTF-8, NUL bytes and a synthetic secret. The rejected inputs created no observation store, and stderr omitted the synthetic secret."
+        },
+        {
+          "path": ".agent/evidence/c2-closeout-note-capture/VALIDATION.md",
+          "quote": "In a temporary repository, a CRLF note round-tripped byte for byte. A repeated capture with a different clock value preserved the stored record and timestamp. An existing symlink at the observation filename was refused. A simulated publication failure left the observations directory empty."
+        },
+        {
+          "path": ".agent/evidence/c2-closeout-note-capture/VALIDATION.md",
+          "quote": "Reviewed the feature gates, destination resolution, secret checks, schema validation and atomic publication path. The public command runs locally and keeps both execution authority fields false."
+        }
+      ]
+    },
+    {
+      "requirement": {
+        "path": "IMPLEMENTATION_PLAN.md",
+        "quote": "4. Exercise the public CLI in temporary repositories: capture template-style and short notes, repeat capture, retrieve via search and show, verify source provenance and false authority flags. Verify rejection with either gate disabled, a synthetic secret-bearing note, empty content and an outside-tree target including a symlink. Check for partial writes on rejected inputs."
+      },
+      "evidence": [
+        {
+          "path": ".agent/evidence/c2-closeout-note-capture/VALIDATION.md",
+          "quote": "Eight focused tests passed across the capture and existing JSON ingest suites. Three simultaneous captures of a template note produced one timeline entry. Search and show returned the note with its Intent summary, complete body, relative source and both authority flags false. Editing and recapturing the note created a second entry."
+        },
+        {
+          "path": ".agent/evidence/c2-closeout-note-capture/VALIDATION.md",
+          "quote": "Disabling either feature gate blocked capture. Tests also covered a missing note, a directory, outside-tree paths, a symlink escape, empty content, invalid UTF-8, NUL bytes and a synthetic secret. The rejected inputs created no observation store, and stderr omitted the synthetic secret."
+        },
+        {
+          "path": ".agent/evidence/c2-closeout-note-capture/VALIDATION.md",
+          "quote": "In a temporary repository, a CRLF note round-tripped byte for byte. A repeated capture with a different clock value preserved the stored record and timestamp. An existing symlink at the observation filename was refused. A simulated publication failure left the observations directory empty."
+        }
+      ]
+    },
+    {
+      "requirement": {
+        "path": "IMPLEMENTATION_PLAN.md",
+        "quote": "5. Update CLI help and the Captain handbook with a closeout example. Run targeted tests, doctor, the full suite, standalone evals and both CI integrity guards. Record validation and rollback; open a PR for Captain review."
+      },
+      "evidence": [
+        {
+          "path": ".agent/evidence/c2-closeout-note-capture/VALIDATION.md",
+          "quote": "Doctor reported zero errors and warnings. The full harness reported 140 passes and zero failures. Its orchestrator suite ran 1,015 tests with 11 skips. The standalone eval suite reported 44 passes and zero failures."
+        },
+        {
+          "path": ".agent/evidence/c2-closeout-note-capture/VALIDATION.md",
+          "quote": "The source inventory matched all 1,405 baseline entries. Tracked test fixtures and the disposable validation checkout were clean afterward. Shell syntax and diff whitespace checks passed."
+        },
+        {
+          "path": "docs/guides/captain-handbook.md",
+          "quote": "Capture keeps the full UTF-8 note and its repository-relative path."
+        }
+      ]
+    }
+  ],
+  "observations": {
+    "workflow": [
+      {
+        "path": ".agent/sessions/c2-closeout-note-capture.md",
+        "quote": "the First Mate used GPT-6.2 Astra (high) to implement and exercise the public capture command."
+      }
+    ],
+    "model": [
+      {
+        "path": ".agent/sessions/c2-closeout-note-capture.md",
+        "quote": "GPT-6.2 Astra"
+      }
+    ],
+    "effort": [
+      {
+        "path": ".agent/sessions/c2-closeout-note-capture.md",
+        "quote": "GPT-6.2 Astra (high)"
+      }
+    ],
+    "local_validation": [
+      {
+        "path": ".agent/evidence/c2-closeout-note-capture/VALIDATION.md",
+        "quote": "Eight focused tests passed across the capture and existing JSON ingest suites. Three simultaneous captures of a template note produced one timeline entry. Search and show returned the note with its Intent summary, complete body, relative source and both authority flags false. Editing and recapturing the note created a second entry."
+      },
+      {
+        "path": ".agent/evidence/c2-closeout-note-capture/VALIDATION.md",
+        "quote": "Doctor reported zero errors and warnings. The full harness reported 140 passes and zero failures. Its orchestrator suite ran 1,015 tests with 11 skips. The standalone eval suite reported 44 passes and zero failures."
+      },
+      {
+        "path": ".agent/evidence/c2-closeout-note-capture/VALIDATION.md",
+        "quote": "The source inventory matched all 1,405 baseline entries. Tracked test fixtures and the disposable validation checkout were clean afterward. Shell syntax and diff whitespace checks passed."
+      }
+    ],
+    "rework": [
+      {
+        "path": ".agent/evidence/c2-closeout-note-capture/VALIDATION.md",
+        "quote": "Captured the branch's own session note in a disposable product repository. An initial smoke assertion incorrectly expected a match on a body-only word (`Astra`). C2 searches title, summary and keywords. Searching for `closeout` returned the record, and showing its ID returned the full note with the model attribution. Documented the search boundary in the handbook."
+      }
+    ],
+    "elapsed_time": [
+      {
+        "path": ".agent/budgets/c2-closeout-note-capture.md",
+        "quote": "| Elapsed minutes through local validation (rounded up) | 4 | 45 |"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "head": "6631878612b754b53f3ac2a9ab7644c5f09e2259",
+      "url": "https://github.com/loganware05/captains-compass-cursor/actions/runs/48663164772/job/149569172192",
+      "name": "Bend law integrity (opt-in)",
+      "conclusion": "success"
+    },
+    {
+      "head": "6631878612b754b53f3ac2a9ab7644c5f09e2259",
+      "url": "https://github.com/loganware05/captains-compass-cursor/actions/runs/48663164772/job/149569172050",
+      "name": "Doctor and tests",
+      "conclusion": "success"
+    },
+    {
+      "head": "6631878612b754b53f3ac2a9ab7644c5f09e2259",
+      "url": "https://github.com/loganware05/captains-compass-cursor/actions/runs/48663164772/job/149569171591",
+      "name": "OpenUI package (typecheck + tests)",
+      "conclusion": "success"
+    },
+    {
+      "head": "6631878612b754b53f3ac2a9ab7644c5f09e2259",
+      "url": "https://github.com/loganware05/captains-compass-cursor/runs/149569161280",
+      "name": "Cursor Approval Agent: Pull Request Router",
+      "conclusion": "neutral"
+    },
+    {
+      "head": "6631878612b754b53f3ac2a9ab7644c5f09e2259",
+      "url": "https://github.com/loganware05/captains-compass-cursor/runs/149569159585",
+      "name": "Cursor Security Agent: Security Reviewer",
+      "conclusion": "neutral"
+    }
+  ],
+  "reviews": []
+}

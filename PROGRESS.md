@@ -2,6 +2,8 @@
 
 ## Current status
 
+Issue [#379](https://github.com/loganware05/captains-compass-cursor/issues/379) adds a reproducible engineering-quality report. The [first report](.agent/evidence/pr-quality-evidence/README.md) uses the merged closeout capture PR [#378](https://github.com/loganware05/captains-compass-cursor/pull/378), which closed #377 at `c6de910`.
+
 Issue [#377](https://github.com/loganware05/captains-compass-cursor/issues/377) adds an explicit closeout step for C2 session memory. The Captain can capture one Markdown session note and retrieve it by search or ID. [Validation and rollback](.agent/evidence/c2-closeout-note-capture/VALIDATION.md).
 
 The issue #364 closeout record merged in [#376](https://github.com/loganware05/captains-compass-cursor/pull/376) at `50b994f`.
