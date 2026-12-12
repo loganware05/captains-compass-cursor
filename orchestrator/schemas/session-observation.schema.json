@@ -21,6 +21,9 @@
     "title": { "type": "string", "minLength": 1 },
     "summary": { "type": "string", "minLength": 1 },
     "body": { "type": "string", "minLength": 1 },
+    "model": { "type": "string" },
+    "issue": { "type": "string", "pattern": "^#[0-9]+$" },
+    "pr": { "type": "string", "pattern": "^#[0-9]+$" },
     "keywords": {
       "type": "array",
       "items": { "type": "string" }
