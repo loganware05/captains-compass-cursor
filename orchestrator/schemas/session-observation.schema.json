@@ -25,6 +25,9 @@
       "type": "array",
       "items": { "type": "string" }
     },
+    "model": { "type": "string", "minLength": 1 },
+    "issue": { "type": "string", "minLength": 1 },
+    "pr": { "type": "string", "minLength": 1 },
     "created_at": { "type": "string", "minLength": 1 },
     "source": {
       "type": "object",

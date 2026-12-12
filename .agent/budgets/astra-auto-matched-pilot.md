@@ -16,3 +16,4 @@
 | Timestamp | Event | Iterations | Notes |
 |---|---|---:|---|
 | 2026-12-12 | Plan approved; worktrees from `7626ba1` | 0 | Protocol freeze next |
+| 2026-12-12 | Protocol commit `a291f0e`; Auto arm tests + doctor green | 1 | Cursor Auto |

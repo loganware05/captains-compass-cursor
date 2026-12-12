@@ -167,14 +167,67 @@ def capture_note(repo_root: Path, path: Path) -> dict[str, Any]:
     lines = (line.strip() for line in (excerpt or body).splitlines())
     summary = next((line for line in lines if line and not line.startswith("#")), title)
     identity = hashlib.sha256((relative + "\0" + body).encode("utf-8")).hexdigest()
+    extracted = _extract_closeout_fields(body)
+    keywords = list(extracted.pop("keywords"))
     doc = _ensure_locks({
         "observation_id": f"obs-note-{identity}",
         "source": {"type": "cli", "path": relative},
         "title": title,
         "summary": summary[:500],
         "body": body,
+        "keywords": keywords,
+        **extracted,
     })
     return _store_observation(repo, doc, capture=True)
+
+
+_MODEL_LINE = re.compile(r"(?i)^\s*model\s*[:=]\s*(.+)$", re.MULTILINE)
+_ISSUE_LINE = re.compile(r"(?i)\bissue\s+#(\d+)\b")
+_PR_LINE = re.compile(r"(?i)\bPR\s+#(\d+)\b")
+_PULL_PATH = re.compile(r"/pull/(\d+)\b")
+
+
+def _extract_closeout_fields(body: str) -> dict[str, Any]:
+    """Pull searchable model/issue/PR fields from a closeout note."""
+    text = body or ""
+    model = ""
+    match = _MODEL_LINE.search(text)
+    if match:
+        model = match.group(1).strip()
+    elif "GPT-6.2 Astra" in text:
+        model = "GPT-6.2 Astra"
+    elif "Cursor Auto" in text:
+        model = "Cursor Auto"
+    elif re.search(r"\bAstra\b", text):
+        model = "Astra"
+
+    issue = ""
+    issue_match = _ISSUE_LINE.search(text)
+    if issue_match:
+        issue = f"#{issue_match.group(1)}"
+
+    pr = ""
+    pr_match = _PR_LINE.search(text)
+    if pr_match:
+        pr = f"#{pr_match.group(1)}"
+    else:
+        pull_match = _PULL_PATH.search(text)
+        if pull_match:
+            pr = f"#{pull_match.group(1)}"
+
+    keywords: list[str] = []
+    for value in (model, issue, pr, issue.lstrip("#"), pr.lstrip("#")):
+        token = str(value or "").strip()
+        if token and token not in keywords:
+            keywords.append(token)
+    out: dict[str, Any] = {"keywords": keywords}
+    if model:
+        out["model"] = model[:200]
+    if issue:
+        out["issue"] = issue
+    if pr:
+        out["pr"] = pr
+    return out
 
 
 def _store_observation(repo_root: Path, doc: dict[str, Any], *, capture: bool) -> dict[str, Any]:
@@ -187,6 +240,9 @@ def _store_observation(repo_root: Path, doc: dict[str, Any], *, capture: bool) -
         if not str(doc.get(field) or "").strip():
             raise SessionMemoryError(f"missing required field: {field}")
         _reject_secrets(str(doc[field]))
+    for field in ("model", "issue", "pr"):
+        if field in doc and doc[field] is not None:
+            _reject_secrets(str(doc[field]))
 
     validate_document(doc, "session-observation.schema.json")
 
@@ -234,6 +290,9 @@ def _score(query: str, doc: dict[str, Any]) -> float:
             str(doc.get("title") or ""),
             str(doc.get("summary") or ""),
             " ".join(doc.get("keywords") or []),
+            str(doc.get("model") or ""),
+            str(doc.get("issue") or ""),
+            str(doc.get("pr") or ""),
         ]
     )
     d_tokens = _tokenize(blob)

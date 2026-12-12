@@ -1,0 +1,16 @@
+test_body_only_model_is_searchable (tests.orchestrator.test_c2_capture_search_fields.CaptureSearchFieldTests.test_body_only_model_is_searchable) ... ok
+test_issue_and_pr_are_searchable (tests.orchestrator.test_c2_capture_search_fields.CaptureSearchFieldTests.test_issue_and_pr_are_searchable) ... ok
+test_legacy_observation_without_new_fields_still_searches (tests.orchestrator.test_c2_capture_search_fields.CaptureSearchFieldTests.test_legacy_observation_without_new_fields_still_searches) ... ok
+test_gate_and_rejection_paths (tests.orchestrator.test_c2_closeout_note_capture.CloseoutCaptureTests.test_gate_and_rejection_paths) ... ok
+test_reject_redirected_observation_store (tests.orchestrator.test_c2_closeout_note_capture.CloseoutCaptureTests.test_reject_redirected_observation_store) ... ok
+test_template_note_and_repeated_capture (tests.orchestrator.test_c2_closeout_note_capture.CloseoutCaptureTests.test_template_note_and_repeated_capture) ... ok
+test_context_include_session_memory (tests.orchestrator.test_c2_session_memory.SessionMemoryTests.test_context_include_session_memory) ... ok
+test_dual_gate_cli (tests.orchestrator.test_c2_session_memory.SessionMemoryTests.test_dual_gate_cli) ... ok
+test_fixture_schema (tests.orchestrator.test_c2_session_memory.SessionMemoryTests.test_fixture_schema) ... ok
+test_ingest_search_show_progressive (tests.orchestrator.test_c2_session_memory.SessionMemoryTests.test_ingest_search_show_progressive) ... ok
+test_secret_rejection (tests.orchestrator.test_c2_session_memory.SessionMemoryTests.test_secret_rejection) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 27.429s
+
+OK
