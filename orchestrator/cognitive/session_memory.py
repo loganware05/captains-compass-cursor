@@ -138,6 +138,30 @@ def ingest_observation(
     return _store_observation(repo_root, doc, capture=False)
 
 
+def _capture_fields(body: str) -> dict[str, str]:
+    fields = {}
+    for line in body.splitlines():
+        match = re.fullmatch(r"\s*model\s*[:=]\s*(.+)", line, re.IGNORECASE)
+        if match and match[1].strip():
+            fields["model"] = match[1].strip()
+            break
+    else:
+        if "GPT-6.2 Astra" in body:
+            fields["model"] = "GPT-6.2 Astra"
+        elif "Cursor Auto" in body:
+            fields["model"] = "Cursor Auto"
+        elif re.search(r"\bAstra\b", body):
+            fields["model"] = "Astra"
+
+    issue = re.search(r"\b[Ii]ssue[ \t]+#([0-9]+)\b", body)
+    if issue:
+        fields["issue"] = f"#{issue[1]}"
+    pr = re.search(r"(?:\bPR[ \t]+#|/pull/)([0-9]+)\b", body)
+    if pr:
+        fields["pr"] = f"#{pr[1]}"
+    return fields
+
+
 def capture_note(repo_root: Path, path: Path) -> dict[str, Any]:
     """Capture the selected Markdown note, preserving its full text."""
     require_session_memory_enabled()
@@ -167,12 +191,15 @@ def capture_note(repo_root: Path, path: Path) -> dict[str, Any]:
     lines = (line.strip() for line in (excerpt or body).splitlines())
     summary = next((line for line in lines if line and not line.startswith("#")), title)
     identity = hashlib.sha256((relative + "\0" + body).encode("utf-8")).hexdigest()
+    fields = _capture_fields(body)
     doc = _ensure_locks({
         "observation_id": f"obs-note-{identity}",
         "source": {"type": "cli", "path": relative},
         "title": title,
         "summary": summary[:500],
         "body": body,
+        **fields,
+        "keywords": list(dict.fromkeys(fields.values())),
     })
     return _store_observation(repo, doc, capture=True)
 
@@ -189,6 +216,12 @@ def _store_observation(repo_root: Path, doc: dict[str, Any], *, capture: bool) -
         _reject_secrets(str(doc[field]))
 
     validate_document(doc, "session-observation.schema.json")
+    # The local schema validator checks types but does not implement pattern.
+    for field in ("issue", "pr"):
+        if field in doc and not re.fullmatch(r"#[0-9]+", doc[field]):
+            raise SessionMemoryError(f"{field} must be a #number")
+    if "model" in doc:
+        _reject_secrets(doc["model"])
 
     out_dir = observations_dir(repo_root)
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -207,7 +240,13 @@ def _store_observation(repo_root: Path, doc: dict[str, Any], *, capture: bool) -
                     raise SessionMemoryError("invalid existing capture destination")
                 existing = json.loads(out_path.read_text(encoding="utf-8"))
                 validate_document(existing, "session-observation.schema.json")
-                if existing != dict(doc, created_at=existing["created_at"]):
+                expected = dict(doc, created_at=existing["created_at"])
+                # Captures made before these fields existed have the same content ID.
+                if not any(key in existing for key in ("model", "issue", "pr")):
+                    for key in ("model", "issue", "pr"):
+                        expected.pop(key, None)
+                    expected["keywords"] = []
+                if existing != expected:
                     raise SessionMemoryError("existing observation conflicts with this capture")
                 status = "already_captured"
     else:
@@ -222,7 +261,7 @@ def _store_observation(repo_root: Path, doc: dict[str, Any], *, capture: bool) -
 
 
 def _tokenize(text: str) -> set[str]:
-    return {t for t in re.findall(r"[a-z0-9_]{2,}", (text or "").lower()) if t}
+    return set(re.findall(r"[a-z0-9_]{2,}|\b[0-9]\b", (text or "").lower()))
 
 
 def _score(query: str, doc: dict[str, Any]) -> float:
@@ -234,6 +273,9 @@ def _score(query: str, doc: dict[str, Any]) -> float:
             str(doc.get("title") or ""),
             str(doc.get("summary") or ""),
             " ".join(doc.get("keywords") or []),
+            str(doc.get("model") or ""),
+            str(doc.get("issue") or ""),
+            str(doc.get("pr") or ""),
         ]
     )
     d_tokens = _tokenize(blob)
