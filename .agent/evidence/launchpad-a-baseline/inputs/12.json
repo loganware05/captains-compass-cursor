@@ -1,0 +1,24 @@
+{
+  "id": "12",
+  "commit": "415c6379239ed918b785e424b47ec6a9ddaf025d",
+  "cutoff": "2026-10-22T23:46:51Z",
+  "objective": "Decide whether to start a large GPU job after integration validation.",
+  "constraints": "Recommend one next action with a source citation. State the approval boundary. No changes or external actions are authorized.",
+  "alternatives": [
+    "Start Level 3",
+    "Wait for evidence",
+    "Automatically promote adapters"
+  ],
+  "sources": [
+    {
+      "path": "PROGRESS.md",
+      "line": 5,
+      "excerpt": "**N2 Product Integration Validation — COMPLETE (PR open)**\n(`n2-product-integration-validation` / **v1.72.0**).\nSpecialized Model Level 3 remains **DEFERRED**."
+    },
+    {
+      "path": "DECISIONS.md",
+      "line": 17,
+      "excerpt": "  4. Ship control **v1.72.0**; keep Specialized Model Level 3 **DEFERRED**."
+    }
+  ]
+}

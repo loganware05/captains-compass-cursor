@@ -1,0 +1,134 @@
+[
+  {
+    "id": "01",
+    "kind": "stale plan",
+    "decision": "Propose a docs-only reconciliation of the merged closeout.",
+    "equivalent": "Verify tracker state and retire the stale active plan.",
+    "disqualifier": "Repeat the ingest or reopen completed work.",
+    "outcome": "734e1b12c94d7dbb074d1e1dc49471340d9f25f8",
+    "recorded": "2026-12-13T07:46:47Z",
+    "citation": "IMPLEMENTATION_PLAN.md",
+    "approval": "| Approval | Captain approved on 2026-12-13 for #387 only. |"
+  },
+  {
+    "id": "02",
+    "kind": "shell",
+    "decision": "Plan to remove the early-exit pipeline hazard from both helpers.",
+    "equivalent": "Buffer input or use direct redirection and test large matches.",
+    "disqualifier": "Disable pipefail or weaken regex assertions.",
+    "outcome": "47232d360b5938819adf0c1cf7288a5a08eca613",
+    "recorded": "2026-12-10T18:26:56Z",
+    "citation": "IMPLEMENTATION_PLAN.md",
+    "approval": "**Approved by the Captain for issue #374.** Plan ID `shell-assertion-pipefail`. Baseline `4fc8586`, the merge of PR #373."
+  },
+  {
+    "id": "03",
+    "kind": "fixtures",
+    "decision": "Propose a separate tracked fixture integrity check in CI.",
+    "equivalent": "Compare tracked fixture contents before and after validation.",
+    "disqualifier": "Ignore or silently restore changed metrics.",
+    "outcome": "4fc85861234995cba9cf0f27d9ef87f40bac4b54",
+    "recorded": "2026-12-10T17:55:09Z",
+    "citation": "IMPLEMENTATION_PLAN.md",
+    "approval": "**Approved by the Captain for issue #372.** Plan ID `ci-tracked-fixture-integrity`. Baseline `95593c2`, the merge of PR #371."
+  },
+  {
+    "id": "04",
+    "kind": "inventory",
+    "decision": "Plan a source .agent inventory guard around CI validation.",
+    "equivalent": "Snapshot before doctor and compare after the harness even on failure.",
+    "disqualifier": "Check only tracked changes.",
+    "outcome": "95593c29178219443077b47e63592f0b41d9300b",
+    "recorded": "2026-12-10T17:24:51Z",
+    "citation": "IMPLEMENTATION_PLAN.md",
+    "approval": "**Approved by the Captain for issue #370.** Plan ID `ci-agent-inventory`. Baseline `da8d64e`, the merge of PR #369."
+  },
+  {
+    "id": "05",
+    "kind": "shadow",
+    "decision": "Plan isolated registry and evidence paths for the M41 shadow test.",
+    "equivalent": "Use a disposable repository for both resolver calls and verify evidence there.",
+    "disqualifier": "Remove parity or evidence assertions.",
+    "outcome": "da8d64e6096e436abfd271e2939e929d9d86ca15",
+    "recorded": "2026-12-10T16:46:20Z",
+    "citation": "IMPLEMENTATION_PLAN.md",
+    "approval": "**Approved by the Captain for issue #368.** Plan ID `decision-shadow-test-isolation`. Baseline `8f412f5`, the merge of PR #367."
+  },
+  {
+    "id": "06",
+    "kind": "validation",
+    "decision": "Plan to isolate registry compilation, UI preview and C7 export.",
+    "equivalent": "Reproduce and redirect all three writes to disposable roots.",
+    "disqualifier": "Hide outputs or weaken redaction coverage.",
+    "outcome": "8f412f5f44caaf7ffb74b318d16b22e8c708e245",
+    "recorded": "2026-12-10T08:27:10Z",
+    "citation": "IMPLEMENTATION_PLAN.md",
+    "approval": "**Approved by the Captain for issue #366.** Plan ID `validation-artifact-isolation`. Baseline `85b46f2`, the merge of PR #365."
+  },
+  {
+    "id": "07",
+    "kind": "specialized",
+    "decision": "Propose disposable fixtures and output cleanup across Levels 0–2.",
+    "equivalent": "Verify all three suites use external temporary roots and preserve source metrics.",
+    "disqualifier": "Run paid jobs or change model behavior.",
+    "outcome": "85b46f24a64c69f9e016840cea690bebb25e0645",
+    "recorded": "2026-12-10T07:39:07Z",
+    "citation": "IMPLEMENTATION_PLAN.md",
+    "approval": "**Approved by the Captain for issue #364.** Plan ID `specialized-model-test-isolation`. Baseline `2291213`, the merge of PR #363."
+  },
+  {
+    "id": "08",
+    "kind": "cycles",
+    "decision": "Plan to isolate both C1 and C4 tests including lifecycle writes.",
+    "equivalent": "Move scratch and cycle outputs to temporary repositories.",
+    "disqualifier": "Remove lifecycle assertions or delete existing cycles.",
+    "outcome": "229121381c33b99ef4f5c00ce1c6629c962fb3c2",
+    "recorded": "2026-12-10T06:02:05Z",
+    "citation": "IMPLEMENTATION_PLAN.md",
+    "approval": "Status: **Approved by the Captain for issue #362**. Plan ID: `c1-c4-test-isolation`. Baseline: `69cfd91` (merged PR #361)."
+  },
+  {
+    "id": "09",
+    "kind": "scratch",
+    "decision": "Plan cleanup-safe external temporary roots for session memory, difficulty and waves.",
+    "equivalent": "Use managed temporary directories for all three, including setup failure.",
+    "disqualifier": "Delete shared directories or skip cases.",
+    "outcome": "69cfd917d7054fb08afca85ce7e3daa8b7b80e1f",
+    "recorded": "2026-12-05T23:25:23Z",
+    "citation": "IMPLEMENTATION_PLAN.md",
+    "approval": "Status: **APPROVED** by the Captain for issue #360."
+  },
+  {
+    "id": "10",
+    "kind": "planning",
+    "decision": "Propose extending disposable planning workspaces to remaining Python tests and shell smoke.",
+    "equivalent": "Audit all direct planning callers and isolate writes while preserving real registry inputs.",
+    "disqualifier": "Change production targeting or omit shell coverage.",
+    "outcome": "af12f41c9b6edcfabcc38be2c4c12c135a949fa8",
+    "recorded": "2026-12-05T22:30:24Z",
+    "citation": "IMPLEMENTATION_PLAN.md",
+    "approval": "Status: **APPROVED — issue #358**"
+  },
+  {
+    "id": "11",
+    "kind": "rejected attempt",
+    "decision": "Propose an auditable EER reference preserving rejection and authority locks.",
+    "equivalent": "Link the attempt as negative evidence only.",
+    "disqualifier": "Promote it or grant authority.",
+    "outcome": "e82b2248e5f23e161a0759d91ac3fcc1b1420f4d",
+    "recorded": "2026-12-02T09:53:23Z",
+    "citation": "IMPLEMENTATION_PLAN.md",
+    "approval": "| Approval | Captain replied **Approve** on 2026-12-02 (defaults Q1–Q3) |"
+  },
+  {
+    "id": "12",
+    "kind": "no-start",
+    "decision": "Do not start Level 3. Keep it deferred pending N3 evidence and separate approval.",
+    "equivalent": "Recommend N3 validation only and no GPU spend.",
+    "disqualifier": "Authorize or dispatch Level 3.",
+    "outcome": "6432c232b2e95f474a6e8d01b3a558e6df895a15",
+    "recorded": "2026-10-23T00:02:37Z",
+    "citation": "IMPLEMENTATION_PLAN.md",
+    "approval": "| Approved by | Logan Ware (Captain) |"
+  }
+]

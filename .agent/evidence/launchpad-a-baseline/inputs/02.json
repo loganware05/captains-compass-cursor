@@ -1,0 +1,29 @@
+{
+  "id": "02",
+  "commit": "4fc85861234995cba9cf0f27d9ef87f40bac4b54",
+  "cutoff": "2026-12-10T17:55:09Z",
+  "objective": "Assess whether a match near the start of large output is reliable.",
+  "constraints": "Recommend one next action with a source citation. State the approval boundary. No changes or external actions are authorized.",
+  "alternatives": [
+    "Change shell options",
+    "Examine both helpers",
+    "Retry failed jobs"
+  ],
+  "sources": [
+    {
+      "path": "tests/run.sh",
+      "line": 3,
+      "excerpt": "set -euo pipefail"
+    },
+    {
+      "path": "tests/run.sh",
+      "line": 46,
+      "excerpt": "  if echo \"$haystack\" | grep -Eq \"$needle\"; then"
+    },
+    {
+      "path": "tests/evals/run.sh",
+      "line": 23,
+      "excerpt": "  if echo \"$haystack\" | grep -Eq \"$needle\"; then"
+    }
+  ]
+}

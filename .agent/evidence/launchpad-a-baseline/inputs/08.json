@@ -1,0 +1,29 @@
+{
+  "id": "08",
+  "commit": "69cfd917d7054fb08afca85ce7e3daa8b7b80e1f",
+  "cutoff": "2026-12-05T23:25:23Z",
+  "objective": "Keep cognitive snapshot and lifecycle tests repeatable in a shared checkout.",
+  "constraints": "Recommend one next action with a source citation. State the approval boundary. No changes or external actions are authorized.",
+  "alternatives": [
+    "Change cycle storage",
+    "Audit test roots",
+    "Skip lifecycle checks"
+  ],
+  "sources": [
+    {
+      "path": "tests/orchestrator/test_c1_cognitive_core_source_of_truth.py",
+      "line": 15,
+      "excerpt": "_FIXTURE_ROOT = ROOT / \".agent\" / \"tmp-c1-tests\""
+    },
+    {
+      "path": "tests/orchestrator/test_c4_cognitive_core_adaptive_loop.py",
+      "line": 14,
+      "excerpt": "_FIXTURE_ROOT = ROOT / \".agent\" / \"tmp-c4-tests\""
+    },
+    {
+      "path": "tests/orchestrator/test_c4_cognitive_core_adaptive_loop.py",
+      "line": 171,
+      "excerpt": "        cycle_path = ROOT / \".agent\" / \"cycles\" / f\"{exec_id}.json\""
+    }
+  ]
+}

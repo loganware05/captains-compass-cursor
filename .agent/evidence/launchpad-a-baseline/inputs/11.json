@@ -1,0 +1,24 @@
+{
+  "id": "11",
+  "commit": "dcdc90ced85693b473ff9c392006a7ba70c8fa2e",
+  "cutoff": "2026-12-02T09:42:14Z",
+  "objective": "Decide how an experience record should refer to an unsuccessful intake.",
+  "constraints": "Recommend one next action with a source citation. State the approval boundary. No changes or external actions are authorized.",
+  "alternatives": [
+    "Omit history",
+    "Cite with disposition",
+    "Treat as reusable success"
+  ],
+  "sources": [
+    {
+      "path": ".agent/attempts/attempt-bitcoin-phase1-intake-card.json",
+      "line": 11,
+      "excerpt": "  \"disposition\": \"reject\","
+    },
+    {
+      "path": ".agent/attempts/attempt-bitcoin-phase1-intake-card.json",
+      "line": 26,
+      "excerpt": "  \"authority_mutation\": false"
+    }
+  ]
+}

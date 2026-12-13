@@ -1,0 +1,29 @@
+{
+  "id": "06",
+  "commit": "85b46f24a64c69f9e016840cea690bebb25e0645",
+  "cutoff": "2026-12-10T07:39:07Z",
+  "objective": "Identify validation paths that could leave generated files in the control checkout.",
+  "constraints": "Recommend one next action with a source citation. State the approval boundary. No changes or external actions are authorized.",
+  "alternatives": [
+    "Change production defaults",
+    "Review validation workspaces",
+    "Extend ignores"
+  ],
+  "sources": [
+    {
+      "path": "scripts/doctor.sh",
+      "line": 244,
+      "excerpt": "    if \"$ROOT/scripts/compile-capability-registry.sh\" >/dev/null 2>&1; then"
+    },
+    {
+      "path": "scripts/doctor.sh",
+      "line": 1152,
+      "excerpt": "    COMPASS_OPENUI_ENABLED=1 \"$ROOT/scripts/run-openui.sh\" preview \\"
+    },
+    {
+      "path": "tests/orchestrator/test_c7_cognitive_core_training_bridge.py",
+      "line": 252,
+      "excerpt": "                manifest = train_export(\n                    ROOT,\n                    source=\"experiences\",\n                    checklist=COMPLETE_CHECKLIST,\n                    out_dir=self.tmp / \"redact\","
+    }
+  ]
+}

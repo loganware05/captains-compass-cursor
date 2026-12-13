@@ -1,0 +1,29 @@
+{
+  "id": "07",
+  "commit": "229121381c33b99ef4f5c00ce1c6629c962fb3c2",
+  "cutoff": "2026-12-10T06:02:05Z",
+  "objective": "Assess scratch data left by local model tests across supported levels.",
+  "constraints": "Recommend one next action with a source citation. State the approval boundary. No changes or external actions are authorized.",
+  "alternatives": [
+    "Change job service",
+    "Review fixture lifetime",
+    "Run larger jobs"
+  ],
+  "sources": [
+    {
+      "path": "tests/orchestrator/test_specialized_model_level_0.py",
+      "line": 15,
+      "excerpt": "_FIXTURE_ROOT = ROOT / \".agent\" / \"tmp-specialized-model-tests\""
+    },
+    {
+      "path": "tests/orchestrator/test_specialized_model_level_1.py",
+      "line": 15,
+      "excerpt": "_FIXTURE_ROOT = ROOT / \".agent\" / \"tmp-specialized-model-l1-tests\""
+    },
+    {
+      "path": "tests/orchestrator/test_specialized_model_level_2.py",
+      "line": 15,
+      "excerpt": "_FIXTURE_ROOT = ROOT / \".agent\" / \"tmp-specialized-model-l2-tests\""
+    }
+  ]
+}

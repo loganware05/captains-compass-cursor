@@ -1,0 +1,29 @@
+{
+  "id": "03",
+  "commit": "95593c29178219443077b47e63592f0b41d9300b",
+  "cutoff": "2026-12-10T17:24:51Z",
+  "objective": "Check whether validation can change a checked-in adapter metric unnoticed.",
+  "constraints": "Recommend one next action with a source citation. State the approval boundary. No changes or external actions are authorized.",
+  "alternatives": [
+    "Expand CI coverage",
+    "Change metric format",
+    "Rely on current inventory"
+  ],
+  "sources": [
+    {
+      "path": "tests/agent_inventory.py",
+      "line": 41,
+      "excerpt": "    current = inventory(Path(\".agent\"))"
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "line": 30,
+      "excerpt": "      - name: Check source .agent inventory"
+    },
+    {
+      "path": "tests/fixtures/specialized-model-gpu/fixture-adapter/train-metrics.json",
+      "line": 1,
+      "excerpt": "{\n  \"dataset_id\": \"smds-gpu-fixture-0001\",\n  \"dry_run\": true,"
+    }
+  ]
+}
