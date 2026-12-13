@@ -1,4 +1,4 @@
-# Implementation Plan — T3 usage snapshot ingest
+# Implementation Plan — #384 memory closeout
 
 - Status: **APPROVED**
 
@@ -7,99 +7,88 @@
 | Field | Value |
 |---|---|
 | Status | **APPROVED** |
-| Plan ID | `t3-usage-snapshot` |
+| Plan ID | `384-memory-closeout` |
 | Issue | [#384](https://github.com/loganware05/captains-compass-cursor/issues/384) |
-| Proposed release | Unversioned after **v1.102.0**; no VERSION bump |
-| Baseline | `origin/main` @ `b75b321` / **v1.102.0** |
-| Rollback | `rollback/pre-t3-usage-snapshot` @ `b75b321` |
-| Approval | Captain replied **Approve** on 2026-12-12 after the usage findings. Scope is local T3 usage ingest only. |
+| Proposed release | Docs only; no VERSION bump |
+| Baseline | `origin/main` @ `74727fd` / **v1.102.0** |
+| Rollback | `rollback/pre-384-memory-closeout` @ `74727fd` |
+| Approval | Captain replied **Approve** on 2026-12-12. Scope is this closeout only. |
 
-Budget: `.agent/budgets/t3-usage-snapshot.md`  
-Durable: `docs/plans/T3_USAGE_SNAPSHOT.md`
+Budget: `.agent/budgets/384-memory-closeout.md`  
+Durable: `docs/plans/384_MEMORY_CLOSEOUT.md`  
+Capability artifacts: `.agent/plans/384-memory-closeout/`
 
 ## Problem
 
-NorthStar quality reports already have `tokens` and `session_usage` observation slots, but they stay unknown unless a ledger exists. T3 Code shows usage to the Captain. Agent tools still have no usage API. Local T3 files do contain the same daily totals and per-call events. The #381 comparison still records usage as unknown even though those logs now have units.
+PR [#385](https://github.com/loganware05/captains-compass-cursor/pull/385) merged the gated T3 usage snapshot at `74727fd`. Control-repo memory still describes `#384` as in review, `IMPLEMENTATION_PLAN.md` remains APPROVED for `t3-usage-snapshot`, issue `#384` is still open, and `PROJECT_CONTEXT.md` still treats `#384` as the active change. A fresh agent following the startup sequence would treat finished work as the current task.
 
 ## Current behavior
 
-- `northstar review quality` cites repository quotes only.
-- Missing usage remains JSON null.
-- T3 userdata lives outside the repo and is unused by NorthStar.
+- `PROGRESS.md` says **IN REVIEW** for `#384`.
+- `IMPLEMENTATION_PLAN.md` is still the approved usage-snapshot contract.
+- `docs/plans/T3_USAGE_SNAPSHOT.md` still says **APPROVED**.
+- Issue [#384](https://github.com/loganware05/captains-compass-cursor/issues/384) is open.
+- `CHANGELOG.md` already lists `northstar usage snapshot` (#384).
+- Comparison memo already has the sourced `#381` token addendum.
 
 ## Desired behavior
 
-Add a gated, read-only `northstar usage snapshot` that:
-
-1. Reads T3 summary cache and provider event logs from an explicit T3 home.
-2. Writes a schema-valid snapshot. Missing sources stay unknown. Figures are never invented.
-3. Treats dollar amounts as T3 estimates, not invoices.
-4. Reconstructs Cursor uncached/cached/output/reasoning from per-call events, and Codex totals from the last `thread/tokenUsage/updated` event.
-5. Never opens `usage-cursor-account-cache*.json` or copies Cursor account hashes.
-6. Leaves `review quality` unchanged except that operators can cite snapshot quotes.
-
-## Assumptions
-
-- T3 cache filenames may version; the command accepts `--summary-cache` and `--scan-cache` overrides and defaults to the current `v1` / `v18` names.
-- Cursor per-call `inputTokens` recount resent context; comparable units are uncached vs cached.
-- One #381 pair is not a model ranking.
-
-## Capability note
-
-The matcher inferred Prisma/database work. That is a false positive. This change is local Python file ingest. No database, migration, or network call.
+After this closeout, a fresh session reading `origin/main` can tell that `#384` / `#385` shipped, cite merge `74727fd`, and move to the next planning-gated item. No usage CLI behavior changes.
 
 ## Approved scope
 
-1. Record this plan, issue, budget, worktree, and rollback.
-2. Add `COMPASS_T3_USAGE_ENABLED=1` gated `northstar usage snapshot`.
-3. Schema `t3-usage-snapshot.schema.json` with `invented: false` and false authority flags.
-4. Hermetic fixtures and tests, including account-cache refusal.
-5. Docs, handbook citation path, doctor/INDEX surface.
-6. Live snapshot evidence from this Mac’s T3 home, plus a #381 comparison addendum with sourced tokens.
-7. No VERSION bump. No Bridge UI. No #383 rewrite beyond a usage addendum.
+1. Record `#384` / `#385` as merged in `PROGRESS.md`.
+2. Replace the active `IMPLEMENTATION_PLAN.md` with this closeout plan.
+3. Mark `docs/plans/T3_USAGE_SNAPSHOT.md` complete and point at merge `74727fd`.
+4. Update `PROJECT_CONTEXT.md` current priorities to the post-`#385` baseline.
+5. Leave `CHANGELOG.md` `#384` line intact unless a merge citation is missing.
+6. Close `#384` when the closeout PR merges.
+7. Leave `#237` paused. No VERSION bump. No usage CLI change. No PR A freeze. No ICM guide. No Bridge work.
 
 ## Out of scope
 
-Account cache, invoices, ranking models, Bridge integration, launchpad PR A/B, #237.
+Launchpad PR A 12-case freeze, ICM workflow guide, Captain’s Bridge adapter, Paperclip clone, `#237` Level 3, deployment, merge.
+
+## Capability note
+
+Matcher artifacts live under `.agent/plans/384-memory-closeout/`. Ranked Skills such as `docker-cloud` and `ios-engineering` are false positives. This change is documentation and issue closeout. Human scope overrides those matches.
 
 ## Acceptance criteria
 
-1. Unset gate exits 2 and names `COMPASS_T3_USAGE_ENABLED`.
-2. Fixture snapshot reports daily totals and per-thread Cursor/Codex units.
-3. Missing summary or logs leave those measures null/unknown.
-4. Account-cache contents never appear in output.
-5. Snapshot validates against the schema; `invented` is false.
-6. Doctor and focused tests pass.
-7. #381 addendum cites sourced token units and still refuses a ranking.
+- Disk memory on the closeout branch names `#385` / `74727fd` as the merged usage-snapshot result.
+- `IMPLEMENTATION_PLAN.md` is APPROVED for `384-memory-closeout`.
+- `PROGRESS.md` no longer describes `#384` as in review.
+- `./scripts/doctor.sh` passes.
+- No orchestrator or product-code change.
 
 ## Validation
 
 ```bash
-COMPASS_T3_USAGE_ENABLED=1 ./scripts/northstar usage snapshot --t3-home tests/fixtures/t3-usage/home --day 2026-12-12
-PYTHONPATH=. python3 -m unittest tests.orchestrator.test_t3_usage_snapshot -v
 ./scripts/doctor.sh
-./tests/run.sh
+./scripts/northstar evidence drift --repo .
 ```
 
 ## Security
 
-Read-only local files. No secrets in evidence. No account-cache read. No live T3 API.
+Docs only. Do not read `usage-cursor-account-cache-v2.json`. Do not copy account hashes into evidence.
 
 ## Rollback
 
-Reset `feature/384-t3-usage-snapshot` to `rollback/pre-t3-usage-snapshot` @ `b75b321`.
+Revert the closeout commit, or reset to `rollback/pre-384-memory-closeout` @ `74727fd`. The product merge `#385` stays in place.
 
 ## Autonomy budget
 
-- Iterations: 4
-- Failed validation cycles: 2
-- Estimated cost: $8
-- Elapsed minutes: 90
+| Limit | Value |
+|---|---|
+| Iterations | 2 |
+| Failed validation cycles | 1 |
+| Elapsed minutes | 45 |
+| Estimated cost | $5 |
 
-## Capability planning (machine-rendered)
+## Deferred next decision
 
-Matcher output is retained under `.agent/plans/t3-usage-snapshot/`. Human scope overrides the Prisma false positive. Implementation stays sequential in this worktree.
+After this closeout merges, the next launchpad item is PR A: freeze 12 historical next-task decisions, excluding `#378` and `#381` from scoring. That needs its own plan.
 
 ## Approval Boundary
 
-Captain **Approve** recorded 2026-12-12. Implementation may proceed on this plan only.
+Captain **Approve** recorded 2026-12-12. Implementation may proceed on this closeout only. Merge remains Captain-only. PR A, ICM guidance, Bridge work, and `#237` stay unapproved.

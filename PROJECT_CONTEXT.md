@@ -144,9 +144,9 @@ gh auth status
 
 ## Current Priorities
 
-**v1.102.0** remains the last tagged release. Unreleased tip is `b75b321` after
-#381 memory closeout (#383). Active change is local T3 usage snapshot ingest
-(#384). Specialized Model Level 3 **DEFERRED**. Start here:
+**v1.102.0** remains the last tagged release. Unreleased tip is `74727fd` after
+T3 usage snapshot ingest (#384 / #385). Memory closeout for that ingest is the
+active docs change. Specialized Model Level 3 **DEFERRED**. Start here:
 `docs/guides/captain-handbook.md`. Live trading / AHF / live wagers denied.
 PrizePicks research DMs use separate Slack app (`PRIZEPICKS_SLACK_*`; daily
 11:00 + 17:00 CT via T3).
