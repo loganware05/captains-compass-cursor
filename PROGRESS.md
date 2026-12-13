@@ -2,19 +2,13 @@
 
 ## Current status
 
-**CLOSEOUT IN REVIEW:** [#384](https://github.com/loganware05/captains-compass-cursor/issues/384)
-T3 usage snapshot. Product merge [#385](https://github.com/loganware05/captains-compass-cursor/pull/385)
-landed at `74727fd`. This closeout reconciles memory so a fresh session does not
-treat the finished ingest as the current task.
+**T3 usage snapshot complete.** [#385](https://github.com/loganware05/captains-compass-cursor/pull/385)
+merged at `74727fd`. [#386](https://github.com/loganware05/captains-compass-cursor/pull/386)
+merged the documentation closeout at `89a1945` and closed [#384](https://github.com/loganware05/captains-compass-cursor/issues/384).
+Evidence lives in `.agent/evidence/t3-usage-snapshot/`.
 
-| Item | Value |
-|---|---|
-| Baseline | **v1.102.0** @ `74727fd` |
-| Active plan | `384-memory-closeout` **APPROVED** |
-| Issue | [#384](https://github.com/loganware05/captains-compass-cursor/issues/384) |
-| Product PR | [#385](https://github.com/loganware05/captains-compass-cursor/pull/385) merged |
-| Rollback | `rollback/pre-384-memory-closeout` @ `74727fd` |
-| Evidence | `.agent/evidence/t3-usage-snapshot/` |
+The approval in `IMPLEMENTATION_PLAN.md` covers only [#387](https://github.com/loganware05/captains-compass-cursor/issues/387).
+Once merged, that approval is historical. No further closeout is needed.
 
 ### Prior closeout
 
@@ -36,8 +30,7 @@ Approve ⇒ implement → validate → commit → open PR. Merge remains Captain
 
 ## Next
 
-- Captain merge of this memory closeout
-- After closeout: freeze the 12-case next-task baseline (launchpad PR A), still planning-gated
+- Prepare a separate plan for the 12-case next-task baseline (Launchpad PR A). Captain approval is required before freezing cases.
 - XRV production / remote live deploy (deferred)
 - Specialized Model Level 3 (#237) — paused
 
