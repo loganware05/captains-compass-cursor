@@ -9,6 +9,7 @@
 - Experience-routing reputation carry-over (#344 / #345)
 - C2 closeout note capture: `northstar brain memory capture` (#377 / #378)
 - Offline PR quality report: `northstar review quality` (#379 / #380)
+- C2 searchable capture fields for model, issue, and PR (#381 / #382). Auto comparison arm remains unmerged.
 
 ## 1.102.0 — 2026-12-02
 
