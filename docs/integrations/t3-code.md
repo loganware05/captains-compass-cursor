@@ -4,6 +4,8 @@ Gated NorthStar-owned execution surface for T3 Code threads. Fixture-first;
 optional live HTTPS JSON transport behind a second gate. Never bypasses plan
 approval gates.
 
+Local usage ingest is a separate read-only surface: `COMPASS_T3_USAGE_ENABLED=1 northstar usage snapshot`. It reads T3 userdata caches and provider logs. It does not use the ExecutionAdapter live HTTPS path and never reads the Cursor account cache.
+
 ## Gates
 
 ```bash

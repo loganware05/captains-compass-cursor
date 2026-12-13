@@ -2,7 +2,7 @@
 # northstar — topology-free launcher for NorthStar control-plane operations (M24 / M34).
 #
 # One product surface for Skills Learning Loop + Code Reviewer:
-#   northstar skills … | review | intent | outcomes | repair | precision | evaluate | learn | instructions | prompt-eval | policy | status | brain | assess | cycle | learning | model | rea | train | cognitive | oversight | specialized | provenance | examples | attempts | conversation
+#   northstar skills … | review | intent | outcomes | repair | precision | evaluate | learn | instructions | prompt-eval | policy | status | brain | assess | cycle | learning | model | rea | train | cognitive | oversight | specialized | provenance | examples | attempts | conversation | usage
 #
 # Scripts always live in this control repository. Product/sandbox checkouts do
 # not contain ./scripts/run-skill-learning-loop.sh (or siblings).
@@ -66,6 +66,7 @@ Usage:
   northstar plan <subcommand> …
   northstar formal <subcommand> …
   northstar profile <subcommand> …
+  northstar usage snapshot --t3-home PATH [--day YYYY-MM-DD] [--thread ID] [--run ID] [--out FILE]
 
 Surfaces (one-line purpose):
   skills      Learning Loop — refresh TI, learn, promote, sync-ledger, route-agents
@@ -111,6 +112,7 @@ Surfaces (one-line purpose):
   plan       Multi-wave ledger + continue-after-merge — never auto-merge / forge APPROVED
   formal     Opt-in Bend proof spike for the policy lifecycle (#278) — requires COMPASS_BEND_PROOF_ENABLED=1
   profile    Additive COMPASS_PROFILE=core|integrations expand (v0); individual flags win
+  usage      Local T3 usage snapshot — requires COMPASS_T3_USAGE_ENABLED=1; never invents figures
 
 Commands:
   northstar skills refresh [--repo PATH] [refresh-ti-cache.sh options]
@@ -120,6 +122,7 @@ Commands:
   northstar skills route-agents --registry PATH --objective PATH [--out PATH] [--cloud-agents-json PATH]
   northstar review --repo PATH [run-code-review.sh options]
   northstar review quality --repo PATH --manifest FILE
+  northstar usage snapshot --t3-home PATH [--day YYYY-MM-DD] [--thread ID] [--run ID] [--out FILE]
   northstar review ingest-agentic-security --repo PATH --artifact PATH --github-repo OWNER/NAME [options]
   northstar intent export --out PATH [--fixture PATH | --issue ID]
   northstar outcomes record --report PATH --triage PATH [record-finding-outcomes.sh options]
@@ -1375,6 +1378,16 @@ case "$cmd" in
       exit 2
     fi
     exec "$ROOT/scripts/run-profile.sh" "$@"
+    ;;
+
+  usage)
+    if [[ "${1:-}" != "snapshot" ]]; then
+      echo "error: usage requires snapshot" >&2
+      usage >&2
+      exit 2
+    fi
+    shift
+    exec python3 -IB "$ROOT/scripts/t3-usage.py" "$@"
     ;;
 
   *)

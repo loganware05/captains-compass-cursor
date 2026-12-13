@@ -1,0 +1,133 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "kind",
+    "schema_version",
+    "invented",
+    "cost_is_estimate",
+    "authority",
+    "source",
+    "summary",
+    "thread",
+    "unavailable"
+  ],
+  "properties": {
+    "kind": {"const": "t3-usage-snapshot"},
+    "schema_version": {"const": 1},
+    "invented": {"const": false},
+    "cost_is_estimate": {"const": true},
+    "authority": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["may_grant_approval", "may_auto_apply"],
+      "properties": {
+        "may_grant_approval": {"const": false},
+        "may_auto_apply": {"const": false}
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["t3_home", "summary_cache", "scan_cache", "log_dir", "account_cache_read"],
+      "properties": {
+        "t3_home": {"type": "string", "minLength": 1},
+        "summary_cache": {"anyOf": [{"enum": [null]}, {"type": "string", "minLength": 1}]},
+        "scan_cache": {"anyOf": [{"enum": [null]}, {"type": "string", "minLength": 1}]},
+        "log_dir": {"anyOf": [{"enum": [null]}, {"type": "string", "minLength": 1}]},
+        "account_cache_read": {"const": false}
+      }
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["present", "read_at", "time_zone", "since_day", "until_day", "day", "day_cost_usd", "buckets"],
+      "properties": {
+        "present": {"type": "boolean"},
+        "read_at": {"anyOf": [{"enum": [null]}, {"type": "string", "minLength": 1}]},
+        "time_zone": {"anyOf": [{"enum": [null]}, {"type": "string", "minLength": 1}]},
+        "since_day": {"anyOf": [{"enum": [null]}, {"type": "string", "minLength": 1}]},
+        "until_day": {"anyOf": [{"enum": [null]}, {"type": "string", "minLength": 1}]},
+        "day": {"anyOf": [{"enum": [null]}, {"type": "string", "minLength": 1}]},
+        "day_cost_usd": {"anyOf": [{"enum": [null]}, {"type": "number"}]},
+        "buckets": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "day",
+              "provider",
+              "model",
+              "cost_usd",
+              "cost_source",
+              "uncached_input_tokens",
+              "cached_input_tokens",
+              "output_tokens",
+              "reasoning_tokens",
+              "sessions"
+            ],
+            "properties": {
+              "day": {"type": "string", "minLength": 1},
+              "provider": {"type": "string", "minLength": 1},
+              "model": {"type": "string", "minLength": 1},
+              "cost_usd": {"anyOf": [{"enum": [null]}, {"type": "number"}]},
+              "cost_source": {"anyOf": [{"enum": [null]}, {"type": "string", "minLength": 1}]},
+              "uncached_input_tokens": {"anyOf": [{"enum": [null]}, {"type": "integer", "minimum": 0}]},
+              "cached_input_tokens": {"anyOf": [{"enum": [null]}, {"type": "integer", "minimum": 0}]},
+              "output_tokens": {"anyOf": [{"enum": [null]}, {"type": "integer", "minimum": 0}]},
+              "reasoning_tokens": {"anyOf": [{"enum": [null]}, {"type": "integer", "minimum": 0}]},
+              "sessions": {"anyOf": [{"enum": [null]}, {"type": "integer", "minimum": 0}]}
+            }
+          }
+        }
+      }
+    },
+    "thread": {
+      "anyOf": [
+        {"enum": [null]},
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "thread_id",
+            "run_id",
+            "provider",
+            "calls",
+            "uncached_input_tokens",
+            "cached_input_tokens",
+            "output_tokens",
+            "reasoning_tokens",
+            "codex_total_tokens",
+            "codex_input_tokens",
+            "started_at",
+            "completed_at",
+            "log_files"
+          ],
+          "properties": {
+            "thread_id": {"type": "string", "minLength": 1},
+            "run_id": {"anyOf": [{"enum": [null]}, {"type": "string", "minLength": 1}]},
+            "provider": {"enum": ["cursor", "codex", "unknown"]},
+            "calls": {"anyOf": [{"enum": [null]}, {"type": "integer", "minimum": 0}]},
+            "uncached_input_tokens": {"anyOf": [{"enum": [null]}, {"type": "integer", "minimum": 0}]},
+            "cached_input_tokens": {"anyOf": [{"enum": [null]}, {"type": "integer", "minimum": 0}]},
+            "output_tokens": {"anyOf": [{"enum": [null]}, {"type": "integer", "minimum": 0}]},
+            "reasoning_tokens": {"anyOf": [{"enum": [null]}, {"type": "integer", "minimum": 0}]},
+            "codex_total_tokens": {"anyOf": [{"enum": [null]}, {"type": "integer", "minimum": 0}]},
+            "codex_input_tokens": {"anyOf": [{"enum": [null]}, {"type": "integer", "minimum": 0}]},
+            "started_at": {"anyOf": [{"enum": [null]}, {"type": "string", "minLength": 1}]},
+            "completed_at": {"anyOf": [{"enum": [null]}, {"type": "string", "minLength": 1}]},
+            "log_files": {
+              "type": "array",
+              "items": {"type": "string", "minLength": 1}
+            }
+          }
+        }
+      ]
+    },
+    "unavailable": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1}
+    }
+  }
+}

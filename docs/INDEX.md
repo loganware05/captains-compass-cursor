@@ -36,6 +36,7 @@ Launcher: `scripts/northstar` (control repo only).
 | `sentry` | Read-only Sentry incident packets (I1) | [`integrations/sentry.md`](integrations/sentry.md) |
 | `profile` | Additive `COMPASS_PROFILE=core\|integrations` expand (v0) | [`integrations/compass-profiles.md`](integrations/compass-profiles.md) |
 | `t3` | T3 Code ExecutionAdapter (I2) | [`integrations/t3-code.md`](integrations/t3-code.md) |
+| `usage` | Local T3 usage snapshot; never invents figures | [`plans/T3_USAGE_SNAPSHOT.md`](plans/T3_USAGE_SNAPSHOT.md) |
 | `apify` | Apify research / TI (I3) | [`integrations/apify.md`](integrations/apify.md) |
 | `explain` | Scrimba Explain packets (I4; ≠ status explain) | [`integrations/scrimba-explain.md`](integrations/scrimba-explain.md) |
 | `identity` | WorkOS AuthKit identity/RBAC (I5; ≠ Captain approval) | [`integrations/workos.md`](integrations/workos.md) |

@@ -1,5 +1,17 @@
 # Decisions
 
+## ADR-122: Local T3 usage snapshot ingest (unversioned after v1.102.0)
+
+- **Status:** Accepted
+- **Date:** 2026-12-12
+- **Context:** Captain asked NorthStar to recover T3 Code usage. Agent tools have no usage API. Quality reports left tokens and session usage unknown.
+- **Decision:**
+  1. Add gated `northstar usage snapshot` (`COMPASS_T3_USAGE_ENABLED=1`).
+  2. Read T3 summary cache and provider event logs only.
+  3. Never read the Cursor account cache; never invent figures.
+  4. Treat dollar amounts as T3 estimates.
+- **Consequences:** Quality reports can cite snapshot quotes. Rollback `rollback/pre-t3-usage-snapshot` @ `b75b321`.
+
 ## ADR-121: Attempts ↔ EER / Experience Coupling (v1.102.0)
 
 - **Status:** Accepted

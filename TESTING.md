@@ -61,6 +61,14 @@ Sentry live list queries embed `--window-hours` as `lastSeen:-Nh` (v1.88.0 / #28
 PYTHONPATH=. python3 -m unittest tests.orchestrator.test_sentry_window_hours -v
 ```
 
+Local T3 usage snapshot (#384) is fail-closed without `COMPASS_T3_USAGE_ENABLED=1`. Hermetic fixtures live under `tests/fixtures/t3-usage/home`. The command never reads the Cursor account cache.
+
+```bash
+env -u COMPASS_T3_USAGE_ENABLED ./scripts/northstar usage snapshot --t3-home tests/fixtures/t3-usage/home
+COMPASS_T3_USAGE_ENABLED=1 ./scripts/northstar usage snapshot --t3-home tests/fixtures/t3-usage/home --day 2026-12-12
+PYTHONPATH=. python3 -m unittest tests.orchestrator.test_t3_usage_snapshot -v
+```
+
 Additive `COMPASS_PROFILE=core|integrations` (v1.88.0 / #288) — individual flags win; never sets live dual-gates:
 
 ```bash

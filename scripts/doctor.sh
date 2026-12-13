@@ -828,6 +828,25 @@ PY
   else
     fail "northstar missing t3 start surface"
   fi
+  if [[ -f "$ROOT/orchestrator/schemas/t3-usage-snapshot.schema.json" ]]; then
+    ok "t3-usage-snapshot.schema.json present"
+  else
+    fail "missing orchestrator/schemas/t3-usage-snapshot.schema.json"
+  fi
+  if grep -q 'usage snapshot' "$ROOT/scripts/northstar" 2>/dev/null; then
+    ok "northstar documents usage snapshot"
+  else
+    fail "northstar missing usage snapshot surface"
+  fi
+  set +e
+  usage_out="$(env -u COMPASS_T3_USAGE_ENABLED "$ROOT/scripts/northstar" usage snapshot --t3-home "$ROOT/tests/fixtures/t3-usage/home" 2>&1)"
+  usage_rc=$?
+  set -e
+  if [[ "$usage_rc" -eq 2 && "$usage_out" == *"COMPASS_T3_USAGE_ENABLED"* ]]; then
+    ok "usage snapshot fail-closed when COMPASS_T3_USAGE_ENABLED unset"
+  else
+    fail "usage snapshot should exit 2 mentioning COMPASS_T3_USAGE_ENABLED when unset (rc=$usage_rc)"
+  fi
   set +e
   t3_out="$(env -u COMPASS_T3_EXEC_ENABLED "$ROOT/scripts/run-t3-exec.sh" list --repo-root "$ROOT" 2>&1)"
   t3_rc=$?
