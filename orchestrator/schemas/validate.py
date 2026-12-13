@@ -72,6 +72,7 @@ SCHEMA_FILES = (
     "n4-benchmark-report.schema.json",
     "n5-feedback-report.schema.json",
     "wave-ledger.schema.json",
+    "t3-usage-snapshot.schema.json",
 )
 
 

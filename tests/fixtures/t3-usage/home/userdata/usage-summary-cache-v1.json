@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "contractVersion": 6,
+  "entries": [
+    {
+      "key": "fixture",
+      "summary": {
+        "contractVersion": 6,
+        "readAt": "2026-12-13T02:02:20.700Z",
+        "timeZone": "America/Chicago",
+        "sinceDay": "2026-12-12",
+        "untilDay": "2026-12-12",
+        "buckets": [
+          {
+            "day": "2026-12-12",
+            "provider": "cursor",
+            "model": "default",
+            "sourcePath": "cursor-account:fixture-should-not-be-copied",
+            "totals": {
+              "uncachedInputTokens": 1471178,
+              "cachedInputTokens": 14863744,
+              "cacheCreationTokens": 0,
+              "outputTokens": 100511,
+              "reasoningTokens": 0
+            },
+            "costUsd": 21.9546,
+            "cacheSavingsUsd": 0,
+            "costSource": "providerReported",
+            "records": 12,
+            "unpricedRecords": 0,
+            "unpricedTokens": 0,
+            "sessions": 4
+          },
+          {
+            "day": "2026-12-12",
+            "provider": "codex",
+            "model": "gpt-6.2-astra",
+            "sourcePath": "/Users/example/.codex/sessions",
+            "totals": {
+              "uncachedInputTokens": 645134,
+              "cachedInputTokens": 5940864,
+              "cacheCreationTokens": 0,
+              "outputTokens": 13762,
+              "reasoningTokens": 470
+            },
+            "costUsd": 8.0879,
+            "cacheSavingsUsd": 45.1506,
+            "costSource": "modelPriced",
+            "records": 46,
+            "unpricedRecords": 0,
+            "unpricedTokens": 0,
+            "sessions": 3
+          }
+        ]
+      }
+    }
+  ]
+}

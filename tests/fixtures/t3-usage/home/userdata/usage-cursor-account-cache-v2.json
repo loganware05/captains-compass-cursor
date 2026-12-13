@@ -1,0 +1,4 @@
+{
+  "secret": "ACCOUNT_CACHE_MUST_NOT_APPEAR",
+  "accounts": ["fixture-account"]
+}

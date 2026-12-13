@@ -1,0 +1,108 @@
+{
+  "authority": {
+    "may_auto_apply": false,
+    "may_grant_approval": false
+  },
+  "cost_is_estimate": true,
+  "invented": false,
+  "kind": "t3-usage-snapshot",
+  "schema_version": 1,
+  "source": {
+    "account_cache_read": false,
+    "log_dir": "userdata/logs/provider",
+    "scan_cache": "userdata/usage-scan-cache-v18.json",
+    "summary_cache": "userdata/usage-summary-cache-v1.json",
+    "t3_home": "/Users/loganware/.t3"
+  },
+  "summary": {
+    "buckets": [
+      {
+        "cached_input_tokens": 5940864,
+        "cost_source": "modelPriced",
+        "cost_usd": 8.0878976,
+        "day": "2026-12-12",
+        "model": "gpt-6.2-astra",
+        "output_tokens": 13762,
+        "provider": "codex",
+        "reasoning_tokens": 470,
+        "sessions": 3,
+        "uncached_input_tokens": 645134
+      },
+      {
+        "cached_input_tokens": 42120448,
+        "cost_source": "modelPriced",
+        "cost_usd": 27.583699199999987,
+        "day": "2026-12-12",
+        "model": "gpt-6.3-astra",
+        "output_tokens": 114427,
+        "provider": "codex",
+        "reasoning_tokens": 8564,
+        "sessions": 1,
+        "uncached_input_tokens": 769805
+      },
+      {
+        "cached_input_tokens": 7518836,
+        "cost_source": "providerReported",
+        "cost_usd": 9.517125500000002,
+        "day": "2026-12-12",
+        "model": "cursor-grok-4.6-medium",
+        "output_tokens": 168704,
+        "provider": "cursor",
+        "reasoning_tokens": 0,
+        "sessions": 5,
+        "uncached_input_tokens": 2400495
+      },
+      {
+        "cached_input_tokens": 2720254,
+        "cost_source": "providerReported",
+        "cost_usd": 5.2853651,
+        "day": "2026-12-12",
+        "model": "cursor-grok-4.6-medium-fast",
+        "output_tokens": 31534,
+        "provider": "cursor",
+        "reasoning_tokens": 0,
+        "sessions": 5,
+        "uncached_input_tokens": 564125
+      },
+      {
+        "cached_input_tokens": 20221056,
+        "cost_source": "providerReported",
+        "cost_usd": 30.221596000000005,
+        "day": "2026-12-12",
+        "model": "default",
+        "output_tokens": 139945,
+        "provider": "cursor",
+        "reasoning_tokens": 0,
+        "sessions": 4,
+        "uncached_input_tokens": 2080300
+      }
+    ],
+    "day": "2026-12-12",
+    "day_cost_usd": 80.6957,
+    "present": true,
+    "read_at": "2026-12-13T02:15:24.673Z",
+    "since_day": "2026-09-14",
+    "time_zone": "America/Chicago",
+    "until_day": "2026-12-12"
+  },
+  "thread": {
+    "cached_input_tokens": 3781376,
+    "calls": 21,
+    "codex_input_tokens": null,
+    "codex_total_tokens": null,
+    "completed_at": "2026-12-12T22:07:07.567Z",
+    "log_files": [
+      "events.5465d230-f117-41c5-80c9-a7705e76123b.log",
+      "events.5465d230-f117-41c5-80c9-a7705e76123b.log.1",
+      "events.5465d230-f117-41c5-80c9-a7705e76123b.log.2"
+    ],
+    "output_tokens": 17111,
+    "provider": "cursor",
+    "reasoning_tokens": 3812,
+    "run_id": "run-f5ef896a-5ebf-44bd-be0e-e91a0ebfb7c7",
+    "started_at": "2026-12-12T21:57:47.197Z",
+    "thread_id": "5465d230-f117-41c5-80c9-a7705e76123b",
+    "uncached_input_tokens": 51148
+  },
+  "unavailable": []
+}

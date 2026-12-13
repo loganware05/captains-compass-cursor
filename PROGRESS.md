@@ -2,19 +2,20 @@
 
 ## Current status
 
-**CLOSEOUT IN REVIEW:** [#381](https://github.com/loganware05/captains-compass-cursor/issues/381)
-matched Auto/Astra pilot. Product merge [#382](https://github.com/loganware05/captains-compass-cursor/pull/382)
-landed at `506a33e`. This closeout reconciles memory so a fresh session does not
-treat the finished pilot as the current task.
+**IN REVIEW:** [#384](https://github.com/loganware05/captains-compass-cursor/issues/384)
+`t3-usage-snapshot` — gated local T3 usage ingest for quality evidence.
 
 | Item | Value |
 |---|---|
-| Baseline | **v1.102.0** @ `506a33e` |
-| Active plan | `381-memory-closeout` **APPROVED** |
-| Issue | [#381](https://github.com/loganware05/captains-compass-cursor/issues/381) |
-| Product PR | [#382](https://github.com/loganware05/captains-compass-cursor/pull/382) merged |
-| Rollback | `rollback/pre-381-memory-closeout` @ `506a33e` |
-| Comparison | `.agent/evidence/astra-auto-matched-pilot/COMPARISON.md` |
+| Baseline | **v1.102.0** @ `b75b321` |
+| Active plan | `t3-usage-snapshot` **APPROVED** |
+| Issue | [#384](https://github.com/loganware05/captains-compass-cursor/issues/384) |
+| Rollback | `rollback/pre-t3-usage-snapshot` @ `b75b321` |
+
+### Prior closeout
+
+- #381 memory closeout [#383](https://github.com/loganware05/captains-compass-cursor/pull/383) merged at `b75b321`
+- C2 searchable capture fields [#381](https://github.com/loganware05/captains-compass-cursor/issues/381) / [#382](https://github.com/loganware05/captains-compass-cursor/pull/382) merged (Astra arm)
 
 ### Prior product (unversioned after v1.102.0)
 
@@ -30,8 +31,8 @@ Approve ⇒ implement → validate → commit → open PR. Merge remains Captain
 
 ## Next
 
-- Captain merge of this memory closeout
-- After closeout: freeze the 12-case next-task baseline (launchpad PR A), still planning-gated
+- Finish T3 usage snapshot ingest and Captain review
+- After this: freeze the 12-case next-task baseline (launchpad PR A), still planning-gated
 - XRV production / remote live deploy (deferred)
 - Specialized Model Level 3 (#237) — paused
 

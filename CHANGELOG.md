@@ -10,6 +10,7 @@
 - C2 closeout note capture: `northstar brain memory capture` (#377 / #378)
 - Offline PR quality report: `northstar review quality` (#379 / #380)
 - C2 searchable capture fields for model, issue, and PR (#381 / #382). Auto comparison arm remains unmerged.
+- Local T3 usage snapshot: `northstar usage snapshot` (#384).
 
 ## 1.102.0 — 2026-12-02
 

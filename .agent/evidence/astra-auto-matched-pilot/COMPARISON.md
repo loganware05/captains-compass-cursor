@@ -53,3 +53,7 @@ Choose which implementation, if either, becomes a merge-target PR. Merge remains
 ## Closeout addendum — 2026-12-12
 
 The original pick paragraph above is preserved. After both arms passed the frozen rubric, the Captain merged the Astra arm as [PR #382](https://github.com/loganware05/captains-compass-cursor/pull/382) at `506a33e`. The Auto arm remains unmerged at `1d789c3`. Usage, tokens, and billed cost are still unknown. This pair is still one C2 task, not a model ranking.
+
+## Usage addendum — 2026-12-12
+
+Local T3 logs now supply token units. Cursor Auto arm `run-f5ef896a-5ebf-44bd-be0e-e91a0ebfb7c7`: 21 calls; uncached input 51148; cached input 3781376; output 17111; reasoning 3812. GPT-6.2 Astra arm Codex totals: total 784116; uncached input 34191; cached input 744832; output 5093; reasoning 383. Dollar cost for each arm is still not isolated from daily T3 estimates. This pair is still one C2 task, not a model ranking. Snapshots: `.agent/evidence/t3-usage-snapshot/`.
