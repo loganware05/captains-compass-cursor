@@ -1030,3 +1030,10 @@ COMPASS_AHF_BEHAVIOR_COUPLING_ENABLED=1 ./scripts/ahf-behavioral-coupling.sh \
   .agent/evidence/ahf-p05-portfolio-experiment/exp-20261007T211148Z-23fa367a/experiment.json
 ```
 
+
+## Launchpad A
+
+Run `python3 tests/test_launchpad_baseline.py -v` for offline integrity,
+negative and export checks. With full history, also run
+`python3 tests/test_launchpad_baseline.py --history` to verify dated sources.
+See the [protocol](docs/plans/LAUNCHPAD_A_BASELINE.md) for the blind-run boundary.

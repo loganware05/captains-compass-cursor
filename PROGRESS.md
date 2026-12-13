@@ -7,8 +7,9 @@ merged at `74727fd`. [#386](https://github.com/loganware05/captains-compass-curs
 merged the documentation closeout at `89a1945` and closed [#384](https://github.com/loganware05/captains-compass-cursor/issues/384).
 Evidence lives in `.agent/evidence/t3-usage-snapshot/`.
 
-The approval in `IMPLEMENTATION_PLAN.md` covers only [#387](https://github.com/loganware05/captains-compass-cursor/issues/387).
-Once merged, that approval is historical. No further closeout is needed.
+[Launchpad A](docs/plans/LAUNCHPAD_A_BASELINE.md) freezes 12 next-task
+cases for #390 after #388 merged at `734e1b1`. The corpus is unscored.
+The approval covers only the freeze and expires at merge.
 
 ### Prior closeout
 
@@ -30,7 +31,7 @@ Approve ⇒ implement → validate → commit → open PR. Merge remains Captain
 
 ## Next
 
-- Prepare a separate plan for the 12-case next-task baseline (Launchpad PR A). Captain approval is required before freezing cases.
+- Seek a separate Captain decision before running the blind evaluation.
 - XRV production / remote live deploy (deferred)
 - Specialized Model Level 3 (#237) — paused
 

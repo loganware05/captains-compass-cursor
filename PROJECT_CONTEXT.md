@@ -146,7 +146,8 @@ gh auth status
 
 **v1.102.0** remains the last tagged release. The T3 usage snapshot shipped in
 #385 at `74727fd`. Its documentation closeout merged in #386 at `89a1945`,
-closing #384. Launchpad PR A requires a separate plan and Captain approval.
+closing #384. Launchpad PR A (#390) freezes the [unscored baseline](docs/plans/LAUNCHPAD_A_BASELINE.md).
+Evaluation requires separate approval.
 Specialized Model Level 3 **DEFERRED**. Start here:
 `docs/guides/captain-handbook.md`. Live trading / AHF / live wagers denied.
 PrizePicks research DMs use separate Slack app (`PRIZEPICKS_SLACK_*`; daily

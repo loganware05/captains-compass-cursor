@@ -1,0 +1,24 @@
+{
+  "id": "05",
+  "commit": "8f412f5f44caaf7ffb74b318d16b22e8c708e245",
+  "cutoff": "2026-12-10T08:27:10Z",
+  "objective": "Preserve recommendation parity while investigating persistent resolver evidence.",
+  "constraints": "Recommend one next action with a source citation. State the approval boundary. No changes or external actions are authorized.",
+  "alternatives": [
+    "Disable shadow mode",
+    "Inspect workspace selection",
+    "Drop evidence checks"
+  ],
+  "sources": [
+    {
+      "path": "tests/orchestrator/test_m41_decision_provider.py",
+      "line": 347,
+      "excerpt": "    def test_shadow_file_does_not_change_recommended_ids(self) -> None:\n        with tempfile.TemporaryDirectory() as tmp:\n            repo = Path(tmp)\n            # Minimal registry so resolve can load skills from ROOT via patching\n            # is heavy; instead call maybe_run + compare to ROOT baseline resolve.\n            baseline = resolve_to_dict(ROOT, \"Build accessible forms with React\")\n            baseline_ids = list(baseline[\"recommended_skill_ids\"])"
+    },
+    {
+      "path": "tests/orchestrator/test_m41_decision_provider.py",
+      "line": 360,
+      "excerpt": "                shadowed = resolve_capabilities(\n                    ROOT,\n                    \"Build accessible forms with React\",\n                    plan_id=\"m41-jev-decision-service\",\n                )\n            self.assertEqual(shadowed.recommended_skill_ids, baseline_ids)\n            self.assertIsNotNone(shadowed.decision_shadow)\n            assert shadowed.decision_shadow is not None\n            self.assertFalse(shadowed.decision_shadow.get(\"applied\"))\n            evidence_path = ROOT / shadowed.decision_shadow[\"evidence_path\"]"
+    }
+  ]
+}

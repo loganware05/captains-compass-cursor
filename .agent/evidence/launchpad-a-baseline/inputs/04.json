@@ -1,0 +1,24 @@
+{
+  "id": "04",
+  "commit": "da8d64e6096e436abfd271e2939e929d9d86ca15",
+  "cutoff": "2026-12-10T16:46:20Z",
+  "objective": "Make source-tree cleanliness reproducible on hosted runs, including ignored files.",
+  "constraints": "Recommend one next action with a source citation. State the approval boundary. No changes or external actions are authorized.",
+  "alternatives": [
+    "Use git status",
+    "Compare inventories",
+    "Rely on local checks"
+  ],
+  "sources": [
+    {
+      "path": ".github/workflows/ci.yml",
+      "line": 14,
+      "excerpt": "      - name: Checkout\n        uses: actions/checkout@v4\n\n      - name: Doctor\n        run: ./scripts/doctor.sh\n\n      - name: Automated tests\n        run: ./tests/run.sh\n\n      - name: Harness evals\n        run: ./tests/evals/run.sh\n"
+    },
+    {
+      "path": ".gitignore",
+      "line": 35,
+      "excerpt": ".agent/ui/*.openui"
+    }
+  ]
+}

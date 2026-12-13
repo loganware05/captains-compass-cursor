@@ -1,0 +1,44 @@
+{
+  "id": "09",
+  "commit": "af12f41c9b6edcfabcc38be2c4c12c135a949fa8",
+  "cutoff": "2026-12-05T22:30:24Z",
+  "objective": "Assess repository lifetime in three test helpers.",
+  "constraints": "Recommend one next action with a source citation. State the approval boundary. No changes or external actions are authorized.",
+  "alternatives": [
+    "Keep ignored paths",
+    "Change runtime routing",
+    "Review setup and teardown"
+  ],
+  "sources": [
+    {
+      "path": "tests/orchestrator/test_c2_session_memory.py",
+      "line": 14,
+      "excerpt": "_FIXTURE_ROOT = ROOT / \".agent\" / \"tmp-session-memory-tests\""
+    },
+    {
+      "path": "tests/orchestrator/test_c2_session_memory.py",
+      "line": 29,
+      "excerpt": "    return Path(tempfile.mkdtemp(prefix=\"sessmem-\", dir=str(_FIXTURE_ROOT)))"
+    },
+    {
+      "path": "tests/orchestrator/test_c3_cognitive_core_difficulty_fit.py",
+      "line": 14,
+      "excerpt": "_FIXTURE_ROOT = ROOT / \".agent\" / \"tmp-c3-tests\""
+    },
+    {
+      "path": "tests/orchestrator/test_c3_cognitive_core_difficulty_fit.py",
+      "line": 25,
+      "excerpt": "    return Path(tempfile.mkdtemp(prefix=prefix, dir=str(_FIXTURE_ROOT)))"
+    },
+    {
+      "path": "tests/orchestrator/test_plan_waves.py",
+      "line": 15,
+      "excerpt": "_TMP = ROOT / \".agent\" / \"tmp-plan-waves-tests\""
+    },
+    {
+      "path": "tests/orchestrator/test_plan_waves.py",
+      "line": 31,
+      "excerpt": "    return Path(tempfile.mkdtemp(prefix=\"planwaves-\", dir=str(_TMP)))"
+    }
+  ]
+}
