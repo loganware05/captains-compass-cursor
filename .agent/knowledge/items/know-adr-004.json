@@ -1,0 +1,22 @@
+{
+  "confidence": 0.9,
+  "created_at": "2026-08-24T20:05:04Z",
+  "item_id": "know-adr-004",
+  "keywords": [
+    "adr",
+    "decision",
+    "004"
+  ],
+  "kind": "decision",
+  "provenance": {
+    "auto_ingest": "adr-heading"
+  },
+  "source_artifact": {
+    "id": "adr-004",
+    "path": "DECISIONS.md",
+    "type": "decisions-md"
+  },
+  "summary": "- **Status:** Accepted\n- **Date:** 2026-07-10\n- **Context:** Sandbox validation showed the workflow can create branches, rollbacks, and tests without GitHub auth, but cannot open remote PRs.\n- **Decision:** When GitHub auth/MCP is unavailable, use a documented local issue placeholder and a PR-ready description. Do not treat missing remote PR creation as a workflow failure.\n- **Consequences:** Real issues/PRs require authenticated `gh` and/or GitHub MCP (Stage 1 docs/Skill added in V0.2).",
+  "title": "ADR-004: Local issue/PR fallback when GitHub is unavailable",
+  "updated_at": "2026-08-24T20:05:04Z"
+}

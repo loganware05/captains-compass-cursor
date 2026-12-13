@@ -1,0 +1,51 @@
+{
+  "ritual": "prizepicks-slack-suggestions",
+  "slot": "17:00 America/Chicago",
+  "slot_local_date": "2026-12-02",
+  "ran_at_utc": "2026-12-02T23:07:46.789044Z",
+  "status": "blocked",
+  "mode_requested": "daily",
+  "poll_prior": true,
+  "channel": null,
+  "ts": null,
+  "pick_count": 0,
+  "dry_run_pick_count": 3,
+  "dry_run_picks": [
+    "More Nikola Jokic Assists 8.5",
+    "More Luka Doncic Assists 7.5",
+    "More James Harden Assists 6.5"
+  ],
+  "promo_tag": null,
+  "research_only": true,
+  "no_entries_placed": true,
+  "blockers": [
+    {
+      "code": "missing_slack_bot_token",
+      "detail": "PRIZEPICKS_SLACK_BOT_TOKEN unavailable; request_secret delivery=file timed out; secrets/files empty; env unset. Board was ready \u2014 dry-run assemble succeeded (3 picks) but live Slack publish not attempted."
+    }
+  ],
+  "boards_considered": [
+    {
+      "path": "PrizePicksBot/data/runs/2026-12-02-board.json",
+      "odds": "PrizePicksBot/data/runs/2026-12-02-odds.json",
+      "captured_at": "2026-12-02T17:00:39Z",
+      "projections": 151,
+      "leagues": [
+        "NBA"
+      ],
+      "tips": [
+        "2026-12-03T00:00:00Z",
+        "2026-12-03T00:30:00Z",
+        "2026-12-03T01:00:00Z",
+        "2026-12-03T02:00:00Z",
+        "2026-12-03T03:30:00Z"
+      ],
+      "future_tips": 5,
+      "usable_for_live_daily": true
+    }
+  ],
+  "checkout": "/Users/loganware/Documents/Personal/Code/PrizePicksBot-same-game-flex",
+  "companion_slot": "11:00 America/Chicago",
+  "slack_post_attempted": false,
+  "dry_run_ok": true
+}

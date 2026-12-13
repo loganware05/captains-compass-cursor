@@ -1,0 +1,22 @@
+{
+  "confidence": 0.9,
+  "created_at": "2026-08-24T20:05:04Z",
+  "item_id": "know-adr-012",
+  "keywords": [
+    "adr",
+    "decision",
+    "012"
+  ],
+  "kind": "decision",
+  "provenance": {
+    "auto_ingest": "adr-heading"
+  },
+  "source_artifact": {
+    "id": "adr-012",
+    "path": "DECISIONS.md",
+    "type": "decisions-md"
+  },
+  "summary": "- **Status:** Accepted\n- **Date:** 2026-07-11\n- **Context:** Core gate, hooks, GitHub Stage 1, and major tech Skills are proven; template repo is live.\n- **Decision:** Ship 1.0.0 with safe `update.sh` / `uninstall.sh`, upgrading docs, release checklist, and Postgres MCP Stage 6 guidance. Updates still refuse to clobber product memory docs.\n- **Consequences:** Product repos can upgrade workflow packages predictably; further modules remain additive minor/major releases.",
+  "title": "ADR-012: V1.0.0 is the first stable reusable workflow release",
+  "updated_at": "2026-08-24T20:05:04Z"
+}

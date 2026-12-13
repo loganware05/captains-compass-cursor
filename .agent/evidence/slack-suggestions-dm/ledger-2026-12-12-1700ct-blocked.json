@@ -1,0 +1,57 @@
+{
+  "ritual": "prizepicks-slack-suggestions",
+  "slot": "17:00 America/Chicago",
+  "slot_local_date": "2026-12-12",
+  "ran_at_utc": "2026-12-12T23:01:43.172897Z",
+  "status": "blocked",
+  "mode_requested": "daily",
+  "poll_prior": true,
+  "channel": null,
+  "ts": null,
+  "pick_count": 0,
+  "dry_run_pick_count": 5,
+  "dry_run_picks": [
+    "Less Tyrese Maxey Points 23.5",
+    "More Donovan Clingan Rebounds 11.5",
+    "More Stephen Curry Points 25.5",
+    "More Jamal Murray Points 24.5",
+    "More Trae Young Assists 8.5"
+  ],
+  "promo_tag": null,
+  "research_only": true,
+  "no_entries_placed": true,
+  "blockers": [
+    {
+      "code": "missing_slack_bot_token",
+      "detail": "PRIZEPICKS_SLACK_BOT_TOKEN unavailable; request_secret delivery=file timed out; secrets/files empty; env unset. Board was ready \u2014 dry-run assemble succeeded (5 picks, all from upcoming tips) but live Slack publish not attempted."
+    }
+  ],
+  "boards_considered": [
+    {
+      "path": "PrizePicksBot/data/runs/2026-12-12-1100-board.json",
+      "odds": "PrizePicksBot/data/runs/2026-12-12-1100-odds.json",
+      "captured_at": "2026-12-12T17:01:00.971Z",
+      "projections": 8,
+      "leagues": [
+        "NBA"
+      ],
+      "tips": [
+        "2026-12-12T22:00:00Z",
+        "2026-12-13T00:00:00Z",
+        "2026-12-13T00:30:00Z",
+        "2026-12-13T01:00:00Z",
+        "2026-12-13T01:30:00Z",
+        "2026-12-13T02:00:00Z",
+        "2026-12-13T02:30:00Z",
+        "2026-12-13T03:00:00Z"
+      ],
+      "future_tips": 7,
+      "usable_for_live_daily": true,
+      "notes": "One started tip (Tyler Herro 22:00Z) present on board; dry-run card used only upcoming tips."
+    }
+  ],
+  "checkout": "/Users/loganware/Documents/Personal/Code/PrizePicksBot-same-game-flex",
+  "companion_slot": "11:00 America/Chicago",
+  "slack_post_attempted": false,
+  "dry_run_ok": true
+}

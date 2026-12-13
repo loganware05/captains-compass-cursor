@@ -1,0 +1,22 @@
+{
+  "confidence": 0.9,
+  "created_at": "2026-08-24T20:05:04Z",
+  "item_id": "know-adr-003",
+  "keywords": [
+    "adr",
+    "decision",
+    "003"
+  ],
+  "kind": "decision",
+  "provenance": {
+    "auto_ingest": "adr-heading"
+  },
+  "source_artifact": {
+    "id": "adr-003",
+    "path": "DECISIONS.md",
+    "type": "decisions-md"
+  },
+  "summary": "- **Status:** Accepted\n- **Date:** 2026-07-10\n- **Context:** Agents must not implement before the Captain agrees on scope and approach.\n- **Decision:** Agents may discover and plan freely; they must not modify product implementation files until IMPLEMENTATION_PLAN.md status is APPROVED with an approval record.\n- **Consequences:** Slightly slower start; much safer autonomous execution after approval.",
+  "title": "ADR-003: Approval gate before product changes",
+  "updated_at": "2026-08-24T20:05:04Z"
+}

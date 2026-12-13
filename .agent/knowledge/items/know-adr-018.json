@@ -1,0 +1,22 @@
+{
+  "confidence": 0.9,
+  "created_at": "2026-08-24T20:05:04Z",
+  "item_id": "know-adr-018",
+  "keywords": [
+    "adr",
+    "decision",
+    "018"
+  ],
+  "kind": "decision",
+  "provenance": {
+    "auto_ingest": "adr-heading"
+  },
+  "source_artifact": {
+    "id": "adr-018",
+    "path": "DECISIONS.md",
+    "type": "decisions-md"
+  },
+  "summary": "- **Status:** Accepted\n- **Date:** 2026-08-23\n- **Context:** Milestone 1 left `ExecutionRun` unpopulated, Technology Intelligence\n  as an empty stub, and candidate promotion as documentation only. Captains need\n  post-execution learning without enabling live Stars APIs in CI or auto-executing\n  external candidates.\n- **Decision:**\n  1. Write schema-valid `ExecutionRun` + `Experience` artifacts via\n     `orchestrator/telemetry/` and `scripts/record-execution-run.sh` at workstream\n     close (`execution-telemetry` Skill). Runtime JSON under `.agent/experience/`\n     is gitignored; commit Experience samples in **control-repo tests/fixtures**\n     by default.\n  2. Ship Skill `experience-skill-training`: import an Experience from a product\n     repo \u2192 draft Skill under control-repo staging \u2192 run control-repo tests \u2192\n     Captain-approved PR only (never auto-land into `.cursor/skills/`).\n  3. Add `FileTechnologyIntelligenceProvider` behind `COMPASS_TI_PROVIDER=file`\n     (default remains `stub`). Fixtures are **redacted Stars-shaped** offline\n     samples \u2014 no live network TI in CI.\n  4. Candidate promotion advances `DISCOVERED \u2192 ANALYZED` and may open a\n     **Captain-approved Skill sidecar PR**; `approved_for_execution` stays\n     `false`; never auto-merge or auto-execute.\n- **Consequences:** Planning can learn from closed workstreams; TI is demoable\n  offline; promotion remains Captain-gated. See\n  [`docs/integrations/technology-intelligence.md`](docs/integrations/technology-intelligence.md).",
+  "title": "ADR-018: Execution telemetry, file TI, and Experience dual-path (v1.6.0 M2)",
+  "updated_at": "2026-08-24T20:05:04Z"
+}

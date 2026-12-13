@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "<stdin>", line 15, in <module>
+  File "/Users/loganware/Documents/Personal/Code/captains-compass-cursor/orchestrator/providers/technology_intelligence/ti_cache.py", line 141, in refresh_ti_cache
+    raise RuntimeError("TI cache refresh failed: gh unavailable or not authenticated")
+RuntimeError: TI cache refresh failed: gh unavailable or not authenticated

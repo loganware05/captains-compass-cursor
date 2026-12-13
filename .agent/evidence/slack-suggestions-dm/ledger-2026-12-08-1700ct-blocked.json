@@ -1,0 +1,50 @@
+{
+  "ritual": "prizepicks-slack-suggestions",
+  "slot": "17:00 America/Chicago",
+  "slot_local_date": "2026-12-08",
+  "ran_at_utc": "2026-12-08T23:01:45.304256Z",
+  "status": "blocked",
+  "mode_requested": "daily",
+  "poll_prior": true,
+  "channel": null,
+  "ts": null,
+  "pick_count": 0,
+  "dry_run_pick_count": 5,
+  "dry_run_picks": [
+    "Less Jalen Johnson Points 21.5",
+    "More Jayson Tatum Points 25.5",
+    "Less Stephon Castle Assists 6.5",
+    "More Dylan Harper Points 18.5",
+    "More Dyson Daniels Assists 5.5"
+  ],
+  "promo_tag": null,
+  "research_only": true,
+  "no_entries_placed": true,
+  "blockers": [
+    {
+      "code": "missing_slack_bot_token",
+      "detail": "PRIZEPICKS_SLACK_BOT_TOKEN unavailable; request_secret delivery=file timed out; secrets/files empty; env unset. Board was ready \u2014 dry-run assemble succeeded (5 picks) but live Slack publish not attempted."
+    }
+  ],
+  "boards_considered": [
+    {
+      "path": "PrizePicksBot/data/runs/2026-12-08-1100-board.json",
+      "odds": "PrizePicksBot/data/runs/2026-12-08-1100-odds.json",
+      "captured_at": "2026-12-08T17:00:59.836Z",
+      "projections": 8,
+      "leagues": [
+        "NBA"
+      ],
+      "tips": [
+        "2026-12-09T00:00:00Z",
+        "2026-12-09T02:30:00Z"
+      ],
+      "future_tips": 2,
+      "usable_for_live_daily": true
+    }
+  ],
+  "checkout": "/Users/loganware/Documents/Personal/Code/PrizePicksBot-same-game-flex",
+  "companion_slot": "11:00 America/Chicago",
+  "slack_post_attempted": false,
+  "dry_run_ok": true
+}

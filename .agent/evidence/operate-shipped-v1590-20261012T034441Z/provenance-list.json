@@ -1,0 +1,112 @@
+{
+  "approved_for_execution": false,
+  "authority_mutation": false,
+  "count": 4,
+  "provenance": [
+    {
+      "agent": "warren_buffett",
+      "approved_for_execution": false,
+      "authority_mutation": false,
+      "context_route": "",
+      "created_at": "2026-10-12T03:45:01Z",
+      "evaluation_id": "beval-162ba439394c",
+      "execution_id": "run-ahf-ea11c4c019",
+      "instruction_ids": [],
+      "model": "jev-1.13.0",
+      "model_provider": "file",
+      "northstar_version": "1.59.0",
+      "notes": "Best-effort provenance capture (M53). Missing fields allowed.",
+      "policy_ids": [],
+      "prompt_bundle_hash": "",
+      "provenance_id": "prov-62267c06a0d7",
+      "repository_sha": "c2db26be711c7dc173fadba844a7e1bcc6e2f4cd",
+      "schema_version": "1",
+      "skill_ids": [
+        "ai-hedge-fund-adapter",
+        "onchain-analyst",
+        "ahf-portfolio-experiment"
+      ],
+      "skill_versions": {}
+    },
+    {
+      "agent": "",
+      "approved_for_execution": false,
+      "authority_mutation": false,
+      "context_route": "",
+      "created_at": "2026-10-12T03:45:01Z",
+      "evaluation_id": "beval-5d12e2aec83a",
+      "execution_id": "run-62cbac44e4f0",
+      "instruction_ids": [],
+      "model": "jev-1.13.0",
+      "model_provider": "file",
+      "northstar_version": "1.59.0",
+      "notes": "Best-effort provenance capture (M53). Missing fields allowed.",
+      "policy_ids": [],
+      "prompt_bundle_hash": "",
+      "provenance_id": "prov-6c5536884ff4",
+      "repository_sha": "c2db26be711c7dc173fadba844a7e1bcc6e2f4cd",
+      "schema_version": "1",
+      "skill_ids": [
+        "compass-evaluator",
+        "experience-routing",
+        "candidate-promotion",
+        "execution-telemetry",
+        "implementation-planning"
+      ],
+      "skill_versions": {}
+    },
+    {
+      "agent": "implementation-agent",
+      "approved_for_execution": false,
+      "authority_mutation": false,
+      "context_route": "",
+      "created_at": "2026-10-12T03:45:24Z",
+      "evaluation_id": "beval-539e9c86c576",
+      "execution_id": "run-fixture-contact-counter",
+      "instruction_ids": [],
+      "model": "coding-strong",
+      "model_provider": "file",
+      "northstar_version": "1.59.0",
+      "notes": "Best-effort provenance capture (M53). Missing fields allowed.",
+      "policy_ids": [],
+      "prompt_bundle_hash": "",
+      "provenance_id": "prov-734eadd0a361",
+      "repository_sha": "c2db26be711c7dc173fadba844a7e1bcc6e2f4cd",
+      "schema_version": "1",
+      "skill_ids": [
+        "react-engineering",
+        "testing-validation",
+        "accessibility-review",
+        "capability-planning"
+      ],
+      "skill_versions": {}
+    },
+    {
+      "agent": "implementation-agent",
+      "approved_for_execution": false,
+      "authority_mutation": false,
+      "context_route": "",
+      "created_at": "2026-10-12T03:45:25Z",
+      "evaluation_id": "beval-539e9c86c576",
+      "execution_id": "run-fixture-contact-counter",
+      "instruction_ids": [],
+      "model": "coding-strong",
+      "model_provider": "file",
+      "northstar_version": "1.59.0",
+      "notes": "Best-effort provenance capture (M53). Missing fields allowed.",
+      "policy_ids": [],
+      "prompt_bundle_hash": "sha256:c0f88c1e8cd8f4347c99fac6d585bb732fb564932db17e27cc7709dffbaa0be9",
+      "provenance_id": "prov-a07d4b84a321",
+      "repository_sha": "c2db26be711c7dc173fadba844a7e1bcc6e2f4cd",
+      "schema_version": "1",
+      "skill_ids": [
+        "react-engineering",
+        "testing-validation",
+        "accessibility-review",
+        "capability-planning"
+      ],
+      "skill_versions": {}
+    }
+  ],
+  "status": "ok"
+}

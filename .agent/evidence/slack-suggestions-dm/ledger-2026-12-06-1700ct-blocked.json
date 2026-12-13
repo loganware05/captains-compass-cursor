@@ -1,0 +1,48 @@
+{
+  "ritual": "prizepicks-slack-suggestions",
+  "slot": "17:00 America/Chicago",
+  "slot_local_date": "2026-12-06",
+  "ran_at_utc": "2026-12-06T23:01:46.826675Z",
+  "status": "blocked",
+  "mode_requested": "daily",
+  "poll_prior": true,
+  "channel": null,
+  "ts": null,
+  "pick_count": 0,
+  "dry_run_pick_count": 3,
+  "dry_run_picks": [
+    "Less Jaden McDaniels Points 18.5",
+    "Less Jamal Murray Points 24.5",
+    "Less Darius Garland Assists 6.5"
+  ],
+  "promo_tag": null,
+  "research_only": true,
+  "no_entries_placed": true,
+  "blockers": [
+    {
+      "code": "missing_slack_bot_token",
+      "detail": "PRIZEPICKS_SLACK_BOT_TOKEN unavailable; request_secret delivery=file timed out; secrets/files empty; env unset. Board was ready after ISO normalize of captured_at; future-tip filter yielded 3 picks; live Slack publish not attempted."
+    }
+  ],
+  "boards_considered": [
+    {
+      "path": "PrizePicksBot/data/runs/2026-12-06-board.json",
+      "odds": "PrizePicksBot/data/runs/2026-12-06-odds.json",
+      "captured_at_raw": "2026-12-06 17:00:53 UTC",
+      "captured_at_normalized": "2026-12-06T17:00:53Z",
+      "projections": 10,
+      "future_tips_at_ritual": 3,
+      "leagues": [
+        "NBA",
+        "NFL"
+      ],
+      "usable_for_live_daily": true,
+      "notes": "Raw captured_at not ISO-parseable; ritual used normalized working copy. Full-board dry-run mixed started tips; preferred card filtered to future tips only."
+    }
+  ],
+  "missed_prior_slots_note": "Sat 2026-12-05 11:00/17:00 and Sun 2026-12-06 11:00 failed on Cursor usage-limit (no ritual execution).",
+  "checkout": "/Users/loganware/Documents/Personal/Code/PrizePicksBot-same-game-flex",
+  "companion_slot": "11:00 America/Chicago",
+  "slack_post_attempted": false,
+  "dry_run_ok": true
+}

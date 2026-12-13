@@ -1,0 +1,64 @@
+{
+  "bundle": {
+    "agent": "implementation-agent",
+    "approved_for_execution": false,
+    "authority_mutation": false,
+    "bundle_id": "pbundle-c0f88c1e8cd8",
+    "constraints": [
+      "Never set approved_for_execution or weaken Captain approval gates.",
+      "Never mutate Skills, routing, Policies, or .cursor/ guidance without an explicit apply path.",
+      "Fail closed on missing evidence, provider errors, or authority ambiguity."
+    ],
+    "context": {
+      "agent": "implementation-agent",
+      "model_hint": "",
+      "skill_id": "",
+      "task_type": ""
+    },
+    "created_at": "2026-10-12T03:45:25Z",
+    "instruction_ids": [
+      "instr-b4b7f0c89fde"
+    ],
+    "instructions": [
+      "NorthStar behavioral operating brief (proposal-only).\n- Preserve Captain approval boundaries.\n- Prefer evidence over assertion.\n- Do not mutate Skills, routing, or authority without an explicit gate."
+    ],
+    "model_hint": "",
+    "output": "Produce concrete, evidence-backed engineering artifacts. Cite tests, paths, and acceptance criteria when claiming completion.",
+    "persona": "You are a NorthStar engineering agent operating under Captain authority. Evidence and approval gates outrank improvisation.",
+    "prompt_bundle_hash": "sha256:c0f88c1e8cd8f4347c99fac6d585bb732fb564932db17e27cc7709dffbaa0be9",
+    "schema_version": "1",
+    "skill_id": "",
+    "task_type": ""
+  },
+  "provenance": {
+    "path": "/Users/loganware/Documents/Personal/Code/captains-compass-cursor/.agent/evaluations/behavior/provenance/prov-a07d4b84a321.json",
+    "provenance": {
+      "agent": "implementation-agent",
+      "approved_for_execution": false,
+      "authority_mutation": false,
+      "context_route": "",
+      "created_at": "2026-10-12T03:45:25Z",
+      "evaluation_id": "beval-539e9c86c576",
+      "execution_id": "run-fixture-contact-counter",
+      "instruction_ids": [],
+      "model": "coding-strong",
+      "model_provider": "file",
+      "northstar_version": "1.59.0",
+      "notes": "Best-effort provenance capture (M53). Missing fields allowed.",
+      "policy_ids": [],
+      "prompt_bundle_hash": "sha256:c0f88c1e8cd8f4347c99fac6d585bb732fb564932db17e27cc7709dffbaa0be9",
+      "provenance_id": "prov-a07d4b84a321",
+      "repository_sha": "c2db26be711c7dc173fadba844a7e1bcc6e2f4cd",
+      "schema_version": "1",
+      "skill_ids": [
+        "react-engineering",
+        "testing-validation",
+        "accessibility-review",
+        "capability-planning"
+      ],
+      "skill_versions": {}
+    },
+    "status": "captured"
+  },
+  "status": "composed"
+}

@@ -1,0 +1,53 @@
+{
+  "applied": false,
+  "baseline": {
+    "adapter_operation": "create_research_run",
+    "adapter_run_id": "ahf-11ceb889d32c",
+    "selected_agents": [
+      "warren_buffett",
+      "cathie_wood",
+      "risk"
+    ]
+  },
+  "created_at": "2026-10-07T20:40:28.381990+00:00",
+  "env": {
+    "COMPASS_DECISION_AHF_SHADOW": "1",
+    "COMPASS_DECISION_PROVIDER": "jev",
+    "COMPASS_JEV_MODEL_ID": "jev-1.13.0"
+  },
+  "kind": "strategy",
+  "plan_id_ref": "ahf-p02-jev-shadow",
+  "provider_result": {
+    "abstain": true,
+    "abstain_reason": "ahf strategy abstain (needs_specialist gate or none)",
+    "applied": false,
+    "error": null,
+    "input_tokens": 673,
+    "latency_ms": 323.6353751271963,
+    "model_id": "jev-1.13.0",
+    "output_tokens": 74,
+    "provider": "jev",
+    "question_revision": "ahf_strategy_select_v1",
+    "ranked": [],
+    "raw_answers": {
+      "needs_specialist": {
+        "noul": 0.43,
+        "type": "noul"
+      },
+      "which_agent": {
+        "choice": "none",
+        "confidence": 0.27,
+        "probabilities": {
+          "cathie_wood": 0.18,
+          "none": 0.45,
+          "risk": 0.35,
+          "warren_buffett": 0.02
+        },
+        "type": "choice"
+      }
+    },
+    "suggested_agent_id": null
+  },
+  "run_id": "20261007T204028Z-c30ad2f0",
+  "schema": "northstar.decision_ahf_shadow.v1"
+}

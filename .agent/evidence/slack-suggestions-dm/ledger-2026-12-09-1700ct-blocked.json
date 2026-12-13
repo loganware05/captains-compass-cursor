@@ -1,0 +1,55 @@
+{
+  "ritual": "prizepicks-slack-suggestions",
+  "slot": "17:00 America/Chicago",
+  "slot_local_date": "2026-12-09",
+  "ran_at_utc": "2026-12-09T23:00:47.657957Z",
+  "status": "blocked",
+  "mode_requested": "daily",
+  "poll_prior": true,
+  "channel": null,
+  "ts": null,
+  "pick_count": 0,
+  "promo_tag": null,
+  "research_only": true,
+  "no_entries_placed": true,
+  "blockers": [
+    {
+      "code": "missing_slack_bot_token",
+      "detail": "PRIZEPICKS_SLACK_BOT_TOKEN unavailable; request_secret pending/timed out; secrets/files empty; env unset."
+    },
+    {
+      "code": "empty_same_day_board",
+      "detail": "2026-12-09-1700-board.json (captured_at 2026-12-09T23:00:22Z) and 2026-12-09-1100-board.json both have 0 projections and 0 odds quotes. Previous non-empty board (2026-12-08-1700-board.json) is completed Tue night slate (tips ~23h ago, future_tips=0). Fail closed; did not invent picks; did not use --allow-stale-board."
+    }
+  ],
+  "boards_considered": [
+    {
+      "path": "PrizePicksBot/data/runs/2026-12-09-1700-board.json",
+      "odds": "PrizePicksBot/data/runs/2026-12-09-1700-odds.json",
+      "captured_at": "2026-12-09T23:00:22.958740+00:00",
+      "projections": 0,
+      "quotes": 0,
+      "leagues": [],
+      "future_tips": 0,
+      "usable_for_live_daily": false
+    },
+    {
+      "path": "PrizePicksBot/data/runs/2026-12-09-1100-board.json",
+      "odds": "PrizePicksBot/data/runs/2026-12-09-1100-odds.json",
+      "captured_at": "2026-12-09T17:00:35.514803+00:00",
+      "projections": 0,
+      "quotes": 0,
+      "leagues": [],
+      "future_tips": 0,
+      "usable_for_live_daily": false
+    }
+  ],
+  "prior_slot": {
+    "slot": "11:00 America/Chicago",
+    "status": "blocked",
+    "ledger": ".agent/evidence/slack-suggestions-dm/ledger-2026-12-09-1100ct-blocked.json"
+  },
+  "checkout": "/Users/loganware/Documents/Personal/Code/PrizePicksBot-same-game-flex",
+  "companion_slot": "11:00 America/Chicago",
+  "slack_post_attempted": false
+}

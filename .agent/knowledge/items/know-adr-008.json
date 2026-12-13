@@ -1,0 +1,22 @@
+{
+  "confidence": 0.9,
+  "created_at": "2026-08-24T20:05:04Z",
+  "item_id": "know-adr-008",
+  "keywords": [
+    "adr",
+    "decision",
+    "008"
+  ],
+  "kind": "decision",
+  "provenance": {
+    "auto_ingest": "adr-heading"
+  },
+  "source_artifact": {
+    "id": "adr-008",
+    "path": "DECISIONS.md",
+    "type": "decisions-md"
+  },
+  "summary": "- **Status:** Accepted\n- **Date:** 2026-07-10\n- **Context:** Design roadmap versions Docker and cloud previews as v0.4.0 after Node/Prisma.\n- **Decision:** Add `docker-cloud` Skill focused on containers and preview/staging deploys. Production destructive actions remain Captain-approved and out of default autonomy.\n- **Consequences:** Agents can containerize and document preview deploys without gaining production release authority.",
+  "title": "ADR-008: V0.4 adds Docker and cloud preview Skill",
+  "updated_at": "2026-08-24T20:05:04Z"
+}

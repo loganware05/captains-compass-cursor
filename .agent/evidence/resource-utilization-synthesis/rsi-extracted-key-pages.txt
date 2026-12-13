@@ -1,0 +1,1357 @@
+===== PAGE 1 =====
+2026-11-13
+Self-Improvement Memory Enables Continual
+Recursive Self-Improvement
+Xin Yu1,4,*, Fei Xia1, Jiaqi Pan1, Youbao Tang1, Chengzhi Liu1, Adams Yu2, Sicong Jiang2, Yanfei Chen3,
+Lingzhou Xue4and Ting Yu1
+1Google Cloud AI
+2Google DeepMind
+3Google Cloud AI Research
+4The Pennsylvania State University
+{xinyulucas, feixia, jiaqip, tangyoubao, chengzhiliu, adamsyuwei, jiangsicong, yanfeichen, yuti}@google.com,
+lzxue@psu.edu
+Harness optimization is often studied with a ﬁxed
+policy model and benchmark. When either changes,
+the optimizer must decide which parts of an
+evolved harness to reuse or revise, but the harness
+alone may not explain why earlier edits were made
+or how they performed. In this work, we study Con-
+tinual Recursive Self-Improvement (CRSI), a set-
+ting for continuing existing harness-optimization
+methods across compatible benchmarks or policy
+models. We propose Self-Improvement Memory
+(SIM) for the harness optimizer, rather than the
+task-solving policy. SIM groups edits by recur-
+ring harness problem and records their rationale,
+predicted and observed outcomes, and evaluation
+context. New attempts extend this history as op-
+timization continues. In our experiments across
+four domains, SIM achieves higher ﬁnal scores
+than harness-only and root-cause-only continua-
+tion in cross-dataset and pairwise cross-model com-
+parisons. Across ten independent source runs in
+coding, paired continuations with SIM improve ﬁ-
+nal scores by an average of 2.36 points over harness-
+only continuation (p=0.003).
+Keywords: Recursive self-improvement, agent har-
+nesses, continual learning
+ 		
+.30#% .30#%
+  	
+4.+4%$(!0-%11 4.+4%$(!0-%11
+4!+3!2%2!0'%2 	 /$!2%(!0-%11
+		
+
+.+)#7&)6%$
+.$)-'8%62#+!11)&)#!2).-
+ .0*1/!#%8-')-%%0)-'
+
+
+%-#(,!0*	
+1/+)2&)6%$
+!,)+)%18%-%0!2).-1
+(!0%$(!0-%11!#0.11,.$%+1
+!0!-1&%0!-$#.-2)-3%$),/0.4%,%-2
+"0.11,.$%+5.0*1/!#%#.-2)-3!2).-
+%&.0% &2%0
+
+
+%+$.321#.0%
+ )2(
+ )2(.32
+Figure 1|Continual improvement beyond direct
+transfer.(a) CRSI carries the evolved harness and
+SIM into target RSI across data or models. SIM
+guides reuse and revision. (b) Both conditions con-
+tinue RSI from the same Opus-evolved harness on
+Gemini’s workspace tasks; arrows join measured
+endpoints with matched rounds and candidates.
+1.Introduction
+An LLM agent depends on both its policy model
+and the harness that manages context, tools,
+and execution. Improving the harness can raise
+performance without updating model weights,
+*This work was done while Xin Yu was an intern at
+Google.
+but ﬁnding useful changes by hand requires re-
+peated engineering and evaluation (Lin et al.,
+2026;Xia et al.,2026). Recent work automates
+this process through recursive self-improvement
+(RSI), using execution feedback to repeatedly
+propose, evaluate, and select harness edits (Lee
+et al.,2026;Lin et al.,2026;Xia et al.,2026).
+Although evolved harnesses can improve per-
+Corresponding author(s): xinyulucas@google.com
+© 2026 Google. All rights reserved
+arXiv:2611.18856v1  [cs.LG]  13 Nov 2026
+
+===== PAGE 2 =====
+Self-Improvement Memory Enables Continual Recursive Self-Improvement
+formance on other benchmarks or models (Lin
+et al.,2026;Wu et al.,2026;Xia et al.,2026;Xu
+et al.,2026b), optimization is usually conducted
+within a ﬁxed setting. As models are updated
+and agents encounter new tasks, harness opti-
+mization often needs to continue beyond that
+setting. This raises two fundamental challenges.
+Adapting to a new model.Model adapta-
+tion arises in two settings:multi-model serving,
+where one shared harness supports different pol-
+icy models, andmodel evolution, where new ver-
+sions replace earlier ones within a model family.
+Both motivate reusing an evolved harness and
+its improvement experience instead of indepen-
+dently optimizing a harness for every model or
+release. Yet modiﬁcations suited to one policy
+can interact differently with another, even when
+the benchmark stays ﬁxed (Yang et al.,2026;Yu
+et al.,2026d). In our workspace experiment, an
+Opus-evolved harness starts at 68.41 on Gem-
+ini, below the seed harness’s 73.89 (Figure4).
+The optimizer must determine which inherited
+mechanisms still help and which need revision.
+Adapting to new data.With the policy ﬁxed,
+a different task distribution can expose failures
+that source optimization did not address. A com-
+pletion gate that checks whether commands ran
+successfully, for example, may need to check
+whether a feasible solution is also optimal. In
+our text-classiﬁcation experiment, the source-
+evolved FewShotAll harness starts at 72.92 on
+the target suite, below the seed’s 75.72 (Figure3).
+A useful source ﬁx may therefore need revision
+before it helps the target.
+In either transition, the evolved harness alone
+leaves important questions unanswered: why
+was an edit proposed, what was it expected to
+ﬁx, and what happened when it was tested?
+Source optimization produces this evidence, but
+it need not accompany the harness. Without this
+history, target optimization may repeat earlier
+attempts or change inherited components with-
+out knowing their purpose. We therefore ask
+whether the experience gained during source
+optimization can help the harness adapt to new
+models or data.
+In this work, we studyContinual Recursive
+Self-Improvement (CRSI), in which harness
+optimization continues after a benchmark or
+policy-model change while preserving a com-
+patible executable interface. We proposeSelf-
+Improvement Memory (SIM)to carry improve-
+ment experience alongside the evolved harness
+(Figure1). SIM groups selected edits by the har-
+ness problems they address and gives the pro-
+poser and selector access to their rationale, pre-
+dicted and observed outcomes, and evaluation
+context. It creates entries for new problems and
+appends further attempts and outcomes to exist-
+ing ones, helping the optimizer decide which
+modiﬁcations to retain, revise, replace, or re-
+move.
+Our contributions are as follows:
+•Continual harness optimization.We deﬁne
+cross-dataset continuation with the policy
+ﬁxed and cross-model continuation with the
+benchmark and split ﬁxed. Existing harness-
+optimization methods can use this setting
+while retaining their proposal, evaluation,
+and selection procedures.
+•Self-Improvement Memory.We introduce a
+structured record of harness problems, modi-
+ﬁcations, and outcomes that conditions both
+proposal and selection, preserving source ex-
+perience while incorporating new attempts
+during target optimization.
+•Controlled evidence across four domains.
+With matched starting harnesses, round
+counts, and candidate budgets, Full SIM out-
+performs harness-only and root-cause-only
+continuation in six cross-dataset and four
+Opus-to-Gemini settings. Across ten indepen-
+dent source runs in coding, paired continua-
+tions with SIM improve 9 of 10 runs, with a
+mean advantage of 2.36 points over harness-
+only continuation (p=0.003).
+2.Related Work
+Recursive self-improvement of agent har-
+nesses.Yu et al.(2026b) survey harness op-
+timization workﬂows, recursive reuse, and
+the conditions under which evolved modiﬁca-
+tions transfer. Meta-Harness and AHE search
+2
+
+===== PAGE 3 =====
+Self-Improvement Memory Enables Continual Recursive Self-Improvement
+over harness code using execution traces and
+scores (Lee et al.,2026;Lin et al.,2026). Other
+approaches let the agent modify its own sys-
+tem (Zhang et al.,2026a,b,d) or learn a policy for
+editing harnesses (Shao et al.,2026). SIA instead
+combines harness edits with updates to the task
+model’s weights (Hebbar et al.,2026).
+Transfer of evolved harnesses.Evolved har-
+nesses can retain their gains on held-out tasks,
+other models, or downstream benchmarks (Lee
+et al.,2026;Lin et al.,2026;Shi et al.,2026).
+Recent methods encourage transfer through
+benchmark-disjoint evolution and modular ed-
+its (Wu et al.,2026), regularized search (Xia et al.,
+2026), or separation of general and benchmark-
+speciﬁc mechanisms (Yu et al.,2026a). Their
+effectiveness still depends on how the model
+and harness interact (Yang et al.,2026;Yu et al.,
+2026d). PluginRSI also reuses its plugin library
+in subsequent optimization.
+Memory of the improvement process.Prior
+work retains candidate artifacts (Lee et al.,
+2026), edit histories (Xia et al.,2026), im-
+provement graphs (Zhang et al.,2026c), skill-
+revision records (Li and Hu,2026), and play-
+books (Zhang et al.,2026f). HarnessBank groups
+candidate harnesses by the problems they ad-
+dress (Luo et al.,2026).Xu(2026) continues
+multi-task evolution with free-text notes and
+source replay; Harness2reuses an improvement
+library across benchmarks (Xu et al.,2026a).
+Meta-Skill and Meta2transfer learned guidance
+for constructing or editing task-speciﬁc har-
+nesses (Qian et al.,2026;Yuan et al.,2026). Con-
+tinual adaptation also raises retention and inter-
+ference concerns (Chen et al.,2026;Zhao et al.,
+2026). SIM links harness problems to modiﬁ-
+cations, predicted and observed outcomes, and
+provenance. We test SIM by continuing opti-
+mization from the same evolved harness with
+no SIM, root causes only, or the full record af-
+ter a benchmark or model change. AppendixA
+expands these comparisons, including contin-
+ued optimization and memory for task-solving
+agents.
+3.Method
+3.1.Problem Formulation
+Harness RSI.Following Meta-Harness (Lee
+et al.,2026), we optimize an executable harness
+Haround a ﬁxed policy modelM. The harness
+determines the model’s context, tools, and exe-
+cution ﬂow. We write a setting asσ=(M,X),
+with disjoint evolve and held-out evaluation sets
+XevoandXeval. The scoreJ(H;M,X)follows
+the benchmark’s aggregation rule (AppendixB).
+Only evolve-set feedback is available for propos-
+ing edits, selecting candidates, updating SIM, or
+deciding when to stop.
+A run consists ofNrounds. At roundt=
+0,...,N→1, the evaluator executesHtonXevo
+and returns scores, traces, and errors asFt. The
+proposerPusesFtand the run’s historyDt(ear-
+lier feedback and code diffs) to generatekcan-
+didate harnessesCt. The selectorSscreens pro-
+posals before execution and chooses among the
+evaluated candidates, weighing performance,
+complexity, domain speciﬁcity, and regression
+risk:
+Ct=P(Ht,Ft,Dt),
+Ht+1=S(Ht,Ft,Ct,FC t), (1)
+HereFC tcontains feedback from the candidates
+that passed screening and were executed. If no
+candidate is accepted,Ht+1=Ht. The proposer
+and selector are LLM-based harness engineers;
+Mis the policy that executes the tasks.
+Continual setting.After source RSI inσS=
+(MS,XS), optimization resumes from the ﬁnal
+retained harnessHSinσT=(MT,XT). Incross-
+datasetCRSI, the benchmark changes while the
+policy stays ﬁxed (XS↑=XT,MS=MT). In
+cross-modelCRSI, the policy changes on the same
+benchmark and split (MS↑=MT,XS=XT).
+Both require a shared executable harness inter-
+face. We measure target improvement as the
+ﬁnal minus starting score underJ(·;MT,Xeval T ).
+3.2.Self-Improvement Memory
+SIM groups edits by the recurring harness prob-
+lems they address. For a root-cause hypothesis
+3
+
+===== PAGE 4 =====
+Self-Improvement Memory Enables Continual Recursive Self-Improvement
+)# )&'
+'&&
+
+(""
+%#,"$# +
+
+
+#&'#%+
+%#$#&'&
+
+
+
+
+ - 
+
+%""'&
+%+& '
+
+
+
+# #&&
+%#%
+&'#%+ 	
+##'(&& ''%'#" 
+%'	#&%)#('#!&
+# "!%%#("
+%
+%
+ ''
+#('#!
+
+$"#'&& '
+*'%#("
+Figure 2|SIM in the agentic outer loop.Starting from(HS,MS), the proposer and selector consult
+SIM (dashed arrows) to improve the harness on evolve-set tasks. After selection, SIM records the
+chosen edit and its measured outcome (teal arrow). Held-out evaluation stays outside the loop.
+ci, such as premature completion, an entry is
+mi=( ci,[(aij,oij,pij)]j ) , (2)
+wherejindexes attempts in order andMt=
+{mi}is the current memory. Each attempt stores
+the modiﬁcation and its rationaleaij, predicted
+and observed task outcomesoij, and provenance
+pij(domain, benchmark, policy, and round).
+Predictions of which tasks an edit will ﬁx are
+recorded before evaluation and checked after-
+ward.
+At each round, the proposer receives the com-
+plete SIM in its system prompt, and the selec-
+tor reads the same record when assessing candi-
+dates. Both read all entries without retrieval or
+truncation. The loop in Equation1becomes
+Ct=P(Ht,Ft,Dt;Mt),
+Ht+1=S(Ht,Ft,Ct,FC t;Mt). (3)
+Each proposal cites an existing root cause or
+names a new one. After selection,only the cho-
+sen candidateis recorded inet, including its mea-
+sured outcomes even when the edit regresses
+or fails to ﬁx a predicted task. The update
+Mt+1=U(Mt,et)appends this record to the
+cited problem or creates a new entry, preserving
+earlier attempts. If no edit is accepted,et=∅
+andU(Mt,∅)=Mt. Entries with identical
+root-cause text are merged without dropping
+their histories. AppendixD.1gives the entry-
+matching details.
+3.3.Continual RSI via SIM
+Source RSI starts with an empty SIM and pro-
+duces(HS,MS). Full SIM carries both into tar-
+get optimization (Figure2). The proposer and
+selector use each edit’s rationale, outcome, and
+evaluation context to judge whether it still ap-
+plies to the current failures. They can retain,
+revise, replace, or remove harness modiﬁcations
+while keeping the earlier memory records. Ap-
+pendixD.2gives the prompt instructions for us-
+ing this history.
+Transfer conditions.We compare four condi-
+tions:Cold Start(H0,∅)from the seed harness;
+Harness Transfer(HS,∅);Problem-Only Memory
+(HS,Mc S)with root causes only; andFull SIM
+(HS,MS). The three transfer conditions start
+from the sameHS, and all four use the same
+target policy, tasks, and round and candidate
+budgets. Each keeps its assigned memory condi-
+4
+
+===== PAGE 5 =====
+Self-Improvement Memory Enables Continual Recursive Self-Improvement
+tion throughout target RSI, while retaining the
+ordinary target-run historyDt(AppendixC.3).
+Source history enters through SIM; new target
+records follow the same memory condition.
+4.Experiments
+Our experiments address four questions:
+•Does SIM improve continued RSI after a
+benchmark or policy-model change? (§4.2–
+4.3)
+•Does the full SIM record help beyond retain-
+ing only root causes? (§4.2and §4.3.1)
+•How does SIM guide the reuse and revision of
+inherited harness edits? (§4.4; AppendixF.5)
+•Is SIM’s beneﬁt consistent across indepen-
+dently evolved source harnesses? (§4.4)
+4.1.Experimental Setup
+Domains.We study four domains in which a
+source-evolved harness remains executable on
+the target (AppendixB, Table4).Codingmoves
+from Terminal-Bench 2.1 (TB2.1) to Terminal-
+Bench 4 (TB4) (Merrill et al.,2026;Terminal-
+Bench Team,2026a,b), containerized shell tasks
+scored by their own tests.Text classiﬁcation
+uses the online classiﬁcation environment of
+Meta-Harness (Lee et al.,2026), from a three-
+dataset source suite to an eight-dataset target
+suite absent from source RSI.Agentic workspace
+moves from Harvey LAB (Harvey AI,2026) to
+the equal-weight mean of JobBench (Li et al.,
+2026), GDPval (Patwardhan et al.,2026), and
+APEX-Agents (Vidgen et al.,2026), using scoring
+interfaces adapted from RRSI (Xia et al.,2026),
+with Gemini 3.8 Flash as the judge.Engineer-
+ing designmoves from EngDesign (Guo et al.,
+2025) to Frontier-Eng (Chi et al.,2026), scored
+by frozen veriﬁers. Tasks are split uniformly at
+random, without stratiﬁcation, into evolve and
+held-out sets of approximately equal size; exact
+counts are in AppendixB. Only evolve-set scores
+and trajectories reach the proposer, selector, and
+SIM. The main comparisons use ﬁve rollouts per
+task, with every rollout included in the score.
+Transitions, models, and budgets.Cross-
+dataset CRSI uses Gemini 3.8 Flash (Google
+DeepMind,2026b) as the policy in both stages.
+For the cross-model transfer comparison, source
+RSI uses Claude Opus 5.5 (Anthropic,2026),
+then Gemini 3.8 Flash continues on the same
+benchmark and split. Both stages use the
+target benchmarks listed above: TB4, the
+eight-dataset classiﬁcation suite, the merged
+workspace benchmarks, and Frontier-Eng. Pol-
+icy weights remain frozen. Gemini 3.8 Flash
+also serves as proposer and selector in the main
+comparisons. A source-RSI ablation replaces
+it with Claude Opus 5.5 in these roles, yield-
+ing larger gains from both coding seeds (Ap-
+pendixE.4.2, Table7). The seeds are the minimal
+AHE seed (Lin et al.,2026) and Terminus-2 (Mer-
+rill et al.,2026) for coding, NoMemory and Few-
+ShotAll (Lee et al.,2026) for text classiﬁcation,
+and a ReAct agent (Yao et al.,2023) over an MCP
+tool gateway (Vidgen et al.,2026) for workspace
+and engineering. For the latter two domains,
+we adopt RRSI’s environments, seed harnesses,
+and evaluation interfaces (Xia et al.,2026); Ap-
+pendixCdetails our experimental setup. Ev-
+ery source and target run usesN=10rounds
+withk=5candidate proposals per round in the
+proposer–selector loop described in §3.1. Pro-
+posals rejected before execution receive no eval-
+uation score; the ﬁve rollouts per task specify
+the separate evaluation allocation.
+Comparison conditions.Cold Start begins
+from the seed harness without SIM. Harness
+Transfer, Problem-Only Memory, and Full SIM
+share the same source-evolved harness, with no
+SIM, root causes only, and the complete record,
+respectively. These memory conditions persist
+throughout target optimization, with matched
+target tasks, policy, round counts, and candidate
+budgets (§3.3).
+Metrics and reporting.Scores are on a 0–100
+scale to two decimals: pass@1 for coding, accu-
+racy pooled over examples for text classiﬁcation,
+benchmark-speciﬁc rubric, win-rate, and pass@1
+scores for workspace, and pass rate or medal
+score for engineering (AppendixB). Before and
+5
+
+===== PAGE 6 =====
+Self-Improvement Memory Enables Continual Recursive Self-Improvement
+after scores evaluate the starting harness and the
+version retained after the ﬁnal target round on
+the held-out set. Except for the dedicated paired
+study, each condition is one complete RSI run,
+and its ﬁve rollouts per task estimate execution
+performance rather than optimization variance.
+We report individual settings descriptively and
+use the ten-pair coding study to assess variation
+across independent source runs (§4.4).
+4.2.Cross-Dataset CRSI
+SIM improves ﬁnal scores in all six dataset
+transitions.The memory ablation in Figure3
+compares continued optimization from the same
+evolved harness with no SIM, root causes only,
+or the full record. Full SIM ﬁnishes highest in all
+six settings, exceeding Harness Transfer by 2.43–
+4.35 points and Problem-Only Memory by 0.20–
+6.06 points. Problem-Only Memory has mixed
+effects: it ranges from 1.82 points below Harness
+Transfer to 2.40 above it. Keeping the edit his-
+tory and evaluation evidence thus helps beyond
+retaining the diagnosis alone (AppendixE.4.1).
+The margin over the strongest alternative
+ranges from 0.20 points on NoMemory to 4.35 on
+engineering. Section4.4tests whether the bene-
+ﬁt recurs across independently evolved source
+harnesses. AppendixE.2lists the exact starting
+and ﬁnal scores for both transfer settings.
+Source improvement does not ensure a better
+target start.Source RSI raises held-out source
+scores by 2.75–6.41 points in all six settings (Ap-
+pendixE.1), yet the FewShotAll harness starts
+target RSI below the seed: 72.92 versus 75.72.
+Harness-only continuation reaches 74.12 and re-
+mains below Cold Start at 75.92, while Full SIM
+reaches 77.92.
+On NoMemory, Cold Start gains more than
+Full SIM (3.40 versus 2.20 points) but ﬁnishes
+lower (72.00 versus 73.60). We therefore report
+both endpoints and use Harness Transfer, which
+shares Full SIM’s initialization, as the direct con-
+trol for the memory procedure.
+Gemini model Seed Fresh RSI CRSI
+2.5 Flash 17.8 21.4 22.4
+3.5 Flash 70.2 73.3 76.8
+3.8 Flash 87.2 88.9 90.5
+4 Argon 89.7 95.6 94.8
+Table 1|Success rates on held-out TB2.1 across
+Gemini generations. Seed uses the unevolved
+harness; Fresh RSI optimizes it independently.
+CRSI adds SIM in the ﬁrst generation and inher-
+its the previous generation’s harness and SIM
+thereafter. Bold compares Fresh RSI and CRSI.
+4.3.Cross-Model CRSI
+We examine transfer between model families,
+continuation across model generations, and a
+harness shared by multiple models.
+4.3.1.Harness Transfer across Model Families
+When the Opus-evolved harness is ﬁrst run with
+Gemini, it scores below Gemini’s seed harness
+in every domain (Figure4). The deﬁcits range
+from 0.60 points in text classiﬁcation to 5.48 in
+workspace. Target RSI does not always over-
+come this disadvantage: Harness Transfer still
+ﬁnishes below Cold Start in three domains. Full
+SIM ﬁnishes highest in all four and exceeds
+harness-only continuation by 3.60–11.33 points.
+It also ﬁnishes above Problem-Only Memory in
+all four domains (AppendixE.4.1). Workspace
+shows the largest difference: both begin at 68.41,
+but Full SIM reaches 84.75 while Harness Trans-
+fer reaches 73.42.
+4.3.2.Continual Improvement across Model
+Generations
+The generation chain carries the evolved harness
+and SIM through successive Gemini models on
+TB2.1 (Table1; setup in AppendixC.5). Fresh RSI
+starts from the seed at each generation. In the
+ﬁrst generation, both procedures use the same
+seed, so that comparison tests SIM during the
+initial run.Continuation improves over fresh RSI
+in two of the three subsequent generations: by 3.5
+points on Gemini 3.5 Flash and 1.6 on Gemini
+3.8 Flash, while ﬁnishing 0.8 points lower on
+6
+
+===== PAGE 7 =====
+Self-Improvement Memory Enables Continual Recursive Self-Improvement
+	
+
+
+	
+
+
+
+
+
+	
+
+
+
+
+
+
+	
+	
+
+
+	
+
+
+
+
+
+
+	
+
+
+	
+	
+
+		
+			
+	
+		
+		
+	
+	
+	
+
+		
+
+
+	
+	
+
+		
+ 	    
+	
+	
+	
+
+	
+
+
+
+
+
+	
+"/%*.( #/%*.( &1-*.42
+$ &63$,2/&-/17 % &63$,2&5)/3,,
+&!/1+20"$&&$3 '.(*.&&1*.(&$3
+&,%/433"1(&32$/1&
+/,%3"13"1.&22 1".2'&11/#,&-.,7&-/174,,/412
+&'/1&3"1(&3'3&13"1(&3
+Figure 3|Cross-dataset CRSI: held-out target scores before (open bars) and after (ﬁlled bars) target
+RSI. The three transfer conditions share the source-evolved harness; Cold Start uses the seed. Axis
+limits vary by domain. Table5lists exact scores.
+	
+
+
+	
+
+
+
+
+
+
+
+
+
+
+
+	
+
+
+
+	
+	
+
+				
+
+	
+	
+
+		
+ 
+
+
+
+	
+	
+	
+	
+
+	  
+
+
+
+
+	
+!.$)-' "%52#+1%4(.2++
+# .0*1/!#%%#2 $-')-%%0)-'%#2
+%+$.322!0'%21#.0%
+.+$2!02!0-%110!-1&%00."+%,-+6%,.063++.301
+%&.0%2!0'%2&2%02!0'%2
+Figure 4|Cross-model CRSI from Opus 5.5 to Gemini 3.8 Flash, with benchmark and split ﬁxed.
+Open and ﬁlled bars show held-out scores before and after Gemini’s target RSI. Transfer conditions
+share the Opus-evolved harness; Cold Start uses the seed (Table6).
+7
+
+===== PAGE 8 =====
+Self-Improvement Memory Enables Continual Recursive Self-Improvement
+Harness construction Evolve Held-out All
+B1: Per-model harnesses 77.40 75.20 76.30
+B2: Shared seed 72.36 73.28 72.82
+S1: Sequential CRSI 76.72 74.20 75.46
+S2: Uniﬁed synthesis 78.92 75.24 77.08
+S3: Source policy used for RSI
+Gemini 3.8 Flash 74.28 71.24 72.76
+Grok 4.20 Reasoning 68.24 66.84 67.54
+Claude Opus 5.5 75.20 72.24 73.72
+Table 2|Text-classiﬁcation scores averaged over
+Grok 4.20 Reasoning, Claude Opus 5.5, and
+Gemini 3.8 Flash. S3 rows name the policy used
+to evolve each harness; each harness is evaluated
+with all three models. All averages the equally
+sized evolve and held-out splits. Bold marks the
+highest mean in each column.
+Gemini 4 Argon.
+4.3.3.One Harness for Multiple Models
+We also ask whether one harness can serve Grok,
+Opus, and Gemini on the text-classiﬁcation tar-
+get suite (Table2; setup in AppendixC.6). We
+compare sequential CRSI, uniﬁed synthesis us-
+ing feedback from all three models, and trans-
+fer of harnesses evolved separately with each
+policy.Uniﬁed synthesis reaches a similar mean
+score to separately evolved harnesses: 75.24 versus
+75.20 on held-out examples, above the shared
+seed’s 73.28. Sequential CRSI reaches 74.20; the
+three S3 harnesses average 66.84–72.24 across
+the evaluation models. This descriptive compar-
+ison assesses a common harness; the matched
+starting-harness comparisons in §4.3.1test the
+full SIM procedure.
+4.4.Analysis: The Role of SIM in CRSI
+The paired comparisons test whether SIM im-
+proves continuation from a common starting
+harness. We then follow individual memory
+entries to see how earlier diagnoses inform later
+edits.
+SIM improves continuation from the same
+evolved harness.We repeat source RSI ten
+Run Start No SIM SIM ∆
+1 18.18 20.61 22.42 +1.81
+2 16.97 17.58 19.39 +1.81
+3 17.58 20.00 20.61 +0.61
+4 18.18 18.18 23.64 +5.46
+5 17.58 18.79 20.61 +1.82
+6 19.39 20.00 23.64 +3.64
+7 18.79 20.00 21.82 +1.82
+8 18.18 20.00 19.39 →0.61
+9 19.39 18.18 23.03 +4.85
+10 19.39 20.00 22.42 +2.42
+Mean 18.36 19.33 21.70 +2.36
+Table 3|Paired coding continuations from ten
+independent Terminus-2 source runs. Start is
+the evolved harness’s held-out TB4 score; No
+SIM and SIM are scores after ten target rounds.
+∆is SIM minus No SIM (mean+2.36; paired
+p=0.003).
+times from Terminus-2 on TB2.1 and initialize
+two ten-round TB4 runs from each resulting har-
+ness. Within each pair, the starting harness, pol-
+icy, benchmark, and round and candidate bud-
+gets match. One run inherits that source run’s
+SIM and appends target attempts; the other con-
+tinues without SIM. The independent source run
+is the unit of analysis.
+SIM ﬁnishes higher in 9 of 10 pairs (Table3),
+with one pair favoring continuation without SIM
+by 0.61 points. From a shared mean starting
+score of 18.36, the mean ﬁnal score is 21.70 with
+SIM and 19.33 without it. The mean paired ad-
+vantage is 2.36 points (95% CI[1.05, 3.68]; two-
+sided pairedt(9)=4.06,p=0.003). A two-
+sided signed-rank check givesp=0.006; the
+paired standardized effect isdz=1.28(statisti-
+cal details in AppendixC.4).
+SIM guides reuse and revision of inherited ed-
+its.Full SIM and Harness Transfer inherit the
+same completion gate from Terminus-2 source
+RSI (Figure11b, AppendixF.3). With SIM, the
+proposer uses the gate’s rationale and source
+outcomes to retain completion veriﬁcation while
+adding target checks, including feasibility ver-
+sus optimality. Without SIM, the run tightens
+the gate, twice repairs completion deadlocks,
+8
+
+===== PAGE 9 =====
+Self-Improvement Memory Enables Continual Recursive Self-Improvement
+	     
+	
+ !.'%0.,1+$
+
+
+
+
+	
+
+
+
+%)$,10 /#,.%
+
+	     
+	
+ !.'%0.,1+$
+
+
+
+
+	
+
+
+
+
+
+
+         
+	
++$%-%+$%+0/,1.#%.1+
+	
+
+
+4,
+/#,.%-,(+0/
+
+
+
+
+	
+
+
+
+
+
+
+	
+
+
+%!+
+
+!/%%$ " %.*(+1//%%$
+#!(.%$!$2!+0!'%!#.,//0%+/,1.#%.1+/
+,)$0!.0 !.+%// .!+/&%. .,")%*+)3%*,.3 1))
+Figure 5|Coding optimization (TB2.1↓TB4). (a,b) Held-out TB4 scores of retained harnesses after
+each target round; round 0 is the starting harness. (c) Final-score differences (SIM minus No SIM)
+across ten paired continuations from independently evolved Terminus-2 harnesses. The dashed line
+marks the mean; Table3gives individual scores.
+and misattributes the inherited gate to its own
+ﬁrst round. The requirement carries over; its
+implementation needs revision. AppendicesF.5
+andF.6summarize transfer patterns across do-
+mains and models and the lessons for SIM.
+SIM preserves diagnoses while adding target
+evidence.P3 records a mismatch between de-
+liverables and the veriﬁer’s interface contract
+(Figure12; AppendixF.4). Target rounds 5 and 6
+append revised checks and measured outcomes
+under this diagnosis, keeping source attempts
+and unresolved predictions available to later
+rounds.
+SIM supports earlier target progress and source
+retention in coding.Full SIM is best or tied
+throughout rounds 1–10 for both coding seeds
+(Figure5a,b). It exceeds the strongest control’s
+ﬁnal score (20.61) by round 5 from AHE and
+round 2 from Terminus-2. In the AHE source-
+retention trace, all transfer conditions start at
+90.22 on held-out TB2.1 (Figure8, AppendixE.3).
+Full SIM loses 3 successful rollouts out of 225,
+versus 4 for Problem-Only Memory and 6 for
+Harness Transfer, while gaining more on TB4
+than Problem-Only Memory (6.67 versus 0.61
+points).
+5.Conclusion
+CRSI continues harness optimization when the
+benchmark or policy model changes. SIM car-
+ries earlier diagnoses, edits, and outcomes into
+this process and records new attempts. From
+matched starting harnesses, Full SIM outper-
+forms harness-only continuation in all six cross-
+dataset settings and four Opus-to-Gemini do-
+mains. The ten-pair coding study ﬁnds a mean
+advantage of 2.36 points across independent
+9
+
+===== PAGE 10 =====
+Self-Improvement Memory Enables Continual Recursive Self-Improvement
+source runs. The cases show how this history
+helps the proposer and selector reuse earlier
+reasoning while revising ﬁxes for new require-
+ments.
+Limitations
+Within our compute budget, independent RSI
+repetitions focus on coding; the other domains
+are evaluated with one run per condition. We
+study settings with compatible harness inter-
+faces and keep the optimizer’s planning and
+search procedures ﬁxed. Our comparisons eval-
+uate SIM as a complete procedure, combining
+inherited memory with updates during target
+optimization.
+Future work can extend the evaluation to
+more repeated runs and longer transition se-
+quences, and explore adaptation of planning,
+token allocation, and tool interfaces.
+Ethics Statement
+LLM-based optimization agents rewrite harness
+code in our experiments. The resulting har-
+nesses run inside the benchmarks’ execution en-
+vironments, with policy weights ﬁxed and scores
+computed by frozen veriﬁers or a ﬁxed judging
+procedure. A self-modifying harness could sat-
+isfy an evaluator without solving the intended
+task. We keep held-out feedback away from
+the optimization agents, identify each bench-
+mark’s veriﬁer or judge, and include an ac-
+cepted edit that failed to repair its target tasks
+(AppendixF.2). Workspace scores may also re-
+ﬂect biases of the LLM judge. The experiments
+use existing publicly available benchmarks and
+datasets.
+References
+L. A. Agrawal, S. Tan, D. Soylu, N. Ziems,
+R. Khare, K. Opsahl-Ong, A. Singhvi,
+H. Shandilya, M. J. Ryan, M. Jiang, C. Potts,
+K. Sen, A. Dimakis, I. Stoica, D. Klein, M. Za-
+haria, and O. Khattab. GEPA: Reﬂective
+Prompt Evolution Can Outperform Reinforce-
+ment Learning. InInternational Conference on
+Learning Representations, 2026. URLhttps:
+//proceedings.iclr.cc/paper_files/paper/
+2026/hash/0e9e708b6f48e14fd0ac29e16741
+3f76-Abstract-Conference.html.
+Anthropic. Introducing Claude Opus 5.5,
+September 2026. URLhttps://www.anthropi
+c.com/claude-opus-5-5.
+J. Bai, L. Zhang, X. Yu, Y. Wu, Z. Wang, S. Li,
+W. Li, Z. Zhao, L. Xue, K. Maeng, X. Fan,
+and B. Peng. Verify Less, Evolve More:
+Training Idea-Level Critics for Veriﬁcation-
+Efﬁcient ML Evolving Agents.arXiv preprint
+arXiv:2610.08993, 2026. URLhttps://arxiv.
+org/abs/2610.08993.
+F. Barbieri, J. Camacho-Collados, L. E. Anke, and
+L. Neves. TweetEval: Uniﬁed Benchmark and
+Comparative Evaluation for Tweet Classiﬁca-
+tion. InFindings of the Association for Compu-
+tational Linguistics: EMNLP 2020, pages 1644–
+1650, 2020. doi: 10.18653/v1/2020.findings-e
+mnlp.148. URLhttps://aclanthology.org/2
+020.findings-emnlp.148/.
+I. Casanueva, T. Temˇcinas, D. Gerz, M. Hender-
+son, and I. Vuli´c. Efﬁcient Intent Detection
+with Dual Sentence Encoders. InProceedings
+of the 2nd Workshop on Natural Language Pro-
+cessing for Conversational AI, pages 38–45, 2020.
+doi: 10.18653/v1/2020.nlp4convai-1.5. URL
+https://aclanthology.org/2020.nlp4conv
+ai-1.5/.
+X. Chen, Y. Huang, Y. Xu, Z. Zhao, E. Mc-
+Quinn, J. Liu, and H. Yao. Are Self-Evolving
+Agents Continual Learners?arXiv preprint
+arXiv:2610.25858, 2026. URLhttps://arxiv.
+org/abs/2610.25858.
+Y. Chi, D. Hong, D. Jiang, T. Luo, et al.
+Frontier-Eng: Benchmarking Self-Evolving
+Agents on Real-World Engineering Tasks
+with Generative Optimization.arXiv preprint
+arXiv:2604.12290, 2026. URLhttps://arxiv.
+org/abs/2604.12290.
+A. Cohan, W. Ammar, M. van Zuylen, and
+F. Cady. Structural Scaffolds for Citation In-
+tent Classiﬁcation in Scientiﬁc Publications. In
+Proceedings of the 2019 Conference of the North
+American Chapter of the Association for Computa-
+tional Linguistics: Human Language Technologies,
+10
+
+===== PAGE 11 =====
+Self-Improvement Memory Enables Continual Recursive Self-Improvement
+Volume 1 (Long and Short Papers), pages 3586–
+3596, 2019. doi: 10.18653/v1/N19-1361. URL
+https://aclanthology.org/N19-1361/.
+D. Demszky, D. Movshovitz-Attias, J. Ko,
+A. Cowen, G. Nemade, and S. Ravi. GoE-
+motions: A Dataset of Fine-Grained Emotions.
+InProceedings of the 58th Annual Meeting of the
+Association for Computational Linguistics, pages
+4040–4054, 2020. doi: 10.18653/v1/2020.acl
+-main.372. URLhttps://aclanthology.org
+/2020.acl-main.372/.
+Z. Fei, X. Shen, D. Zhu, F. Zhou, et al. Law-
+Bench: Benchmarking Legal Knowledge of
+Large Language Models. InProceedings of the
+2024 Conference on Empirical Methods in Natu-
+ral Language Processing, pages 7933–7962, 2024.
+doi: 10.18653/v1/2024.emnlp-main.452. URL
+https://aclanthology.org/2024.emnlp-mai
+n.452/.
+Gemini Team. Gemini 2.5: Pushing the Fron-
+tier with Advanced Reasoning, Multimodality,
+Long Context, and Next Generation Agentic
+Capabilities.arXiv preprint arXiv:2507.06261,
+July 2025. URLhttps://arxiv.org/abs/2507
+.06261.
+Google DeepMind. Gemini 3.5 Flash Model
+Card, May 2026a. URLhttps://deepmind
+.google/models/model-cards/gemini-3-5-f
+lash/.
+Google DeepMind. Gemini 3.8 Flash Model
+Card, September 2026b. URLhttps://deepmi
+nd.google/models/model-cards/gemini-3-8
+-flash/.
+Google DeepMind. Gemini 4 Argon Model Card,
+October 2026c. URLhttps://deepmind.goo
+gle/models/model-cards/gemini-4-argon/.
+Gretel AI. Symptom to Diagnosis Dataset, 2023.
+URLhttps://huggingface.co/datasets/gr
+etelai/symptom_to_diagnosis.
+X. Guo, Y. Li, X. Kong, Y. Jiang, et al. Toward
+Engineering AGI: Benchmarking the Engineer-
+ing Design Capabilities of LLMs. InAdvances
+in Neural Information Processing Systems, 2025.
+URLhttps://arxiv.org/abs/2509.16204.
+Harvey AI. Harvey LAB: The Legal Agent
+Benchmark, 2026. URLhttps://github.c
+om/harveyai/harvey-labs/tree/v1.0.
+P. Hebbar, Y. Manawat, S. Verboomen,
+A. Ivanova, et al. SIA: Self Improving
+AI with Harness & Weight Updates.arXiv
+preprint arXiv:2605.27276, 2026. URL
+https://arxiv.org/abs/2605.27276.
+S. Karten, J. Zhang, T. Upaa, Jr, R. Feng, et al.
+Continual Harness: Online Adaptation for
+Self-Improving Foundation Agents.arXiv
+preprint arXiv:2605.09998, 2026. URLhttps:
+//arxiv.org/abs/2605.09998.
+Z. Ke, V. Patil, H. Shi, Y. Li, et al. Evo-
+HarnessBench: Can Your Agents Keep Pace
+with an Evolving Harness?arXiv preprint
+arXiv:2609.04280, 2026. URLhttps://arxiv.
+org/abs/2609.04280.
+P. Keung, Y. Lu, G. Szarvas, and N. A. Smith.
+The Multilingual Amazon Reviews Corpus.
+InProceedings of the 2020 Conference on Em-
+pirical Methods in Natural Language Process-
+ing (EMNLP), pages 4563–4568, 2020. doi:
+10.18653/v1/2020.emnlp-main.369. URL
+https://aclanthology.org/2020.emnlp-mai
+n.369/.
+T. Khot, A. Sabharwal, and P. Clark. SciTail: A
+Textual Entailment Dataset from Science Ques-
+tion Answering. InProceedings of the AAAI
+Conference on Artiﬁcial Intelligence, volume 32,
+2018. doi: 10.1609/aaai.v32i1.12022.
+K. Kim, M. Kang, T. Kim, Y. Yang, et al. Memory
+Transfer Learning: How Memories are Trans-
+ferred Across Domains in Coding Agents.
+arXiv preprint arXiv:2604.14004, 2026. URL
+https://arxiv.org/abs/2604.14004.
+Y. Lee, R. Nair, Q. Zhang, K. Lee, et al. Meta-
+Harness: End-to-End Optimization of Model
+Harnesses. InConference on Language Modeling,
+2026. URLhttps://openreview.net/forum?i
+d=tmbOUyFx3R.
+Y. Li, Y. Feng, Z. Xu, Z. Ma, et al. JobBench:
+Aligning Agent Work With Human Will.arXiv
+preprint arXiv:2605.26329, 2026. URLhttps:
+//arxiv.org/abs/2605.26329.
+Z. Li and Y. Hu. SkillHone: A Harness for Con-
+tinual Agent Skill Evolution Through Persis-
+tent Decision History. InProceedings of the
+2026 Conference on Empirical Methods in Natu-
+ral Language Processing: Industry Track, pages
+11
+
+===== PAGE 12 =====
+Self-Improvement Memory Enables Continual Recursive Self-Improvement
+1819–1829. Association for Computational Lin-
+guistics, 2026. doi: 10.18653/2026.emnlp-ind
+ustry.105. URLhttps://aclanthology.org/2
+026.emnlp-industry.105/.
+J. Lin, S. Liu, C. Pan, L. Lin, et al. Agentic Har-
+ness Engineering: Observability-Driven Auto-
+matic Evolution of Coding-Agent Harnesses.
+arXiv preprint arXiv:2604.25850, 2026. URL
+https://arxiv.org/abs/2604.25850.
+Z. Liu, Z. Shi, Y. Sang, B. He, et al.
+Adaptive Auto-Harness: Sustained Self-
+Improvement for Agentic System Deployment
+on Open-Ended Task Streams.arXiv preprint
+arXiv:2606.01770, 2026. URLhttps://arxiv.
+org/abs/2606.01770.
+X. Luo, D. Xue, F. Wang, C. Hu, and
+Y. Deng. HarnessBank: Semantic Gene-
+Bank Search with Gated Veriﬁcation for
+Agent-Harness Self-Evolution.arXiv preprint
+arXiv:2607.13683, 2026. URLhttps://arxiv.
+org/abs/2607.13683.
+P. Malo, A. Sinha, P. Korhonen, J. Wallenius, and
+P. Takala. Good Debt or Bad Debt: Detect-
+ing Semantic Orientations in Economic Texts.
+Journal of the Association for Information Sci-
+ence and Technology, 65(4):782–796, 2014. doi:
+10.1002/asi.23062.
+M. A. Merrill, A. G. Shaw, N. Carlini, B. Li,
+et al. Terminal-Bench: Benchmarking Agents
+on Hard, Realistic Tasks in Command Line In-
+terfaces. InInternational Conference on Learning
+Representations, 2026. URLhttps://openrevi
+ew.net/forum?id=a7Qa4CcHak.
+S. Ouyang, J. Yan, I.-H. Hsu, Y. Chen, et al. Rea-
+soningBank: Scaling Agent Self-Evolving with
+Reasoning Memory. InInternational Conference
+on Learning Representations, 2026. URLhttps:
+//openreview.net/forum?id=jL7fwchScm.
+T. Patwardhan, R. Dias, E. Proehl, G. Kim, et al.
+GDPval: Evaluating AI Model Performance
+on Real-World Economically Valuable Tasks.
+InInternational Conference on Learning Represen-
+tations, 2026. URLhttps://openreview.net
+/forum?id=hcuEdq6eKD.
+C. Qian, K. Zhu, B. Li, Z. Wang, et al. Learning
+Meta-Skills for Agent Harness Design in Test-
+Time AI4AI.arXiv preprint arXiv:2609.38143,
+2026. URLhttps://arxiv.org/abs/2609.381
+43.
+N. Schneider, N. Stieﬂ, and G. A. Landrum.
+What’s What: The (Nearly) Deﬁnitive Guide
+to Reaction Role Assignment.Journal of Chemi-
+cal Information and Modeling, 56(12):2336–2346,
+2016. doi: 10.1021/acs.jcim.6b00564. URLht
+tps://doi.org/10.1021/acs.jcim.6b00564.
+S. Shao, K. Zhang, Q. Li, S. Wang, et al. Harness-
+R1: Learning to Edit Executable Runtime Har-
+nesses from Agent Failure Trajectories.arXiv
+preprint arXiv:2608.02276, 2026. URLhttps:
+//arxiv.org/abs/2608.02276.
+Y. Shi, Y. Miao, Y. Chen, J. Zhang, et al. Plug-
+inRSI: Recursive Improvement of Agent Har-
+nesses with Reusable Plugins.arXiv preprint
+arXiv:2609.32423, 2026. URLhttps://arxiv.
+org/abs/2609.32423.
+N. Shinn, F. Cassano, A. Gopinath,
+K. Narasimhan, and S. Yao. Reﬂexion:
+Language Agents with Verbal Reinforce-
+ment Learning. InAdvances in Neural
+Information Processing Systems, volume 36,
+pages 8634–8652, 2023. URLhttps:
+//proceedings.neurips.cc/paper_files/p
+aper/2023/hash/1b44b878bb782e6954cd888
+628510e90-Abstract-Conference.html.
+Terminal-Bench Team. Terminal-Bench 2.1, May
+2026a. URLhttps://www.tbench.ai/news/t
+erminal-bench-2-1.
+Terminal-Bench Team. Terminal-Bench 4.0, Au-
+gust 2026b. URLhttps://www.tbench.ai/ne
+ws/terminal-bench-4-0.
+B. Vidgen, A. Mann, A. Fennelly, J. W.
+Stanly, et al. APEX-Agents.arXiv preprint
+arXiv:2601.14242, 2026. URLhttps://arxiv.
+org/abs/2601.14242.
+G. Wang, Y. Xie, Y. Jiang, A. Mandlekar, et al.
+Voyager: An Open-Ended Embodied Agent
+with Large Language Models.Transactions on
+Machine Learning Research, 2024. URLhttps:
+//openreview.net/forum?id=ehfRiF0R3a.
+Y. Wang, H. Zhu, Z. Hu, Y. Yuan, et al. Rethink-
+ing the Evaluation of Harness Evolution for
+Agents.arXiv preprint arXiv:2607.12227, 2026.
+URLhttps://arxiv.org/abs/2607.12227.
+12
+
+===== PAGE 33 =====
+Self-Improvement Memory Enables Continual Recursive Self-Improvement
+for simulated execution and premature comple-
+tion. The target run also adds format constraints
+and step-by-step guidance absent from source
+RSI.
+F.5.2.Text Classiﬁcation
+Source RSI builds structured retrieval.Mem-
+ory writing moves from no retention (NoMem-
+ory) or unstructured storage (FewShotAll) to
+retrievable indices: multi-granularity BM25
+over words, charactern-grams, and chemical-
+formulan-grams, later extended with class-
+based candidate pools, hard-negative error in-
+dices, and class-prototype centrality. Prompt
+assembly bounds retrieval to the top eight ex-
+amples with positive BM25 scores, strips bench-
+mark boilerplate from queries before retrieval,
+and selects contrastive, class-balanced exem-
+plars. Post-processing normalizes data-speciﬁc
+formats, such as SMILES strings for USPTO-50k,
+because open-vocabulary generation requires ex-
+act matches.
+Retrieval survives with adjusted thresholds.
+The target suite changes the input types and la-
+bel spaces. The BM25 index and retriever classes
+remain intact, while retrieval constants are re-
+calibrated and query sanitization gains delim-
+iters for the new datasets. The routing structure
+is retained, with rubrics and exemplars rewrit-
+ten for the target. With SIM, target RSI adds
+smoothed class quotas and contrastive ordering;
+class balancing applies to the target’s ﬁnite label
+sets rather than the source’s open-vocabulary
+outputs.
+SMILES normalization stays inactive.
+SMILES normalization used in source RSI
+remains inactive on the target suite, whose out-
+puts no longer use that format. The cold-start
+run independently develops relevance-gated
+retrieval and bounded context.
+Indexing transfers while output rules change.
+Three of four runs evolve BM25 indices from dif-
+ferent starting harnesses, using features suited to
+the input, such as chemicaln-grams for SMILES
+and character bigrams for Chinese legal text. In-
+dexing and query sanitization depend on the in-
+put data and carry over across models; retrieval
+budgets such as top-kare re-tuned. Output rules
+depend more on policy behavior: the answer-
+ﬁrst schema addresses Gemini’s truncated rea-
+soning. Target RSI also rewrites inherited rubrics
+more extensively on Banking77 and GoEmotions
+than on SciTail and TweetEval-Hate.
+F.5.3.Agentic Workspace
+Source RSI adds output handling and audits.
+Over-long tool outputs are preserved through
+head-and-tail truncation, with quotas raised
+three- and ﬁve-fold, respectively. A one-time
+audit gate beforefinal_answercan append a
+tool message and return the policy to the loop.
+A deliverable auditor supplies the gate with ﬁle
+names and sizes from candidate output directo-
+ries.
+The termination gate survives a rubric change.
+Source RSI and a cold-start target run indepen-
+dently add a tool message before the same early-
+return branch, with different predicates and mes-
+sages. The target gate ﬁres only when no deliver-
+able is registered, ﬁles were written during code
+execution, and the gate has not ﬁred before; the
+second condition keeps purely conversational
+tasks from being intercepted. This insertion
+point depends on the ReAct loop and remains
+usable when the evaluation rubric changes.
+Registration checks replace ﬁle-system probes.
+The source probe samples the ﬁle system,
+whereas target failures come from invocation
+history: ﬁles created on disk but never registered
+throughwrite_file. Target checks therefore use
+tool-invocation history rather than ﬁle-system
+probes. The target escalates this check in three
+single-shot tiers: an advisory notice when ﬁle
+saving is detected, a mandatory instruction once
+75% of the step budget passes without registra-
+tion, and a conditional block atfinal_answer.
+Registration checks depend on the evaluator.
+The registration check assumes that the evalua-
+33
+
+===== PAGE 34 =====
+Self-Improvement Memory Enables Continual Recursive Self-Improvement
+tor credits ﬁles registered throughwrite_file;
+it would need reconsideration for an evaluator
+that reads output directories directly. Its sub-
+string matches over tool arguments (such as
+/tmp/,.docx, orsavefig) also depend on argu-
+ment formatting.
+Prompt infrastructure transfers across mod-
+els.The Opus source run adds editable system-
+prompt guidelines and a six-level severity tax-
+onomy with counterexamples, leaving control
+ﬂow and tool execution unchanged. The injec-
+tion mechanism uses message structures, while
+the taxonomy describes the unchanged evalu-
+ator. Gemini’s cold-start run takes a different
+direction: a notice at 80% of the step budget asks
+it to ﬁll pending ﬁelds so that a deliverable ex-
+ists beforefinal_answer; seven later rounds add
+no improvement in this trace. The timing and
+wording of such interventions depend on the
+policy’s behavior.
+F.5.4.Engineering Design
+Source RSI adds design and veriﬁcation guid-
+ance.The source run adds prompt guidance
+on analytical calculations, self-contained deliver-
+ables, tool-failure recovery, and re-reading writ-
+ten ﬁles before completion. It also imports a
+syntax parser and a tool registry without calling
+them during source RSI.
+Target RSI expands checks and context budgets.
+The tool-registry import is unused in the source
+harness but becomes the entry point that the Har-
+ness Transfer target run uses to enforce central-
+ized output truncation at the registry call. Three
+target runs independently raise the shared con-
+text constants: output-token caps, head and tail
+lengths, and summarization triggers. The Full
+SIM target run adapts the source’s one-time post-
+generation check into a checkpoint protocol that
+writes intermediate artifacts exceeding the base-
+line score to disk, protecting them from unan-
+nounced timeouts. The cold-start target run’s
+retained edits are limited to prompt changes: re-
+constructing the objective from the evaluation
+script, embedding self-tuning optimization code
+in deliverables, and clamping outputs with a
+fallback to the baseline implementation.
+SIM retains the source guidelines in this trace.
+The Harness Transfer target run inherits the
+source guidelines but reverts them to the seed
+prompt in its ﬁrst round, whereas the Full SIM
+target run retains and extends them through-
+out. This pair retains similar code structures
+but differs in whether the inherited guidance is
+preserved.
+Deliverable checks survive model changes.
+A deliverable tracker that records deliverable
+state independently of model output transfers
+without refactoring, and a check that blocks
+final_answerwhen a deliverable was modiﬁed
+but not re-executed transfers unchanged. Bud-
+get prompts emerge as wall-clock triggers in
+an Opus run (every 600 s, at most three times)
+and step-budget ratios in Gemini runs (0.8 and
+0.75). Both use the gate beforefinal_answer,
+with checks on different state variables. The
+recorded zero-score rates differ between Opus
+(0.09%) and Gemini (4.49%); intervention thresh-
+olds therefore need checking for each policy.
+Handlers for a missing sandbox binary remain
+idle where the environment is fully provisioned.
+Interfaces explain much of the observed reuse.
+Across these cases, benchmark changes alter the
+evidence needed for completion, while model
+changes alter how the harness handles policy
+failures. With the benchmark ﬁxed, a model
+change leaves the success criterion intact but can
+require different detection and guidance. Sta-
+ble interfaces favor reuse; output repairs and
+intervention thresholds need checking against
+the target setting.
+F.6.What Do the Cases Tell Us about SIM?
+The cases suggest four roles for SIM in continu-
+ing harness optimization.
+Earlier rationale informs what to retain.In
+engineering, the SIM run retains and extends
+34
+
+===== PAGE 35 =====
+Self-Improvement Memory Enables Continual Recursive Self-Improvement
+inherited guidance, while harness-only continu-
+ation reverts it (§F.5.4). Recording why an edit
+was made gives the optimizer a basis for assess-
+ing its continued relevance, beyond its presence
+in the inherited harness.
+A transferable rationale can require a different
+implementation.The coding runs inherit the
+same completion gate, but the SIM run extends it
+to check target-speciﬁc requirements (§F.3). The
+need for completion evidence carries over; what
+counts as sufﬁcient evidence changes. This illus-
+trates how earlier reasoning can guide adapta-
+tion without treating the source implementation
+as ﬁxed.
+New outcomes add evidence to an existing di-
+agnosis.P3 links a source diagnosis to fur-
+ther target interventions and their outcomes
+(§F.4). Keeping these attempts together lets later
+rounds inspect which remedies were tried, un-
+der which settings, and which predictions re-
+main unresolved. The reusable experience in-
+cludes the evidence behind a diagnosis, not only
+its name.
+Experience remains available after an edit is
+replaced.P8 retains the selected blocking at-
+tempt and its unresolved predictions after later
+edits change the behavior (§F.2). The ﬁnal har-
+ness alone would omit this part of the search
+history. SIM keeps the attempt, its diagnosis,
+and its unresolved outcome together as the har-
+ness changes.
+35

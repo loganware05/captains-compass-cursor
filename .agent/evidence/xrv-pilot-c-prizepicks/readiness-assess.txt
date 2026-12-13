@@ -1,0 +1,323 @@
+{
+  "approved_for_execution": false,
+  "authority_mutation": false,
+  "auto_promoted": false,
+  "path": "/Users/loganware/Documents/Personal/Code/captains-compass-cursor/.agent/evidence/xrv-readiness/xrv-ready-f7cb3af18579.json",
+  "profile": "product",
+  "scorecard": {
+    "approved_for_execution": false,
+    "authority_mutation": false,
+    "auto_promoted": false,
+    "created_at": "2026-11-12T01:25:27Z",
+    "mode": "hermetic",
+    "northstar_effectiveness": {
+      "overall_score": 100.0,
+      "overall_status": "effective",
+      "scored_count": 5,
+      "signals": [
+        {
+          "evidence": [
+            "AGENTS.md"
+          ],
+          "label": "AGENTS.md installed",
+          "score": 100.0,
+          "signal_id": "agents_md",
+          "status": "present"
+        },
+        {
+          "evidence": [
+            ".cursor/rules/01-plan-approval-gate.mdc"
+          ],
+          "label": "Plan approval rule installed",
+          "score": 100.0,
+          "signal_id": "plan_gate",
+          "status": "present"
+        },
+        {
+          "evidence": [
+            "IMPLEMENTATION_PLAN.md"
+          ],
+          "label": "Active implementation plan",
+          "score": 100.0,
+          "signal_id": "implementation_plan",
+          "status": "present"
+        },
+        {
+          "evidence": [
+            ".agent/evidence"
+          ],
+          "label": "Evidence directory",
+          "score": 100.0,
+          "signal_id": "evidence_dir",
+          "status": "present"
+        },
+        {
+          "evidence": [
+            ".agent/COMPASS_VERSION"
+          ],
+          "label": "Compass install marker",
+          "score": 100.0,
+          "signal_id": "compass_version",
+          "status": "present"
+        }
+      ],
+      "unscored_count": 0
+    },
+    "notes": "Hermetic path probes only. Missing paths yield unscored signals \u2014 scores are never invented. Separate readiness vs effectiveness.",
+    "profile": "product",
+    "repo_path": "/Users/loganware/Documents/Personal/Code/PrizePicksBot-xrv-pilot-c",
+    "repository_readiness": {
+      "overall_score": 100.0,
+      "overall_status": "ready",
+      "pillars": [
+        {
+          "label": "Style & validation",
+          "pillar_id": "style_validation",
+          "score": 100.0,
+          "signals": [
+            {
+              "evidence": [
+                ".cursor/hooks.json"
+              ],
+              "label": "Cursor hooks policy",
+              "score": 100.0,
+              "signal_id": "hooks_json",
+              "status": "present"
+            },
+            {
+              "evidence": [
+                ".cursor/hooks/secret-protection.sh"
+              ],
+              "label": "Secret protection hook",
+              "score": 100.0,
+              "signal_id": "hooks_runner",
+              "status": "present"
+            }
+          ],
+          "status": "scored"
+        },
+        {
+          "label": "Build systems",
+          "pillar_id": "build_systems",
+          "score": 100.0,
+          "signals": [
+            {
+              "evidence": [
+                "missing:.github/workflows/ci.yml",
+                "missing:.github/workflows/test.yml"
+              ],
+              "label": "CI workflow",
+              "score": null,
+              "signal_id": "ci_workflow",
+              "status": "missing"
+            },
+            {
+              "evidence": [
+                "requirements.txt",
+                "pyproject.toml"
+              ],
+              "label": "Package manifest",
+              "score": 100.0,
+              "signal_id": "package_manifest",
+              "status": "present"
+            }
+          ],
+          "status": "scored"
+        },
+        {
+          "label": "Testing",
+          "pillar_id": "testing",
+          "score": 100.0,
+          "signals": [
+            {
+              "evidence": [
+                "TESTING.md"
+              ],
+              "label": "TESTING.md",
+              "score": 100.0,
+              "signal_id": "testing_md",
+              "status": "present"
+            },
+            {
+              "evidence": [
+                "pyproject.toml"
+              ],
+              "label": "Test runner config",
+              "score": 100.0,
+              "signal_id": "test_config",
+              "status": "present"
+            }
+          ],
+          "status": "scored"
+        },
+        {
+          "label": "Documentation",
+          "pillar_id": "documentation",
+          "score": 100.0,
+          "signals": [
+            {
+              "evidence": [
+                "AGENTS.md"
+              ],
+              "label": "AGENTS.md",
+              "score": 100.0,
+              "signal_id": "agents_md",
+              "status": "present"
+            },
+            {
+              "evidence": [
+                "PROJECT_CONTEXT.md"
+              ],
+              "label": "PROJECT_CONTEXT.md",
+              "score": 100.0,
+              "signal_id": "project_context",
+              "status": "present"
+            },
+            {
+              "evidence": [
+                "README.md"
+              ],
+              "label": "README.md",
+              "score": 100.0,
+              "signal_id": "readme",
+              "status": "present"
+            },
+            {
+              "evidence": [
+                "PROGRESS.md"
+              ],
+              "label": "STATUS/PROGRESS",
+              "score": 100.0,
+              "signal_id": "status_or_progress",
+              "status": "present"
+            }
+          ],
+          "status": "scored"
+        },
+        {
+          "label": "Development environments",
+          "pillar_id": "development_environments",
+          "score": 100.0,
+          "signals": [
+            {
+              "evidence": [
+                ".cursor/rules"
+              ],
+              "label": "Cursor rules",
+              "score": 100.0,
+              "signal_id": "cursor_rules",
+              "status": "present"
+            },
+            {
+              "evidence": [
+                ".cursor/skills"
+              ],
+              "label": "Cursor Skills",
+              "score": 100.0,
+              "signal_id": "cursor_skills",
+              "status": "present"
+            }
+          ],
+          "status": "scored"
+        },
+        {
+          "label": "Code quality",
+          "pillar_id": "code_quality",
+          "score": 100.0,
+          "signals": [
+            {
+              "evidence": [
+                ".cursor/rules/01-plan-approval-gate.mdc"
+              ],
+              "label": "Plan approval rule",
+              "score": 100.0,
+              "signal_id": "plan_gate_rule",
+              "status": "present"
+            },
+            {
+              "evidence": [
+                "missing:.cursor/skills/code-reviewer/SKILL.md",
+                "missing:.cursor/agents/code-reviewer.md"
+              ],
+              "label": "Code reviewer Skill or agent",
+              "score": null,
+              "signal_id": "code_reviewer",
+              "status": "missing"
+            }
+          ],
+          "status": "scored"
+        },
+        {
+          "label": "Observability",
+          "pillar_id": "observability",
+          "score": 100.0,
+          "signals": [
+            {
+              "evidence": [
+                ".agent/evidence"
+              ],
+              "label": "Evidence directory",
+              "score": 100.0,
+              "signal_id": "evidence_dir",
+              "status": "present"
+            },
+            {
+              "evidence": [
+                "docs/EVIDENCE_MATRIX.md"
+              ],
+              "label": "Evidence matrix (optional)",
+              "score": 100.0,
+              "signal_id": "evidence_matrix",
+              "status": "present"
+            }
+          ],
+          "status": "scored"
+        },
+        {
+          "label": "Security & governance",
+          "pillar_id": "security_governance",
+          "score": 100.0,
+          "signals": [
+            {
+              "evidence": [
+                "IMPLEMENTATION_PLAN.md"
+              ],
+              "label": "IMPLEMENTATION_PLAN.md",
+              "score": 100.0,
+              "signal_id": "implementation_plan",
+              "status": "present"
+            },
+            {
+              "evidence": [
+                "DECISIONS.md"
+              ],
+              "label": "DECISIONS.md",
+              "score": 100.0,
+              "signal_id": "decisions",
+              "status": "present"
+            },
+            {
+              "evidence": [
+                ".agent/COMPASS_VERSION"
+              ],
+              "label": "Installed Compass version marker",
+              "score": 100.0,
+              "signal_id": "compass_version",
+              "status": "present"
+            }
+          ],
+          "status": "scored"
+        }
+      ],
+      "scored_count": 8,
+      "unscored_count": 0
+    },
+    "repository_sha": "d9481b98854bbf6253ffd1db472cd61f5c74ad81",
+    "schema_version": "xrv-readiness-1",
+    "scorecard_id": "xrv-ready-f7cb3af18579",
+    "scores_invented": false,
+    "summary": "profile=product; readiness=ready (8/8 pillars scored); effectiveness=effective (5 signals scored)"
+  },
+  "scores_invented": false,
+  "status": "ok"
+}

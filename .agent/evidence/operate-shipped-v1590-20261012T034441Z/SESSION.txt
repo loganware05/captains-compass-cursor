@@ -1,0 +1,13 @@
+EVIDENCE=.agent/evidence/operate-shipped-v1590-20261012T034441Z
+HEAD=c2db26be711c7dc173fadba844a7e1bcc6e2f4cd
+VERSION=1.59.0
+doctor_exit=0
+snapshot_exit=0
+explain_exit=0
+compare_exit=0
+evaluate_fixture_exit=0
+learn_exit=0
+compose_exit=0
+prompt_eval_exit=0
+policy_list_exit=0
+OPERATE_DONE

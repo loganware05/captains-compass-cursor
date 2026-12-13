@@ -1,0 +1,22 @@
+{
+  "confidence": 0.9,
+  "created_at": "2026-08-24T20:05:04Z",
+  "item_id": "know-adr-017",
+  "keywords": [
+    "adr",
+    "decision",
+    "017"
+  ],
+  "kind": "decision",
+  "provenance": {
+    "auto_ingest": "adr-heading"
+  },
+  "source_artifact": {
+    "id": "adr-017",
+    "path": "DECISIONS.md",
+    "type": "decisions-md"
+  },
+  "summary": "- **Status:** Accepted\n- **Date:** 2026-08-19\n- **Context:** Milestone 1 requires machine-readable capability metadata on Compass\n  Skills. Metadata could live in extended `SKILL.md` frontmatter or a separate file.\n  Skills must remain backwards compatible with Cursor loading, `doctor.sh`, and\n  install/update directory copies.\n- **Decision:**\n  1. Add optional `capability.yaml` sidecar alongside each Skill directory\n     (`.cursor/skills/<slug>/capability.yaml`).\n  2. Keep `SKILL.md` frontmatter limited to `name` and `description`.\n  3. Registry compiler treats sidecar as authoritative when present; otherwise\n     infers minimal metadata with a warning (`provenance.inferred: true`).\n  4. Enforce `capability.id` equals Skill frontmatter `name` at compile time.\n  5. Extract reference agent routing metadata to\n     `orchestrator/reference-profiles/*.json` \u2014 do not bloat agent Markdown\n     frontmatter.\n  6. Reject hybrid frontmatter + sidecar dual-authoring (single source of truth).\n- **Consequences:** Clean separation of procedure vs routing; safe validation;\n  install/update unchanged; M1 ships sidecars for all 24 control-repo Skills.\n  See [`docs/design/CAPABILITY_METADATA_SIDECAR_VS_FRONTMATTER.md`](docs/design/CAPABILITY_METADATA_SIDECAR_VS_FRONTMATTER.md).",
+  "title": "ADR-017: Skill capability metadata uses sidecar files (v1.5.0 M1)",
+  "updated_at": "2026-08-24T20:05:04Z"
+}

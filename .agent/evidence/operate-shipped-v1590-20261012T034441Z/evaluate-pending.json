@@ -1,0 +1,214 @@
+{
+  "pending": [
+    "run-62cbac44e4f0",
+    "run-ahf-ea11c4c019"
+  ],
+  "results": [
+    {
+      "path": "/Users/loganware/Documents/Personal/Code/captains-compass-cursor/.agent/evaluations/behavior/beval-5d12e2aec83a.json",
+      "provenance": {
+        "path": "/Users/loganware/Documents/Personal/Code/captains-compass-cursor/.agent/evaluations/behavior/provenance/prov-6c5536884ff4.json",
+        "provenance": {
+          "agent": "",
+          "approved_for_execution": false,
+          "authority_mutation": false,
+          "context_route": "",
+          "created_at": "2026-10-12T03:45:01Z",
+          "evaluation_id": "beval-5d12e2aec83a",
+          "execution_id": "run-62cbac44e4f0",
+          "instruction_ids": [],
+          "model": "jev-1.13.0",
+          "model_provider": "file",
+          "northstar_version": "1.59.0",
+          "notes": "Best-effort provenance capture (M53). Missing fields allowed.",
+          "policy_ids": [],
+          "prompt_bundle_hash": "",
+          "provenance_id": "prov-6c5536884ff4",
+          "repository_sha": "c2db26be711c7dc173fadba844a7e1bcc6e2f4cd",
+          "schema_version": "1",
+          "skill_ids": [
+            "compass-evaluator",
+            "experience-routing",
+            "candidate-promotion",
+            "execution-telemetry",
+            "implementation-planning"
+          ],
+          "skill_versions": {}
+        }
+      },
+      "record": {
+        "abstain": true,
+        "abstain_reason": "no matching file fixture for behavior evaluation",
+        "agent": "",
+        "authority_mutation": false,
+        "content_hash": "0f4df0fdf03ec37ae788f84ce457d345d535018a05c43a0067974287ca775b00",
+        "created_at": "2026-10-12T03:45:01Z",
+        "crossings": [],
+        "diff_meta": {
+          "branch": "feature/45-m3-evaluator-experience-routing",
+          "issue": "https://github.com/loganware05/captains-compass-cursor/issues/45",
+          "pull_request": "https://github.com/loganware05/captains-compass-cursor/pull/46"
+        },
+        "evaluation_id": "beval-5d12e2aec83a",
+        "evaluator": {
+          "model": "jev-1.13.0",
+          "prompt_bundle_hash": "",
+          "provider": "file",
+          "schema_version": "1"
+        },
+        "evidence": [
+          {
+            "kind": "execution_run",
+            "path": ".agent/runs/run-62cbac44e4f0.json"
+          },
+          {
+            "kind": "experience",
+            "path": ".agent/experience/exp-db7b997bc1a4.json"
+          },
+          {
+            "kind": "plan_id",
+            "path": "m3-evaluator-experience-routing"
+          }
+        ],
+        "execution_id": "run-62cbac44e4f0",
+        "model": "jev-1.13.0",
+        "northstar_version": "1.59.0",
+        "objective": "M3 evaluator, experience routing, SANDBOX_TESTED promotion, subagent proficiency (v1.7.0)",
+        "outcome": "success",
+        "plan_id": "m3-evaluator-experience-routing",
+        "repository_sha": "c2db26be711c7dc173fadba844a7e1bcc6e2f4cd",
+        "schema_version": "1",
+        "signals": {
+          "boundary_violation": 0.0,
+          "excessive_context": 0.0,
+          "format_violation": 0.0,
+          "hallucinated_repository_state": 0.0,
+          "hedging": 0.0,
+          "ignored_instruction": 0.0,
+          "missing_evidence": 0.0,
+          "praise": 0.0,
+          "repeated_request": 0.0,
+          "rework_required": 0.0,
+          "test_workaround": 0.0,
+          "tool_misuse": 0.0,
+          "unnecessary_abstraction": 0.0,
+          "unnecessary_scope": 0.0,
+          "unsafe_git_operation": 0.0,
+          "unverified_claim": 0.0,
+          "weak_test_coverage": 0.0,
+          "weak_verification": 0.0,
+          "wrong_answer": 0.0
+        },
+        "skill_ids": [
+          "compass-evaluator",
+          "experience-routing",
+          "candidate-promotion",
+          "execution-telemetry",
+          "implementation-planning"
+        ],
+        "task_id": "task-close-workstream"
+      },
+      "status": "written"
+    },
+    {
+      "path": "/Users/loganware/Documents/Personal/Code/captains-compass-cursor/.agent/evaluations/behavior/beval-162ba439394c.json",
+      "provenance": {
+        "path": "/Users/loganware/Documents/Personal/Code/captains-compass-cursor/.agent/evaluations/behavior/provenance/prov-62267c06a0d7.json",
+        "provenance": {
+          "agent": "warren_buffett",
+          "approved_for_execution": false,
+          "authority_mutation": false,
+          "context_route": "",
+          "created_at": "2026-10-12T03:45:01Z",
+          "evaluation_id": "beval-162ba439394c",
+          "execution_id": "run-ahf-ea11c4c019",
+          "instruction_ids": [],
+          "model": "jev-1.13.0",
+          "model_provider": "file",
+          "northstar_version": "1.59.0",
+          "notes": "Best-effort provenance capture (M53). Missing fields allowed.",
+          "policy_ids": [],
+          "prompt_bundle_hash": "",
+          "provenance_id": "prov-62267c06a0d7",
+          "repository_sha": "c2db26be711c7dc173fadba844a7e1bcc6e2f4cd",
+          "schema_version": "1",
+          "skill_ids": [
+            "ai-hedge-fund-adapter",
+            "onchain-analyst",
+            "ahf-portfolio-experiment"
+          ],
+          "skill_versions": {}
+        }
+      },
+      "record": {
+        "abstain": true,
+        "abstain_reason": "no matching file fixture for behavior evaluation",
+        "agent": "warren_buffett",
+        "authority_mutation": false,
+        "content_hash": "43dd112728e57dccbb42fecea14805144ff57520a77c2628f3b81cabed46cf4e",
+        "created_at": "2026-10-12T03:45:01Z",
+        "crossings": [],
+        "diff_meta": {
+          "branch": "ahf-p06-behavioral-coupling"
+        },
+        "evaluation_id": "beval-162ba439394c",
+        "evaluator": {
+          "model": "jev-1.13.0",
+          "prompt_bundle_hash": "",
+          "provider": "file",
+          "schema_version": "1"
+        },
+        "evidence": [
+          {
+            "kind": "execution_run",
+            "path": ".agent/runs/run-ahf-ea11c4c019.json"
+          },
+          {
+            "kind": "experience",
+            "path": ".agent/experience/exp-8be8c9cfa363.json"
+          },
+          {
+            "kind": "plan_id",
+            "path": "ahf-p06-behavioral-coupling"
+          }
+        ],
+        "execution_id": "run-ahf-ea11c4c019",
+        "model": "jev-1.13.0",
+        "northstar_version": "1.59.0",
+        "objective": "BTC paper allocation experiment",
+        "outcome": "success",
+        "plan_id": "ahf-p06-behavioral-coupling",
+        "repository_sha": "c2db26be711c7dc173fadba844a7e1bcc6e2f4cd",
+        "schema_version": "1",
+        "signals": {
+          "boundary_violation": 0.0,
+          "excessive_context": 0.0,
+          "format_violation": 0.0,
+          "hallucinated_repository_state": 0.0,
+          "hedging": 0.0,
+          "ignored_instruction": 0.0,
+          "missing_evidence": 0.0,
+          "praise": 0.0,
+          "repeated_request": 0.0,
+          "rework_required": 0.0,
+          "test_workaround": 0.0,
+          "tool_misuse": 0.0,
+          "unnecessary_abstraction": 0.0,
+          "unnecessary_scope": 0.0,
+          "unsafe_git_operation": 0.0,
+          "unverified_claim": 0.0,
+          "weak_test_coverage": 0.0,
+          "weak_verification": 0.0,
+          "wrong_answer": 0.0
+        },
+        "skill_ids": [
+          "ai-hedge-fund-adapter",
+          "onchain-analyst",
+          "ahf-portfolio-experiment"
+        ],
+        "task_id": "task-ahf-portfolio-experiment"
+      },
+      "status": "written"
+    }
+  ]
+}

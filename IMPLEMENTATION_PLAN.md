@@ -1,40 +1,31 @@
-# Implementation Plan — XRV W3: Cross-Repo Readiness Portfolio + Pilot EERs
+# Implementation Plan — Astra vs Cursor Auto matched pilot
 
-- Status: **COMPLETE**
+- Status: **APPROVED**
 
 ## Metadata
 
 | Field | Value |
 |---|---|
-| Status | **COMPLETE** |
-| Plan ID | `xrv-portfolio-readiness` |
-| Issue | [#266](https://github.com/loganware05/captains-compass-cursor/issues/266) |
-| Baseline | **v1.84.0** @ `2016cd5` |
-| Branch | `feature/266-xrv-portfolio-readiness` |
-| Rollback | `rollback/pre-xrv-portfolio-readiness` @ `2016cd5` |
-| Release | **v1.85.0** |
-| Approved by | Logan Ware (Captain) — continue after #265 merge |
-| Approval date | 2026-11-11 |
-| Completed | 2026-11-11 |
+| Status | **APPROVED** |
+| Plan ID | `astra-auto-matched-pilot` |
+| Issue | [#381](https://github.com/loganware05/captains-compass-cursor/issues/381) |
+| Proposed release | Pilot evidence first; product VERSION only if Captain later picks a winning implementation |
+| Baseline | `origin/main` @ `7626ba1` / **v1.102.0** |
+| Rollback | `rollback/pre-astra-auto-matched-pilot` @ `7626ba1` |
+| Approval | Captain replied **Approve** on 2026-12-12. Defaults Q1–Q4. Also authorized launching Cursor Auto here and GPT-6.2 Astra in a new thread. |
 
-## Outcome
+Budget: `.agent/budgets/astra-auto-matched-pilot.md`  
+Durable: `docs/plans/ASTRA_AUTO_MATCHED_PILOT.md`
 
-1. Assess readiness against product repos (control-root imports/schema)
-2. `profile=control|product` signal packs
-3. Portfolio scorecard across pilot roots
-4. EER fixtures for TrapHouse #37 and Bitcoin #18
-5. W2 closeout docs; PrizePicksBot inventory handoff (plan-only)
+## Approved scope
 
-## Acceptance
+1. Memory closeout for #379/#380 (docs)
+2. Freeze PROTOCOL.md before either implementation
+3. Pilot task: searchable C2 capture fields for model, issue, and PR
+4. Auto arm in this Cursor Auto session
+5. Astra arm in a new thread: Codex `gpt-6.2-astra`, reasoning **high**
+6. Quality reports + comparison memo; no merge-target product PR until both arms exist
 
-- [x] Product repo assess works without requiring orchestrator in product tree
-- [x] Product profile scores NorthStar-installed product markers
-- [x] Portfolio command emits multi-repo summary with locks false
-- [x] Pilot EERs validate under EER gate
-- [x] Doctor + tests + docs/ADR/VERSION 1.85.0
+## Approval Boundary
 
-## Follow-ons (not this PR)
-
-- PrizePicksBot Pilot C inventory (handoff launched; plan-only)
-- TrapHouse ops-verified E2E (Captain-gated)
-- Live trading / providers remain denied
+Approved for the matched pilot through evidence and comparison. Merge remains Captain-only. No VERSION bump in this plan.

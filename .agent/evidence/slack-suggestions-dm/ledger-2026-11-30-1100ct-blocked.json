@@ -1,0 +1,48 @@
+{
+  "ritual": "prizepicks-slack-suggestions",
+  "slot": "11:00 America/Chicago",
+  "slot_local_date": "2026-11-30",
+  "ran_at_utc": "2026-11-30T17:01:45.168497Z",
+  "status": "blocked",
+  "mode_requested": "daily",
+  "poll_prior": true,
+  "channel": null,
+  "ts": null,
+  "pick_count": 0,
+  "promo_tag": null,
+  "research_only": true,
+  "no_entries_placed": true,
+  "blockers": [
+    {
+      "code": "missing_slack_bot_token",
+      "detail": "PRIZEPICKS_SLACK_BOT_TOKEN unavailable; request_secret delivery=file timed out; secrets/files empty; env unset."
+    },
+    {
+      "code": "no_same_day_board",
+      "detail": "No 2026-11-30 board/odds. Newest real board is 2026-11-29-profitboost50-board.json (captured_at 2026-11-29T23:25:33Z, 18 NBA+NFL legs) with tips starting 2026-11-30T01:20Z (~15.7h before ritual) \u2014 completed Sunday night slate, future_tips=0. Fail closed; did not invent picks; did not use --allow-stale-board for live publish. Promo tag profitboost50 would apply only with a usable board."
+    }
+  ],
+  "boards_considered": [
+    {
+      "path": "PrizePicksBot/data/runs/2026-11-29-profitboost50-board.json",
+      "odds": "PrizePicksBot/data/runs/2026-11-29-profitboost50-odds.json",
+      "captured_at": "2026-11-29T23:25:33Z",
+      "projections": 18,
+      "leagues": [
+        "NBA",
+        "NFL"
+      ],
+      "tips": [
+        "2026-11-30T01:20:00Z",
+        "2026-11-30T01:30:00Z",
+        "2026-11-30T02:00:00Z"
+      ],
+      "future_tips": 0,
+      "promo_hint": "profitboost50",
+      "usable_for_live_daily": false
+    }
+  ],
+  "checkout": "/Users/loganware/Documents/Personal/Code/PrizePicksBot-same-game-flex",
+  "companion_slot": "17:00 America/Chicago",
+  "slack_post_attempted": false
+}

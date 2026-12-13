@@ -1,0 +1,23 @@
+{
+  "confidence": 0.75,
+  "created_at": "2026-09-01T20:15:01Z",
+  "item_id": "know-proc-bounded-autonomy-apply",
+  "keywords": [
+    "procedure",
+    "playbook",
+    "staging",
+    "bounded-autonomy-apply"
+  ],
+  "kind": "procedure",
+  "provenance": {
+    "procedure_lifecycle": "staging"
+  },
+  "source_artifact": {
+    "id": "bounded-autonomy-apply",
+    "path": "tests/fixtures/knowledge/procedures/bounded-autonomy-apply/playbook.md",
+    "type": "procedure-playbook"
+  },
+  "summary": "Staging draft \u2014 Captain PR required before use as live playbook. - `know-adr-020` \u2014 ADR-020: Persistent-role promotion and bounded Level 3 weight apply",
+  "title": "Bounded Autonomy Weight Apply",
+  "updated_at": "2026-09-01T20:15:01Z"
+}

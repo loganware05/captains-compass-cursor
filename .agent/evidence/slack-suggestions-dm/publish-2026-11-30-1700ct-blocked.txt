@@ -1,0 +1,5 @@
+slot=17:00 CT status=blocked channel=None ts=None pick_count=0
+blockers=missing_slack_bot_token
+board_ready=true dry_run_pick_count=5
+research_only=true no_entries=true
+ran_at_utc=2026-11-30T23:03:26.486639Z

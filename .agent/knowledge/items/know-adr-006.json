@@ -1,0 +1,22 @@
+{
+  "confidence": 0.9,
+  "created_at": "2026-08-24T20:05:04Z",
+  "item_id": "know-adr-006",
+  "keywords": [
+    "adr",
+    "decision",
+    "006"
+  ],
+  "kind": "decision",
+  "provenance": {
+    "auto_ingest": "adr-heading"
+  },
+  "source_artifact": {
+    "id": "adr-006",
+    "path": "DECISIONS.md",
+    "type": "decisions-md"
+  },
+  "summary": "- **Status:** Accepted\n- **Date:** 2026-07-10\n- **Context:** Design roadmap versions Node + PostgreSQL/Prisma as v0.3.0 after React/Playwright.\n- **Decision:** Add `node-engineering` and `postgres-prisma` Skills plus integration docs and an illustrative Prisma example schema. Keep them as Skills (not always-on rules).\n- **Consequences:** Agents load backend/data guidance only when relevant; production DB access remains approval-gated and out of default agent context.",
+  "title": "ADR-006: V0.3 adds Node and Postgres/Prisma Skills",
+  "updated_at": "2026-08-24T20:05:04Z"
+}

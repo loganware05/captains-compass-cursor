@@ -1,0 +1,49 @@
+{
+  "snapshot": {
+    "active_plan_id": "",
+    "approved_for_execution": false,
+    "authority_mutation": false,
+    "created_at": "2026-10-12T03:44:43Z",
+    "findings": [
+      {
+        "claim_kind": "observed",
+        "evidence": [
+          "AGENTS.md",
+          "PROJECT_CONTEXT.md",
+          "DECISIONS.md",
+          "PROGRESS.md",
+          "TESTING.md",
+          "IMPLEMENTATION_PLAN.md",
+          "VERSION"
+        ],
+        "finding_id": "drift-memory-docs-present",
+        "kind": "memory_docs",
+        "severity": "info",
+        "summary": "All required project memory docs are present."
+      }
+    ],
+    "memory_docs": {
+      "AGENTS.md": true,
+      "DECISIONS.md": true,
+      "IMPLEMENTATION_PLAN.md": true,
+      "PROGRESS.md": true,
+      "PROJECT_CONTEXT.md": true,
+      "TESTING.md": true,
+      "VERSION": true
+    },
+    "northstar_version": "1.59.0",
+    "plan_status": "IDLE \u2014 no active approved plan",
+    "progress_plan_id": "",
+    "provenance_refs": [],
+    "provider": {
+      "model": "",
+      "name": "stub"
+    },
+    "repository_sha": "c2db26be711c7dc173fadba844a7e1bcc6e2f4cd",
+    "schema_version": "1",
+    "skill_count_docs": 44,
+    "skill_count_fs": 44,
+    "snapshot_id": "psnap-4cb0322e0662"
+  },
+  "status": "snapshotted"
+}

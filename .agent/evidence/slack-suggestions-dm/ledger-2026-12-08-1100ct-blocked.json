@@ -1,0 +1,43 @@
+{
+  "ritual": "prizepicks-slack-suggestions",
+  "slot": "11:00 America/Chicago",
+  "slot_local_date": "2026-12-08",
+  "ran_at_utc": "2026-12-08T17:00:40.604448Z",
+  "status": "blocked",
+  "mode_requested": "daily",
+  "poll_prior": true,
+  "channel": null,
+  "ts": null,
+  "pick_count": 0,
+  "promo_tag": null,
+  "research_only": true,
+  "no_entries_placed": true,
+  "blockers": [
+    {
+      "code": "missing_slack_bot_token",
+      "detail": "PRIZEPICKS_SLACK_BOT_TOKEN unavailable; request_secret pending/timed out; secrets/files empty; env unset."
+    },
+    {
+      "code": "no_same_day_board",
+      "detail": "No 2026-12-08 board/odds. Newest is 2026-12-07-1700-board.json (captured_at 2026-12-07T23:00:45Z, 7 NBA+NFL) with tips from 2026-12-08T00:00Z (~17h before ritual) \u2014 completed Mon night slate, future_tips=0. Fail closed; did not invent picks; did not use --allow-stale-board."
+    }
+  ],
+  "boards_considered": [
+    {
+      "path": "PrizePicksBot/data/runs/2026-12-07-1700-board.json",
+      "odds": "PrizePicksBot/data/runs/2026-12-07-1700-odds.json",
+      "captured_at": "2026-12-07T23:00:45.699Z",
+      "projections": 7,
+      "leagues": [
+        "NBA",
+        "NFL"
+      ],
+      "first_tip": "2026-12-08T00:00:00Z",
+      "future_tips": 0,
+      "usable_for_live_daily": false
+    }
+  ],
+  "checkout": "/Users/loganware/Documents/Personal/Code/PrizePicksBot-same-game-flex",
+  "companion_slot": "17:00 America/Chicago",
+  "slack_post_attempted": false
+}

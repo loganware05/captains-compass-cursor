@@ -1,0 +1,49 @@
+WARN: prior poll skipped: no prior card in ledger; provide --channel and --ts
+{
+  "text": "PrizePicks suggestion \u2014 RESEARCH ONLY (manual submit)\nDaily Flex (research)\nStake $10 \u00b7 Flex \u00b7 3 picks\nRewards/boost: Guarantee Pick: Your Choice; Promo / partner codes\n1. Less Jaden McDaniels Points 18.5 \u00b7 4/6 \u00b7 fair 52%\n2. Less Jamal Murray Points 24.5 \u00b7 4/6 \u00b7 fair 51%\n3. Less Darius Garland Assists 6.5 \u00b7 4/6 \u00b7 fair 51%\nBoard: /tmp/2026-12-06-board-future.json\nOdds: file:/tmp/2026-12-06-odds-normalized.json\n\u2705 entered \u00b7 \u23ed skipped \u00b7 \ud83c\udfc6 won \u00b7 \u274c lost \u2014 or reply with those words. Optional: boost / guarantee / taco / flash for next-run bias.\nDoes NOT place PrizePicks entries.",
+  "blocks": [
+    {
+      "type": "header",
+      "text": {
+        "type": "plain_text",
+        "text": "PrizePicks suggestion",
+        "emoji": true
+      }
+    },
+    {
+      "type": "section",
+      "text": {
+        "type": "mrkdwn",
+        "text": "*Daily Flex (research)*\n*Stake* `$10` \u00b7 *Flex* \u00b7 *3 picks*\n*Rewards/boost:* `Guarantee Pick: Your Choice`, `Promo / partner codes`\n_Research only \u2014 confirm lines in-app and submit manually._"
+      }
+    },
+    {
+      "type": "divider"
+    },
+    {
+      "type": "section",
+      "text": {
+        "type": "mrkdwn",
+        "text": "*1.* Less *Jaden McDaniels* Points `18.5` (NBA) \u00b7 checklist 4/6 \u00b7 fair 52%\n*2.* Less *Jamal Murray* Points `24.5` (NBA) \u00b7 checklist 4/6 \u00b7 fair 51%\n*3.* Less *Darius Garland* Assists `6.5` (NBA) \u00b7 checklist 4/6 \u00b7 fair 51%"
+      }
+    },
+    {
+      "type": "context",
+      "elements": [
+        {
+          "type": "mrkdwn",
+          "text": "\u2705 entered \u00b7 \u23ed skipped \u00b7 \ud83c\udfc6 won \u00b7 \u274c lost \u2014 or reply with those words. Optional: boost / guarantee / taco / flash for next-run bias."
+        }
+      ]
+    },
+    {
+      "type": "context",
+      "elements": [
+        {
+          "type": "mrkdwn",
+          "text": "board `/tmp/2026-12-06-board-future.json` \u00b7 odds `file:/tmp/2026-12-06-odds-normalized.json`"
+        }
+      ]
+    }
+  ]
+}

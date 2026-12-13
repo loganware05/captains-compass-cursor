@@ -1,0 +1,24 @@
+{
+  "added_finding_kinds": [],
+  "approved_for_execution": false,
+  "authority_mutation": false,
+  "current": {
+    "finding_count": 1,
+    "northstar_version": "1.59.0",
+    "provenance_ref_count": 0,
+    "repository_sha": "c2db26be711c7dc173fadba844a7e1bcc6e2f4cd",
+    "skill_count_fs": 44,
+    "snapshot_id": "psnap-4cb0322e0662"
+  },
+  "prior": {
+    "finding_count": 1,
+    "northstar_version": "1.58.0",
+    "provenance_ref_count": 0,
+    "repository_sha": "47f3241",
+    "skill_count_fs": 44
+  },
+  "provenance_refs": [],
+  "resolved_finding_kinds": [],
+  "since": "47f3241",
+  "status": "compared"
+}

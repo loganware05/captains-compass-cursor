@@ -1,0 +1,12 @@
+{
+  "batch_id": "ingest-32e622604f98",
+  "ingested_at": "2026-09-01T19:39:35Z",
+  "item_count": 1,
+  "item_ids": [
+    "know-proc-bounded-autonomy-apply"
+  ],
+  "kind": "knowledge-ingest",
+  "sources": [
+    "tests/fixtures/knowledge/procedures/bounded-autonomy-apply/playbook.md"
+  ]
+}

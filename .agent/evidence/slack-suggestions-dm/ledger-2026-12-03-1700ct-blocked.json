@@ -1,0 +1,52 @@
+{
+  "ritual": "prizepicks-slack-suggestions",
+  "slot": "17:00 America/Chicago",
+  "slot_local_date": "2026-12-03",
+  "ran_at_utc": "2026-12-03T23:01:40.204454Z",
+  "status": "blocked",
+  "mode_requested": "daily",
+  "poll_prior": true,
+  "channel": null,
+  "ts": null,
+  "pick_count": 0,
+  "dry_run_pick_count": 4,
+  "dry_run_picks": [
+    "Less Josh Giddey Assists 10.5",
+    "More Anthony Davis Rebounds 9.5",
+    "More Deni Avdija Points 23.5",
+    "More Travis Kelce Rec Yards 47.5"
+  ],
+  "promo_tag": null,
+  "research_only": true,
+  "no_entries_placed": true,
+  "blockers": [
+    {
+      "code": "missing_slack_bot_token",
+      "detail": "PRIZEPICKS_SLACK_BOT_TOKEN unavailable; request_secret delivery=file timed out; secrets/files empty; env unset. Board was ready \u2014 dry-run assemble succeeded (4 picks) but live Slack publish not attempted."
+    }
+  ],
+  "boards_considered": [
+    {
+      "path": "PrizePicksBot/data/runs/2026-12-03-board.json",
+      "odds": "PrizePicksBot/data/runs/2026-12-03-odds.json",
+      "captured_at": "2026-12-03T17:01:07Z",
+      "projections": 87,
+      "leagues": [
+        "NBA",
+        "NFL"
+      ],
+      "tips": [
+        "2026-12-04T00:30:00Z",
+        "2026-12-04T01:00:00Z",
+        "2026-12-04T01:15:00Z",
+        "2026-12-04T03:00:00Z"
+      ],
+      "future_tips": 4,
+      "usable_for_live_daily": true
+    }
+  ],
+  "checkout": "/Users/loganware/Documents/Personal/Code/PrizePicksBot-same-game-flex",
+  "companion_slot": "11:00 America/Chicago",
+  "slack_post_attempted": false,
+  "dry_run_ok": true
+}

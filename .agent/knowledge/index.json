@@ -1,0 +1,5307 @@
+{
+  "built_at": "2026-09-01T20:15:01Z",
+  "inverted": {
+    "0.1": [
+      "know-adr-002"
+    ],
+    "001": [
+      "know-adr-001"
+    ],
+    "002": [
+      "know-adr-002"
+    ],
+    "003": [
+      "know-adr-003"
+    ],
+    "004": [
+      "know-adr-004"
+    ],
+    "005": [
+      "know-adr-005",
+      "know-adr-014"
+    ],
+    "006": [
+      "know-adr-006"
+    ],
+    "007": [
+      "know-adr-007"
+    ],
+    "008": [
+      "know-adr-008"
+    ],
+    "009": [
+      "know-adr-009"
+    ],
+    "010": [
+      "know-adr-010"
+    ],
+    "011": [
+      "know-adr-011"
+    ],
+    "012": [
+      "know-adr-012"
+    ],
+    "013": [
+      "know-adr-013"
+    ],
+    "014": [
+      "know-adr-014"
+    ],
+    "015": [
+      "know-adr-015"
+    ],
+    "016": [
+      "know-adr-016"
+    ],
+    "017": [
+      "know-adr-017"
+    ],
+    "018": [
+      "know-adr-018"
+    ],
+    "019": [
+      "know-adr-019"
+    ],
+    "020": [
+      "know-adr-020",
+      "know-proc-bounded-autonomy-apply"
+    ],
+    "021": [
+      "know-adr-021"
+    ],
+    "07": [
+      "know-adr-001",
+      "know-adr-002",
+      "know-adr-003",
+      "know-adr-004",
+      "know-adr-005",
+      "know-adr-006",
+      "know-adr-007",
+      "know-adr-008",
+      "know-adr-009",
+      "know-adr-010",
+      "know-adr-011",
+      "know-adr-012",
+      "know-adr-013",
+      "know-adr-014",
+      "know-adr-015",
+      "know-adr-016"
+    ],
+    "08": [
+      "know-adr-017",
+      "know-adr-018",
+      "know-adr-019",
+      "know-adr-020",
+      "know-adr-021"
+    ],
+    "1.": [
+      "know-adr-014",
+      "know-adr-015",
+      "know-adr-016",
+      "know-adr-017",
+      "know-adr-018",
+      "know-adr-019",
+      "know-adr-020",
+      "know-adr-021"
+    ],
+    "1.0.0": [
+      "know-adr-012"
+    ],
+    "1.2.0": [
+      "know-adr-014"
+    ],
+    "10": [
+      "know-adr-001",
+      "know-adr-002",
+      "know-adr-003",
+      "know-adr-004",
+      "know-adr-005",
+      "know-adr-006",
+      "know-adr-007",
+      "know-adr-008"
+    ],
+    "11": [
+      "know-adr-009",
+      "know-adr-010",
+      "know-adr-011",
+      "know-adr-012"
+    ],
+    "19": [
+      "know-adr-017"
+    ],
+    "2.": [
+      "know-adr-014",
+      "know-adr-015",
+      "know-adr-016",
+      "know-adr-017",
+      "know-adr-018",
+      "know-adr-019",
+      "know-adr-020",
+      "know-adr-021"
+    ],
+    "2026": [
+      "know-adr-001",
+      "know-adr-002",
+      "know-adr-003",
+      "know-adr-004",
+      "know-adr-005",
+      "know-adr-006",
+      "know-adr-007",
+      "know-adr-008",
+      "know-adr-009",
+      "know-adr-010",
+      "know-adr-011",
+      "know-adr-012",
+      "know-adr-013",
+      "know-adr-014",
+      "know-adr-015",
+      "know-adr-016",
+      "know-adr-017",
+      "know-adr-018",
+      "know-adr-019",
+      "know-adr-020",
+      "know-adr-021"
+    ],
+    "23": [
+      "know-adr-018"
+    ],
+    "24": [
+      "know-adr-017",
+      "know-adr-019",
+      "know-adr-020",
+      "know-adr-021"
+    ],
+    "28": [
+      "know-adr-013"
+    ],
+    "3.": [
+      "know-adr-014",
+      "know-adr-015",
+      "know-adr-016",
+      "know-adr-017",
+      "know-adr-018",
+      "know-adr-019",
+      "know-adr-020",
+      "know-adr-021"
+    ],
+    "30": [
+      "know-adr-014",
+      "know-adr-015",
+      "know-adr-016"
+    ],
+    "3cae6a901c4381fd8482e9158ac9e6cc": [
+      "know-notion-3cae6a901c43"
+    ],
+    "4.": [
+      "know-adr-014",
+      "know-adr-016",
+      "know-adr-017",
+      "know-adr-018",
+      "know-adr-019",
+      "know-adr-020",
+      "know-adr-021"
+    ],
+    "5.": [
+      "know-adr-016",
+      "know-adr-017",
+      "know-adr-020",
+      "know-adr-021"
+    ],
+    "6.": [
+      "know-adr-017",
+      "know-adr-021"
+    ],
+    "7.": [
+      "know-adr-021"
+    ],
+    "accepted": [
+      "know-adr-001",
+      "know-adr-002",
+      "know-adr-003",
+      "know-adr-004",
+      "know-adr-005",
+      "know-adr-006",
+      "know-adr-007",
+      "know-adr-008",
+      "know-adr-009",
+      "know-adr-010",
+      "know-adr-011",
+      "know-adr-012",
+      "know-adr-013",
+      "know-adr-014",
+      "know-adr-015",
+      "know-adr-016",
+      "know-adr-017",
+      "know-adr-018",
+      "know-adr-019",
+      "know-adr-020",
+      "know-adr-021"
+    ],
+    "access": [
+      "know-adr-006"
+    ],
+    "accessibility": [
+      "know-exp-exp-fixture-contact-counter"
+    ],
+    "actions": [
+      "know-adr-008",
+      "know-adr-010",
+      "know-adr-014"
+    ],
+    "add": [
+      "know-adr-006",
+      "know-adr-007",
+      "know-adr-008",
+      "know-adr-010",
+      "know-adr-014",
+      "know-adr-015",
+      "know-adr-016",
+      "know-adr-017",
+      "know-adr-018"
+    ],
+    "added": [
+      "know-adr-004"
+    ],
+    "additive": [
+      "know-adr-012"
+    ],
+    "adds": [
+      "know-adr-005",
+      "know-adr-006",
+      "know-adr-008",
+      "know-adr-009",
+      "know-adr-010",
+      "know-adr-011",
+      "know-adr-013"
+    ],
+    "adr": [
+      "know-adr-001",
+      "know-adr-002",
+      "know-adr-003",
+      "know-adr-004",
+      "know-adr-005",
+      "know-adr-006",
+      "know-adr-007",
+      "know-adr-008",
+      "know-adr-009",
+      "know-adr-010",
+      "know-adr-011",
+      "know-adr-012",
+      "know-adr-013",
+      "know-adr-014",
+      "know-adr-015",
+      "know-adr-016",
+      "know-adr-017",
+      "know-adr-018",
+      "know-adr-019",
+      "know-adr-020",
+      "know-adr-021",
+      "know-proc-bounded-autonomy-apply"
+    ],
+    "adrs": [
+      "know-adr-021"
+    ],
+    "advances": [
+      "know-adr-018"
+    ],
+    "after": [
+      "know-adr-002",
+      "know-adr-003",
+      "know-adr-006",
+      "know-adr-007",
+      "know-adr-008",
+      "know-adr-009",
+      "know-adr-010",
+      "know-adr-011",
+      "know-adr-019"
+    ],
+    "agent": [
+      "know-adr-006",
+      "know-adr-007",
+      "know-adr-014",
+      "know-adr-016",
+      "know-adr-017",
+      "know-adr-018",
+      "know-adr-019",
+      "know-adr-020",
+      "know-adr-021"
+    ],
+    "agentic": [
+      "know-adr-013"
+    ],
+    "agents": [
+      "know-adr-002",
+      "know-adr-003",
+      "know-adr-006",
+      "know-adr-008",
+      "know-adr-009",
+      "know-adr-010",
+      "know-adr-011",
+      "know-adr-013",
+      "know-adr-019",
+      "know-adr-020"
+    ],
+    "agents.md": [
+      "know-adr-015"
+    ],
+    "agrees": [
+      "know-adr-003"
+    ],
+    "all": [
+      "know-adr-014",
+      "know-adr-017"
+    ],
+    "alongside": [
+      "know-adr-017"
+    ],
+    "already": [
+      "know-adr-020"
+    ],
+    "also": [
+      "know-adr-010"
+    ],
+    "always": [
+      "know-adr-006",
+      "know-adr-013",
+      "know-adr-014",
+      "know-adr-016"
+    ],
+    "an": [
+      "know-adr-003",
+      "know-adr-006",
+      "know-adr-018",
+      "know-adr-020"
+    ],
+    "analyzed": [
+      "know-adr-018"
+    ],
+    "analyzed.": [
+      "know-adr-019"
+    ],
+    "announcements": [
+      "know-exp-exp-fixture-contact-counter"
+    ],
+    "apis": [
+      "know-adr-018"
+    ],
+    "app": [
+      "know-adr-011"
+    ],
+    "applied": [
+      "know-adr-020"
+    ],
+    "apply": [
+      "know-adr-019",
+      "know-adr-020",
+      "know-proc-bounded-autonomy-apply"
+    ],
+    "approach.": [
+      "know-adr-003"
+    ],
+    "approval": [
+      "know-adr-003",
+      "know-adr-005",
+      "know-adr-006",
+      "know-adr-009",
+      "know-adr-014",
+      "know-adr-015",
+      "know-notion-3cae6a901c43"
+    ],
+    "approval.": [
+      "know-adr-003"
+    ],
+    "approvals.": [
+      "know-notion-3cae6a901c43"
+    ],
+    "approved": [
+      "know-adr-003",
+      "know-adr-008",
+      "know-adr-013",
+      "know-adr-018",
+      "know-adr-019",
+      "know-adr-020",
+      "know-notion-3cae6a901c43"
+    ],
+    "approved.": [
+      "know-adr-010"
+    ],
+    "architecture": [
+      "know-adr-019",
+      "know-adr-020",
+      "know-adr-021"
+    ],
+    "area.": [
+      "know-adr-002"
+    ],
+    "arrive": [
+      "know-adr-002"
+    ],
+    "artifacts": [
+      "know-adr-018",
+      "know-adr-021"
+    ],
+    "as": [
+      "know-adr-004",
+      "know-adr-006",
+      "know-adr-008",
+      "know-adr-013",
+      "know-adr-014",
+      "know-adr-015",
+      "know-adr-017",
+      "know-adr-018",
+      "know-proc-bounded-autonomy-apply"
+    ],
+    "assembler": [
+      "know-adr-020"
+    ],
+    "at": [
+      "know-adr-017",
+      "know-adr-018",
+      "know-adr-019",
+      "know-adr-020"
+    ],
+    "audit": [
+      "know-adr-020"
+    ],
+    "auditable.": [
+      "know-adr-019"
+    ],
+    "auth": [
+      "know-adr-004"
+    ],
+    "authenticated": [
+      "know-adr-004"
+    ],
+    "authoring": [
+      "know-adr-017"
+    ],
+    "authoritative": [
+      "know-adr-009",
+      "know-adr-017",
+      "know-notion-3cae6a901c43"
+    ],
+    "authority.": [
+      "know-adr-008"
+    ],
+    "auto": [
+      "know-adr-018",
+      "know-adr-019",
+      "know-adr-020",
+      "know-adr-021"
+    ],
+    "automated": [
+      "know-adr-014"
+    ],
+    "automates": [
+      "know-adr-013"
+    ],
+    "autonomous": [
+      "know-adr-003"
+    ],
+    "autonomy": [
+      "know-adr-002",
+      "know-adr-010",
+      "know-adr-014",
+      "know-adr-020",
+      "know-proc-bounded-autonomy-apply"
+    ],
+    "autonomy.": [
+      "know-adr-008",
+      "know-adr-019"
+    ],
+    "avoid": [
+      "know-exp-exp-fixture-contact-counter"
+    ],
+    "back": [
+      "know-adr-013"
+    ],
+    "backed": [
+      "know-adr-014"
+    ],
+    "backend": [
+      "know-adr-006"
+    ],
+    "backwards": [
+      "know-adr-017"
+    ],
+    "based": [
+      "know-adr-019"
+    ],
+    "be": [
+      "know-adr-001"
+    ],
+    "becomes": [
+      "know-adr-019"
+    ],
+    "before": [
+      "know-adr-003",
+      "know-exp-exp-fixture-contact-counter",
+      "know-proc-bounded-autonomy-apply"
+    ],
+    "behavioral": [
+      "know-adr-016"
+    ],
+    "behind": [
+      "know-adr-018"
+    ],
+    "binaries.": [
+      "know-adr-011"
+    ],
+    "bloat": [
+      "know-adr-017"
+    ],
+    "boundary": [
+      "know-exp-exp-fixture-contact-counter"
+    ],
+    "bounded": [
+      "know-adr-019",
+      "know-adr-020",
+      "know-proc-bounded-autonomy-apply"
+    ],
+    "branch": [
+      "know-adr-005",
+      "know-adr-007",
+      "know-adr-014"
+    ],
+    "branches": [
+      "know-adr-004"
+    ],
+    "browser": [
+      "know-adr-005"
+    ],
+    "budget": [
+      "know-adr-014",
+      "know-adr-020"
+    ],
+    "budgets": [
+      "know-adr-014"
+    ],
+    "but": [
+      "know-adr-004",
+      "know-adr-014",
+      "know-adr-019",
+      "know-adr-020",
+      "know-adr-021"
+    ],
+    "by": [
+      "know-adr-001",
+      "know-adr-018",
+      "know-adr-019"
+    ],
+    "cache.": [
+      "know-adr-013"
+    ],
+    "calls": [
+      "know-adr-005",
+      "know-adr-019",
+      "know-adr-020"
+    ],
+    "can": [
+      "know-adr-004",
+      "know-adr-008",
+      "know-adr-009",
+      "know-adr-012",
+      "know-adr-018",
+      "know-adr-020",
+      "know-adr-021"
+    ],
+    "candidate": [
+      "know-adr-018",
+      "know-adr-019",
+      "know-exp-exp-db7b997bc1a4"
+    ],
+    "candidates.": [
+      "know-adr-018"
+    ],
+    "cannot": [
+      "know-adr-004",
+      "know-adr-020"
+    ],
+    "canonical": [
+      "know-adr-015"
+    ],
+    "capability": [
+      "know-adr-017",
+      "know-adr-021",
+      "know-exp-exp-fixture-contact-counter"
+    ],
+    "capability.id": [
+      "know-adr-017"
+    ],
+    "capability.yaml": [
+      "know-adr-017"
+    ],
+    "captain": [
+      "know-adr-001",
+      "know-adr-003",
+      "know-adr-008",
+      "know-adr-010",
+      "know-adr-013",
+      "know-adr-018",
+      "know-adr-019",
+      "know-adr-020",
+      "know-adr-021",
+      "know-exp-exp-fixture-contact-counter",
+      "know-notion-3cae6a901c43",
+      "know-proc-bounded-autonomy-apply"
+    ],
+    "captains": [
+      "know-adr-016",
+      "know-adr-018"
+    ],
+    "caution": [
+      "know-adr-016"
+    ],
+    "cd": [
+      "know-adr-007"
+    ],
+    "ceiling": [
+      "know-adr-019"
+    ],
+    "ceilings": [
+      "know-adr-019"
+    ],
+    "centrally.": [
+      "know-adr-001"
+    ],
+    "chain": [
+      "know-adr-016"
+    ],
+    "changes": [
+      "know-adr-003",
+      "know-adr-021"
+    ],
+    "chat": [
+      "know-adr-015"
+    ],
+    "check": [
+      "know-adr-014"
+    ],
+    "checklist": [
+      "know-adr-012",
+      "know-adr-016"
+    ],
+    "checks.": [
+      "know-adr-014"
+    ],
+    "ci": [
+      "know-adr-014",
+      "know-adr-018",
+      "know-adr-021"
+    ],
+    "ci.": [
+      "know-adr-016",
+      "know-adr-018"
+    ],
+    "classification": [
+      "know-adr-019"
+    ],
+    "claude": [
+      "know-adr-015"
+    ],
+    "claude.md": [
+      "know-adr-015"
+    ],
+    "clean": [
+      "know-adr-017"
+    ],
+    "cleanup": [
+      "know-adr-013"
+    ],
+    "clearer": [
+      "know-adr-013",
+      "know-adr-015",
+      "know-adr-016"
+    ],
+    "cli": [
+      "know-adr-019",
+      "know-adr-021"
+    ],
+    "cli.": [
+      "know-adr-013"
+    ],
+    "clobber": [
+      "know-adr-012"
+    ],
+    "close": [
+      "know-adr-018",
+      "know-adr-020",
+      "know-adr-021"
+    ],
+    "closed": [
+      "know-adr-014",
+      "know-adr-018"
+    ],
+    "cloud": [
+      "know-adr-008",
+      "know-adr-010"
+    ],
+    "code": [
+      "know-adr-013",
+      "know-adr-015"
+    ],
+    "code.": [
+      "know-adr-001"
+    ],
+    "coded": [
+      "know-adr-020"
+    ],
+    "codex.": [
+      "know-adr-015"
+    ],
+    "command": [
+      "know-adr-016"
+    ],
+    "commands": [
+      "know-adr-015"
+    ],
+    "commit": [
+      "know-adr-007",
+      "know-adr-014",
+      "know-adr-018"
+    ],
+    "compass": [
+      "know-adr-001",
+      "know-adr-007",
+      "know-adr-013",
+      "know-adr-014",
+      "know-adr-015",
+      "know-adr-016",
+      "know-adr-017",
+      "know-adr-018",
+      "know-adr-019",
+      "know-exp-exp-db7b997bc1a4",
+      "know-notion-3cae6a901c43"
+    ],
+    "compatible": [
+      "know-adr-017"
+    ],
+    "compile": [
+      "know-adr-017"
+    ],
+    "compiler": [
+      "know-adr-017"
+    ],
+    "complement": [
+      "know-adr-013"
+    ],
+    "complete": [
+      "know-adr-007"
+    ],
+    "compose": [
+      "know-adr-015"
+    ],
+    "composition": [
+      "know-adr-015"
+    ],
+    "conditions": [
+      "know-exp-exp-fixture-contact-counter"
+    ],
+    "configured": [
+      "know-adr-009"
+    ],
+    "consequences": [
+      "know-adr-001",
+      "know-adr-002",
+      "know-adr-003",
+      "know-adr-004",
+      "know-adr-005",
+      "know-adr-006",
+      "know-adr-007",
+      "know-adr-008",
+      "know-adr-009",
+      "know-adr-010",
+      "know-adr-011",
+      "know-adr-012",
+      "know-adr-013",
+      "know-adr-014",
+      "know-adr-015",
+      "know-adr-016",
+      "know-adr-017",
+      "know-adr-018",
+      "know-adr-019",
+      "know-adr-020",
+      "know-adr-021"
+    ],
+    "constraint": [
+      "know-notion-3cae6a901c43"
+    ],
+    "contact": [
+      "know-exp-exp-fixture-contact-counter"
+    ],
+    "containerize": [
+      "know-adr-008"
+    ],
+    "containers": [
+      "know-adr-008"
+    ],
+    "contaminated": [
+      "know-adr-001"
+    ],
+    "context": [
+      "know-adr-001",
+      "know-adr-002",
+      "know-adr-003",
+      "know-adr-004",
+      "know-adr-005",
+      "know-adr-006",
+      "know-adr-007",
+      "know-adr-008",
+      "know-adr-009",
+      "know-adr-010",
+      "know-adr-011",
+      "know-adr-012",
+      "know-adr-013",
+      "know-adr-014",
+      "know-adr-015",
+      "know-adr-016",
+      "know-adr-017",
+      "know-adr-018",
+      "know-adr-019",
+      "know-adr-020",
+      "know-adr-021"
+    ],
+    "context.": [
+      "know-adr-006"
+    ],
+    "control": [
+      "know-adr-001",
+      "know-adr-011",
+      "know-adr-013",
+      "know-adr-014",
+      "know-adr-017",
+      "know-adr-018",
+      "know-adr-020"
+    ],
+    "coordination": [
+      "know-adr-009"
+    ],
+    "copies.": [
+      "know-adr-017"
+    ],
+    "copy": [
+      "know-adr-020"
+    ],
+    "core": [
+      "know-adr-012"
+    ],
+    "could": [
+      "know-adr-017"
+    ],
+    "counter": [
+      "know-exp-exp-fixture-contact-counter"
+    ],
+    "counters": [
+      "know-adr-014"
+    ],
+    "cover": [
+      "know-adr-009"
+    ],
+    "covers": [
+      "know-adr-010"
+    ],
+    "create": [
+      "know-adr-004"
+    ],
+    "creation": [
+      "know-adr-004"
+    ],
+    "critical": [
+      "know-adr-014"
+    ],
+    "cross": [
+      "know-adr-007"
+    ],
+    "cursor": [
+      "know-adr-014",
+      "know-adr-015",
+      "know-adr-016",
+      "know-adr-017",
+      "know-adr-018",
+      "know-adr-019",
+      "know-adr-020"
+    ],
+    "custom": [
+      "know-adr-015"
+    ],
+    "cwd": [
+      "know-adr-007"
+    ],
+    "data": [
+      "know-adr-006"
+    ],
+    "date": [
+      "know-adr-001",
+      "know-adr-002",
+      "know-adr-003",
+      "know-adr-004",
+      "know-adr-005",
+      "know-adr-006",
+      "know-adr-007",
+      "know-adr-008",
+      "know-adr-009",
+      "know-adr-010",
+      "know-adr-011",
+      "know-adr-012",
+      "know-adr-013",
+      "know-adr-014",
+      "know-adr-015",
+      "know-adr-016",
+      "know-adr-017",
+      "know-adr-018",
+      "know-adr-019",
+      "know-adr-020",
+      "know-adr-021"
+    ],
+    "db": [
+      "know-adr-006",
+      "know-adr-021"
+    ],
+    "db7b997bc1a4": [
+      "know-exp-exp-db7b997bc1a4"
+    ],
+    "decision": [
+      "know-adr-001",
+      "know-adr-002",
+      "know-adr-003",
+      "know-adr-004",
+      "know-adr-005",
+      "know-adr-006",
+      "know-adr-007",
+      "know-adr-008",
+      "know-adr-009",
+      "know-adr-010",
+      "know-adr-011",
+      "know-adr-012",
+      "know-adr-013",
+      "know-adr-014",
+      "know-adr-015",
+      "know-adr-016",
+      "know-adr-017",
+      "know-adr-018",
+      "know-adr-019",
+      "know-adr-020",
+      "know-adr-021"
+    ],
+    "decisions": [
+      "know-adr-001",
+      "know-adr-002",
+      "know-adr-003",
+      "know-adr-004",
+      "know-adr-005",
+      "know-adr-006",
+      "know-adr-007",
+      "know-adr-008",
+      "know-adr-009",
+      "know-adr-010",
+      "know-adr-011",
+      "know-adr-012",
+      "know-adr-013",
+      "know-adr-014",
+      "know-adr-015",
+      "know-adr-016",
+      "know-adr-017",
+      "know-adr-018",
+      "know-adr-019",
+      "know-adr-020",
+      "know-adr-021"
+    ],
+    "decisions.md": [
+      "know-adr-021"
+    ],
+    "default": [
+      "know-adr-006",
+      "know-adr-008",
+      "know-adr-014",
+      "know-adr-018",
+      "know-adr-019",
+      "know-adr-020"
+    ],
+    "default.": [
+      "know-adr-018"
+    ],
+    "defaults": [
+      "know-adr-007",
+      "know-adr-020"
+    ],
+    "deferred": [
+      "know-adr-005",
+      "know-adr-015",
+      "know-adr-020",
+      "know-adr-021"
+    ],
+    "defines": [
+      "know-adr-021"
+    ],
+    "degrade.": [
+      "know-adr-014"
+    ],
+    "deliberately": [
+      "know-adr-002"
+    ],
+    "demoable": [
+      "know-adr-018"
+    ],
+    "deny": [
+      "know-adr-014"
+    ],
+    "dependencies.": [
+      "know-adr-016"
+    ],
+    "dependency": [
+      "know-adr-013",
+      "know-adr-016"
+    ],
+    "deploys": [
+      "know-adr-008"
+    ],
+    "deploys.": [
+      "know-adr-008"
+    ],
+    "description": [
+      "know-adr-017"
+    ],
+    "description.": [
+      "know-adr-004"
+    ],
+    "design": [
+      "know-adr-005",
+      "know-adr-006",
+      "know-adr-007",
+      "know-adr-008",
+      "know-adr-009",
+      "know-adr-010",
+      "know-adr-011",
+      "know-adr-014",
+      "know-adr-017"
+    ],
+    "destructive": [
+      "know-adr-008"
+    ],
+    "deterministic": [
+      "know-adr-016",
+      "know-adr-019",
+      "know-adr-020"
+    ],
+    "directory": [
+      "know-adr-017"
+    ],
+    "discover": [
+      "know-adr-003"
+    ],
+    "discovered": [
+      "know-adr-018"
+    ],
+    "disk": [
+      "know-adr-014"
+    ],
+    "do": [
+      "know-adr-004",
+      "know-adr-013",
+      "know-adr-014",
+      "know-adr-017"
+    ],
+    "docker": [
+      "know-adr-008",
+      "know-adr-010"
+    ],
+    "docs": [
+      "know-adr-004",
+      "know-adr-006",
+      "know-adr-010",
+      "know-adr-012",
+      "know-adr-015",
+      "know-adr-017",
+      "know-adr-018",
+      "know-notion-3cae6a901c43"
+    ],
+    "docs.": [
+      "know-adr-009",
+      "know-adr-012"
+    ],
+    "doctor": [
+      "know-adr-002",
+      "know-adr-013"
+    ],
+    "doctor.sh": [
+      "know-adr-014",
+      "know-adr-017"
+    ],
+    "document": [
+      "know-adr-008",
+      "know-adr-010",
+      "know-adr-015"
+    ],
+    "documentation": [
+      "know-adr-018"
+    ],
+    "documented": [
+      "know-adr-004"
+    ],
+    "does": [
+      "know-adr-014",
+      "know-adr-016",
+      "know-adr-019"
+    ],
+    "draft": [
+      "know-adr-018",
+      "know-proc-bounded-autonomy-apply"
+    ],
+    "drafts": [
+      "know-adr-020"
+    ],
+    "drift": [
+      "know-adr-016"
+    ],
+    "dual": [
+      "know-adr-017",
+      "know-adr-018",
+      "know-adr-019"
+    ],
+    "durable": [
+      "know-adr-021"
+    ],
+    "each": [
+      "know-adr-017",
+      "know-adr-020"
+    ],
+    "eight": [
+      "know-adr-002"
+    ],
+    "embedding": [
+      "know-adr-011"
+    ],
+    "empty": [
+      "know-adr-018"
+    ],
+    "enabling": [
+      "know-adr-018"
+    ],
+    "enforce": [
+      "know-adr-017"
+    ],
+    "enforcement": [
+      "know-adr-005",
+      "know-adr-007",
+      "know-adr-014"
+    ],
+    "engineering": [
+      "know-adr-005",
+      "know-adr-006",
+      "know-adr-011",
+      "know-adr-013",
+      "know-exp-exp-fixture-contact-counter"
+    ],
+    "entered": [
+      "know-adr-015"
+    ],
+    "entry": [
+      "know-adr-015"
+    ],
+    "env": [
+      "know-adr-007",
+      "know-adr-014",
+      "know-adr-015",
+      "know-adr-016"
+    ],
+    "environment": [
+      "know-adr-016"
+    ],
+    "equals": [
+      "know-adr-017"
+    ],
+    "eval": [
+      "know-adr-020"
+    ],
+    "evals": [
+      "know-adr-016"
+    ],
+    "evaluation.sh": [
+      "know-adr-019"
+    ],
+    "evaluations": [
+      "know-adr-019",
+      "know-adr-021"
+    ],
+    "evaluator": [
+      "know-adr-019",
+      "know-exp-exp-db7b997bc1a4"
+    ],
+    "evaluator.md": [
+      "know-adr-019"
+    ],
+    "every": [
+      "know-adr-002"
+    ],
+    "evidence": [
+      "know-adr-007",
+      "know-adr-014",
+      "know-adr-015",
+      "know-adr-019"
+    ],
+    "example": [
+      "know-adr-002",
+      "know-adr-006",
+      "know-adr-011",
+      "know-notion-3cae6a901c43"
+    ],
+    "examples": [
+      "know-adr-016"
+    ],
+    "execute.": [
+      "know-adr-018"
+    ],
+    "executing": [
+      "know-adr-018"
+    ],
+    "execution": [
+      "know-adr-003",
+      "know-adr-018",
+      "know-exp-exp-db7b997bc1a4"
+    ],
+    "executionrun": [
+      "know-adr-018"
+    ],
+    "exist": [
+      "know-adr-020"
+    ],
+    "existed": [
+      "know-adr-014"
+    ],
+    "existing": [
+      "know-adr-014",
+      "know-adr-015"
+    ],
+    "exp": [
+      "know-exp-exp-db7b997bc1a4",
+      "know-exp-exp-fixture-contact-counter"
+    ],
+    "expanding": [
+      "know-adr-010",
+      "know-adr-013",
+      "know-adr-016"
+    ],
+    "expectations": [
+      "know-adr-015"
+    ],
+    "experience": [
+      "know-adr-018",
+      "know-adr-019",
+      "know-exp-exp-db7b997bc1a4",
+      "know-exp-exp-fixture-contact-counter"
+    ],
+    "experiences": [
+      "know-adr-019",
+      "know-adr-021"
+    ],
+    "experiments": [
+      "know-adr-019"
+    ],
+    "explicit": [
+      "know-adr-010",
+      "know-adr-020",
+      "know-adr-021"
+    ],
+    "expose": [
+      "know-adr-014"
+    ],
+    "extended": [
+      "know-adr-017"
+    ],
+    "external": [
+      "know-adr-018",
+      "know-notion-3cae6a901c43"
+    ],
+    "extract": [
+      "know-adr-017"
+    ],
+    "fail": [
+      "know-adr-005",
+      "know-adr-007",
+      "know-adr-014",
+      "know-adr-015"
+    ],
+    "failclosed": [
+      "know-adr-005",
+      "know-adr-014"
+    ],
+    "failure": [
+      "know-adr-002"
+    ],
+    "failure.": [
+      "know-adr-004"
+    ],
+    "fall": [
+      "know-adr-013"
+    ],
+    "fallback": [
+      "know-adr-004"
+    ],
+    "fallbacks": [
+      "know-adr-009"
+    ],
+    "false": [
+      "know-adr-005",
+      "know-adr-018",
+      "know-adr-019",
+      "know-adr-020"
+    ],
+    "feature": [
+      "know-adr-013"
+    ],
+    "fetch": [
+      "know-adr-013"
+    ],
+    "file": [
+      "know-adr-018",
+      "know-adr-021"
+    ],
+    "file.": [
+      "know-adr-017"
+    ],
+    "files": [
+      "know-adr-003",
+      "know-adr-013",
+      "know-adr-017"
+    ],
+    "filesystem": [
+      "know-adr-020"
+    ],
+    "filetechnologyintelligenceprovider": [
+      "know-adr-018"
+    ],
+    "first": [
+      "know-adr-005",
+      "know-adr-007",
+      "know-adr-012"
+    ],
+    "five": [
+      "know-adr-002",
+      "know-adr-021"
+    ],
+    "fix": [
+      "know-adr-013"
+    ],
+    "fixture": [
+      "know-exp-exp-fixture-contact-counter",
+      "know-notion-3cae6a901c43"
+    ],
+    "fixtures": [
+      "know-adr-018"
+    ],
+    "focused": [
+      "know-adr-008"
+    ],
+    "follow": [
+      "know-adr-015"
+    ],
+    "forks.": [
+      "know-adr-015"
+    ],
+    "form": [
+      "know-adr-015"
+    ],
+    "format": [
+      "know-adr-007"
+    ],
+    "formatting": [
+      "know-adr-007",
+      "know-adr-014"
+    ],
+    "forms.": [
+      "know-adr-021"
+    ],
+    "forward": [
+      "know-adr-016"
+    ],
+    "framework": [
+      "know-adr-002"
+    ],
+    "free": [
+      "know-adr-011",
+      "know-adr-015"
+    ],
+    "freely": [
+      "know-adr-003"
+    ],
+    "freezing": [
+      "know-adr-005",
+      "know-adr-007"
+    ],
+    "friction": [
+      "know-adr-014"
+    ],
+    "frontmatter": [
+      "know-adr-017"
+    ],
+    "frontmatter.": [
+      "know-adr-017"
+    ],
+    "frontmatter.md": [
+      "know-adr-017"
+    ],
+    "full": [
+      "know-adr-002",
+      "know-adr-011"
+    ],
+    "further": [
+      "know-adr-012"
+    ],
+    "future": [
+      "know-adr-021"
+    ],
+    "gain": [
+      "know-adr-010",
+      "know-adr-014",
+      "know-adr-021"
+    ],
+    "gaining": [
+      "know-adr-008"
+    ],
+    "gate": [
+      "know-adr-003",
+      "know-adr-012",
+      "know-adr-015",
+      "know-adr-020",
+      "know-notion-3cae6a901c43"
+    ],
+    "gate.": [
+      "know-adr-014"
+    ],
+    "gated": [
+      "know-adr-006",
+      "know-adr-019"
+    ],
+    "gated.": [
+      "know-adr-018"
+    ],
+    "gc": [
+      "know-adr-016"
+    ],
+    "get": [
+      "know-adr-011",
+      "know-adr-013",
+      "know-adr-014",
+      "know-adr-015"
+    ],
+    "gh": [
+      "know-adr-004"
+    ],
+    "github": [
+      "know-adr-001",
+      "know-adr-004",
+      "know-adr-005",
+      "know-adr-009",
+      "know-adr-012",
+      "know-adr-014"
+    ],
+    "github.com": [
+      "know-adr-013"
+    ],
+    "gitignored": [
+      "know-adr-018"
+    ],
+    "graduate": [
+      "know-adr-020"
+    ],
+    "graduation": [
+      "know-adr-020"
+    ],
+    "guidance": [
+      "know-adr-006",
+      "know-adr-010",
+      "know-adr-011",
+      "know-adr-016"
+    ],
+    "guidance.": [
+      "know-adr-012"
+    ],
+    "had": [
+      "know-adr-014"
+    ],
+    "hard": [
+      "know-adr-020"
+    ],
+    "harness": [
+      "know-adr-014",
+      "know-adr-016"
+    ],
+    "headings": [
+      "know-adr-021"
+    ],
+    "headroom": [
+      "know-adr-020"
+    ],
+    "helpers.": [
+      "know-adr-007"
+    ],
+    "historical": [
+      "know-adr-020"
+    ],
+    "honor": [
+      "know-adr-016"
+    ],
+    "hook": [
+      "know-adr-005",
+      "know-adr-007",
+      "know-adr-014",
+      "know-adr-015",
+      "know-adr-016"
+    ],
+    "hooks": [
+      "know-adr-002",
+      "know-adr-005",
+      "know-adr-007",
+      "know-adr-012",
+      "know-adr-014",
+      "know-adr-015",
+      "know-adr-016"
+    ],
+    "hooks.": [
+      "know-adr-021"
+    ],
+    "https": [
+      "know-adr-013",
+      "know-notion-3cae6a901c43"
+    ],
+    "human": [
+      "know-adr-016"
+    ],
+    "hybrid": [
+      "know-adr-017"
+    ],
+    "identical": [
+      "know-adr-020"
+    ],
+    "if": [
+      "know-adr-005"
+    ],
+    "illustrative": [
+      "know-adr-006"
+    ],
+    "implement": [
+      "know-adr-003"
+    ],
+    "implementation": [
+      "know-adr-003",
+      "know-adr-013",
+      "know-exp-exp-db7b997bc1a4",
+      "know-notion-3cae6a901c43"
+    ],
+    "implementation.": [
+      "know-exp-exp-fixture-contact-counter"
+    ],
+    "import": [
+      "know-adr-018"
+    ],
+    "improved": [
+      "know-exp-exp-fixture-contact-counter"
+    ],
+    "in": [
+      "know-adr-001",
+      "know-adr-002",
+      "know-adr-004",
+      "know-adr-007",
+      "know-adr-011",
+      "know-adr-014",
+      "know-adr-016",
+      "know-adr-017",
+      "know-adr-018",
+      "know-adr-019",
+      "know-adr-020"
+    ],
+    "includes": [
+      "know-adr-002"
+    ],
+    "increases": [
+      "know-adr-002"
+    ],
+    "index": [
+      "know-adr-021"
+    ],
+    "infers": [
+      "know-adr-017"
+    ],
+    "influence": [
+      "know-adr-019"
+    ],
+    "informational": [
+      "know-adr-021"
+    ],
+    "ingest": [
+      "know-adr-021"
+    ],
+    "ingest.": [
+      "know-notion-3cae6a901c43"
+    ],
+    "ingestion": [
+      "know-adr-021"
+    ],
+    "inheritance": [
+      "know-adr-015"
+    ],
+    "initially.": [
+      "know-adr-005"
+    ],
+    "inspired": [
+      "know-adr-013"
+    ],
+    "install": [
+      "know-adr-002",
+      "know-adr-014",
+      "know-adr-015",
+      "know-adr-017"
+    ],
+    "install.": [
+      "know-adr-013"
+    ],
+    "installed": [
+      "know-adr-001",
+      "know-adr-013"
+    ],
+    "installer": [
+      "know-adr-002",
+      "know-adr-014"
+    ],
+    "integration": [
+      "know-adr-005",
+      "know-adr-006",
+      "know-adr-009"
+    ],
+    "integrations": [
+      "know-adr-018"
+    ],
+    "intelligence": [
+      "know-adr-018"
+    ],
+    "intelligence.md": [
+      "know-adr-018"
+    ],
+    "intentional": [
+      "know-adr-007"
+    ],
+    "ios": [
+      "know-adr-011"
+    ],
+    "is": [
+      "know-adr-001",
+      "know-adr-002",
+      "know-adr-003",
+      "know-adr-004",
+      "know-adr-012",
+      "know-adr-013",
+      "know-adr-018",
+      "know-adr-019",
+      "know-adr-020",
+      "know-adr-021"
+    ],
+    "issue": [
+      "know-adr-004"
+    ],
+    "issues": [
+      "know-adr-004"
+    ],
+    "it": [
+      "know-adr-015"
+    ],
+    "iteration": [
+      "know-adr-014"
+    ],
+    "its": [
+      "know-adr-001"
+    ],
+    "json": [
+      "know-adr-017",
+      "know-adr-018"
+    ],
+    "judgment": [
+      "know-adr-016"
+    ],
+    "keep": [
+      "know-adr-005",
+      "know-adr-006",
+      "know-adr-010",
+      "know-adr-014",
+      "know-adr-015",
+      "know-adr-017"
+    ],
+    "kept": [
+      "know-adr-014"
+    ],
+    "key": [
+      "know-notion-3cae6a901c43"
+    ],
+    "keyword": [
+      "know-adr-021"
+    ],
+    "know": [
+      "know-proc-bounded-autonomy-apply"
+    ],
+    "knowledge": [
+      "know-adr-020",
+      "know-adr-021",
+      "know-notion-3cae6a901c43"
+    ],
+    "labeled": [
+      "know-adr-016"
+    ],
+    "labs": [
+      "know-adr-013"
+    ],
+    "lacked": [
+      "know-adr-014"
+    ],
+    "land": [
+      "know-adr-018"
+    ],
+    "landing": [
+      "know-adr-010",
+      "know-adr-020"
+    ],
+    "later": [
+      "know-adr-002",
+      "know-adr-005"
+    ],
+    "layer.": [
+      "know-adr-021"
+    ],
+    "layout": [
+      "know-adr-014"
+    ],
+    "learn": [
+      "know-adr-018"
+    ],
+    "learning": [
+      "know-adr-018",
+      "know-adr-019",
+      "know-adr-020"
+    ],
+    "ledger": [
+      "know-adr-014"
+    ],
+    "ledger.": [
+      "know-adr-014"
+    ],
+    "left": [
+      "know-adr-018"
+    ],
+    "lessons": [
+      "know-exp-exp-db7b997bc1a4",
+      "know-exp-exp-fixture-contact-counter"
+    ],
+    "level": [
+      "know-adr-019",
+      "know-adr-020",
+      "know-proc-bounded-autonomy-apply"
+    ],
+    "lifecycle": [
+      "know-adr-019"
+    ],
+    "light": [
+      "know-adr-016"
+    ],
+    "lightweight": [
+      "know-adr-011"
+    ],
+    "limit": [
+      "know-exp-exp-fixture-contact-counter"
+    ],
+    "limited": [
+      "know-adr-017"
+    ],
+    "limits": [
+      "know-adr-010"
+    ],
+    "line": [
+      "know-adr-014"
+    ],
+    "linear": [
+      "know-adr-009"
+    ],
+    "lists": [
+      "know-adr-007"
+    ],
+    "live": [
+      "know-adr-017",
+      "know-adr-018",
+      "know-adr-019",
+      "know-adr-020",
+      "know-exp-exp-fixture-contact-counter",
+      "know-notion-3cae6a901c43",
+      "know-proc-bounded-autonomy-apply"
+    ],
+    "live.": [
+      "know-adr-012"
+    ],
+    "lives": [
+      "know-adr-001"
+    ],
+    "llm": [
+      "know-adr-016"
+    ],
+    "load": [
+      "know-adr-006"
+    ],
+    "loading": [
+      "know-adr-017"
+    ],
+    "local": [
+      "know-adr-004",
+      "know-adr-007"
+    ],
+    "loop": [
+      "know-adr-013",
+      "know-adr-019",
+      "know-adr-020"
+    ],
+    "loops": [
+      "know-adr-013"
+    ],
+    "m1": [
+      "know-adr-017",
+      "know-adr-021"
+    ],
+    "m2": [
+      "know-adr-018",
+      "know-adr-019"
+    ],
+    "m3": [
+      "know-adr-019",
+      "know-adr-020"
+    ],
+    "m3.": [
+      "know-adr-019"
+    ],
+    "m4": [
+      "know-adr-020",
+      "know-adr-021"
+    ],
+    "m5": [
+      "know-adr-020",
+      "know-adr-021"
+    ],
+    "m6": [
+      "know-adr-021"
+    ],
+    "machine": [
+      "know-adr-016",
+      "know-adr-017"
+    ],
+    "main": [
+      "know-adr-010"
+    ],
+    "major": [
+      "know-adr-012"
+    ],
+    "manual": [
+      "know-adr-016"
+    ],
+    "markdown": [
+      "know-adr-014",
+      "know-adr-015",
+      "know-adr-017",
+      "know-adr-021"
+    ],
+    "matcher": [
+      "know-adr-019",
+      "know-adr-020"
+    ],
+    "matrix": [
+      "know-adr-015"
+    ],
+    "matrix.md": [
+      "know-adr-015"
+    ],
+    "matured.": [
+      "know-adr-014"
+    ],
+    "may": [
+      "know-adr-003",
+      "know-adr-018",
+      "know-adr-020"
+    ],
+    "mcp": [
+      "know-adr-002",
+      "know-adr-004",
+      "know-adr-009",
+      "know-adr-010",
+      "know-adr-012",
+      "know-notion-3cae6a901c43"
+    ],
+    "md": [
+      "know-adr-001",
+      "know-adr-002",
+      "know-adr-003",
+      "know-adr-004",
+      "know-adr-005",
+      "know-adr-006",
+      "know-adr-007",
+      "know-adr-008",
+      "know-adr-009",
+      "know-adr-010",
+      "know-adr-011",
+      "know-adr-012",
+      "know-adr-013",
+      "know-adr-014",
+      "know-adr-015",
+      "know-adr-016",
+      "know-adr-017",
+      "know-adr-018",
+      "know-adr-019",
+      "know-adr-020",
+      "know-adr-021"
+    ],
+    "memory": [
+      "know-adr-012"
+    ],
+    "merge": [
+      "know-adr-018"
+    ],
+    "metadata": [
+      "know-adr-017",
+      "know-adr-019"
+    ],
+    "micky": [
+      "know-adr-013"
+    ],
+    "milestone": [
+      "know-adr-017",
+      "know-adr-018"
+    ],
+    "minimal": [
+      "know-adr-002",
+      "know-adr-017"
+    ],
+    "minor": [
+      "know-adr-012",
+      "know-adr-014"
+    ],
+    "misbehaves": [
+      "know-adr-005"
+    ],
+    "missing": [
+      "know-adr-004",
+      "know-adr-015"
+    ],
+    "ml": [
+      "know-adr-010"
+    ],
+    "ml.": [
+      "know-adr-011"
+    ],
+    "mod.": [
+      "know-adr-020"
+    ],
+    "modify": [
+      "know-adr-003"
+    ],
+    "module": [
+      "know-adr-005",
+      "know-adr-010",
+      "know-adr-011"
+    ],
+    "modules": [
+      "know-adr-002",
+      "know-adr-005",
+      "know-adr-012"
+    ],
+    "moving": [
+      "know-adr-009"
+    ],
+    "much": [
+      "know-adr-003"
+    ],
+    "multi": [
+      "know-adr-015"
+    ],
+    "must": [
+      "know-adr-001",
+      "know-adr-003",
+      "know-adr-010",
+      "know-adr-017",
+      "know-notion-3cae6a901c43"
+    ],
+    "mutate": [
+      "know-adr-019"
+    ],
+    "name": [
+      "know-adr-007",
+      "know-adr-014",
+      "know-adr-017"
+    ],
+    "need": [
+      "know-adr-018",
+      "know-adr-019"
+    ],
+    "needs": [
+      "know-adr-016"
+    ],
+    "network": [
+      "know-adr-018"
+    ],
+    "never": [
+      "know-adr-018",
+      "know-adr-019",
+      "know-adr-020"
+    ],
+    "next.": [
+      "know-adr-005"
+    ],
+    "no": [
+      "know-adr-014",
+      "know-adr-016",
+      "know-adr-018",
+      "know-adr-020",
+      "know-adr-021"
+    ],
+    "node": [
+      "know-adr-006",
+      "know-adr-008"
+    ],
+    "none": [
+      "know-exp-exp-db7b997bc1a4"
+    ],
+    "notes": [
+      "know-adr-016"
+    ],
+    "notion": [
+      "know-adr-009",
+      "know-adr-021",
+      "know-notion-3cae6a901c43"
+    ],
+    "observability": [
+      "know-adr-016"
+    ],
+    "of": [
+      "know-adr-006",
+      "know-adr-008",
+      "know-adr-009",
+      "know-adr-011",
+      "know-adr-014",
+      "know-adr-017"
+    ],
+    "offline": [
+      "know-adr-009",
+      "know-adr-018"
+    ],
+    "on": [
+      "know-adr-003",
+      "know-adr-006",
+      "know-adr-008",
+      "know-adr-013",
+      "know-adr-014",
+      "know-adr-016",
+      "know-adr-017",
+      "know-adr-020"
+    ],
+    "one": [
+      "know-adr-002",
+      "know-adr-014"
+    ],
+    "only": [
+      "know-adr-006",
+      "know-adr-014",
+      "know-adr-015",
+      "know-adr-018",
+      "know-adr-019",
+      "know-adr-020",
+      "know-adr-021"
+    ],
+    "only.": [
+      "know-adr-002",
+      "know-adr-016",
+      "know-adr-018",
+      "know-adr-021"
+    ],
+    "onto": [
+      "know-adr-010"
+    ],
+    "open": [
+      "know-adr-004",
+      "know-adr-005",
+      "know-adr-007",
+      "know-adr-014",
+      "know-adr-018"
+    ],
+    "open.": [
+      "know-adr-014",
+      "know-adr-015"
+    ],
+    "opensrc": [
+      "know-adr-013"
+    ],
+    "operators": [
+      "know-adr-015"
+    ],
+    "opt": [
+      "know-adr-014"
+    ],
+    "optional": [
+      "know-adr-013",
+      "know-adr-017",
+      "know-adr-021"
+    ],
+    "or": [
+      "know-adr-004",
+      "know-adr-016",
+      "know-adr-017",
+      "know-adr-018",
+      "know-adr-020",
+      "know-adr-021"
+    ],
+    "orchestrator": [
+      "know-adr-017",
+      "know-adr-018",
+      "know-adr-020",
+      "know-adr-021"
+    ],
+    "order": [
+      "know-adr-010",
+      "know-adr-011"
+    ],
+    "otherwise": [
+      "know-adr-017"
+    ],
+    "out": [
+      "know-adr-006",
+      "know-adr-008",
+      "know-adr-009",
+      "know-adr-014"
+    ],
+    "outcome": [
+      "know-exp-exp-db7b997bc1a4",
+      "know-exp-exp-fixture-contact-counter"
+    ],
+    "overnight": [
+      "know-adr-002"
+    ],
+    "override.": [
+      "know-adr-020"
+    ],
+    "overrides.": [
+      "know-adr-007"
+    ],
+    "overwriting": [
+      "know-adr-015"
+    ],
+    "own": [
+      "know-adr-001"
+    ],
+    "p1": [
+      "know-adr-015"
+    ],
+    "p2": [
+      "know-adr-016"
+    ],
+    "package": [
+      "know-adr-016"
+    ],
+    "packages": [
+      "know-adr-012"
+    ],
+    "part": [
+      "know-adr-007"
+    ],
+    "passed": [
+      "know-adr-005"
+    ],
+    "path": [
+      "know-adr-018"
+    ],
+    "paths.": [
+      "know-adr-013"
+    ],
+    "performance": [
+      "know-exp-exp-db7b997bc1a4",
+      "know-exp-exp-fixture-contact-counter"
+    ],
+    "persistent": [
+      "know-adr-019",
+      "know-adr-020",
+      "know-proc-bounded-autonomy-apply"
+    ],
+    "phase": [
+      "know-adr-015"
+    ],
+    "phases": [
+      "know-adr-015"
+    ],
+    "placeholder": [
+      "know-adr-004"
+    ],
+    "placeholder.": [
+      "know-adr-011"
+    ],
+    "places": [
+      "know-adr-010",
+      "know-adr-011"
+    ],
+    "plan": [
+      "know-adr-003",
+      "know-adr-005",
+      "know-adr-014",
+      "know-adr-015",
+      "know-exp-exp-fixture-contact-counter"
+    ],
+    "plan.md": [
+      "know-adr-003",
+      "know-adr-013",
+      "know-notion-3cae6a901c43"
+    ],
+    "plane.": [
+      "know-adr-013"
+    ],
+    "planning": [
+      "know-adr-018",
+      "know-adr-021",
+      "know-exp-exp-db7b997bc1a4",
+      "know-exp-exp-fixture-contact-counter",
+      "know-notion-3cae6a901c43"
+    ],
+    "planning.": [
+      "know-exp-exp-db7b997bc1a4",
+      "know-exp-exp-fixture-contact-counter"
+    ],
+    "plans": [
+      "know-adr-009",
+      "know-adr-021"
+    ],
+    "platforms.": [
+      "know-adr-010"
+    ],
+    "playbook": [
+      "know-proc-bounded-autonomy-apply"
+    ],
+    "playbook.": [
+      "know-proc-bounded-autonomy-apply"
+    ],
+    "playbooks": [
+      "know-adr-013"
+    ],
+    "playwright": [
+      "know-adr-005"
+    ],
+    "playwright.": [
+      "know-adr-006",
+      "know-adr-009"
+    ],
+    "plus": [
+      "know-adr-006",
+      "know-adr-009",
+      "know-adr-010"
+    ],
+    "podcast": [
+      "know-adr-013"
+    ],
+    "pointer": [
+      "know-adr-014",
+      "know-adr-015"
+    ],
+    "pointers": [
+      "know-adr-015"
+    ],
+    "points": [
+      "know-adr-015"
+    ],
+    "policy": [
+      "know-adr-015"
+    ],
+    "post": [
+      "know-adr-013",
+      "know-adr-018"
+    ],
+    "postgres": [
+      "know-adr-006",
+      "know-adr-012"
+    ],
+    "postgresql": [
+      "know-adr-006"
+    ],
+    "pr": [
+      "know-adr-004",
+      "know-adr-007",
+      "know-adr-010",
+      "know-adr-014",
+      "know-adr-015",
+      "know-adr-018",
+      "know-adr-020",
+      "know-adr-021",
+      "know-proc-bounded-autonomy-apply"
+    ],
+    "pr.": [
+      "know-adr-019"
+    ],
+    "practice": [
+      "know-adr-014",
+      "know-adr-016"
+    ],
+    "pre": [
+      "know-adr-007",
+      "know-adr-014"
+    ],
+    "predictably": [
+      "know-adr-012"
+    ],
+    "prefer": [
+      "know-adr-013",
+      "know-adr-020"
+    ],
+    "preferred": [
+      "know-adr-013"
+    ],
+    "present": [
+      "know-adr-017"
+    ],
+    "preview": [
+      "know-adr-008"
+    ],
+    "previews": [
+      "know-adr-008"
+    ],
+    "prisma": [
+      "know-adr-006"
+    ],
+    "prisma.": [
+      "know-adr-008"
+    ],
+    "procedural": [
+      "know-adr-014"
+    ],
+    "procedure": [
+      "know-adr-017",
+      "know-adr-021",
+      "know-proc-bounded-autonomy-apply"
+    ],
+    "procedures": [
+      "know-adr-016"
+    ],
+    "processes": [
+      "know-adr-021"
+    ],
+    "processes.": [
+      "know-adr-016"
+    ],
+    "produce": [
+      "know-adr-021"
+    ],
+    "product": [
+      "know-adr-001",
+      "know-adr-003",
+      "know-adr-011",
+      "know-adr-012",
+      "know-adr-013",
+      "know-adr-014",
+      "know-adr-018",
+      "know-notion-3cae6a901c43"
+    ],
+    "production": [
+      "know-adr-006",
+      "know-adr-008",
+      "know-adr-010",
+      "know-adr-014",
+      "know-adr-016",
+      "know-adr-021"
+    ],
+    "proficiency": [
+      "know-adr-019",
+      "know-adr-020"
+    ],
+    "proficient": [
+      "know-adr-020"
+    ],
+    "profiles": [
+      "know-adr-017",
+      "know-adr-020"
+    ],
+    "project": [
+      "know-adr-021"
+    ],
+    "projects": [
+      "know-adr-011"
+    ],
+    "promotion": [
+      "know-adr-018",
+      "know-adr-019",
+      "know-adr-020",
+      "know-adr-021",
+      "know-exp-exp-db7b997bc1a4",
+      "know-proc-bounded-autonomy-apply"
+    ],
+    "promotion.": [
+      "know-adr-019"
+    ],
+    "promotions": [
+      "know-adr-020"
+    ],
+    "prompts": [
+      "know-adr-015"
+    ],
+    "proof.": [
+      "know-adr-002",
+      "know-adr-007"
+    ],
+    "proposal": [
+      "know-adr-020"
+    ],
+    "proposals": [
+      "know-adr-019",
+      "know-adr-020",
+      "know-adr-021"
+    ],
+    "protected": [
+      "know-adr-005",
+      "know-adr-014"
+    ],
+    "protection": [
+      "know-adr-014"
+    ],
+    "proven": [
+      "know-adr-012"
+    ],
+    "provenance": [
+      "know-adr-021"
+    ],
+    "provenance.inferred": [
+      "know-adr-017"
+    ],
+    "provider": [
+      "know-adr-018"
+    ],
+    "prs": [
+      "know-adr-004",
+      "know-adr-010",
+      "know-adr-014"
+    ],
+    "prs.": [
+      "know-adr-004"
+    ],
+    "push": [
+      "know-adr-007",
+      "know-adr-014"
+    ],
+    "python": [
+      "know-adr-010",
+      "know-adr-011"
+    ],
+    "query": [
+      "know-adr-021"
+    ],
+    "queryable": [
+      "know-adr-021"
+    ],
+    "ranking": [
+      "know-adr-021"
+    ],
+    "rankings": [
+      "know-adr-019",
+      "know-adr-020"
+    ],
+    "re": [
+      "know-adr-015"
+    ],
+    "react": [
+      "know-adr-005",
+      "know-adr-006",
+      "know-exp-exp-fixture-contact-counter"
+    ],
+    "readable": [
+      "know-adr-017",
+      "know-adr-019"
+    ],
+    "ready": [
+      "know-adr-004"
+    ],
+    "real": [
+      "know-adr-004"
+    ],
+    "record": [
+      "know-adr-018"
+    ],
+    "record.": [
+      "know-adr-003"
+    ],
+    "recorded.": [
+      "know-exp-exp-db7b997bc1a4"
+    ],
+    "records": [
+      "know-adr-019",
+      "know-adr-020"
+    ],
+    "redacted": [
+      "know-adr-018"
+    ],
+    "reference": [
+      "know-adr-013",
+      "know-adr-017",
+      "know-adr-020"
+    ],
+    "refuse": [
+      "know-adr-012"
+    ],
+    "region": [
+      "know-exp-exp-fixture-contact-counter"
+    ],
+    "registry": [
+      "know-adr-017",
+      "know-adr-020"
+    ],
+    "regression": [
+      "know-adr-016"
+    ],
+    "regressions": [
+      "know-adr-014"
+    ],
+    "reject": [
+      "know-adr-017"
+    ],
+    "release": [
+      "know-adr-008",
+      "know-adr-010",
+      "know-adr-012"
+    ],
+    "releases.": [
+      "know-adr-012"
+    ],
+    "relevant": [
+      "know-adr-006"
+    ],
+    "remain": [
+      "know-adr-008",
+      "know-adr-009",
+      "know-adr-011",
+      "know-adr-012",
+      "know-adr-013",
+      "know-adr-017",
+      "know-notion-3cae6a901c43"
+    ],
+    "remaining": [
+      "know-adr-005"
+    ],
+    "remains": [
+      "know-adr-006",
+      "know-adr-014",
+      "know-adr-015",
+      "know-adr-018",
+      "know-adr-020",
+      "know-adr-021"
+    ],
+    "remote": [
+      "know-adr-004"
+    ],
+    "repo": [
+      "know-adr-007",
+      "know-adr-009",
+      "know-adr-011",
+      "know-adr-012",
+      "know-adr-014",
+      "know-adr-017",
+      "know-adr-018"
+    ],
+    "report": [
+      "know-adr-014"
+    ],
+    "repos": [
+      "know-adr-001",
+      "know-adr-007",
+      "know-adr-012",
+      "know-adr-013",
+      "know-adr-014"
+    ],
+    "repos.": [
+      "know-adr-011"
+    ],
+    "repository": [
+      "know-adr-001",
+      "know-adr-009",
+      "know-notion-3cae6a901c43"
+    ],
+    "require": [
+      "know-adr-004",
+      "know-adr-013"
+    ],
+    "required": [
+      "know-proc-bounded-autonomy-apply"
+    ],
+    "requires": [
+      "know-adr-013",
+      "know-adr-014",
+      "know-adr-017",
+      "know-adr-020"
+    ],
+    "research": [
+      "know-adr-009"
+    ],
+    "resolve": [
+      "know-adr-007"
+    ],
+    "retain": [
+      "know-adr-016"
+    ],
+    "reusable": [
+      "know-adr-012"
+    ],
+    "review": [
+      "know-adr-013",
+      "know-exp-exp-fixture-contact-counter"
+    ],
+    "reviewable": [
+      "know-adr-019",
+      "know-adr-020"
+    ],
+    "reviewed": [
+      "know-adr-019",
+      "know-adr-020"
+    ],
+    "roadmap": [
+      "know-adr-006",
+      "know-adr-008"
+    ],
+    "role": [
+      "know-adr-019",
+      "know-adr-020",
+      "know-proc-bounded-autonomy-apply"
+    ],
+    "roles": [
+      "know-adr-020"
+    ],
+    "rollbacks": [
+      "know-adr-004"
+    ],
+    "routing": [
+      "know-adr-017",
+      "know-adr-019",
+      "know-adr-020",
+      "know-adr-021",
+      "know-exp-exp-db7b997bc1a4"
+    ],
+    "routing.": [
+      "know-adr-019"
+    ],
+    "rule.": [
+      "know-adr-014"
+    ],
+    "rules": [
+      "know-adr-001",
+      "know-adr-002",
+      "know-adr-006",
+      "know-adr-013",
+      "know-adr-016"
+    ],
+    "run": [
+      "know-adr-018",
+      "know-adr-019"
+    ],
+    "run.sh": [
+      "know-adr-014",
+      "know-adr-016",
+      "know-adr-018"
+    ],
+    "running": [
+      "know-adr-014"
+    ],
+    "runs": [
+      "know-adr-016"
+    ],
+    "runtime": [
+      "know-adr-015",
+      "know-adr-018"
+    ],
+    "safe": [
+      "know-adr-012",
+      "know-adr-017"
+    ],
+    "safer": [
+      "know-adr-003",
+      "know-adr-014"
+    ],
+    "safety": [
+      "know-adr-007",
+      "know-adr-014"
+    ],
+    "samples": [
+      "know-adr-018"
+    ],
+    "sandbox": [
+      "know-adr-002",
+      "know-adr-004",
+      "know-adr-005",
+      "know-adr-007",
+      "know-adr-016",
+      "know-adr-019"
+    ],
+    "scheduling": [
+      "know-adr-019"
+    ],
+    "schema": [
+      "know-adr-018"
+    ],
+    "schema.": [
+      "know-adr-006"
+    ],
+    "scope": [
+      "know-adr-003"
+    ],
+    "scripts": [
+      "know-adr-018"
+    ],
+    "scripts.": [
+      "know-adr-001"
+    ],
+    "search": [
+      "know-adr-021"
+    ],
+    "secret": [
+      "know-adr-014"
+    ],
+    "secrets": [
+      "know-adr-005"
+    ],
+    "sections": [
+      "know-exp-exp-fixture-contact-counter"
+    ],
+    "security": [
+      "know-adr-019"
+    ],
+    "see": [
+      "know-adr-017",
+      "know-adr-018"
+    ],
+    "self": [
+      "know-adr-020"
+    ],
+    "sensors": [
+      "know-adr-014",
+      "know-adr-016"
+    ],
+    "separate": [
+      "know-adr-001",
+      "know-adr-013",
+      "know-adr-017",
+      "know-adr-019"
+    ],
+    "separation": [
+      "know-adr-017"
+    ],
+    "sequence": [
+      "know-adr-005"
+    ],
+    "session": [
+      "know-adr-016"
+    ],
+    "sessions": [
+      "know-adr-016"
+    ],
+    "set": [
+      "know-adr-007",
+      "know-adr-014"
+    ],
+    "setup": [
+      "know-adr-009"
+    ],
+    "seven": [
+      "know-adr-002",
+      "know-adr-007"
+    ],
+    "shaped": [
+      "know-adr-018"
+    ],
+    "shell": [
+      "know-adr-016"
+    ],
+    "ship": [
+      "know-adr-005",
+      "know-adr-009",
+      "know-adr-011",
+      "know-adr-012",
+      "know-adr-013",
+      "know-adr-014",
+      "know-adr-015",
+      "know-adr-016",
+      "know-adr-018",
+      "know-adr-019",
+      "know-adr-021"
+    ],
+    "shipped": [
+      "know-adr-007"
+    ],
+    "ships": [
+      "know-adr-017"
+    ],
+    "showed": [
+      "know-adr-004"
+    ],
+    "sidecar": [
+      "know-adr-017",
+      "know-adr-018"
+    ],
+    "sidecars": [
+      "know-adr-017"
+    ],
+    "signal": [
+      "know-adr-016"
+    ],
+    "silent": [
+      "know-adr-019"
+    ],
+    "silently": [
+      "know-adr-014"
+    ],
+    "single": [
+      "know-adr-017"
+    ],
+    "six": [
+      "know-adr-015"
+    ],
+    "skill": [
+      "know-adr-004",
+      "know-adr-008",
+      "know-adr-010",
+      "know-adr-011",
+      "know-adr-014",
+      "know-adr-017",
+      "know-adr-018",
+      "know-adr-019",
+      "know-adr-021"
+    ],
+    "skill.md": [
+      "know-adr-017"
+    ],
+    "skills": [
+      "know-adr-002",
+      "know-adr-005",
+      "know-adr-006",
+      "know-adr-009",
+      "know-adr-011",
+      "know-adr-012",
+      "know-adr-013",
+      "know-adr-015",
+      "know-adr-016",
+      "know-adr-017",
+      "know-adr-018",
+      "know-adr-019",
+      "know-exp-exp-db7b997bc1a4",
+      "know-exp-exp-fixture-contact-counter"
+    ],
+    "skills.": [
+      "know-adr-017"
+    ],
+    "skip": [
+      "know-adr-007",
+      "know-adr-014",
+      "know-adr-015",
+      "know-adr-016"
+    ],
+    "skips": [
+      "know-adr-016"
+    ],
+    "slash": [
+      "know-adr-015"
+    ],
+    "slightly": [
+      "know-adr-003"
+    ],
+    "slower": [
+      "know-adr-003"
+    ],
+    "slug": [
+      "know-adr-017"
+    ],
+    "soft": [
+      "know-adr-014",
+      "know-adr-015",
+      "know-adr-016"
+    ],
+    "source": [
+      "know-adr-013",
+      "know-adr-017",
+      "know-notion-3cae6a901c43"
+    ],
+    "spam": [
+      "know-exp-exp-fixture-contact-counter"
+    ],
+    "specialist": [
+      "know-adr-020"
+    ],
+    "specialists": [
+      "know-adr-020"
+    ],
+    "specific": [
+      "know-adr-001"
+    ],
+    "spend": [
+      "know-adr-014"
+    ],
+    "sr": [
+      "know-exp-exp-fixture-contact-counter"
+    ],
+    "stable": [
+      "know-adr-012"
+    ],
+    "stacked": [
+      "know-adr-010"
+    ],
+    "stage": [
+      "know-adr-004",
+      "know-adr-005",
+      "know-adr-010",
+      "know-adr-012",
+      "know-adr-020"
+    ],
+    "stages": [
+      "know-adr-009"
+    ],
+    "staging": [
+      "know-adr-008",
+      "know-adr-018",
+      "know-adr-020",
+      "know-adr-021",
+      "know-proc-bounded-autonomy-apply"
+    ],
+    "stance": [
+      "know-adr-014"
+    ],
+    "stars": [
+      "know-adr-018"
+    ],
+    "start": [
+      "know-adr-003"
+    ],
+    "status": [
+      "know-adr-001",
+      "know-adr-002",
+      "know-adr-003",
+      "know-adr-004",
+      "know-adr-005",
+      "know-adr-006",
+      "know-adr-007",
+      "know-adr-008",
+      "know-adr-009",
+      "know-adr-010",
+      "know-adr-011",
+      "know-adr-012",
+      "know-adr-013",
+      "know-adr-014",
+      "know-adr-015",
+      "know-adr-016",
+      "know-adr-017",
+      "know-adr-018",
+      "know-adr-019",
+      "know-adr-020",
+      "know-adr-021",
+      "know-notion-3cae6a901c43"
+    ],
+    "stay": [
+      "know-adr-019",
+      "know-adr-020"
+    ],
+    "stays": [
+      "know-adr-001",
+      "know-adr-011",
+      "know-adr-018",
+      "know-adr-021"
+    ],
+    "stdlib": [
+      "know-adr-021"
+    ],
+    "steward": [
+      "know-adr-020",
+      "know-adr-021"
+    ],
+    "still": [
+      "know-adr-012",
+      "know-adr-019"
+    ],
+    "stop": [
+      "know-adr-014"
+    ],
+    "stopped": [
+      "know-adr-019"
+    ],
+    "store": [
+      "know-adr-021"
+    ],
+    "string": [
+      "know-adr-016"
+    ],
+    "stronger": [
+      "know-adr-005",
+      "know-adr-007",
+      "know-adr-016"
+    ],
+    "structural": [
+      "know-adr-016"
+    ],
+    "structure": [
+      "know-adr-013"
+    ],
+    "stub": [
+      "know-adr-018",
+      "know-adr-021"
+    ],
+    "subagent": [
+      "know-adr-019",
+      "know-adr-021"
+    ],
+    "success": [
+      "know-exp-exp-db7b997bc1a4",
+      "know-exp-exp-fixture-contact-counter"
+    ],
+    "success.": [
+      "know-exp-exp-db7b997bc1a4",
+      "know-exp-exp-fixture-contact-counter"
+    ],
+    "supersedes": [
+      "know-adr-014"
+    ],
+    "supply": [
+      "know-adr-016"
+    ],
+    "surface": [
+      "know-adr-002",
+      "know-adr-021"
+    ],
+    "surfaces.": [
+      "know-adr-009"
+    ],
+    "tactical": [
+      "know-adr-013"
+    ],
+    "tactics": [
+      "know-adr-013"
+    ],
+    "target": [
+      "know-adr-007",
+      "know-adr-010"
+    ],
+    "tasks": [
+      "know-adr-002"
+    ],
+    "teams": [
+      "know-adr-015"
+    ],
+    "tech": [
+      "know-adr-002",
+      "know-adr-005",
+      "know-adr-010",
+      "know-adr-011",
+      "know-adr-012"
+    ],
+    "technology": [
+      "know-adr-018"
+    ],
+    "telemetry": [
+      "know-adr-018",
+      "know-exp-exp-db7b997bc1a4"
+    ],
+    "template": [
+      "know-adr-001",
+      "know-adr-012"
+    ],
+    "templates": [
+      "know-adr-002",
+      "know-adr-014"
+    ],
+    "test": [
+      "know-adr-016"
+    ],
+    "tested": [
+      "know-adr-019"
+    ],
+    "testing": [
+      "know-adr-015",
+      "know-exp-exp-fixture-contact-counter"
+    ],
+    "tests": [
+      "know-adr-002",
+      "know-adr-004",
+      "know-adr-007",
+      "know-adr-014",
+      "know-adr-016",
+      "know-adr-018"
+    ],
+    "them": [
+      "know-adr-006"
+    ],
+    "they": [
+      "know-adr-003"
+    ],
+    "thin": [
+      "know-adr-015"
+    ],
+    "three": [
+      "know-adr-005",
+      "know-adr-007",
+      "know-adr-013"
+    ],
+    "thresholds": [
+      "know-adr-016"
+    ],
+    "ti": [
+      "know-adr-018"
+    ],
+    "time.": [
+      "know-adr-017"
+    ],
+    "to": [
+      "know-adr-005",
+      "know-adr-012",
+      "know-adr-013",
+      "know-adr-014",
+      "know-adr-015",
+      "know-adr-016",
+      "know-adr-017",
+      "know-adr-020",
+      "know-adr-021",
+      "know-exp-exp-fixture-contact-counter"
+    ],
+    "touches": [
+      "know-adr-013"
+    ],
+    "traces": [
+      "know-adr-016"
+    ],
+    "tracks": [
+      "know-adr-019"
+    ],
+    "training": [
+      "know-adr-018",
+      "know-adr-019"
+    ],
+    "treat": [
+      "know-adr-004"
+    ],
+    "treats": [
+      "know-adr-017"
+    ],
+    "true": [
+      "know-adr-014",
+      "know-adr-017",
+      "know-adr-020"
+    ],
+    "truth": [
+      "know-adr-017"
+    ],
+    "unavailable": [
+      "know-adr-004"
+    ],
+    "unchanged": [
+      "know-adr-015",
+      "know-adr-017"
+    ],
+    "unified": [
+      "know-adr-021"
+    ],
+    "uninstall.sh": [
+      "know-adr-012"
+    ],
+    "unpopulated": [
+      "know-adr-018"
+    ],
+    "unstructured": [
+      "know-adr-015"
+    ],
+    "unsupervised": [
+      "know-adr-020"
+    ],
+    "until": [
+      "know-adr-003"
+    ],
+    "up.": [
+      "know-adr-015"
+    ],
+    "update": [
+      "know-adr-014",
+      "know-adr-017",
+      "know-adr-020"
+    ],
+    "update.sh": [
+      "know-adr-012"
+    ],
+    "updates": [
+      "know-adr-001",
+      "know-adr-012"
+    ],
+    "upgrade": [
+      "know-adr-012"
+    ],
+    "upgrading": [
+      "know-adr-012"
+    ],
+    "usable": [
+      "know-adr-013"
+    ],
+    "use": [
+      "know-adr-004",
+      "know-adr-009",
+      "know-proc-bounded-autonomy-apply"
+    ],
+    "users": [
+      "know-adr-015"
+    ],
+    "uses": [
+      "know-adr-017"
+    ],
+    "v0.1": [
+      "know-adr-002",
+      "know-adr-005"
+    ],
+    "v0.2": [
+      "know-adr-004",
+      "know-adr-005",
+      "know-adr-007"
+    ],
+    "v0.2.0": [
+      "know-adr-005"
+    ],
+    "v0.3": [
+      "know-adr-006"
+    ],
+    "v0.3.0": [
+      "know-adr-006"
+    ],
+    "v0.3.1": [
+      "know-adr-007"
+    ],
+    "v0.4": [
+      "know-adr-008"
+    ],
+    "v0.4.0": [
+      "know-adr-008"
+    ],
+    "v0.5": [
+      "know-adr-009"
+    ],
+    "v0.6": [
+      "know-adr-010"
+    ],
+    "v0.7": [
+      "know-adr-011"
+    ],
+    "v1.0.0": [
+      "know-adr-012"
+    ],
+    "v1.1.0": [
+      "know-adr-013"
+    ],
+    "v1.1.0.": [
+      "know-adr-013"
+    ],
+    "v1.2.0": [
+      "know-adr-014"
+    ],
+    "v1.3.0": [
+      "know-adr-015"
+    ],
+    "v1.4.0": [
+      "know-adr-016"
+    ],
+    "v1.5.0": [
+      "know-adr-017"
+    ],
+    "v1.6.0": [
+      "know-adr-018"
+    ],
+    "v1.7.0": [
+      "know-adr-019"
+    ],
+    "v1.8.0": [
+      "know-adr-020"
+    ],
+    "v1.9.0": [
+      "know-adr-021"
+    ],
+    "valid": [
+      "know-adr-018"
+    ],
+    "valid.": [
+      "know-adr-009"
+    ],
+    "validation": [
+      "know-adr-004",
+      "know-adr-005",
+      "know-adr-014",
+      "know-adr-015",
+      "know-adr-017",
+      "know-exp-exp-fixture-contact-counter"
+    ],
+    "valves": [
+      "know-adr-007"
+    ],
+    "variables": [
+      "know-adr-016"
+    ],
+    "vars": [
+      "know-adr-007"
+    ],
+    "vars.": [
+      "know-adr-014"
+    ],
+    "vector": [
+      "know-adr-021"
+    ],
+    "vectorindexadapter": [
+      "know-adr-021"
+    ],
+    "vercel": [
+      "know-adr-013"
+    ],
+    "version": [
+      "know-adr-002",
+      "know-adr-014"
+    ],
+    "versioned": [
+      "know-adr-001"
+    ],
+    "versions": [
+      "know-adr-002",
+      "know-adr-006",
+      "know-adr-008"
+    ],
+    "versions.": [
+      "know-adr-005"
+    ],
+    "vs": [
+      "know-adr-017"
+    ],
+    "wait": [
+      "know-notion-3cae6a901c43"
+    ],
+    "warning": [
+      "know-adr-017"
+    ],
+    "weight": [
+      "know-adr-020",
+      "know-proc-bounded-autonomy-apply"
+    ],
+    "weights": [
+      "know-adr-019",
+      "know-adr-020"
+    ],
+    "weights.": [
+      "know-adr-020"
+    ],
+    "weights.json": [
+      "know-adr-020"
+    ],
+    "were": [
+      "know-adr-015"
+    ],
+    "when": [
+      "know-adr-004",
+      "know-adr-006",
+      "know-adr-009",
+      "know-adr-013",
+      "know-adr-014",
+      "know-adr-015",
+      "know-adr-016",
+      "know-adr-017",
+      "know-adr-020",
+      "know-adr-021"
+    ],
+    "while": [
+      "know-adr-014"
+    ],
+    "wire": [
+      "know-adr-015"
+    ],
+    "without": [
+      "know-adr-004",
+      "know-adr-005",
+      "know-adr-007",
+      "know-adr-008",
+      "know-adr-009",
+      "know-adr-010",
+      "know-adr-011",
+      "know-adr-013",
+      "know-adr-015",
+      "know-adr-016",
+      "know-adr-018",
+      "know-adr-019",
+      "know-adr-020"
+    ],
+    "work": [
+      "know-adr-005",
+      "know-adr-007",
+      "know-adr-016"
+    ],
+    "work.": [
+      "know-adr-021"
+    ],
+    "workflow": [
+      "know-adr-001",
+      "know-adr-004",
+      "know-adr-012"
+    ],
+    "workstream": [
+      "know-adr-018",
+      "know-adr-021"
+    ],
+    "workstreams": [
+      "know-adr-018"
+    ],
+    "wrapping": [
+      "know-adr-015"
+    ],
+    "write": [
+      "know-adr-018",
+      "know-adr-020"
+    ],
+    "writes": [
+      "know-adr-019"
+    ],
+    "www.notion.so": [
+      "know-notion-3cae6a901c43"
+    ],
+    "xcode": [
+      "know-adr-011"
+    ],
+    "young": [
+      "know-adr-016"
+    ]
+  },
+  "item_count": 25,
+  "item_tokens": {
+    "know-adr-001": [
+      "001",
+      "07",
+      "10",
+      "2026",
+      "accepted",
+      "adr",
+      "be",
+      "by",
+      "captain",
+      "centrally.",
+      "code.",
+      "compass",
+      "consequences",
+      "contaminated",
+      "context",
+      "control",
+      "date",
+      "decision",
+      "decisions",
+      "github",
+      "in",
+      "installed",
+      "is",
+      "its",
+      "lives",
+      "md",
+      "must",
+      "own",
+      "product",
+      "repos",
+      "repository",
+      "rules",
+      "scripts.",
+      "separate",
+      "specific",
+      "status",
+      "stays",
+      "template",
+      "updates",
+      "versioned",
+      "workflow"
+    ],
+    "know-adr-002": [
+      "0.1",
+      "002",
+      "07",
+      "10",
+      "2026",
+      "accepted",
+      "adr",
+      "after",
+      "agents",
+      "area.",
+      "arrive",
+      "autonomy",
+      "consequences",
+      "context",
+      "date",
+      "decision",
+      "decisions",
+      "deliberately",
+      "doctor",
+      "eight",
+      "every",
+      "example",
+      "failure",
+      "five",
+      "framework",
+      "full",
+      "hooks",
+      "in",
+      "includes",
+      "increases",
+      "install",
+      "installer",
+      "is",
+      "later",
+      "mcp",
+      "md",
+      "minimal",
+      "modules",
+      "one",
+      "only.",
+      "overnight",
+      "proof.",
+      "rules",
+      "sandbox",
+      "seven",
+      "skills",
+      "status",
+      "surface",
+      "tasks",
+      "tech",
+      "templates",
+      "tests",
+      "v0.1",
+      "version",
+      "versions"
+    ],
+    "know-adr-003": [
+      "003",
+      "07",
+      "10",
+      "2026",
+      "accepted",
+      "adr",
+      "after",
+      "agents",
+      "agrees",
+      "an",
+      "approach.",
+      "approval",
+      "approval.",
+      "approved",
+      "autonomous",
+      "before",
+      "captain",
+      "changes",
+      "consequences",
+      "context",
+      "date",
+      "decision",
+      "decisions",
+      "discover",
+      "execution",
+      "files",
+      "freely",
+      "gate",
+      "implement",
+      "implementation",
+      "is",
+      "may",
+      "md",
+      "modify",
+      "much",
+      "must",
+      "on",
+      "plan",
+      "plan.md",
+      "product",
+      "record.",
+      "safer",
+      "scope",
+      "slightly",
+      "slower",
+      "start",
+      "status",
+      "they",
+      "until"
+    ],
+    "know-adr-004": [
+      "004",
+      "07",
+      "10",
+      "2026",
+      "accepted",
+      "added",
+      "adr",
+      "as",
+      "auth",
+      "authenticated",
+      "branches",
+      "but",
+      "can",
+      "cannot",
+      "consequences",
+      "context",
+      "create",
+      "creation",
+      "date",
+      "decision",
+      "decisions",
+      "description.",
+      "do",
+      "docs",
+      "documented",
+      "failure.",
+      "fallback",
+      "gh",
+      "github",
+      "in",
+      "is",
+      "issue",
+      "issues",
+      "local",
+      "mcp",
+      "md",
+      "missing",
+      "open",
+      "or",
+      "placeholder",
+      "pr",
+      "prs",
+      "prs.",
+      "ready",
+      "real",
+      "remote",
+      "require",
+      "rollbacks",
+      "sandbox",
+      "showed",
+      "skill",
+      "stage",
+      "status",
+      "tests",
+      "treat",
+      "unavailable",
+      "use",
+      "v0.2",
+      "validation",
+      "when",
+      "without",
+      "workflow"
+    ],
+    "know-adr-005": [
+      "005",
+      "07",
+      "10",
+      "2026",
+      "accepted",
+      "adds",
+      "adr",
+      "approval",
+      "branch",
+      "browser",
+      "calls",
+      "consequences",
+      "context",
+      "date",
+      "decision",
+      "decisions",
+      "deferred",
+      "design",
+      "enforcement",
+      "engineering",
+      "fail",
+      "failclosed",
+      "false",
+      "first",
+      "freezing",
+      "github",
+      "hook",
+      "hooks",
+      "if",
+      "initially.",
+      "integration",
+      "keep",
+      "later",
+      "md",
+      "misbehaves",
+      "module",
+      "modules",
+      "next.",
+      "open",
+      "passed",
+      "plan",
+      "playwright",
+      "protected",
+      "react",
+      "remaining",
+      "sandbox",
+      "secrets",
+      "sequence",
+      "ship",
+      "skills",
+      "stage",
+      "status",
+      "stronger",
+      "tech",
+      "three",
+      "to",
+      "v0.1",
+      "v0.2",
+      "v0.2.0",
+      "validation",
+      "versions.",
+      "without",
+      "work"
+    ],
+    "know-adr-006": [
+      "006",
+      "07",
+      "10",
+      "2026",
+      "accepted",
+      "access",
+      "add",
+      "adds",
+      "adr",
+      "after",
+      "agent",
+      "agents",
+      "always",
+      "an",
+      "approval",
+      "as",
+      "backend",
+      "consequences",
+      "context",
+      "context.",
+      "data",
+      "date",
+      "db",
+      "decision",
+      "decisions",
+      "default",
+      "design",
+      "docs",
+      "engineering",
+      "example",
+      "gated",
+      "guidance",
+      "illustrative",
+      "integration",
+      "keep",
+      "load",
+      "md",
+      "node",
+      "of",
+      "on",
+      "only",
+      "out",
+      "playwright.",
+      "plus",
+      "postgres",
+      "postgresql",
+      "prisma",
+      "production",
+      "react",
+      "relevant",
+      "remains",
+      "roadmap",
+      "rules",
+      "schema.",
+      "skills",
+      "status",
+      "them",
+      "v0.3",
+      "v0.3.0",
+      "versions",
+      "when"
+    ],
+    "know-adr-007": [
+      "007",
+      "07",
+      "10",
+      "2026",
+      "accepted",
+      "add",
+      "adr",
+      "after",
+      "agent",
+      "branch",
+      "cd",
+      "commit",
+      "compass",
+      "complete",
+      "consequences",
+      "context",
+      "cross",
+      "cwd",
+      "date",
+      "decision",
+      "decisions",
+      "defaults",
+      "design",
+      "enforcement",
+      "env",
+      "evidence",
+      "fail",
+      "first",
+      "format",
+      "formatting",
+      "freezing",
+      "helpers.",
+      "hook",
+      "hooks",
+      "in",
+      "intentional",
+      "lists",
+      "local",
+      "md",
+      "name",
+      "open",
+      "overrides.",
+      "part",
+      "pr",
+      "pre",
+      "proof.",
+      "push",
+      "repo",
+      "repos",
+      "resolve",
+      "safety",
+      "sandbox",
+      "set",
+      "seven",
+      "shipped",
+      "skip",
+      "status",
+      "stronger",
+      "target",
+      "tests",
+      "three",
+      "v0.2",
+      "v0.3.1",
+      "valves",
+      "vars",
+      "without",
+      "work"
+    ],
+    "know-adr-008": [
+      "008",
+      "07",
+      "10",
+      "2026",
+      "accepted",
+      "actions",
+      "add",
+      "adds",
+      "adr",
+      "after",
+      "agents",
+      "approved",
+      "as",
+      "authority.",
+      "autonomy.",
+      "can",
+      "captain",
+      "cloud",
+      "consequences",
+      "containerize",
+      "containers",
+      "context",
+      "date",
+      "decision",
+      "decisions",
+      "default",
+      "deploys",
+      "deploys.",
+      "design",
+      "destructive",
+      "docker",
+      "document",
+      "focused",
+      "gaining",
+      "md",
+      "node",
+      "of",
+      "on",
+      "out",
+      "preview",
+      "previews",
+      "prisma.",
+      "production",
+      "release",
+      "remain",
+      "roadmap",
+      "skill",
+      "staging",
+      "status",
+      "v0.4",
+      "v0.4.0",
+      "versions",
+      "without"
+    ],
+    "know-adr-009": [
+      "009",
+      "07",
+      "11",
+      "2026",
+      "accepted",
+      "adds",
+      "adr",
+      "after",
+      "agents",
+      "approval",
+      "authoritative",
+      "can",
+      "configured",
+      "consequences",
+      "context",
+      "coordination",
+      "cover",
+      "date",
+      "decision",
+      "decisions",
+      "design",
+      "docs.",
+      "fallbacks",
+      "github",
+      "integration",
+      "linear",
+      "mcp",
+      "md",
+      "moving",
+      "notion",
+      "of",
+      "offline",
+      "out",
+      "plans",
+      "playwright.",
+      "plus",
+      "remain",
+      "repo",
+      "repository",
+      "research",
+      "setup",
+      "ship",
+      "skills",
+      "stages",
+      "status",
+      "surfaces.",
+      "use",
+      "v0.5",
+      "valid.",
+      "when",
+      "without"
+    ],
+    "know-adr-010": [
+      "010",
+      "07",
+      "11",
+      "2026",
+      "accepted",
+      "actions",
+      "add",
+      "adds",
+      "adr",
+      "after",
+      "agents",
+      "also",
+      "approved.",
+      "autonomy",
+      "captain",
+      "cloud",
+      "consequences",
+      "context",
+      "covers",
+      "date",
+      "decision",
+      "decisions",
+      "design",
+      "docker",
+      "docs",
+      "document",
+      "expanding",
+      "explicit",
+      "gain",
+      "guidance",
+      "keep",
+      "landing",
+      "limits",
+      "main",
+      "mcp",
+      "md",
+      "ml",
+      "module",
+      "must",
+      "onto",
+      "order",
+      "places",
+      "platforms.",
+      "plus",
+      "pr",
+      "production",
+      "prs",
+      "python",
+      "release",
+      "skill",
+      "stacked",
+      "stage",
+      "status",
+      "target",
+      "tech",
+      "v0.6",
+      "without"
+    ],
+    "know-adr-011": [
+      "011",
+      "07",
+      "11",
+      "2026",
+      "accepted",
+      "adds",
+      "adr",
+      "after",
+      "agents",
+      "app",
+      "binaries.",
+      "consequences",
+      "context",
+      "control",
+      "date",
+      "decision",
+      "decisions",
+      "design",
+      "embedding",
+      "engineering",
+      "example",
+      "free",
+      "full",
+      "get",
+      "guidance",
+      "in",
+      "ios",
+      "lightweight",
+      "md",
+      "ml.",
+      "module",
+      "of",
+      "order",
+      "placeholder.",
+      "places",
+      "product",
+      "projects",
+      "python",
+      "remain",
+      "repo",
+      "repos.",
+      "ship",
+      "skill",
+      "skills",
+      "status",
+      "stays",
+      "tech",
+      "v0.7",
+      "without",
+      "xcode"
+    ],
+    "know-adr-012": [
+      "012",
+      "07",
+      "1.0.0",
+      "11",
+      "2026",
+      "accepted",
+      "additive",
+      "adr",
+      "can",
+      "checklist",
+      "clobber",
+      "consequences",
+      "context",
+      "core",
+      "date",
+      "decision",
+      "decisions",
+      "docs",
+      "docs.",
+      "first",
+      "further",
+      "gate",
+      "github",
+      "guidance.",
+      "hooks",
+      "is",
+      "live.",
+      "major",
+      "mcp",
+      "md",
+      "memory",
+      "minor",
+      "modules",
+      "packages",
+      "postgres",
+      "predictably",
+      "product",
+      "proven",
+      "refuse",
+      "release",
+      "releases.",
+      "remain",
+      "repo",
+      "repos",
+      "reusable",
+      "safe",
+      "ship",
+      "skills",
+      "stable",
+      "stage",
+      "status",
+      "still",
+      "tech",
+      "template",
+      "to",
+      "uninstall.sh",
+      "update.sh",
+      "updates",
+      "upgrade",
+      "upgrading",
+      "v1.0.0",
+      "workflow"
+    ],
+    "know-adr-013": [
+      "013",
+      "07",
+      "2026",
+      "28",
+      "accepted",
+      "adds",
+      "adr",
+      "agentic",
+      "agents",
+      "always",
+      "approved",
+      "as",
+      "automates",
+      "back",
+      "cache.",
+      "captain",
+      "cleanup",
+      "clearer",
+      "cli.",
+      "code",
+      "compass",
+      "complement",
+      "consequences",
+      "context",
+      "control",
+      "date",
+      "decision",
+      "decisions",
+      "dependency",
+      "do",
+      "doctor",
+      "engineering",
+      "expanding",
+      "fall",
+      "feature",
+      "fetch",
+      "files",
+      "fix",
+      "get",
+      "github.com",
+      "https",
+      "implementation",
+      "inspired",
+      "install.",
+      "installed",
+      "is",
+      "labs",
+      "loop",
+      "loops",
+      "md",
+      "micky",
+      "on",
+      "opensrc",
+      "optional",
+      "paths.",
+      "plan.md",
+      "plane.",
+      "playbooks",
+      "podcast",
+      "post",
+      "prefer",
+      "preferred",
+      "product",
+      "reference",
+      "remain",
+      "repos",
+      "require",
+      "requires",
+      "review",
+      "rules",
+      "separate",
+      "ship",
+      "skills",
+      "source",
+      "status",
+      "structure",
+      "tactical",
+      "tactics",
+      "three",
+      "to",
+      "touches",
+      "usable",
+      "v1.1.0",
+      "v1.1.0.",
+      "vercel",
+      "when",
+      "without"
+    ],
+    "know-adr-014": [
+      "005",
+      "014",
+      "07",
+      "1.",
+      "1.2.0",
+      "2.",
+      "2026",
+      "3.",
+      "30",
+      "4.",
+      "accepted",
+      "actions",
+      "add",
+      "adr",
+      "agent",
+      "all",
+      "always",
+      "approval",
+      "as",
+      "automated",
+      "autonomy",
+      "backed",
+      "branch",
+      "budget",
+      "budgets",
+      "but",
+      "check",
+      "checks.",
+      "ci",
+      "closed",
+      "commit",
+      "compass",
+      "consequences",
+      "context",
+      "control",
+      "counters",
+      "critical",
+      "cursor",
+      "date",
+      "decision",
+      "decisions",
+      "default",
+      "degrade.",
+      "deny",
+      "design",
+      "disk",
+      "do",
+      "doctor.sh",
+      "does",
+      "enforcement",
+      "env",
+      "evidence",
+      "existed",
+      "existing",
+      "expose",
+      "fail",
+      "failclosed",
+      "formatting",
+      "friction",
+      "gain",
+      "gate.",
+      "get",
+      "github",
+      "had",
+      "harness",
+      "hook",
+      "hooks",
+      "in",
+      "install",
+      "installer",
+      "iteration",
+      "keep",
+      "kept",
+      "lacked",
+      "layout",
+      "ledger",
+      "ledger.",
+      "line",
+      "markdown",
+      "matured.",
+      "md",
+      "minor",
+      "name",
+      "no",
+      "of",
+      "on",
+      "one",
+      "only",
+      "open",
+      "open.",
+      "opt",
+      "out",
+      "plan",
+      "pointer",
+      "pr",
+      "practice",
+      "pre",
+      "procedural",
+      "product",
+      "production",
+      "protected",
+      "protection",
+      "prs",
+      "push",
+      "regressions",
+      "remains",
+      "repo",
+      "report",
+      "repos",
+      "requires",
+      "rule.",
+      "run.sh",
+      "running",
+      "safer",
+      "safety",
+      "secret",
+      "sensors",
+      "set",
+      "ship",
+      "silently",
+      "skill",
+      "skip",
+      "soft",
+      "spend",
+      "stance",
+      "status",
+      "stop",
+      "supersedes",
+      "templates",
+      "tests",
+      "to",
+      "true",
+      "update",
+      "v1.2.0",
+      "validation",
+      "vars.",
+      "version",
+      "when",
+      "while"
+    ],
+    "know-adr-015": [
+      "015",
+      "07",
+      "1.",
+      "2.",
+      "2026",
+      "3.",
+      "30",
+      "accepted",
+      "add",
+      "adr",
+      "agents.md",
+      "approval",
+      "as",
+      "canonical",
+      "chat",
+      "claude",
+      "claude.md",
+      "clearer",
+      "code",
+      "codex.",
+      "commands",
+      "compass",
+      "compose",
+      "composition",
+      "consequences",
+      "context",
+      "cursor",
+      "custom",
+      "date",
+      "decision",
+      "decisions",
+      "deferred",
+      "docs",
+      "document",
+      "entered",
+      "entry",
+      "env",
+      "evidence",
+      "existing",
+      "expectations",
+      "fail",
+      "follow",
+      "forks.",
+      "form",
+      "free",
+      "gate",
+      "get",
+      "hook",
+      "hooks",
+      "inheritance",
+      "install",
+      "it",
+      "keep",
+      "markdown",
+      "matrix",
+      "matrix.md",
+      "md",
+      "missing",
+      "multi",
+      "only",
+      "open.",
+      "operators",
+      "overwriting",
+      "p1",
+      "phase",
+      "phases",
+      "plan",
+      "pointer",
+      "pointers",
+      "points",
+      "policy",
+      "pr",
+      "prompts",
+      "re",
+      "remains",
+      "runtime",
+      "ship",
+      "six",
+      "skills",
+      "skip",
+      "slash",
+      "soft",
+      "status",
+      "teams",
+      "testing",
+      "thin",
+      "to",
+      "unchanged",
+      "unstructured",
+      "up.",
+      "users",
+      "v1.3.0",
+      "validation",
+      "were",
+      "when",
+      "wire",
+      "without",
+      "wrapping"
+    ],
+    "know-adr-016": [
+      "016",
+      "07",
+      "1.",
+      "2.",
+      "2026",
+      "3.",
+      "30",
+      "4.",
+      "5.",
+      "accepted",
+      "add",
+      "adr",
+      "agent",
+      "always",
+      "behavioral",
+      "captains",
+      "caution",
+      "chain",
+      "checklist",
+      "ci.",
+      "clearer",
+      "command",
+      "compass",
+      "consequences",
+      "context",
+      "cursor",
+      "date",
+      "decision",
+      "decisions",
+      "dependencies.",
+      "dependency",
+      "deterministic",
+      "does",
+      "drift",
+      "env",
+      "environment",
+      "evals",
+      "examples",
+      "expanding",
+      "forward",
+      "gc",
+      "guidance",
+      "harness",
+      "honor",
+      "hook",
+      "hooks",
+      "human",
+      "in",
+      "judgment",
+      "labeled",
+      "light",
+      "llm",
+      "machine",
+      "manual",
+      "md",
+      "needs",
+      "no",
+      "notes",
+      "observability",
+      "on",
+      "only.",
+      "or",
+      "p2",
+      "package",
+      "practice",
+      "procedures",
+      "processes.",
+      "production",
+      "regression",
+      "retain",
+      "rules",
+      "run.sh",
+      "runs",
+      "sandbox",
+      "sensors",
+      "session",
+      "sessions",
+      "shell",
+      "ship",
+      "signal",
+      "skills",
+      "skip",
+      "skips",
+      "soft",
+      "status",
+      "string",
+      "stronger",
+      "structural",
+      "supply",
+      "test",
+      "tests",
+      "thresholds",
+      "to",
+      "traces",
+      "v1.4.0",
+      "variables",
+      "when",
+      "without",
+      "work",
+      "young"
+    ],
+    "know-adr-017": [
+      "017",
+      "08",
+      "1.",
+      "19",
+      "2.",
+      "2026",
+      "24",
+      "3.",
+      "4.",
+      "5.",
+      "6.",
+      "accepted",
+      "add",
+      "adr",
+      "agent",
+      "all",
+      "alongside",
+      "as",
+      "at",
+      "authoring",
+      "authoritative",
+      "backwards",
+      "bloat",
+      "capability",
+      "capability.id",
+      "capability.yaml",
+      "clean",
+      "compass",
+      "compatible",
+      "compile",
+      "compiler",
+      "consequences",
+      "context",
+      "control",
+      "copies.",
+      "could",
+      "cursor",
+      "date",
+      "decision",
+      "decisions",
+      "description",
+      "design",
+      "directory",
+      "do",
+      "docs",
+      "doctor.sh",
+      "dual",
+      "each",
+      "enforce",
+      "equals",
+      "extended",
+      "extract",
+      "file.",
+      "files",
+      "frontmatter",
+      "frontmatter.",
+      "frontmatter.md",
+      "hybrid",
+      "in",
+      "infers",
+      "install",
+      "json",
+      "keep",
+      "limited",
+      "live",
+      "loading",
+      "m1",
+      "machine",
+      "markdown",
+      "md",
+      "metadata",
+      "milestone",
+      "minimal",
+      "must",
+      "name",
+      "of",
+      "on",
+      "optional",
+      "or",
+      "orchestrator",
+      "otherwise",
+      "present",
+      "procedure",
+      "profiles",
+      "provenance.inferred",
+      "readable",
+      "reference",
+      "registry",
+      "reject",
+      "remain",
+      "repo",
+      "requires",
+      "routing",
+      "safe",
+      "see",
+      "separate",
+      "separation",
+      "ships",
+      "sidecar",
+      "sidecars",
+      "single",
+      "skill",
+      "skill.md",
+      "skills",
+      "skills.",
+      "slug",
+      "source",
+      "status",
+      "time.",
+      "to",
+      "treats",
+      "true",
+      "truth",
+      "unchanged",
+      "update",
+      "uses",
+      "v1.5.0",
+      "validation",
+      "vs",
+      "warning",
+      "when"
+    ],
+    "know-adr-018": [
+      "018",
+      "08",
+      "1.",
+      "2.",
+      "2026",
+      "23",
+      "3.",
+      "4.",
+      "accepted",
+      "add",
+      "adr",
+      "advances",
+      "agent",
+      "an",
+      "analyzed",
+      "apis",
+      "approved",
+      "artifacts",
+      "as",
+      "at",
+      "auto",
+      "behind",
+      "by",
+      "can",
+      "candidate",
+      "candidates.",
+      "captain",
+      "captains",
+      "ci",
+      "ci.",
+      "close",
+      "closed",
+      "commit",
+      "compass",
+      "consequences",
+      "context",
+      "control",
+      "cursor",
+      "date",
+      "decision",
+      "decisions",
+      "default",
+      "default.",
+      "demoable",
+      "discovered",
+      "docs",
+      "documentation",
+      "draft",
+      "dual",
+      "empty",
+      "enabling",
+      "execute.",
+      "executing",
+      "execution",
+      "executionrun",
+      "experience",
+      "external",
+      "false",
+      "file",
+      "filetechnologyintelligenceprovider",
+      "fixtures",
+      "gated.",
+      "gitignored",
+      "import",
+      "in",
+      "integrations",
+      "intelligence",
+      "intelligence.md",
+      "is",
+      "json",
+      "land",
+      "learn",
+      "learning",
+      "left",
+      "live",
+      "m2",
+      "may",
+      "md",
+      "merge",
+      "milestone",
+      "need",
+      "network",
+      "never",
+      "no",
+      "offline",
+      "only",
+      "only.",
+      "open",
+      "or",
+      "orchestrator",
+      "path",
+      "planning",
+      "post",
+      "pr",
+      "product",
+      "promotion",
+      "provider",
+      "record",
+      "redacted",
+      "remains",
+      "repo",
+      "run",
+      "run.sh",
+      "runtime",
+      "samples",
+      "schema",
+      "scripts",
+      "see",
+      "shaped",
+      "ship",
+      "sidecar",
+      "skill",
+      "skills",
+      "staging",
+      "stars",
+      "status",
+      "stays",
+      "stub",
+      "technology",
+      "telemetry",
+      "tests",
+      "ti",
+      "training",
+      "unpopulated",
+      "v1.6.0",
+      "valid",
+      "without",
+      "workstream",
+      "workstreams",
+      "write"
+    ],
+    "know-adr-019": [
+      "019",
+      "08",
+      "1.",
+      "2.",
+      "2026",
+      "24",
+      "3.",
+      "4.",
+      "accepted",
+      "adr",
+      "after",
+      "agent",
+      "agents",
+      "analyzed.",
+      "apply",
+      "approved",
+      "architecture",
+      "at",
+      "auditable.",
+      "auto",
+      "autonomy.",
+      "based",
+      "becomes",
+      "bounded",
+      "but",
+      "by",
+      "calls",
+      "candidate",
+      "captain",
+      "ceiling",
+      "ceilings",
+      "classification",
+      "cli",
+      "compass",
+      "consequences",
+      "context",
+      "cursor",
+      "date",
+      "decision",
+      "decisions",
+      "default",
+      "deterministic",
+      "does",
+      "dual",
+      "evaluation.sh",
+      "evaluations",
+      "evaluator",
+      "evaluator.md",
+      "evidence",
+      "experience",
+      "experiences",
+      "experiments",
+      "false",
+      "gated",
+      "in",
+      "influence",
+      "is",
+      "learning",
+      "level",
+      "lifecycle",
+      "live",
+      "loop",
+      "m2",
+      "m3",
+      "m3.",
+      "matcher",
+      "md",
+      "metadata",
+      "mutate",
+      "need",
+      "never",
+      "only",
+      "persistent",
+      "pr.",
+      "proficiency",
+      "promotion",
+      "promotion.",
+      "proposals",
+      "rankings",
+      "readable",
+      "records",
+      "reviewable",
+      "reviewed",
+      "role",
+      "routing",
+      "routing.",
+      "run",
+      "sandbox",
+      "scheduling",
+      "security",
+      "separate",
+      "ship",
+      "silent",
+      "skill",
+      "skills",
+      "status",
+      "stay",
+      "still",
+      "stopped",
+      "subagent",
+      "tested",
+      "tracks",
+      "training",
+      "v1.7.0",
+      "weights",
+      "without",
+      "writes"
+    ],
+    "know-adr-020": [
+      "020",
+      "08",
+      "1.",
+      "2.",
+      "2026",
+      "24",
+      "3.",
+      "4.",
+      "5.",
+      "accepted",
+      "adr",
+      "agent",
+      "agents",
+      "already",
+      "an",
+      "applied",
+      "apply",
+      "approved",
+      "architecture",
+      "assembler",
+      "at",
+      "audit",
+      "auto",
+      "autonomy",
+      "bounded",
+      "budget",
+      "but",
+      "calls",
+      "can",
+      "cannot",
+      "captain",
+      "close",
+      "coded",
+      "consequences",
+      "context",
+      "control",
+      "copy",
+      "cursor",
+      "date",
+      "decision",
+      "decisions",
+      "default",
+      "defaults",
+      "deferred",
+      "deterministic",
+      "drafts",
+      "each",
+      "eval",
+      "exist",
+      "explicit",
+      "false",
+      "filesystem",
+      "gate",
+      "graduate",
+      "graduation",
+      "hard",
+      "headroom",
+      "historical",
+      "identical",
+      "in",
+      "is",
+      "knowledge",
+      "landing",
+      "learning",
+      "level",
+      "live",
+      "loop",
+      "m3",
+      "m4",
+      "m5",
+      "matcher",
+      "may",
+      "md",
+      "mod.",
+      "never",
+      "no",
+      "on",
+      "only",
+      "or",
+      "orchestrator",
+      "override.",
+      "persistent",
+      "pr",
+      "prefer",
+      "proficiency",
+      "proficient",
+      "profiles",
+      "promotion",
+      "promotions",
+      "proposal",
+      "proposals",
+      "rankings",
+      "records",
+      "reference",
+      "registry",
+      "remains",
+      "requires",
+      "reviewable",
+      "reviewed",
+      "role",
+      "roles",
+      "routing",
+      "self",
+      "specialist",
+      "specialists",
+      "stage",
+      "staging",
+      "status",
+      "stay",
+      "steward",
+      "to",
+      "true",
+      "unsupervised",
+      "update",
+      "v1.8.0",
+      "weight",
+      "weights",
+      "weights.",
+      "weights.json",
+      "when",
+      "without",
+      "write"
+    ],
+    "know-adr-021": [
+      "021",
+      "08",
+      "1.",
+      "2.",
+      "2026",
+      "24",
+      "3.",
+      "4.",
+      "5.",
+      "6.",
+      "7.",
+      "accepted",
+      "adr",
+      "adrs",
+      "agent",
+      "architecture",
+      "artifacts",
+      "auto",
+      "but",
+      "can",
+      "capability",
+      "captain",
+      "changes",
+      "ci",
+      "cli",
+      "close",
+      "consequences",
+      "context",
+      "date",
+      "db",
+      "decision",
+      "decisions",
+      "decisions.md",
+      "deferred",
+      "defines",
+      "durable",
+      "evaluations",
+      "experiences",
+      "explicit",
+      "file",
+      "five",
+      "forms.",
+      "future",
+      "gain",
+      "headings",
+      "hooks.",
+      "index",
+      "informational",
+      "ingest",
+      "ingestion",
+      "is",
+      "keyword",
+      "knowledge",
+      "layer.",
+      "m1",
+      "m4",
+      "m5",
+      "m6",
+      "markdown",
+      "md",
+      "no",
+      "notion",
+      "only",
+      "only.",
+      "optional",
+      "or",
+      "orchestrator",
+      "planning",
+      "plans",
+      "pr",
+      "procedure",
+      "processes",
+      "produce",
+      "production",
+      "project",
+      "promotion",
+      "proposals",
+      "provenance",
+      "query",
+      "queryable",
+      "ranking",
+      "remains",
+      "routing",
+      "search",
+      "ship",
+      "skill",
+      "staging",
+      "status",
+      "stays",
+      "stdlib",
+      "steward",
+      "store",
+      "stub",
+      "subagent",
+      "surface",
+      "to",
+      "unified",
+      "v1.9.0",
+      "vector",
+      "vectorindexadapter",
+      "when",
+      "work.",
+      "workstream"
+    ],
+    "know-exp-exp-db7b997bc1a4": [
+      "candidate",
+      "compass",
+      "db7b997bc1a4",
+      "evaluator",
+      "execution",
+      "exp",
+      "experience",
+      "implementation",
+      "lessons",
+      "none",
+      "outcome",
+      "performance",
+      "planning",
+      "planning.",
+      "promotion",
+      "recorded.",
+      "routing",
+      "skills",
+      "success",
+      "success.",
+      "telemetry"
+    ],
+    "know-exp-exp-fixture-contact-counter": [
+      "accessibility",
+      "announcements",
+      "avoid",
+      "before",
+      "boundary",
+      "capability",
+      "captain",
+      "conditions",
+      "contact",
+      "counter",
+      "engineering",
+      "exp",
+      "experience",
+      "fixture",
+      "implementation.",
+      "improved",
+      "lessons",
+      "limit",
+      "live",
+      "outcome",
+      "performance",
+      "plan",
+      "planning",
+      "planning.",
+      "react",
+      "region",
+      "review",
+      "sections",
+      "skills",
+      "spam",
+      "sr",
+      "success",
+      "success.",
+      "testing",
+      "to",
+      "validation"
+    ],
+    "know-notion-3cae6a901c43": [
+      "3cae6a901c4381fd8482e9158ac9e6cc",
+      "approval",
+      "approvals.",
+      "approved",
+      "authoritative",
+      "captain",
+      "compass",
+      "constraint",
+      "docs",
+      "example",
+      "external",
+      "fixture",
+      "gate",
+      "https",
+      "implementation",
+      "ingest.",
+      "key",
+      "knowledge",
+      "live",
+      "mcp",
+      "must",
+      "notion",
+      "plan.md",
+      "planning",
+      "product",
+      "remain",
+      "repository",
+      "source",
+      "status",
+      "wait",
+      "www.notion.so"
+    ],
+    "know-proc-bounded-autonomy-apply": [
+      "020",
+      "adr",
+      "apply",
+      "as",
+      "autonomy",
+      "before",
+      "bounded",
+      "captain",
+      "draft",
+      "know",
+      "level",
+      "live",
+      "persistent",
+      "playbook",
+      "playbook.",
+      "pr",
+      "procedure",
+      "promotion",
+      "required",
+      "role",
+      "staging",
+      "use",
+      "weight"
+    ]
+  },
+  "kind": "keyword-index",
+  "token_count": 834,
+  "version": "1.0.0"
+}

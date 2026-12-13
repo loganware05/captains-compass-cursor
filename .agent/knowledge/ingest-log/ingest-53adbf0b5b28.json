@@ -1,0 +1,36 @@
+{
+  "batch_id": "ingest-53adbf0b5b28",
+  "ingested_at": "2026-08-24T20:05:04Z",
+  "item_count": 23,
+  "item_ids": [
+    "know-exp-exp-db7b997bc1a4",
+    "know-exp-exp-fixture-contact-counter",
+    "know-adr-020",
+    "know-adr-021",
+    "know-adr-001",
+    "know-adr-002",
+    "know-adr-003",
+    "know-adr-004",
+    "know-adr-005",
+    "know-adr-006",
+    "know-adr-007",
+    "know-adr-008",
+    "know-adr-009",
+    "know-adr-010",
+    "know-adr-011",
+    "know-adr-012",
+    "know-adr-013",
+    "know-adr-014",
+    "know-adr-015",
+    "know-adr-016",
+    "know-adr-019",
+    "know-adr-018",
+    "know-adr-017"
+  ],
+  "kind": "knowledge-ingest",
+  "sources": [
+    ".agent/experience/exp-db7b997bc1a4.json",
+    "tests/fixtures/experience/contact-counter.json",
+    "DECISIONS.md"
+  ]
+}

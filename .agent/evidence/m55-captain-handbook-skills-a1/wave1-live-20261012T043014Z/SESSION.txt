@@ -1,0 +1,5 @@
+CONTROL=/Users/loganware/Documents/Personal/Code/captains-compass-cursor
+SANDBOX=/Users/loganware/Documents/Personal/Code/captain-compass-sandbox
+already_starred anthropics/skills
+already_starred aaif-goose/goose
+already_starred cloudflare/security-audit-skill

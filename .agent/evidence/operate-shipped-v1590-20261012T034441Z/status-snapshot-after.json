@@ -1,0 +1,74 @@
+{
+  "snapshot": {
+    "active_plan_id": "",
+    "approved_for_execution": false,
+    "authority_mutation": false,
+    "created_at": "2026-10-12T03:45:25Z",
+    "findings": [
+      {
+        "claim_kind": "observed",
+        "evidence": [
+          "AGENTS.md",
+          "PROJECT_CONTEXT.md",
+          "DECISIONS.md",
+          "PROGRESS.md",
+          "TESTING.md",
+          "IMPLEMENTATION_PLAN.md",
+          "VERSION"
+        ],
+        "finding_id": "drift-memory-docs-present",
+        "kind": "memory_docs",
+        "severity": "info",
+        "summary": "All required project memory docs are present."
+      }
+    ],
+    "memory_docs": {
+      "AGENTS.md": true,
+      "DECISIONS.md": true,
+      "IMPLEMENTATION_PLAN.md": true,
+      "PROGRESS.md": true,
+      "PROJECT_CONTEXT.md": true,
+      "TESTING.md": true,
+      "VERSION": true
+    },
+    "northstar_version": "1.59.0",
+    "plan_status": "IDLE \u2014 no active approved plan",
+    "progress_plan_id": "",
+    "provenance_refs": [
+      {
+        "execution_id": "run-fixture-contact-counter",
+        "path": "/Users/loganware/Documents/Personal/Code/captains-compass-cursor/.agent/evaluations/behavior/provenance/prov-a07d4b84a321.json",
+        "prompt_bundle_hash": "sha256:c0f88c1e8cd8f4347c99fac6d585bb732fb564932db17e27cc7709dffbaa0be9",
+        "provenance_id": "prov-a07d4b84a321"
+      },
+      {
+        "execution_id": "run-fixture-contact-counter",
+        "path": "/Users/loganware/Documents/Personal/Code/captains-compass-cursor/.agent/evaluations/behavior/provenance/prov-734eadd0a361.json",
+        "prompt_bundle_hash": "",
+        "provenance_id": "prov-734eadd0a361"
+      },
+      {
+        "execution_id": "run-62cbac44e4f0",
+        "path": "/Users/loganware/Documents/Personal/Code/captains-compass-cursor/.agent/evaluations/behavior/provenance/prov-6c5536884ff4.json",
+        "prompt_bundle_hash": "",
+        "provenance_id": "prov-6c5536884ff4"
+      },
+      {
+        "execution_id": "run-ahf-ea11c4c019",
+        "path": "/Users/loganware/Documents/Personal/Code/captains-compass-cursor/.agent/evaluations/behavior/provenance/prov-62267c06a0d7.json",
+        "prompt_bundle_hash": "",
+        "provenance_id": "prov-62267c06a0d7"
+      }
+    ],
+    "provider": {
+      "model": "",
+      "name": "stub"
+    },
+    "repository_sha": "c2db26be711c7dc173fadba844a7e1bcc6e2f4cd",
+    "schema_version": "1",
+    "skill_count_docs": 44,
+    "skill_count_fs": 44,
+    "snapshot_id": "psnap-4cb0322e0662"
+  },
+  "status": "snapshotted"
+}

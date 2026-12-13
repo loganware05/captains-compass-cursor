@@ -1,0 +1,42 @@
+{
+  "approved_for_execution": false,
+  "authority_mutation": false,
+  "auto_promoted": false,
+  "claim_kind": "external",
+  "commit_sha": null,
+  "culprit": "payments/client.py in charge",
+  "environment": "production",
+  "fingerprint": "timeout|payments",
+  "first_seen": "2026-11-07T01:00:00Z",
+  "investigation_hint": "Investigate Sentry issue 1002 (TimeoutError: upstream payment gateway) as external evidence only. Do not auto-repair or write back to Sentry.",
+  "issue_id": "1002",
+  "last_seen": "2026-11-07T07:30:00Z",
+  "mode": "fixture",
+  "occurrence_count": 3,
+  "org": "fixture-org",
+  "packet_id": "sentry-fixture-org-fixture-project-1002",
+  "permalink": "https://sentry.io/organizations/fixture-org/issues/1002/",
+  "project": "fixture-project",
+  "provider": "sentry",
+  "release": "1.77.0",
+  "retrieved_at": "2026-11-07T10:41:35Z",
+  "schema_version": "1",
+  "severity": "warning",
+  "source_refs": [
+    {
+      "kind": "sentry_issue",
+      "ref": "1002"
+    },
+    {
+      "kind": "fixture",
+      "ref": "sentry-fixture-org-fixture-project-1002"
+    },
+    {
+      "kind": "release",
+      "ref": "1.77.0"
+    }
+  ],
+  "stack_excerpt": "TimeoutError: upstream payment gateway after 30s",
+  "title": "TimeoutError: upstream payment gateway",
+  "write_to_sentry": false
+}

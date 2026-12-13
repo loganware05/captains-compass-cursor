@@ -1,0 +1,22 @@
+{
+  "confidence": 0.9,
+  "created_at": "2026-08-24T20:05:04Z",
+  "item_id": "know-adr-020",
+  "keywords": [
+    "adr",
+    "decision",
+    "020"
+  ],
+  "kind": "decision",
+  "provenance": {
+    "auto_ingest": "adr-heading"
+  },
+  "source_artifact": {
+    "id": "adr-020",
+    "path": "DECISIONS.md",
+    "type": "decisions-md"
+  },
+  "summary": "- **Status:** Accepted\n- **Date:** 2026-08-24\n- **Context:** M3 records proficiency and routing proposals but cannot graduate\n  specialists or close the learning loop into matcher weights. Architecture\n  calls for persistent roles and Stage 3 autonomy without unsupervised self-mod.\n- **Decision:**\n  1. Persistent-role promotions write **staging drafts + proposals only**;\n     landing under `.cursor/agents/` requires a Captain-reviewed PR (no\n     `--captain-approved` filesystem copy into live agents).\n  2. Matcher weights live in `orchestrator/matcher/weights.json` with defaults\n     identical to historical hard-coded `WEIGHTS`.\n  3. Bounded Level 3 apply requires `captain_approved: true` on each routing\n     proposal, autonomy-budget weight-apply headroom, and an eval gate; audit\n     under `.agent/routing/applied/`. `auto_apply` remains `false`.\n  4. Assembler may prefer Captain-approved proficient / registry persistent\n     roles when reference profiles already exist; staging drafts never override.\n  5. Knowledge Steward remains deferred to **M5**.\n- **Consequences:** Learning loop can update rankings under explicit Captain\n  control; specialist graduation is reviewable via PR; rankings stay\n  deterministic at default weights.",
+  "title": "ADR-020: Persistent-role promotion and bounded Level 3 weight apply (v1.8.0 M4)",
+  "updated_at": "2026-08-24T20:05:04Z"
+}

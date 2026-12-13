@@ -1,0 +1,22 @@
+{
+  "confidence": 0.9,
+  "created_at": "2026-08-24T20:05:04Z",
+  "item_id": "know-adr-014",
+  "keywords": [
+    "adr",
+    "decision",
+    "014"
+  ],
+  "kind": "decision",
+  "provenance": {
+    "auto_ingest": "adr-heading"
+  },
+  "source_artifact": {
+    "id": "adr-014",
+    "path": "DECISIONS.md",
+    "type": "decisions-md"
+  },
+  "summary": "- **Status:** Accepted\n- **Date:** 2026-07-30\n- **Context:** ADR-005 kept all hooks fail-open while the harness matured. Production\n  harness practice requires safety sensors that do not silently degrade. Autonomy\n  budgets existed in design/templates but lacked a Skill and on-disk ledger.\n  Control-repo regressions had no CI gate.\n- **Decision:**\n  1. Set `failClosed: true` for `secret-protection`, `protected-branch`, and\n     `plan-approval-check`. Keep soft hooks (`branch-name-validation`,\n     `pre-commit-formatting`, `pre-push-tests`, `pr-evidence-validation`)\n     fail-open.\n  2. Ship `autonomy-budget` Skill, Markdown ledger + Budget Stop Report templates,\n     installer `.agent/budgets/` layout, and a one-line always-on pointer in the\n     validation rule. Budget enforcement remains agent-procedural (Cursor does not\n     expose spend/iteration counters to hooks).\n  3. Add control-repo GitHub Actions CI running `doctor.sh` and `tests/run.sh`.\n  4. Ship as minor version **1.2.0**. This supersedes the fail-open stance of\n     ADR-005 **for critical hooks only**.\n- **Consequences:** Safer default deny when critical hooks fail; product repos\n  gain budget templates on install/update; PRs to this control repo get automated\n  harness checks. Soft-hook friction remains opt-out via existing `COMPASS_SKIP_*`\n  env vars.",
+  "title": "ADR-014: Critical hooks are fail-closed; autonomy budgets are ledger-backed (v1.2.0)",
+  "updated_at": "2026-08-24T20:05:04Z"
+}

@@ -1,0 +1,22 @@
+{
+  "confidence": 0.9,
+  "created_at": "2026-08-24T20:05:04Z",
+  "item_id": "know-adr-002",
+  "keywords": [
+    "adr",
+    "decision",
+    "002"
+  ],
+  "kind": "decision",
+  "provenance": {
+    "auto_ingest": "adr-heading"
+  },
+  "source_artifact": {
+    "id": "adr-002",
+    "path": "DECISIONS.md",
+    "type": "decisions-md"
+  },
+  "summary": "- **Status:** Accepted\n- **Date:** 2026-07-10\n- **Context:** Full autonomy (hooks, MCP, overnight tasks, every framework) increases failure surface area.\n- **Decision:** V0.1 includes five rules, seven Skills, eight agents, templates, install/doctor, one example, and installer tests only.\n- **Consequences:** Tech modules, hooks, and MCP arrive in later versions after sandbox proof.",
+  "title": "ADR-002: Version 0.1 is deliberately minimal",
+  "updated_at": "2026-08-24T20:05:04Z"
+}

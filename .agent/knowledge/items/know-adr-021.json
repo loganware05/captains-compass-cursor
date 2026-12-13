@@ -1,0 +1,22 @@
+{
+  "confidence": 0.9,
+  "created_at": "2026-08-24T20:05:04Z",
+  "item_id": "know-adr-021",
+  "keywords": [
+    "adr",
+    "decision",
+    "021"
+  ],
+  "kind": "decision",
+  "provenance": {
+    "auto_ingest": "adr-heading"
+  },
+  "source_artifact": {
+    "id": "adr-021",
+    "path": "DECISIONS.md",
+    "type": "decisions-md"
+  },
+  "summary": "- **Status:** Accepted\n- **Date:** 2026-08-24\n- **Context:** M1\u2013M4 produce Experiences, evaluations, routing artifacts, and\n  markdown ADRs but no unified queryable knowledge layer. Notion architecture\n  defines Knowledge Steward and five knowledge forms.\n- **Decision:**\n  1. Ship `orchestrator/knowledge/` with ingest, keyword index, query, and\n     procedure promotion proposals under `.agent/knowledge/`.\n  2. Ingestion is **explicit CLI only** \u2014 no workstream-close hooks.\n  3. Auto-ingest **ADR headings** from `DECISIONS.md` when ingest CLI processes\n     that file or `--from-store decisions`.\n  4. Capability plans gain informational **Knowledge Context** (no ranking changes).\n  5. `VectorIndexAdapter` stub only; production vector DB deferred to M6+.\n  6. Procedure promotion = staging + Captain PR only.\n  7. Ship Skill + subagent `knowledge-steward`.\n- **Consequences:** Planning can surface durable project knowledge with\n  provenance; CI stays stdlib-only; vector search remains optional future work.",
+  "title": "ADR-021: Knowledge Steward with stdlib keyword index (v1.9.0 M5)",
+  "updated_at": "2026-08-24T20:05:04Z"
+}

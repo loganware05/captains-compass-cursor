@@ -1,0 +1,9 @@
+{
+  "approved_for_execution": false,
+  "authority_mutation": false,
+  "created_at": "2026-11-12T00:55:49Z",
+  "finding_count": 7,
+  "northstar_version": "1.84.0",
+  "repository_sha": "cb85c4aa329cb46d550a2bcaf5a6a390ce93688c",
+  "snapshot_id": "psnap-8322a69c6c65"
+}

@@ -1,0 +1,27 @@
+{
+  "confidence": 0.8,
+  "created_at": "2026-09-01T20:15:01Z",
+  "item_id": "know-notion-3cae6a901c43",
+  "keywords": [
+    "notion",
+    "external",
+    "knowledge",
+    "3cae6a901c4381fd8482e9158ac9e6cc",
+    "mcp_live"
+  ],
+  "kind": "knowledge",
+  "provenance": {
+    "export_mode": "mcp_live",
+    "external_source": "notion",
+    "notion_page_id": "3cae6a901c4381fd8482e9158ac9e6cc",
+    "source_url": "https://www.notion.so/example/compass-approval-gate-mcp-live"
+  },
+  "source_artifact": {
+    "id": "3cae6a901c4381fd8482e9158ac9e6cc",
+    "path": ".agent/knowledge/external/notion-live/3cae6a901c4381fd8482e9158ac9e6cc.md",
+    "type": "notion-mcp-live"
+  },
+  "summary": "Live Notion MCP fixture for Captain's Compass external knowledge ingest. Key constraint: product implementation must wait for `IMPLEMENTATION_PLAN.md` status `APPROVED`. Repository docs remain authoritative for approvals. Source: https://www.notion.so/example/compass-approval-gate-mcp-live",
+  "title": "Compass planning approval gate",
+  "updated_at": "2026-09-01T20:15:01Z"
+}

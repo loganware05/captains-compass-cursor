@@ -1,0 +1,25 @@
+{
+  "bundle_count": 0,
+  "bundles": [],
+  "instruction_count": 1,
+  "instructions": [
+    {
+      "agent": "",
+      "approval_state": "candidate",
+      "approved_for_execution": false,
+      "authority_mutation": false,
+      "body": "NorthStar behavioral operating brief (proposal-only).\n- Preserve Captain approval boundaries.\n- Prefer evidence over assertion.\n- Do not mutate Skills, routing, or authority without an explicit gate.",
+      "body_path": "global/operating-brief.md",
+      "created_at": "2026-10-12T03:45:24Z",
+      "evidence_pattern_ids": [],
+      "instruction_id": "instr-b4b7f0c89fde",
+      "model_hint": "",
+      "schema_version": "1",
+      "scope": "global",
+      "skill_id": "",
+      "source_candidate_ids": [],
+      "task_type": "",
+      "title": "operating-brief"
+    }
+  ]
+}

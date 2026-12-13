@@ -1,0 +1,22 @@
+{
+  "confidence": 0.9,
+  "created_at": "2026-08-24T20:05:04Z",
+  "item_id": "know-adr-019",
+  "keywords": [
+    "adr",
+    "decision",
+    "019"
+  ],
+  "kind": "decision",
+  "provenance": {
+    "auto_ingest": "adr-heading"
+  },
+  "source_artifact": {
+    "id": "adr-019",
+    "path": "DECISIONS.md",
+    "type": "decisions-md"
+  },
+  "summary": "- **Status:** Accepted\n- **Date:** 2026-08-24\n- **Context:** M2 records Experiences but does not influence routing. Candidate\n  promotion stopped at ANALYZED. Architecture calls for a Captain Compass\n  Evaluator and experience-based scheduling without Level 3 autonomy.\n- **Decision:**\n  1. Ship Skill + CLI `compass-evaluator` / `run-evaluation.sh` and Cursor\n     subagent `.cursor/agents/compass-evaluator.md` for bounded experiments\n     under `.agent/evaluations/`.\n  2. Experience-based routing writes **proposals only**\n     (`auto_apply: false`); matcher `WEIGHTS` never mutate from proposals in M3.\n  3. Candidate lifecycle ceiling is `SANDBOX_TESTED` (evidence-gated\n     `SECURITY_REVIEWED` / `SANDBOX_TESTED`). Live Skills still need Captain PR.\n  4. Separate Captain-approved **subagent proficiency / classification** metadata\n     under `.agent/agents/proficiency/` tracks proficiency after Skill training \u2014\n     not silent persistent-role promotion.\n- **Consequences:** Learning loop becomes readable and reviewable; rankings stay\n  deterministic by default; subagent proficiency is auditable.",
+  "title": "ADR-019: Evaluator, experience routing proposals, and dual promotion ceilings (v1.7.0 M3)",
+  "updated_at": "2026-08-24T20:05:04Z"
+}

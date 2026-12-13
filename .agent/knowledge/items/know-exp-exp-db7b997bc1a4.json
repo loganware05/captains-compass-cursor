@@ -1,0 +1,28 @@
+{
+  "confidence": 0.85,
+  "created_at": "2026-08-24T20:05:04Z",
+  "item_id": "know-exp-exp-db7b997bc1a4",
+  "keywords": [
+    "compass-evaluator",
+    "experience-routing",
+    "candidate-promotion",
+    "execution-telemetry",
+    "implementation-planning",
+    "success",
+    "experience"
+  ],
+  "kind": "performance",
+  "provenance": {
+    "branch": "feature/45-m3-evaluator-experience-routing",
+    "issue": "https://github.com/loganware05/captains-compass-cursor/issues/45",
+    "pull_request": "https://github.com/loganware05/captains-compass-cursor/pull/46"
+  },
+  "source_artifact": {
+    "id": "exp-db7b997bc1a4",
+    "path": ".agent/experience/exp-db7b997bc1a4.json",
+    "type": "experience"
+  },
+  "summary": "Experience exp-db7b997bc1a4 outcome=success. Skills: compass-evaluator, experience-routing, candidate-promotion, execution-telemetry, implementation-planning. Lessons: none recorded.",
+  "title": "Experience exp-db7b997bc1a4 (success)",
+  "updated_at": "2026-08-24T20:05:04Z"
+}
