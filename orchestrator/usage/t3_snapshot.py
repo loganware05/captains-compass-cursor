@@ -141,7 +141,9 @@ def _log_paths(log_dir: Path, thread_id: str | None) -> list[Path]:
     for path in sorted(log_dir.iterdir()):
         if path.is_symlink() or not path.is_file():
             continue
-        if not path.name.startswith("events.") or ".log" not in path.name:
+        if not path.name.startswith("events."):
+            continue
+        if not (path.name.endswith(".jsonl") or ".log" in path.name):
             continue
         if thread_id and not any(token in path.name for token in names):
             continue
