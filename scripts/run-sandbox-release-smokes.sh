@@ -3,6 +3,7 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+# Default keeps the historical path (now a symlink into NorthStar/sandbox/).
 SANDBOX="${COMPASS_SANDBOX_PATH:-/Users/loganware/Documents/Personal/Code/captain-compass-sandbox}"
 VERSION=""
 WRITE_EVIDENCE=1

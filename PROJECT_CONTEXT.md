@@ -82,6 +82,18 @@ MCPs are documented per integration guide. GitHub Actions runs on this control r
 
 Local development and product-repo installs. GitHub template repository enabled.
 
+### Local workspace layout (host)
+
+On this machine, supporting NorthStar checkouts live under
+`/Users/loganware/Documents/Personal/Code/NorthStar/` while the canonical
+control repository remains at
+`/Users/loganware/Documents/Personal/Code/captains-compass-cursor`.
+See [`docs/ops/WORKSPACE_LAYOUT.md`](docs/ops/WORKSPACE_LAYOUT.md) and
+`/Users/loganware/Documents/Personal/Code/NORTHSTAR_WORKSPACE.md`.
+The sandbox proving ground is
+`NorthStar/sandbox/captain-compass-sandbox` with a compatibility symlink at
+`Code/captain-compass-sandbox`.
+
 ## Deployment Targets
 
 Not applicable. This repository is installed into other Git repositories.

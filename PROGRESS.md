@@ -4,16 +4,16 @@
 
 [First Mate sprint proposals #394](https://github.com/loganware05/captains-compass-cursor/issues/394) · PR 1 adds a read-only preview for explicit candidates. See the [guide](docs/guides/first-mate-sprint.md) and [validation](.agent/evidence/first-mate-sprint/VALIDATION.md). Candidate discovery and independent evaluation remain separate decisions.
 
-### Prior work
+### Completed workspace organization
 
-**T3 usage snapshot complete.** [#385](https://github.com/loganware05/captains-compass-cursor/pull/385)
-merged at `74727fd`. [#386](https://github.com/loganware05/captains-compass-cursor/pull/386)
-merged the documentation closeout at `89a1945` and closed [#384](https://github.com/loganware05/captains-compass-cursor/issues/384).
-Evidence lives in `.agent/evidence/t3-usage-snapshot/`.
+**COMPLETE:** [#396](https://github.com/loganware05/captains-compass-cursor/issues/396) /
+PR [#397](https://github.com/loganware05/captains-compass-cursor/pull/397)
+workspace organization merged at `2dbb411`.
 
-[Launchpad A](docs/plans/LAUNCHPAD_A_BASELINE.md) freezes 12 next-task
-cases for #390 after #388 merged at `734e1b1`. The corpus is unscored.
-The approval covers only the freeze and expires at merge.
+Canonical control checkout is on `main`. Supporting worktrees, sandbox, and
+archives live under `/Users/loganware/Documents/Personal/Code/NorthStar/`.
+See [`docs/ops/WORKSPACE_LAYOUT.md`](docs/ops/WORKSPACE_LAYOUT.md).
+
 
 ### Prior closeout
 
