@@ -24,6 +24,9 @@ Compatibility: `Code/captain-compass-sandbox` → symlink to `NorthStar/sandbox/
 
 ## Outcome
 
+PR [#397](https://github.com/loganware05/captains-compass-cursor/pull/397) merged at `2dbb411`. Issue #396 closed.
+
+
 1. Archived dirty canonical and astra-closeout working trees under `NorthStar/archive/snapshots/`.
 2. Retired 16 clean merged worktrees; left `MOVED.md` stubs at old paths.
 3. Moved remaining control-repo worktrees under `NorthStar/worktrees/` with `MOVED.md` stubs.

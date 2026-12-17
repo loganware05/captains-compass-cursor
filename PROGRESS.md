@@ -2,21 +2,14 @@
 
 ## Current status
 
-**IN PROGRESS:** [#396](https://github.com/loganware05/captains-compass-cursor/issues/396)
-workspace organization — local `NorthStar/` layout applied; docs PR pending.
+**COMPLETE:** [#396](https://github.com/loganware05/captains-compass-cursor/issues/396) /
+PR [#397](https://github.com/loganware05/captains-compass-cursor/pull/397)
+workspace organization merged at `2dbb411`.
 
 Canonical control checkout is on `main`. Supporting worktrees, sandbox, and
 archives live under `/Users/loganware/Documents/Personal/Code/NorthStar/`.
 See [`docs/ops/WORKSPACE_LAYOUT.md`](docs/ops/WORKSPACE_LAYOUT.md).
 
-**T3 usage snapshot complete.** [#385](https://github.com/loganware05/captains-compass-cursor/pull/385)
-merged at `74727fd`. [#386](https://github.com/loganware05/captains-compass-cursor/pull/386)
-merged the documentation closeout at `89a1945` and closed [#384](https://github.com/loganware05/captains-compass-cursor/issues/384).
-Evidence lives in `.agent/evidence/t3-usage-snapshot/`.
-
-[Launchpad A](docs/plans/LAUNCHPAD_A_BASELINE.md) freezes 12 next-task
-cases for #390 after #388 merged at `734e1b1`. The corpus is unscored.
-The approval covers only the freeze and expires at merge.
 
 ### Prior closeout
 
