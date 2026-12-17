@@ -14,6 +14,12 @@ export PATH="$ROOT/scripts:$PATH"
 # Product repos omit orchestrator/reference-profiles; assess/plan fall back here.
 export COMPASS_CONTROL_ROOT="${COMPASS_CONTROL_ROOT:-$ROOT}"
 
+# Read-only proposal bypasses profile expansion and ambient Python plugins.
+if [[ "${1:-}" == sprint ]]; then
+  shift
+  exec python3 -I -B -S -c 'import sys; sys.path.insert(0, sys.argv.pop(1)); from orchestrator.sprint import main; main()' "$ROOT" "$@"
+fi
+
 # Additive COMPASS_PROFILE v0: expand unset COMPASS_* gates before dispatch.
 # Individual flags always win; never enables live dual-gates.
 if [[ -n "${COMPASS_PROFILE:-}" ]]; then
@@ -37,6 +43,7 @@ NorthStar launcher — Skills Learning Loop + Code Reviewer (one product)
 
 Usage:
   northstar help
+  northstar sprint propose --repo DIR --objective ID --candidates FILE [--size N] [--format markdown|json]
   northstar skills <subcommand> …
   northstar review …
   northstar review ingest-agentic-security …

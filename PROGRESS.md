@@ -2,6 +2,10 @@
 
 ## Current status
 
+[First Mate sprint proposals #394](https://github.com/loganware05/captains-compass-cursor/issues/394) · PR 1 adds a read-only preview for explicit candidates. See the [guide](docs/guides/first-mate-sprint.md) and [validation](.agent/evidence/first-mate-sprint/VALIDATION.md). Candidate discovery and independent evaluation remain separate decisions.
+
+### Prior work
+
 **T3 usage snapshot complete.** [#385](https://github.com/loganware05/captains-compass-cursor/pull/385)
 merged at `74727fd`. [#386](https://github.com/loganware05/captains-compass-cursor/pull/386)
 merged the documentation closeout at `89a1945` and closed [#384](https://github.com/loganware05/captains-compass-cursor/issues/384).
