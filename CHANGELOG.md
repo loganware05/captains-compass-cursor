@@ -6,6 +6,7 @@
 
 ### Added (unversioned; still on tip 1.102.0)
 
+- Local workspace layout docs: `docs/ops/WORKSPACE_LAYOUT.md` (#396)
 - Experience-routing reputation carry-over (#344 / #345)
 - C2 closeout note capture: `northstar brain memory capture` (#377 / #378)
 - Offline PR quality report: `northstar review quality` (#379 / #380)
