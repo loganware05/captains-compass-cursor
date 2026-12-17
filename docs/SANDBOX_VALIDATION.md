@@ -4,6 +4,10 @@ Disposable sandbox path (created during V0.1 build):
 
 `/Users/loganware/Documents/Personal/Code/captain-compass-sandbox`
 
+As of workspace organization (#396), that path is a **compatibility symlink** to
+`/Users/loganware/Documents/Personal/Code/NorthStar/sandbox/captain-compass-sandbox`.
+Either path works. See [`ops/WORKSPACE_LAYOUT.md`](ops/WORKSPACE_LAYOUT.md).
+
 Installed Compass version: **1.0.0** (via `.agent/COMPASS_VERSION`; refresh PR: [sandbox#4](https://github.com/loganware05/captain-compass-sandbox/pull/4)).
 
 ## Automated install verification (completed)

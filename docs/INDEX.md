@@ -11,6 +11,7 @@ Launcher: `scripts/northstar` (control repo only).
 | Install into a product repo | [`PRODUCT_ONBOARDING.md`](PRODUCT_ONBOARDING.md) · `./scripts/install.sh <repo>` |
 | Upgrade an existing install | [`UPGRADING.md`](UPGRADING.md) · `./scripts/update.sh <repo>` |
 | Sandbox validation | [`SANDBOX_VALIDATION.md`](SANDBOX_VALIDATION.md) |
+| Local workspace layout | [`ops/WORKSPACE_LAYOUT.md`](ops/WORKSPACE_LAYOUT.md) |
 | Evidence expectations | [`EVIDENCE_MATRIX.md`](EVIDENCE_MATRIX.md) |
 | Star → Skill Learning Run | [`guides/starred-repos-to-skills.md`](guides/starred-repos-to-skills.md) |
 | A1 Skills library fill | [`guides/skills-library-fill-a1.md`](guides/skills-library-fill-a1.md) |
