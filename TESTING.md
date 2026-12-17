@@ -1037,3 +1037,9 @@ Run `python3 tests/test_launchpad_baseline.py -v` for offline integrity,
 negative and export checks. With full history, also run
 `python3 tests/test_launchpad_baseline.py --history` to verify dated sources.
 See the [protocol](docs/plans/LAUNCHPAD_A_BASELINE.md) for the blind-run boundary.
+
+## First Mate sprint proposals (#394)
+
+Run `PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=. python3 -m unittest discover -s tests/orchestrator -p 'test_sprint*.py' -v`.
+The [guide](docs/guides/first-mate-sprint.md) includes an offline example and a dirty-evidence counterexample.
+The command uses local Git and the Python standard library. No provider credentials are required.

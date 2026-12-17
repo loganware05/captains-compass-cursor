@@ -73,6 +73,7 @@ SCHEMA_FILES = (
     "n5-feedback-report.schema.json",
     "wave-ledger.schema.json",
     "t3-usage-snapshot.schema.json",
+    "sprint-candidates.schema.json",
 )
 
 
