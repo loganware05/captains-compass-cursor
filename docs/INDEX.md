@@ -8,6 +8,7 @@ Launcher: `scripts/northstar` (control repo only).
 | Goal | Doc / command |
 |---|---|
 | **Captain Handbook (start here)** | [`guides/captain-handbook.md`](guides/captain-handbook.md) |
+| Check quota before delegation | [First Mate provider checks](guides/provider-routing.md) |
 | Propose an engineering sprint | [First Mate sprint proposals](guides/first-mate-sprint.md) |
 | Install into a product repo | [`PRODUCT_ONBOARDING.md`](PRODUCT_ONBOARDING.md) · `./scripts/install.sh <repo>` |
 | Upgrade an existing install | [`UPGRADING.md`](UPGRADING.md) · `./scripts/update.sh <repo>` |

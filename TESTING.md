@@ -1,5 +1,9 @@
 # Testing
 
+## Provider routing (#399)
+
+Run `python3 -m unittest discover -s tests/orchestrator -p 'test_provider_*.py'`. Fixtures cover structured T3 logs, manual readings, invalid input, gate isolation, window expiry, risk and reserve decisions. See [the runbook](docs/guides/provider-routing.md) for a read-only local smoke check.
+
 ## What we test
 
 1. **Doctor script** — expected files, rule frontmatter, Skill structure, hooks,
