@@ -1,5 +1,9 @@
 # Testing
 
+## Provider monitoring (#401)
+
+Run `python3 -m unittest discover -s tests/orchestrator -p "test_provider_*.py"`. Compare only sanitized windows with T3 status. Verify stale holds, independent pool resets, watch interruption and manual fallback as described in the [runbook](docs/guides/provider-routing.md).
+
 ## Provider routing (#399)
 
 Run `python3 -m unittest discover -s tests/orchestrator -p 'test_provider_*.py'`. Fixtures cover structured T3 logs, manual readings, invalid input, gate isolation, window expiry, risk and reserve decisions. See [the runbook](docs/guides/provider-routing.md) for a read-only local smoke check.

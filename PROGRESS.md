@@ -1,8 +1,12 @@
 # Progress
 
+## Provider monitoring (#401)
+
+[Automatic quota monitoring](docs/guides/provider-routing.md#automatic-provider-monitoring) reads Cursor and Antigravity status before routing. T3 controls the age of each observation. The foreground watcher is opt-in.
+
 ## Provider routing (#399)
 
-[Provider checks](docs/guides/provider-routing.md) add gated quota and model recommendations. Cursor and Antigravity require operator readings. Sprint candidate discovery remains paused.
+[Provider checks](docs/guides/provider-routing.md) add gated quota and model recommendations. Manual readings remain available. Sprint candidate discovery remains paused.
 
 ## Current status
 

@@ -1,6 +1,6 @@
 # First Mate provider checks
 
-Use this workflow before delegating NorthStar work across T3 providers. Respect the Captain's plan and budget. These commands print JSON and exit. They cannot dispatch tasks, watch a running session, stop spending or change T3 settings.
+Use this workflow before delegating NorthStar work across T3 providers. Respect the Captain's plan and budget. These commands print JSON. The optional foreground watcher runs until interrupted. They cannot dispatch tasks, stop spending or change T3 settings.
 
 ## Before each assignment, retry or handoff
 
@@ -20,9 +20,29 @@ scripts/northstar model provider --task decision --available gpt-6.3-astra \
 
 The last example assumes a measured upper bound of one percentage point in each window. Omit the cost when uncertain. Pass `--concurrent` for outstanding Codex work. Treat 10% weekly as protected plus two points for lag and rounding. At 19% only seven points separate the reading from the stop. Keep Astra coordination brief. A running parent or other user can consume quota between checks.
 
+## Automatic provider monitoring
+
+Both commands read the local T3 provider status files in `~/.t3/caches/` on each invocation. Only `cursor.json` and `antigravity.json` are considered. T3 owns the refresh schedule. The watcher reads existing observations and never requests a provider refresh, spends tokens or changes credentials. If the displayed age exceeds five minutes, wait for T3 to publish a fresh status or use the manual fallback.
+
+```sh
+COMPASS_T3_USAGE_ENABLED=1 scripts/northstar usage quota --watch
+```
+
+The foreground watcher emits one JSON line on startup and when a percentage, source, reset or status changes. Ctrl+C stops it. The default interval is 60 seconds. Set `--interval 30` for 30 seconds. Reads time out after five seconds. Missing providers or failed reads back off up to five intervals. A current zero balance appears under `exhausted`. A missing reset, stale reading or past reset holds normal work. Run a one-shot query for an updated countdown between changes. Add `--confirm-single-account` for Codex only after verifying the continuity described above.
+
+| T3 pool | NorthStar window |
+| --- | --- |
+| Cursor Overall | monthly |
+| Cursor Models | monthly-cursor |
+| Cursor Other Models | monthly-other |
+| Gemini Models 5-hour | short |
+| Gemini Models weekly | weekly |
+
+T3 can supply model or provider filters. The reader honors those filters and conservatively considers every unscoped pool for the selected provider. A stale or exhausted pool can therefore hold work even when a different pool has room. No account details appear in reports. Use only a trusted local T3 home. If T3 switches accounts, verify the active account before relying on the new snapshot.
+
 ## Missing readings
 
-Automatic coverage is limited to the most recent 8 MiB of T3's global provider log and recognized Codex plan events. For Cursor and Antigravity, copy each visible window using repeated `--reading` arguments. Supply provider, window (short, daily, weekly or monthly), percent remaining, actual observation and reset in Unix seconds. Include every applicable window. Record the original time, never refresh a stale value by changing its timestamp.
+Use `--no-provider-status` to disable these two automatic sources for this invocation. Manual observations still work. A conflicting fresh automatic and manual reading blocks selection. Supply provider, window (short, daily, weekly, monthly, or a Cursor pool above), percent remaining, actual observation and reset in Unix seconds. Include every applicable window. Record the original time, never refresh a stale value by changing its timestamp.
 
 ```sh
 scripts/northstar model provider --task review --available grok-4.7 \
