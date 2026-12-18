@@ -36,7 +36,7 @@ _PURPOSE = {
     "execution": "scripted validation",
     "decision": "decision",
 }
-_BAD_STATUS = ("conflict", "expired", "stale")
+_BAD_STATUS = ("conflict", "expired", "stale", "missing_reset")
 _EARLY_STOP = 12.0
 _PROTECTED = 10.0
 _REQUIRED = ("weekly", "short")

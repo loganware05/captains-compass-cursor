@@ -7,6 +7,7 @@ import time
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from orchestrator.route.enabled import require_route_enabled
+from orchestrator.usage.watch import deadline, watch
 from orchestrator.usage.quota import PROVIDERS, report
 from orchestrator.usage.t3_snapshot import UsageError, require_gate
 
@@ -19,6 +20,11 @@ def main():
                         help="use T3 global Codex events only after verifying account continuity")
     parser.add_argument("--reading", action="append", default=[],
                         metavar="PROVIDER,WINDOW,REMAINING,OBSERVED_EPOCH,RESET_EPOCH")
+    parser.add_argument("--no-provider-status", action="store_true",
+                        help="disable automatic Cursor and Antigravity observations")
+    if not route:
+        parser.add_argument("--watch", action="store_true", help="print changes until interrupted")
+        parser.add_argument("--interval", type=int, default=60, help="watch interval in seconds (1–3600)")
     if route:
         parser.add_argument("--task", required=True, choices=("coding", "review", "execution", "decision"))
         parser.add_argument("--available", action="append", required=True, metavar="MODEL_ID")
@@ -34,16 +40,33 @@ def main():
             require_route_enabled()
     except (UsageError, PermissionError) as exc:
         parser.error(str(exc))
-    now = int(time.time())
+
+    def read():
+        with deadline():
+            now = int(time.time())
+            windows = report(args.t3_home, now, args.reading, args.confirm_single_account,
+                             automatic=not args.no_provider_status)
+            exhausted = [r["provider"] + "/" + r["window"] for r in windows
+                         if r["status"] == "fresh" and r["remaining"] == 0]
+            return dict(checked_at=now, windows=windows, exhausted=exhausted)
+
+    if not route and args.watch:
+        if not 1 <= args.interval <= 3600:
+            parser.error("interval must be between 1 and 3600 seconds")
+        try:
+            watch(read, lambda result: print(json.dumps(result, allow_nan=False), flush=True),
+                  args.interval)
+        except (KeyboardInterrupt, BrokenPipeError):
+            pass
+        return
     try:
-        windows = report(args.t3_home, now, args.reading, args.confirm_single_account)
+        result = read()
     except (ValueError, OSError, OverflowError):
         parser.error("invalid quota input or unsafe local source")
-    result = dict(checked_at=now, windows=windows)
     if route:
         from orchestrator.route.providers import recommend
         result["recommendation"] = recommend(
-            args.task, args.available, windows, high_risk=args.high_risk,
+            args.task, args.available, result["windows"], high_risk=args.high_risk,
             cost=args.cost, concurrent=args.concurrent,
             probed=[p for p in PROVIDERS if p != args.probe_unused])
     print(json.dumps(result, indent=2, allow_nan=False))

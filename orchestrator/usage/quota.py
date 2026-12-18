@@ -6,6 +6,8 @@ import re
 from datetime import datetime
 from pathlib import Path
 
+from .provider_status import snapshots
+
 PROVIDERS = ("codex", "cursor", "antigravity")
 MAX_AGE = 300
 TAIL = 8 * 1024 * 1024
@@ -13,21 +15,26 @@ PREFIX = re.compile(rb"^\[(\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z)\] NTIVE: ")
 
 
 def _window(provider, window, remaining, observed, reset, now, source):
-    if provider not in PROVIDERS or window not in ("short", "daily", "weekly", "monthly"):
+    labels = ("short", "daily", "weekly", "monthly")
+    if provider == "cursor":
+        labels += ("monthly-cursor", "monthly-other")
+    if provider not in PROVIDERS or window not in labels:
         raise ValueError("invalid provider or window")
     if type(remaining) not in (int, float) or not 0 <= remaining <= 100:
         raise ValueError("invalid percentage")
-    if not 0 < observed <= now or not observed < reset < 4102444800:
+    if not 0 < observed <= now or (reset is not None and not observed < reset < 4102444800):
         raise ValueError("invalid observation or reset time")
     status = "fresh"
-    if now >= reset:
+    if reset is None:
+        status = "missing_reset"
+    elif now >= reset:
         status = "expired"
     elif now - observed > MAX_AGE:
         status = "stale"
     return dict(provider=provider, window=window, remaining=remaining, observed_at=observed,
                 age_seconds=now-observed, source=source, status=status, reset_at=reset,
-                reset_local=datetime.fromtimestamp(reset).astimezone().isoformat(),
-                seconds_to_reset=max(0, reset-now))
+                reset_local=datetime.fromtimestamp(reset).astimezone().isoformat() if reset else None,
+                seconds_to_reset=max(0, reset-now) if reset else None)
 
 
 def _decode(line, now):
@@ -88,7 +95,7 @@ def _events(home: Path, now):
                 yield None
 
 
-def report(home, now, readings=(), confirmed=False):
+def report(home, now, readings=(), confirmed=False, *, automatic=True):
     """Only consume global log data after confirmation of a single active account."""
     latest = {}
     if confirmed:
@@ -103,6 +110,12 @@ def report(home, now, readings=(), confirmed=False):
             if previous and previous["observed_at"] == row["observed_at"] and previous != row:
                 row["status"] = "conflict"
             latest[key] = row
+    if automatic:
+        def make_window(provider, label, remaining, observed, reset):
+            return _window(provider, label, remaining, observed, reset, now, "t3-status")
+
+        for row in snapshots(home, make_window):
+            latest[row["provider"], row["window"], row["source"]] = row
     for reading in readings:
         provider, window, remaining, observed, reset = reading.split(",")
         row = _window(provider, window, float(remaining), int(observed), int(reset), now, "manual")
@@ -118,7 +131,8 @@ def report(home, now, readings=(), confirmed=False):
             if prev["status"] == "conflict" or (prev["remaining"], prev["reset_at"]) != (row["remaining"], row["reset_at"]):
                 prev.update(status="conflict", remaining=None, source="t3+manual")
                 continue
-        if not prev or prev["observed_at"] < row["observed_at"]:
+        if (not prev or prev["observed_at"] < row["observed_at"]
+                or (prev["status"] == "missing_reset" and row["status"] == "fresh")):
             merged[key] = row
     for provider in PROVIDERS:
         for label in (("short", "weekly") if provider == "codex" else ("unknown",)):

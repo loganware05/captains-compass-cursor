@@ -79,7 +79,7 @@ Usage:
   northstar plan <subcommand> …
   northstar formal <subcommand> …
   northstar profile <subcommand> …
-  northstar usage quota [--confirm-single-account] [--reading CSV]
+  northstar usage quota [--confirm-single-account] [--reading CSV] [--watch] [--interval SECONDS]
   northstar model provider --task TASK --available MODEL [quota options]
   northstar usage snapshot --t3-home PATH [--day YYYY-MM-DD] [--thread ID] [--run ID] [--out FILE]
 
@@ -137,7 +137,7 @@ Commands:
   northstar skills route-agents --registry PATH --objective PATH [--out PATH] [--cloud-agents-json PATH]
   northstar review --repo PATH [run-code-review.sh options]
   northstar review quality --repo PATH --manifest FILE
-  northstar usage quota [--confirm-single-account] [--reading CSV]
+  northstar usage quota [--confirm-single-account] [--reading CSV] [--watch] [--interval SECONDS]
   northstar model provider --task TASK --available MODEL [quota options]
   northstar usage snapshot --t3-home PATH [--day YYYY-MM-DD] [--thread ID] [--run ID] [--out FILE]
   northstar review ingest-agentic-security --repo PATH --artifact PATH --github-repo OWNER/NAME [options]

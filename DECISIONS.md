@@ -1,5 +1,9 @@
 # Decisions
 
+## ADR-124 · Local provider status monitoring (#401)
+
+Use T3 provider status snapshots for Cursor and Antigravity with explicit freshness and scope checks. Keep ADR-122’s restriction on Cursor account history. No new T3 connections, provider calls or background service.
+
 ## ADR-123: Provider quota checks (#399)
 
 Accepted 2026-12-18. Use opt-in, read-only provider recommendations and dated capacity observations. Keep 10% of weekly Codex capacity in reserve with a two-point buffer. A missing reading cannot authorize normal dispatch. T3 and the Captain retain execution authority. See [the runbook](docs/guides/provider-routing.md).
