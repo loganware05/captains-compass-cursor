@@ -1,5 +1,9 @@
 # Progress
 
+## Provider refresh (#403)
+
+See [provider routing](docs/guides/provider-routing.md) for due checks, passive fallback and per-provider outcomes.
+
 ## Provider monitoring (#401)
 
 [Automatic quota monitoring](docs/guides/provider-routing.md#automatic-provider-monitoring) reads Cursor and Antigravity status before routing. T3 controls the age of each observation. The foreground watcher is opt-in.

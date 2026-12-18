@@ -1,5 +1,9 @@
 # Testing
 
+## Provider refresh (#403)
+
+Run `python3 -m unittest discover -s tests/orchestrator -p "test_provider_*.py"`. During a local smoke check compare passive timestamps with the active result and verify that fresh windows do not trigger repeat requests.
+
 ## Provider monitoring (#401)
 
 Run `python3 -m unittest discover -s tests/orchestrator -p "test_provider_*.py"`. Compare only sanitized windows with T3 status. Verify stale holds, independent pool resets, watch interruption and manual fallback as described in the [runbook](docs/guides/provider-routing.md).

@@ -30,6 +30,7 @@ def watch(read, emit, interval=60, sleep=time.sleep):
             rows = result["windows"]
             state = tuple((r["provider"], r["window"], r["remaining"], r["status"],
                            r["reset_at"], r["source"]) for r in rows)
+            state += (result.get("refresh"),)
             failed = any(r["provider"] != "codex" and r["status"] == "unknown" for r in rows)
         except (OSError, ValueError, OverflowError):
             state = "unavailable"

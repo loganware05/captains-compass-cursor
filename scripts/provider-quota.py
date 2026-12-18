@@ -7,6 +7,7 @@ import time
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from orchestrator.route.enabled import require_route_enabled
+from orchestrator.usage.refresh import refresh
 from orchestrator.usage.watch import deadline, watch
 from orchestrator.usage.quota import PROVIDERS, report
 from orchestrator.usage.t3_snapshot import UsageError, require_gate
@@ -20,6 +21,7 @@ def main():
                         help="use T3 global Codex events only after verifying account continuity")
     parser.add_argument("--reading", action="append", default=[],
                         metavar="PROVIDER,WINDOW,REMAINING,OBSERVED_EPOCH,RESET_EPOCH")
+    parser.add_argument("--passive", action="store_true", help="read status without requesting refresh")
     parser.add_argument("--no-provider-status", action="store_true",
                         help="disable automatic Cursor and Antigravity observations")
     if not route:
@@ -41,7 +43,7 @@ def main():
     except (UsageError, PermissionError) as exc:
         parser.error(str(exc))
 
-    def read():
+    def snapshot():
         with deadline():
             now = int(time.time())
             windows = report(args.t3_home, now, args.reading, args.confirm_single_account,
@@ -49,6 +51,20 @@ def main():
             exhausted = [r["provider"] + "/" + r["window"] for r in windows
                          if r["status"] == "fresh" and r["remaining"] == 0]
             return dict(checked_at=now, windows=windows, exhausted=exhausted)
+
+    def read():
+        result = snapshot()
+        if args.passive or args.no_provider_status or args.reading:
+            return result
+        try:
+            with deadline(21):
+                outcomes = refresh(args.t3_home, result["windows"])
+        except (OSError, ValueError):
+            outcomes = {"status": "unavailable"}
+        if outcomes:
+            result = snapshot()
+            result["refresh"] = outcomes
+        return result
 
     if not route and args.watch:
         if not 1 <= args.interval <= 3600:
