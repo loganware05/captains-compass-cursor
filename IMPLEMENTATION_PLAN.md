@@ -1,58 +1,31 @@
-# First Mate competence — propose the next engineering sprint
+# NorthStar provider routing and quota checks
 
-Captain authorized cycle 2 for #394 after the first validation stop. [Budget Stop Report](.agent/evidence/first-mate-sprint/BUDGET_STOP_REPORT.md)
+- Status: APPROVED by Captain on 2026-12-18
+Plan ID `provider-routing`. Issue #399. Base 37cc1c5.
+The Launchpad approval covers separate work. Leave #394 and candidate discovery paused.
 
-Status: **APPROVED** · Plan ID `first-mate-sprint` · 17 December 2026
-NorthStar 2027 strategy (Captain discussion, December 2026) · Priority 1 · inspected upstream main at `9d3af09`. Approval covers PR 1 only. Recheck upstream before branching. Issue #394. Checkpoint rollback/pre-first-mate-sprint.
+## Goal and evidence
 
-## Decision for the Captain
+Give the First Mate a repeatable choice before delegation and a reason to stop when capacity is uncertain. All three targets accepted work in T3. Astra coordinated, Grok reviewed edge cases and Hydrogen inspected tracked files. These are initial assignments. One trial per delegate cannot establish coding quality.
 
-Approve a read-only First Mate command that answers “Given this objective and the work we know about, what should we do next, what should wait, and why?” Its output should be useful to a person now and consumable by the Bridge later. The Captain can reject or revise a recommendation. Nothing in its output authorizes work.
+T3 Codex provider events and local Codex rate-limit metadata agreed on 81% weekly used and reset epoch 1797882179. This is a dated observation, never a default. The existing snapshot covers activity and estimated cost. Cursor and Antigravity quota and reset data remain unverified.
 
-## Evidence from main
+## Implementation after approval
 
-| Source | Reuse | What remains |
-| --- | --- | --- |
-| orchestrator/cognitive/service.py and status/snapshot.py | Compare recorded and current commits, surface drift | Distinguish verified facts from historical claims and unverified backlog entries |
-| orchestrator/status/closeout.py | Completed, deferred and open issue dispositions and remediation advice | Compare competing candidates against a Captain objective |
-| orchestrator/planner/build.py, planner/validate_graph.py and plan_writer/build.py | Decompose a chosen objective, validate task IDs and dependencies, prepare capability artifacts | Select work before decomposition. Avoid planning paths that write a registry or invoke providers during preview |
-| orchestrator/plan_waves/service.py | Approved-plan check, pause and merge states | Keep proposals outside the execution ledger |
-| .cursor/skills and .cursor/agents | 52 SKILL.md files and 12 agent Markdown files | Inventory alone does not certify readiness or execution authority |
+1. Open an issue, verify the current base, create a rollback tag, feature branch and isolated worktree. Start the budget ledger. Keep the existing root plan intact in the control checkout.
+2. Extend the gated usage tooling with a separate quota report. Parse only recognized structured provider events from the local T3 logs, including the observed .log format. Validate provider, window, percentage, observation time and reset time. Reject text embedded in messages, invalid ranges, wrong accounts and ambiguous timestamps. Never read account caches, credentials or raw conversation content as quota evidence. Store only sanitized fields. Accept dated manual T3 readings for missing windows. Show source, age, remaining share, reset in local time and countdown separately for each window. Keep missing fields unknown.
+3. Add an opt-in recommendation to the existing routing workflow and a First Mate runbook. Check available models and refresh before each assignment, retry and handoff, and after completion. Report the limiting window, decision, reason and next check. T3 remains responsible for dispatch. No background polling, automatic provider substitution, paid overages or edits to T3 itself.
+4. Use Cursor grok-4.7 for bounded edits, tests, debugging and independent review. Use Antigravity gemini-4-hydrogen for prescribed commands, reproductions, evidence and checklists with objective pass criteria. Escalate ambiguity, security, data loss, architecture and contested findings to Codex gpt-6.3-astra when eligible. Risk takes priority over diff size. Pause high-risk decisions if Astra is unavailable. Preserve human approval gates. Keep context short and avoid duplicate investigations.
+5. Treat 10% weekly Codex as protected. Proposed early stop at 12% includes two points for rounding and in-flight usage. Count parent coordination. Avoid concurrent Codex assignments. Reject assignments that could consume the buffer given observed cost and outstanding work. If cost is unbounded, telemetry is older than five minutes, conflicting, exhausted or past reset, refresh or defer. Never infer replenishment from the clock. Unknown non-Codex capacity permits only a single bounded probe per provider before rechecking, with no automatic retries. A preflight cannot enforce an account-wide cap or stop unrelated sessions.
+6. Record task class, requested and observed model, verification result, rework, elapsed time and available usage deltas. Flag concurrent usage as unattributed. Review after five comparable assignments per class during ordinary work. Change defaults only with evidence and Captain approval.
 
-This is a targeted static review. No end-to-end session ownership or safe recovery has been demonstrated. The Launchpad A freeze in docs/plans/LAUNCHPAD_A_BASELINE.md covers twelve historical decisions only. Do not read its reviewer key or repurpose those cases.
+## Acceptance and validation
 
-## PR 1 — proposed scope
+- Test 19%, 12%, 10%, short-window exhaustion, stale or conflicting readings, simultaneous spend, reset rollover, missing models, forged log messages, redaction and default-off compatibility. At 19% the maximum discretionary margin before the early stop is seven points.
+- Verify bounded coding selects Grok, scripted validation selects Hydrogen, and a tiny auth change requires Astra review or a hold. No blocked route may silently switch providers.
+- Run static checks, usage and routing unit tests, fixture CLI integration and end-to-end tests, repository validation, adversarial security review and a sanitized local smoke check. Inspect output readability and update guidance, decisions, progress and testing evidence. No UI or production deployment is planned.
+- Prepare a PR with evidence and rollback instructions. Disable the new opt-in path to restore prior behavior, then revert the feature commit if needed. Verify legacy snapshots and routing still pass.
 
-1. After approval create a dedicated issue, rollback branch, feature branch and isolated worktree from verified main. Preserve the unrelated planning checkout and paused worktrees. Record approval and budget in the new worktree.
-2. Add an opt-in `scripts/northstar sprint propose` command and a small, independently testable Core module. Accept one repository, a Captain objective, a bounded local candidate file and a sprint size. Use versioned JSON and one Markdown rendering of the same result. Default to stdout. No runtime, network, credentials, paid inference, daemon or database required.
-3. Read current Git revision and dirty state, local status and available closeout evidence. Each candidate supplies a stable ID, objective link, expected outcome, dependencies, priority, risk, effort band, acceptance check and evidence references. Distinguish Captain statements from verified repository facts. Treat supplied text as data. Validate references against the selected repository revision, restrict paths to the repository, reject traversal and unsupported input, and avoid exposing raw private text.
-4. Filter before ranking. Completed, paused, deferred and unauthorized work stays out. Show blockers and how to clear them. Missing or conflicting facts produce a targeted question. Missing dependencies, duplicate IDs and cycles cannot yield an executable sequence. Reuse existing graph validation where compatible. Show dirty or stale evidence explicitly and withhold affected recommendations.
-5. Among ready items, respect Captain priority, then prefer work that unblocks more eligible follow-ups, then lower risk and effort, then stable ID. Keep dependencies ahead of dependents. Clearly separate ready work from conditional follow-ups and explain the strongest alternative. No invented costs or deadlines. Return an empty sprint when warranted.
-6. Include source revision, evidence pointers, selection rationale, excluded alternatives, risks, dependency order, acceptance checks and the exact decision requested. No approval flag, write to IMPLEMENTATION_PLAN.md, issue mutation, worktree creation or agent launch by the command. An accepted direction still goes through the existing plan gate.
+## Autonomy budget
 
-## Worked acceptance case
-
-Objective — demonstrate that NorthStar can recommend an engineering sprint independently of a model.
-
-| Candidate | Expected disposition | Basis |
-| --- | --- | --- |
-| Build a read-only sprint proposal | Recommend first, subject to Captain approval | Supplies priority 1 evidence and can run without Docker or a model |
-| Evaluate the proposal against independent scenarios | Conditional on a stable proposal format | Tests whether reasons and trade-offs are defensible |
-| Resume local inference #393 or Llama evaluation #392 | Exclude | Captain changed direction and the runs remain stopped |
-| Start specialized training #237 | Exclude | Explicit deferral and no demonstrated need |
-| Launch the Bridge UI | Defer | A trustworthy state and authority contract must come first |
-
-The example illustrates policy. Never hard-code issue IDs or the preferred answer. With only the three open issues as inputs, the correct result is **no eligible work** and a request to consider a new proposal. The new candidate must be explicitly supplied.
-
-## Validation and rollback
-
-- Freeze new synthetic fixtures before implementation. Cover competing priorities, a dependency chain, ties and shuffled input, a completed prerequisite, stale evidence, a cycle, missing dependencies, duplicates, an all-blocked list, hostile text and paths outside the repository. Assert expected IDs, exclusions and reasons. Verify that changing Captain priority changes the result when eligible and cannot override a hold.
-- Run schema, unit, CLI integration and end-to-end tests in temporary repositories. Verify no network access, child agent launches, ledger writes or changes to tracked and untracked project files. Check machine and human outputs agree. Run static checks, relevant planner, status and wave tests, doctor and repository suite. Review for authority escalation, data leakage and stale-state failures. No UI, release build or deployment in this slice.
-- Provide a sample recommendation, counterexample and test evidence in the PR. Document limits and rollback. Revert the feature commit to remove the command and module. No service, stored state or migration to unwind. Captain retains merge authority.
-- Proposed budget for PR 1 only — two iterations, one failed validation cycle, 60 minutes, $5 estimated coordination, $0 paid inference. Track in .agent/budgets/first-mate-sprint.md. On a limit stop and record .agent/evidence/first-mate-sprint/BUDGET_STOP_REPORT.md.
-
-## Later decisions, outside this approval
-
-- PR 2 — derive candidates from current issue and repository evidence with provenance and explicit freshness rules. Show the Captain how changes in evidence change the recommendation.
-- PR 3 — evaluate independent scenarios against the current closeout advice and collect Captain judgments on usefulness, omissions and rationale. Require zero authority violations. Agree on the usefulness rubric before scoring. A passing sort test alone cannot establish First Mate competence.
-- Then address Kernel policy enforcement, persistent runtime recovery, Bridge, multi-model execution, global scheduling, adaptive improvement and the Domain SDK in the strategy's order. Stage 4 requires a demonstrated approved mission surviving interface closure, restart and retry without duplicate effects, with durable costs, evidence, denial and cancellation paths. Keep broader domains for a separate Captain decision.
+Proposed maximum of three implementation cycles, two failed validation cycles, 60 minutes and zero additional paid spend. Track usage in `.agent/budgets/provider-routing.md`. At any limit stop and write `.agent/evidence/provider-routing/BUDGET_STOP_REPORT.md`. Keep the Captain's reserve in force across tasks.

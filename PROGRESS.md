@@ -1,5 +1,9 @@
 # Progress
 
+## Provider routing (#399)
+
+[Provider checks](docs/guides/provider-routing.md) add gated quota and model recommendations. Cursor and Antigravity require operator readings. Sprint candidate discovery remains paused.
+
 ## Current status
 
 [First Mate sprint proposals #394](https://github.com/loganware05/captains-compass-cursor/issues/394) · PR 1 adds a read-only preview for explicit candidates. See the [guide](docs/guides/first-mate-sprint.md) and [validation](.agent/evidence/first-mate-sprint/VALIDATION.md). Candidate discovery and independent evaluation remain separate decisions.

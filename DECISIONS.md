@@ -1,5 +1,9 @@
 # Decisions
 
+## ADR-123: Provider quota checks (#399)
+
+Accepted 2026-12-18. Use opt-in, read-only provider recommendations and dated capacity observations. Keep 10% of weekly Codex capacity in reserve with a two-point buffer. A missing reading cannot authorize normal dispatch. T3 and the Captain retain execution authority. See [the runbook](docs/guides/provider-routing.md).
+
 ## ADR-122: Local T3 usage snapshot ingest (unversioned after v1.102.0)
 
 - **Status:** Accepted

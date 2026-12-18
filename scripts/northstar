@@ -20,6 +20,12 @@ if [[ "${1:-}" == sprint ]]; then
   exec python3 -I -B -S -c 'import sys; sys.path.insert(0, sys.argv.pop(1)); from orchestrator.sprint import main; main()' "$ROOT" "$@"
 fi
 
+# Require explicit gates for account observations, independent of profiles.
+if [[ "${1:-} ${2:-}" == "usage quota" || "${1:-} ${2:-}" == "model provider" ]]; then
+  shift
+  exec python3 -IBS "$ROOT/scripts/provider-quota.py" "$@"
+fi
+
 # Additive COMPASS_PROFILE v0: expand unset COMPASS_* gates before dispatch.
 # Individual flags always win; never enables live dual-gates.
 if [[ -n "${COMPASS_PROFILE:-}" ]]; then
@@ -73,6 +79,8 @@ Usage:
   northstar plan <subcommand> …
   northstar formal <subcommand> …
   northstar profile <subcommand> …
+  northstar usage quota [--confirm-single-account] [--reading CSV]
+  northstar model provider --task TASK --available MODEL [quota options]
   northstar usage snapshot --t3-home PATH [--day YYYY-MM-DD] [--thread ID] [--run ID] [--out FILE]
 
 Surfaces (one-line purpose):
@@ -129,6 +137,8 @@ Commands:
   northstar skills route-agents --registry PATH --objective PATH [--out PATH] [--cloud-agents-json PATH]
   northstar review --repo PATH [run-code-review.sh options]
   northstar review quality --repo PATH --manifest FILE
+  northstar usage quota [--confirm-single-account] [--reading CSV]
+  northstar model provider --task TASK --available MODEL [quota options]
   northstar usage snapshot --t3-home PATH [--day YYYY-MM-DD] [--thread ID] [--run ID] [--out FILE]
   northstar review ingest-agentic-security --repo PATH --artifact PATH --github-repo OWNER/NAME [options]
   northstar intent export --out PATH [--fixture PATH | --issue ID]
