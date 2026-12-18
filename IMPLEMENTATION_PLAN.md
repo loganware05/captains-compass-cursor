@@ -1,31 +1,28 @@
-# Automatic Cursor and Antigravity usage monitoring
+# Automatic T3 quota refresh for Cursor and Antigravity
 
 - Status: APPROVED by Captain on 2026-12-18
-- Plan ID: provider-monitoring
-- Baseline: origin/main 5e5e158, merged #400
-- Issue: #401
+- Plan ID: provider-refresh
+- Dependency: #402 merged at 9f7b217 on December 18, 2026
+- Issue: #403
 
-## Outcome
+## Goal and evidence
 
-NorthStar refreshes plan windows for Cursor Grok 4.7 and Antigravity Gemini 4 Hydrogen whenever the operator runs the quota or recommendation command. Add an opt-in local watch mode that reports meaningful changes and refresh failures. Keep the existing Codex reserve and leave unrelated work paused.
+Ask T3 to refresh provider limits before they go stale, then verify the resulting observation. The #402 watcher reads existing status only. At 08:12 UTC both providers had newer observations, but passive reads cannot guarantee the next refresh.
 
-## Evidence and constraints
+The installed T3 server defines server.refreshProviders with instanceId and limitsOnly. Results arrive separately. Its interface reserves fresh=true for explicit user refreshes. There is no direct refresh action in the exposed agent tools. Supported access from the local CLI remains unverified.
 
-The installed T3 build defines provider usageLimits with checkedAt, window kind, usedPercent, optional resetsAt and optional model and provider filters. T3 exposes a server.getConfig operation. Whether this installation permits a read-only client to retrieve both providers' live windows remains to be verified. Neither a history cache nor token counts establish plan capacity. ADR-122 prohibits reading the Cursor account cache. Keep that restriction.
+## Work after approval
 
-## Implementation after approval
+1. Recheck the base. Use merged #402 if available, otherwise stack on its verified head without changing that PR. Open an issue, create the rollback checkpoint, branch, isolated worktree and budget ledger. Recheck weekly Codex capacity at phase boundaries.
+2. Verify an authorized local T3 client can request limits for each instance independently and publish a newer usageLimits.checkedAt that NorthStar can read. Prefer an existing supported client or authenticated local session. Do not extract secrets, pair new clients, read account history, automate UI clicks, edit T3, call external provider endpoints directly, spend reset credits or run models to trigger refresh. If no supported access works, document the precise blocker and retain passive monitoring.
+3. With the usage gate enabled, request only the due Cursor and Antigravity windows in quota checks, the foreground watcher and pre-routing checks. Initial due threshold is four minutes for the existing five-minute freshness limit. Skip fresh windows. Respect T3 throttling, coalesce overlapping requests, bound wait time and back off failures. Never force a user-only refresh on a timer. Add a passive-only escape hatch. No daemon or unrelated provider changes.
+4. Compare each post-request observation with its prior timestamp and freshness deadline. Acknowledgment, file modification time, unchanged timestamps and local read time cannot establish a refresh. Preserve per-provider failure reasons, manual fallback, fail-closed routing, the Codex 12% stop and the 10% reserve. Keep all diagnostics sanitized.
+5. Test with synthetic clients and clocks for refresh timing, simultaneous callers, backoff, partial failure, stale and future timestamps, timeouts, permission denial, recovery, watch cancellation and redaction. Run repository validation and security and accessibility review. Update docs and evidence. Prepare a PR with rollback instructions.
 
-1. Recheck main, create an issue, rollback tag, feature branch, worktree and budget ledger. Verify the local T3 interface on this machine first. Use only supported access through the active local T3 session. No secret extraction, account-cache access, new pairing, bypasses, remote endpoints or T3 configuration changes. If a provider is inaccessible, document the exact gap and keep that reading unknown.
-2. Implement a bounded, read-only adapter in the existing gated quota path. Select the exact instance and matching model or shared plan windows. Keep simultaneous windows separate. Reject ambiguous accounts, unexpected schemas, wrong models, missing or invalid values and timestamps. Never log raw responses. Convert used to remaining, preserve original check times and display local resets and countdowns. Unavailable resets remain unknown.
-3. Reuse the adapter before each recommendation and support explicit watch mode with a 60-second default interval, timeouts, backoff and clean interruption. Only read T3's current observations. Repeated reads cannot renew stale data. Report changed capacity, exhaustion, expiry, missing data and recovery locally. No daemon installation, external notifications, model calls, auto-dispatch or overages.
-4. Keep manual fallback, require refresh on disagreement and hold when availability cannot be established. Preserve existing gates, the five-minute freshness limit, single-probe policy and 12% Codex stop. Update the runbook, decisions, tests, progress and sanitized evidence.
+## Acceptance
 
-## Acceptance and review
-
-- Compare both live remaining percentages and available reset times with T3, without manual input. Verify repeat reads, window transitions and a stopped watcher. Record any unavailable provider as incomplete.
-- Test provider isolation, shared and model-specific windows, mismatched accounts, malformed data, stale observations, clock drift, missing resets, conflicting manual readings, service failure, output redaction and Codex regressions using synthetic fixtures.
-- Run unit, CLI integration, repository and static checks. Review security, accessible text output and rollback. No browser or deployment changes planned. Prepare a PR with evidence. Stop the watcher and disable the adapter to restore manual operation, or revert the feature commit.
+Capture before and after timestamps for both providers during an automated run without manual intervention. Record a refresh as unverified if the request cannot be linked to a newer valid observation. Check no duplicate requests for fresh readings, no unrelated account changes and no model charges. Confirm passive mode and legacy Codex checks still work. CLI scope has no browser build or deployment. Roll back by disabling active refresh or reverting the feature commit.
 
 ## Proposed budget
 
-Three implementation cycles, two failed validation cycles, 60 minutes and zero additional paid spend. Recheck Codex before each phase, preserve the 10% reserve plus two points and stop at any limit. Record usage in .agent/budgets/provider-monitoring.md and any stop in .agent/evidence/provider-monitoring/BUDGET_STOP_REPORT.md.
+Three implementation cycles, two failed validation cycles, 60 minutes, no additional paid spend. Track usage in .agent/budgets/provider-refresh.md and stop at any limit with a report in .agent/evidence/provider-refresh/BUDGET_STOP_REPORT.md.

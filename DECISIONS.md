@@ -1,5 +1,9 @@
 # Decisions
 
+## ADR-125 · Scheduled T3 limits requests (#403)
+
+The Captain authorized short-lived local read-only sessions. Use a 30-second orchestration read scope, limits-only requests and no forced refresh. T3 observations determine freshness. No credential persistence or new pairing.
+
 ## ADR-124 · Local provider status monitoring (#401)
 
 Use T3 provider status snapshots for Cursor and Antigravity with explicit freshness and scope checks. Keep ADR-122’s restriction on Cursor account history. No new T3 connections, provider calls or background service.

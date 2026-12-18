@@ -22,13 +22,17 @@ The last example assumes a measured upper bound of one percentage point in each 
 
 ## Automatic provider monitoring
 
-Both commands read the local T3 provider status files in `~/.t3/caches/` on each invocation. Only `cursor.json` and `antigravity.json` are considered. T3 owns the refresh schedule. The watcher reads existing observations and never requests a provider refresh, spends tokens or changes credentials. If the displayed age exceeds five minutes, wait for T3 to publish a fresh status or use the manual fallback.
+Both commands read the local T3 provider status files in `~/.t3/caches/` on each invocation. Only `cursor.json` and `antigravity.json` are considered. In the default T3 home, each automatic check requests a limits-only update when a reading reaches four minutes, expires or is missing. Fresh readings under four minutes skip the request. T3 controls provider throttling. The watcher never forces a user-only refresh. A five-minute-old observation still expires even after a successful request.
+
+Active checks require the local T3 desktop CLI at `~/.t3/bin/t3`, a loopback server, and Python with `websockets` 15 available in isolated mode. They issue a 30-second `orchestration:read` session for each due batch. The scope permits reading orchestration data. The helper sends only limits requests for Cursor and Antigravity. Its bearer stays in memory and expires automatically. No pairing or provider inference is involved. Only use active checks on a trusted machine. Add `--passive` for the previous local snapshot behavior without session issuance. Custom homes, manual readings and `--no-provider-status` also skip active requests.
+
+The optional `refresh` field reports each outcome. An accepted request requires a newer valid T3 observation to count as updated. Unchanged results, denied sessions and unavailable clients retain the observed timestamps. A private lock and retry counters in `~/.cache/northstar/limits` coordinate concurrent checks. Retry delays grow from one to five minutes. Stop the foreground watcher with Ctrl+C. To roll back, use passive mode or revert the refresh commit.
 
 ```sh
 COMPASS_T3_USAGE_ENABLED=1 scripts/northstar usage quota --watch
 ```
 
-The foreground watcher emits one JSON line on startup and when a percentage, source, reset or status changes. Ctrl+C stops it. The default interval is 60 seconds. Set `--interval 30` for 30 seconds. Reads time out after five seconds. Missing providers or failed reads back off up to five intervals. A current zero balance appears under `exhausted`. A missing reset, stale reading or past reset holds normal work. Run a one-shot query for an updated countdown between changes. Add `--confirm-single-account` for Codex only after verifying the continuity described above.
+The foreground watcher emits one JSON line on startup and when a percentage, source, reset or status changes. Ctrl+C stops it. The default interval is 60 seconds. Set `--interval 30` for 30 seconds. Snapshot reads time out after five seconds. Active refresh has a separate 21-second limit. Missing providers or failed reads back off up to five intervals. A current zero balance appears under `exhausted`. A missing reset, stale reading or past reset holds normal work. Run a one-shot query for an updated countdown between changes. Add `--confirm-single-account` for Codex only after verifying the continuity described above.
 
 | T3 pool | NorthStar window |
 | --- | --- |
