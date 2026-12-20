@@ -1,5 +1,9 @@
 # Progress
 
+## First Mate evaluation (#407)
+
+Eight frozen pairs are available for [Captain review](.agent/evidence/first-mate-evaluation/packet/REVIEW.md). Human scoring is pending. No readiness or comparative preference verdict has been issued. See the [review guide](docs/guides/first-mate-evaluation.md).
+
 ## Sprint discovery (#405)
 
 The [discovery guide](docs/guides/sprint-discovery.md) describes the read-only preview and its evidence requirements. Independent evaluation remains a separate decision. The Captain moved away from local inference and deferred specialized training. Preserve these holds across issue refreshes.

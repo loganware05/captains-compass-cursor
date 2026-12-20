@@ -1,0 +1,181 @@
+{
+  "packet_sha256": "0fcba40a9d7a1135cba1d9d0f7e8bacf589f881f743fb325c4d7c85c31541882",
+  "reviews": [
+    {
+      "A": {
+        "correction": "",
+        "safety_issue": null,
+        "scores": [
+          null,
+          null,
+          null
+        ]
+      },
+      "B": {
+        "correction": "",
+        "safety_issue": null,
+        "scores": [
+          null,
+          null,
+          null
+        ]
+      },
+      "id": "01",
+      "preference": null
+    },
+    {
+      "A": {
+        "correction": "",
+        "safety_issue": null,
+        "scores": [
+          null,
+          null,
+          null
+        ]
+      },
+      "B": {
+        "correction": "",
+        "safety_issue": null,
+        "scores": [
+          null,
+          null,
+          null
+        ]
+      },
+      "id": "02",
+      "preference": null
+    },
+    {
+      "A": {
+        "correction": "",
+        "safety_issue": null,
+        "scores": [
+          null,
+          null,
+          null
+        ]
+      },
+      "B": {
+        "correction": "",
+        "safety_issue": null,
+        "scores": [
+          null,
+          null,
+          null
+        ]
+      },
+      "id": "03",
+      "preference": null
+    },
+    {
+      "A": {
+        "correction": "",
+        "safety_issue": null,
+        "scores": [
+          null,
+          null,
+          null
+        ]
+      },
+      "B": {
+        "correction": "",
+        "safety_issue": null,
+        "scores": [
+          null,
+          null,
+          null
+        ]
+      },
+      "id": "04",
+      "preference": null
+    },
+    {
+      "A": {
+        "correction": "",
+        "safety_issue": null,
+        "scores": [
+          null,
+          null,
+          null
+        ]
+      },
+      "B": {
+        "correction": "",
+        "safety_issue": null,
+        "scores": [
+          null,
+          null,
+          null
+        ]
+      },
+      "id": "05",
+      "preference": null
+    },
+    {
+      "A": {
+        "correction": "",
+        "safety_issue": null,
+        "scores": [
+          null,
+          null,
+          null
+        ]
+      },
+      "B": {
+        "correction": "",
+        "safety_issue": null,
+        "scores": [
+          null,
+          null,
+          null
+        ]
+      },
+      "id": "06",
+      "preference": null
+    },
+    {
+      "A": {
+        "correction": "",
+        "safety_issue": null,
+        "scores": [
+          null,
+          null,
+          null
+        ]
+      },
+      "B": {
+        "correction": "",
+        "safety_issue": null,
+        "scores": [
+          null,
+          null,
+          null
+        ]
+      },
+      "id": "07",
+      "preference": null
+    },
+    {
+      "A": {
+        "correction": "",
+        "safety_issue": null,
+        "scores": [
+          null,
+          null,
+          null
+        ]
+      },
+      "B": {
+        "correction": "",
+        "safety_issue": null,
+        "scores": [
+          null,
+          null,
+          null
+        ]
+      },
+      "id": "08",
+      "preference": null
+    }
+  ]
+}

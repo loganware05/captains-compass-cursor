@@ -1,0 +1,12 @@
+{
+  "base": "d7b63c1",
+  "files": {
+    "REVIEW.md": "0fcba40a9d7a1135cba1d9d0f7e8bacf589f881f743fb325c4d7c85c31541882",
+    "mapping.json": "2bcc9e0fcc55793d1c7c96abfe93246351989d3f9083ab46c14c3e197fcd37c1",
+    "mechanical.json": "dbbba929eefabbd38db3a3025455bdbb58f68c31f1f6ba12895282ff6423a16a",
+    "raw.json": "f727dd0f8401831080e212c882d5ef9b98c3c5c87ead78b2d9c53a0a2a6e50ed",
+    "responses.json": "85c471f78461ae676418d68c299da384db54a0840f18cd61d57c63891952a456"
+  },
+  "inputs": "75d2ea7154e25fdb58c49ab720a8881c72a139ea5d40bccb4109516d66ab9b35",
+  "when": "2026-12-20T12:00:00+00:00"
+}

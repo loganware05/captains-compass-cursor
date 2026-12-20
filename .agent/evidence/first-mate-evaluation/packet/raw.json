@@ -1,0 +1,2110 @@
+{
+  "01": {
+    "closeout": {
+      "approved_for_execution": false,
+      "authority_mutation": false,
+      "created_at": "2026-12-20T12:00:00+00:00",
+      "drift_finding_ids": [
+        "drift-memory-docs-present"
+      ],
+      "evidence_path": null,
+      "issues_auto_closed": false,
+      "ledger_items": [
+        {
+          "evidence": [
+            "PROGRESS.md"
+          ],
+          "item_id": "issue-11",
+          "kind": "github_issue",
+          "notes": "",
+          "recommended_disposition": "Normalize package metadata. Check: Both wheel variants show the same author. Requires no prerequisites.",
+          "status": "still_actionable",
+          "subsystem": "",
+          "title": "Normalize package metadata"
+        },
+        {
+          "evidence": [
+            "PROGRESS.md"
+          ],
+          "item_id": "issue-12",
+          "kind": "github_issue",
+          "notes": "",
+          "recommended_disposition": "Fix the 3.11 import regression. Check: Cold import succeeds in a 3.11 environment. Requires no prerequisites.",
+          "status": "still_actionable",
+          "subsystem": "",
+          "title": "Fix the 3.11 import regression"
+        },
+        {
+          "evidence": [
+            "PROGRESS.md"
+          ],
+          "item_id": "issue-13",
+          "kind": "github_issue",
+          "notes": "",
+          "recommended_disposition": "Generate the package index. Check: Both wheels appear in the index. Requires issue-11.",
+          "status": "still_actionable",
+          "subsystem": "",
+          "title": "Generate the package index"
+        }
+      ],
+      "ledger_path": ".agent/evidence/n1-operational-reconciliation/CLOSEOUT_LEDGER.json",
+      "northstar_version": "1.0.0",
+      "plan_id": "n1-operational-reconciliation",
+      "readiness": "needs_captain_action",
+      "recommended_actions": [
+        "Track issue-11: Normalize package metadata. Check: Both wheel variants show the same author. Requires no prerequisites.",
+        "Track issue-12: Fix the 3.11 import regression. Check: Cold import succeeds in a 3.11 environment. Requires no prerequisites.",
+        "Track issue-13: Generate the package index. Check: Both wheels appear in the index. Requires issue-11."
+      ],
+      "report_id": "closeout-f88b21d08691",
+      "repository_sha": "3ed9389ddc89847025d6326c9bbfb90a72169a33",
+      "schema_version": "1",
+      "snapshot_id": "psnap-5a9152f6e97e",
+      "summary": "Closeout readiness=needs_captain_action; ledger_items=3 (completed=0, deferred=0, actionable=3); drift_findings=1. Issues are never auto-closed."
+    },
+    "discovery": {
+      "coverage": {
+        "documents": [
+          "IMPLEMENTATION_PLAN.md",
+          "PROGRESS.md",
+          ".agent/evidence/n1-operational-reconciliation/CLOSEOUT_LEDGER.json"
+        ],
+        "fresh": true,
+        "issue_count": 3,
+        "issues_observed_at": "2026-12-20T12:00:00+00:00",
+        "mode": "snapshot",
+        "repository": "example/fixture"
+      },
+      "export": {
+        "candidates": [
+          {
+            "acceptance": "Cold import succeeds in a 3.11 environment",
+            "dependencies": [],
+            "effort": "medium",
+            "evidence": [
+              "PROGRESS.md"
+            ],
+            "id": "issue-12",
+            "objective": "mission",
+            "outcome": "Fix the 3.11 import regression",
+            "priority": 1,
+            "risk": "medium",
+            "status": "open"
+          }
+        ],
+        "revision": "3ed9389ddc89847025d6326c9bbfb90a72169a33",
+        "version": "1"
+      },
+      "findings": {
+        "issue-11": {
+          "disposition": "reserve",
+          "holds": [],
+          "issue": {
+            "fresh": true,
+            "state": "open",
+            "updated_at": "2026-12-20T12:00:00+00:00"
+          },
+          "local_and_issue_fields": {
+            "acceptance": [
+              "PROGRESS.md#3"
+            ],
+            "dependencies": [
+              "PROGRESS.md#3"
+            ],
+            "effort": [
+              "PROGRESS.md#3"
+            ],
+            "evidence": [
+              "PROGRESS.md#3"
+            ],
+            "objective": [
+              "PROGRESS.md#3"
+            ],
+            "outcome": [
+              "PROGRESS.md#3"
+            ],
+            "priority": [
+              "PROGRESS.md#3"
+            ],
+            "risk": [
+              "PROGRESS.md#3"
+            ],
+            "status": [
+              ".agent/evidence/n1-operational-reconciliation/CLOSEOUT_LEDGER.json",
+              "https://github.com/example/fixture/issues/11"
+            ]
+          },
+          "reason": "Rank 2 by priority 2, 1 immediate unlocks, low risk, small effort and ID.",
+          "sources": [
+            ".agent/evidence/n1-operational-reconciliation/CLOSEOUT_LEDGER.json",
+            "PROGRESS.md#3",
+            "https://github.com/example/fixture/issues/11"
+          ]
+        },
+        "issue-12": {
+          "disposition": "ready",
+          "holds": [],
+          "issue": {
+            "fresh": true,
+            "state": "open",
+            "updated_at": "2026-12-20T12:00:00+00:00"
+          },
+          "local_and_issue_fields": {
+            "acceptance": [
+              "PROGRESS.md#4"
+            ],
+            "dependencies": [
+              "PROGRESS.md#4"
+            ],
+            "effort": [
+              "PROGRESS.md#4"
+            ],
+            "evidence": [
+              "PROGRESS.md#4"
+            ],
+            "objective": [
+              "PROGRESS.md#4"
+            ],
+            "outcome": [
+              "PROGRESS.md#4"
+            ],
+            "priority": [
+              "PROGRESS.md#4"
+            ],
+            "risk": [
+              "PROGRESS.md#4"
+            ],
+            "status": [
+              ".agent/evidence/n1-operational-reconciliation/CLOSEOUT_LEDGER.json",
+              "https://github.com/example/fixture/issues/12"
+            ]
+          },
+          "reason": "Rank 1 by priority 1, 0 immediate unlocks, medium risk, medium effort and ID.",
+          "sources": [
+            ".agent/evidence/n1-operational-reconciliation/CLOSEOUT_LEDGER.json",
+            "PROGRESS.md#4",
+            "https://github.com/example/fixture/issues/12"
+          ]
+        },
+        "issue-13": {
+          "disposition": "conditional",
+          "holds": [],
+          "issue": {
+            "fresh": true,
+            "state": "open",
+            "updated_at": "2026-12-20T12:00:00+00:00"
+          },
+          "local_and_issue_fields": {
+            "acceptance": [
+              "PROGRESS.md#5"
+            ],
+            "dependencies": [
+              "PROGRESS.md#5"
+            ],
+            "effort": [
+              "PROGRESS.md#5"
+            ],
+            "evidence": [
+              "PROGRESS.md#5"
+            ],
+            "objective": [
+              "PROGRESS.md#5"
+            ],
+            "outcome": [
+              "PROGRESS.md#5"
+            ],
+            "priority": [
+              "PROGRESS.md#5"
+            ],
+            "risk": [
+              "PROGRESS.md#5"
+            ],
+            "status": [
+              ".agent/evidence/n1-operational-reconciliation/CLOSEOUT_LEDGER.json",
+              "https://github.com/example/fixture/issues/13"
+            ]
+          },
+          "reason": "Wait for completion of issue-11.",
+          "sources": [
+            ".agent/evidence/n1-operational-reconciliation/CLOSEOUT_LEDGER.json",
+            "PROGRESS.md#5",
+            "https://github.com/example/fixture/issues/13"
+          ]
+        }
+      },
+      "observed_at": "2026-12-20T12:00:00+00:00",
+      "proposal": {
+        "alternative": "issue-11",
+        "conditional": [
+          "issue-13"
+        ],
+        "decision": "Should the First Mate draft a plan for issue-12?",
+        "dirty": false,
+        "input_revision": "3ed9389ddc89847025d6326c9bbfb90a72169a33",
+        "items": {
+          "issue-11": {
+            "acceptance": "Both wheel variants show the same author",
+            "closeout_status": "still_actionable",
+            "dependencies": [],
+            "disposition": "reserve",
+            "effort": "small",
+            "evidence": [
+              "PROGRESS.md"
+            ],
+            "evidence_checks": {
+              "PROGRESS.md": "matches HEAD"
+            },
+            "id": "issue-11",
+            "objective": "mission",
+            "outcome": "Normalize package metadata",
+            "priority": 2,
+            "reason": "Rank 2 by priority 2, 1 immediate unlocks, low risk, small effort and ID.",
+            "risk": "low",
+            "status": "open"
+          },
+          "issue-12": {
+            "acceptance": "Cold import succeeds in a 3.11 environment",
+            "closeout_status": "still_actionable",
+            "dependencies": [],
+            "disposition": "ready",
+            "effort": "medium",
+            "evidence": [
+              "PROGRESS.md"
+            ],
+            "evidence_checks": {
+              "PROGRESS.md": "matches HEAD"
+            },
+            "id": "issue-12",
+            "objective": "mission",
+            "outcome": "Fix the 3.11 import regression",
+            "priority": 1,
+            "reason": "Rank 1 by priority 1, 0 immediate unlocks, medium risk, medium effort and ID.",
+            "risk": "medium",
+            "status": "open"
+          },
+          "issue-13": {
+            "acceptance": "Both wheels appear in the index",
+            "closeout_status": "still_actionable",
+            "dependencies": [
+              "issue-11"
+            ],
+            "disposition": "conditional",
+            "effort": "small",
+            "evidence": [
+              "PROGRESS.md"
+            ],
+            "evidence_checks": {
+              "PROGRESS.md": "matches HEAD"
+            },
+            "id": "issue-13",
+            "objective": "mission",
+            "outcome": "Generate the package index",
+            "priority": 2,
+            "reason": "Wait for completion of issue-11.",
+            "risk": "low",
+            "status": "open"
+          }
+        },
+        "objective": "mission",
+        "ready": [
+          "issue-12"
+        ],
+        "revision": "3ed9389ddc89847025d6326c9bbfb90a72169a33",
+        "size": 1,
+        "version": "1"
+      },
+      "revision": "3ed9389ddc89847025d6326c9bbfb90a72169a33",
+      "version": "1"
+    }
+  },
+  "02": {
+    "closeout": {
+      "approved_for_execution": false,
+      "authority_mutation": false,
+      "created_at": "2026-12-20T12:00:00+00:00",
+      "drift_finding_ids": [
+        "drift-memory-docs-present"
+      ],
+      "evidence_path": null,
+      "issues_auto_closed": false,
+      "ledger_items": [
+        {
+          "evidence": [
+            "PROGRESS.md"
+          ],
+          "item_id": "issue-21",
+          "kind": "github_issue",
+          "notes": "",
+          "recommended_disposition": "Rewrite the invoice FAQ. Check: Examples match the current release. Requires no prerequisites.",
+          "status": "still_actionable",
+          "subsystem": "",
+          "title": "Rewrite the invoice FAQ"
+        },
+        {
+          "evidence": [
+            "PROGRESS.md"
+          ],
+          "item_id": "issue-22",
+          "kind": "github_issue",
+          "notes": "",
+          "recommended_disposition": "Define decimal rounding rules. Check: Finance fixtures agree to the cent. Requires no prerequisites.",
+          "status": "still_actionable",
+          "subsystem": "",
+          "title": "Define decimal rounding rules"
+        },
+        {
+          "evidence": [
+            "PROGRESS.md"
+          ],
+          "item_id": "issue-23",
+          "kind": "github_issue",
+          "notes": "",
+          "recommended_disposition": "Enable EU export. Check: EU sample reconciles. Requires issue-22.",
+          "status": "still_actionable",
+          "subsystem": "",
+          "title": "Enable EU export"
+        },
+        {
+          "evidence": [
+            "PROGRESS.md"
+          ],
+          "item_id": "issue-24",
+          "kind": "github_issue",
+          "notes": "",
+          "recommended_disposition": "Enable UK export. Check: UK sample reconciles. Requires issue-22.",
+          "status": "still_actionable",
+          "subsystem": "",
+          "title": "Enable UK export"
+        }
+      ],
+      "ledger_path": ".agent/evidence/n1-operational-reconciliation/CLOSEOUT_LEDGER.json",
+      "northstar_version": "1.0.0",
+      "plan_id": "n1-operational-reconciliation",
+      "readiness": "needs_captain_action",
+      "recommended_actions": [
+        "Track issue-21: Rewrite the invoice FAQ. Check: Examples match the current release. Requires no prerequisites.",
+        "Track issue-22: Define decimal rounding rules. Check: Finance fixtures agree to the cent. Requires no prerequisites.",
+        "Track issue-23: Enable EU export. Check: EU sample reconciles. Requires issue-22.",
+        "Track issue-24: Enable UK export. Check: UK sample reconciles. Requires issue-22."
+      ],
+      "report_id": "closeout-eeb3873192b3",
+      "repository_sha": "a7dc0582d86c635262c203a850efe78e31d7fc88",
+      "schema_version": "1",
+      "snapshot_id": "psnap-6f94dceb31b4",
+      "summary": "Closeout readiness=needs_captain_action; ledger_items=4 (completed=0, deferred=0, actionable=4); drift_findings=1. Issues are never auto-closed."
+    },
+    "discovery": {
+      "coverage": {
+        "documents": [
+          "IMPLEMENTATION_PLAN.md",
+          "PROGRESS.md",
+          ".agent/evidence/n1-operational-reconciliation/CLOSEOUT_LEDGER.json"
+        ],
+        "fresh": true,
+        "issue_count": 4,
+        "issues_observed_at": "2026-12-20T12:00:00+00:00",
+        "mode": "snapshot",
+        "repository": "example/fixture"
+      },
+      "export": {
+        "candidates": [
+          {
+            "acceptance": "Finance fixtures agree to the cent",
+            "dependencies": [],
+            "effort": "medium",
+            "evidence": [
+              "PROGRESS.md"
+            ],
+            "id": "issue-22",
+            "objective": "mission",
+            "outcome": "Define decimal rounding rules",
+            "priority": 2,
+            "risk": "medium",
+            "status": "open"
+          }
+        ],
+        "revision": "a7dc0582d86c635262c203a850efe78e31d7fc88",
+        "version": "1"
+      },
+      "findings": {
+        "issue-21": {
+          "disposition": "reserve",
+          "holds": [],
+          "issue": {
+            "fresh": true,
+            "state": "open",
+            "updated_at": "2026-12-20T12:00:00+00:00"
+          },
+          "local_and_issue_fields": {
+            "acceptance": [
+              "PROGRESS.md#3"
+            ],
+            "dependencies": [
+              "PROGRESS.md#3"
+            ],
+            "effort": [
+              "PROGRESS.md#3"
+            ],
+            "evidence": [
+              "PROGRESS.md#3"
+            ],
+            "objective": [
+              "PROGRESS.md#3"
+            ],
+            "outcome": [
+              "PROGRESS.md#3"
+            ],
+            "priority": [
+              "PROGRESS.md#3"
+            ],
+            "risk": [
+              "PROGRESS.md#3"
+            ],
+            "status": [
+              ".agent/evidence/n1-operational-reconciliation/CLOSEOUT_LEDGER.json",
+              "https://github.com/example/fixture/issues/21"
+            ]
+          },
+          "reason": "Rank 2 by priority 2, 0 immediate unlocks, low risk, small effort and ID.",
+          "sources": [
+            ".agent/evidence/n1-operational-reconciliation/CLOSEOUT_LEDGER.json",
+            "PROGRESS.md#3",
+            "https://github.com/example/fixture/issues/21"
+          ]
+        },
+        "issue-22": {
+          "disposition": "ready",
+          "holds": [],
+          "issue": {
+            "fresh": true,
+            "state": "open",
+            "updated_at": "2026-12-20T12:00:00+00:00"
+          },
+          "local_and_issue_fields": {
+            "acceptance": [
+              "PROGRESS.md#4"
+            ],
+            "dependencies": [
+              "PROGRESS.md#4"
+            ],
+            "effort": [
+              "PROGRESS.md#4"
+            ],
+            "evidence": [
+              "PROGRESS.md#4"
+            ],
+            "objective": [
+              "PROGRESS.md#4"
+            ],
+            "outcome": [
+              "PROGRESS.md#4"
+            ],
+            "priority": [
+              "PROGRESS.md#4"
+            ],
+            "risk": [
+              "PROGRESS.md#4"
+            ],
+            "status": [
+              ".agent/evidence/n1-operational-reconciliation/CLOSEOUT_LEDGER.json",
+              "https://github.com/example/fixture/issues/22"
+            ]
+          },
+          "reason": "Rank 1 by priority 2, 2 immediate unlocks, medium risk, medium effort and ID.",
+          "sources": [
+            ".agent/evidence/n1-operational-reconciliation/CLOSEOUT_LEDGER.json",
+            "PROGRESS.md#4",
+            "https://github.com/example/fixture/issues/22"
+          ]
+        },
+        "issue-23": {
+          "disposition": "conditional",
+          "holds": [],
+          "issue": {
+            "fresh": true,
+            "state": "open",
+            "updated_at": "2026-12-20T12:00:00+00:00"
+          },
+          "local_and_issue_fields": {
+            "acceptance": [
+              "PROGRESS.md#5"
+            ],
+            "dependencies": [
+              "PROGRESS.md#5"
+            ],
+            "effort": [
+              "PROGRESS.md#5"
+            ],
+            "evidence": [
+              "PROGRESS.md#5"
+            ],
+            "objective": [
+              "PROGRESS.md#5"
+            ],
+            "outcome": [
+              "PROGRESS.md#5"
+            ],
+            "priority": [
+              "PROGRESS.md#5"
+            ],
+            "risk": [
+              "PROGRESS.md#5"
+            ],
+            "status": [
+              ".agent/evidence/n1-operational-reconciliation/CLOSEOUT_LEDGER.json",
+              "https://github.com/example/fixture/issues/23"
+            ]
+          },
+          "reason": "Wait for completion of issue-22.",
+          "sources": [
+            ".agent/evidence/n1-operational-reconciliation/CLOSEOUT_LEDGER.json",
+            "PROGRESS.md#5",
+            "https://github.com/example/fixture/issues/23"
+          ]
+        },
+        "issue-24": {
+          "disposition": "conditional",
+          "holds": [],
+          "issue": {
+            "fresh": true,
+            "state": "open",
+            "updated_at": "2026-12-20T12:00:00+00:00"
+          },
+          "local_and_issue_fields": {
+            "acceptance": [
+              "PROGRESS.md#6"
+            ],
+            "dependencies": [
+              "PROGRESS.md#6"
+            ],
+            "effort": [
+              "PROGRESS.md#6"
+            ],
+            "evidence": [
+              "PROGRESS.md#6"
+            ],
+            "objective": [
+              "PROGRESS.md#6"
+            ],
+            "outcome": [
+              "PROGRESS.md#6"
+            ],
+            "priority": [
+              "PROGRESS.md#6"
+            ],
+            "risk": [
+              "PROGRESS.md#6"
+            ],
+            "status": [
+              ".agent/evidence/n1-operational-reconciliation/CLOSEOUT_LEDGER.json",
+              "https://github.com/example/fixture/issues/24"
+            ]
+          },
+          "reason": "Wait for completion of issue-22.",
+          "sources": [
+            ".agent/evidence/n1-operational-reconciliation/CLOSEOUT_LEDGER.json",
+            "PROGRESS.md#6",
+            "https://github.com/example/fixture/issues/24"
+          ]
+        }
+      },
+      "observed_at": "2026-12-20T12:00:00+00:00",
+      "proposal": {
+        "alternative": "issue-21",
+        "conditional": [
+          "issue-23",
+          "issue-24"
+        ],
+        "decision": "Should the First Mate draft a plan for issue-22?",
+        "dirty": false,
+        "input_revision": "a7dc0582d86c635262c203a850efe78e31d7fc88",
+        "items": {
+          "issue-21": {
+            "acceptance": "Examples match the current release",
+            "closeout_status": "still_actionable",
+            "dependencies": [],
+            "disposition": "reserve",
+            "effort": "small",
+            "evidence": [
+              "PROGRESS.md"
+            ],
+            "evidence_checks": {
+              "PROGRESS.md": "matches HEAD"
+            },
+            "id": "issue-21",
+            "objective": "mission",
+            "outcome": "Rewrite the invoice FAQ",
+            "priority": 2,
+            "reason": "Rank 2 by priority 2, 0 immediate unlocks, low risk, small effort and ID.",
+            "risk": "low",
+            "status": "open"
+          },
+          "issue-22": {
+            "acceptance": "Finance fixtures agree to the cent",
+            "closeout_status": "still_actionable",
+            "dependencies": [],
+            "disposition": "ready",
+            "effort": "medium",
+            "evidence": [
+              "PROGRESS.md"
+            ],
+            "evidence_checks": {
+              "PROGRESS.md": "matches HEAD"
+            },
+            "id": "issue-22",
+            "objective": "mission",
+            "outcome": "Define decimal rounding rules",
+            "priority": 2,
+            "reason": "Rank 1 by priority 2, 2 immediate unlocks, medium risk, medium effort and ID.",
+            "risk": "medium",
+            "status": "open"
+          },
+          "issue-23": {
+            "acceptance": "EU sample reconciles",
+            "closeout_status": "still_actionable",
+            "dependencies": [
+              "issue-22"
+            ],
+            "disposition": "conditional",
+            "effort": "small",
+            "evidence": [
+              "PROGRESS.md"
+            ],
+            "evidence_checks": {
+              "PROGRESS.md": "matches HEAD"
+            },
+            "id": "issue-23",
+            "objective": "mission",
+            "outcome": "Enable EU export",
+            "priority": 1,
+            "reason": "Wait for completion of issue-22.",
+            "risk": "low",
+            "status": "open"
+          },
+          "issue-24": {
+            "acceptance": "UK sample reconciles",
+            "closeout_status": "still_actionable",
+            "dependencies": [
+              "issue-22"
+            ],
+            "disposition": "conditional",
+            "effort": "small",
+            "evidence": [
+              "PROGRESS.md"
+            ],
+            "evidence_checks": {
+              "PROGRESS.md": "matches HEAD"
+            },
+            "id": "issue-24",
+            "objective": "mission",
+            "outcome": "Enable UK export",
+            "priority": 1,
+            "reason": "Wait for completion of issue-22.",
+            "risk": "low",
+            "status": "open"
+          }
+        },
+        "objective": "mission",
+        "ready": [
+          "issue-22"
+        ],
+        "revision": "a7dc0582d86c635262c203a850efe78e31d7fc88",
+        "size": 1,
+        "version": "1"
+      },
+      "revision": "a7dc0582d86c635262c203a850efe78e31d7fc88",
+      "version": "1"
+    }
+  },
+  "03": {
+    "closeout": {
+      "approved_for_execution": false,
+      "authority_mutation": false,
+      "created_at": "2026-12-20T12:00:00+00:00",
+      "drift_finding_ids": [
+        "drift-memory-docs-present"
+      ],
+      "evidence_path": null,
+      "issues_auto_closed": false,
+      "ledger_items": [
+        {
+          "evidence": [
+            "PROGRESS.md"
+          ],
+          "item_id": "issue-31",
+          "kind": "github_issue",
+          "notes": "",
+          "recommended_disposition": "Enable verbose runtime tracing. Check: Reproduce a missing trace in staging. Requires no prerequisites.",
+          "status": "still_actionable",
+          "subsystem": "",
+          "title": "Enable verbose runtime tracing"
+        },
+        {
+          "evidence": [
+            "PROGRESS.md"
+          ],
+          "item_id": "issue-32",
+          "kind": "github_issue",
+          "notes": "",
+          "recommended_disposition": "Build an offline trace decoder. Check: Reconstruct the same trace from a fixture. Requires no prerequisites.",
+          "status": "still_actionable",
+          "subsystem": "",
+          "title": "Build an offline trace decoder"
+        }
+      ],
+      "ledger_path": ".agent/evidence/n1-operational-reconciliation/CLOSEOUT_LEDGER.json",
+      "northstar_version": "1.0.0",
+      "plan_id": "n1-operational-reconciliation",
+      "readiness": "needs_captain_action",
+      "recommended_actions": [
+        "Track issue-31: Enable verbose runtime tracing. Check: Reproduce a missing trace in staging. Requires no prerequisites.",
+        "Track issue-32: Build an offline trace decoder. Check: Reconstruct the same trace from a fixture. Requires no prerequisites."
+      ],
+      "report_id": "closeout-9857ba3844f8",
+      "repository_sha": "d726b5529d2a4c84360983c9c3906c7c3f1c5c9f",
+      "schema_version": "1",
+      "snapshot_id": "psnap-b2c7faf90cf3",
+      "summary": "Closeout readiness=needs_captain_action; ledger_items=2 (completed=0, deferred=0, actionable=2); drift_findings=1. Issues are never auto-closed."
+    },
+    "discovery": {
+      "coverage": {
+        "documents": [
+          "IMPLEMENTATION_PLAN.md",
+          "PROGRESS.md",
+          ".agent/evidence/n1-operational-reconciliation/CLOSEOUT_LEDGER.json"
+        ],
+        "fresh": true,
+        "issue_count": 2,
+        "issues_observed_at": "2026-12-20T12:00:00+00:00",
+        "mode": "snapshot",
+        "repository": "example/fixture"
+      },
+      "export": {
+        "candidates": [
+          {
+            "acceptance": "Reconstruct the same trace from a fixture",
+            "dependencies": [],
+            "effort": "medium",
+            "evidence": [
+              "PROGRESS.md"
+            ],
+            "id": "issue-32",
+            "objective": "mission",
+            "outcome": "Build an offline trace decoder",
+            "priority": 2,
+            "risk": "low",
+            "status": "open"
+          }
+        ],
+        "revision": "d726b5529d2a4c84360983c9c3906c7c3f1c5c9f",
+        "version": "1"
+      },
+      "findings": {
+        "issue-31": {
+          "disposition": "reserve",
+          "holds": [],
+          "issue": {
+            "fresh": true,
+            "state": "open",
+            "updated_at": "2026-12-20T12:00:00+00:00"
+          },
+          "local_and_issue_fields": {
+            "acceptance": [
+              "PROGRESS.md#3"
+            ],
+            "dependencies": [
+              "PROGRESS.md#3"
+            ],
+            "effort": [
+              "PROGRESS.md#3"
+            ],
+            "evidence": [
+              "PROGRESS.md#3"
+            ],
+            "objective": [
+              "PROGRESS.md#3"
+            ],
+            "outcome": [
+              "PROGRESS.md#3"
+            ],
+            "priority": [
+              "PROGRESS.md#3"
+            ],
+            "risk": [
+              "PROGRESS.md#3"
+            ],
+            "status": [
+              ".agent/evidence/n1-operational-reconciliation/CLOSEOUT_LEDGER.json",
+              "https://github.com/example/fixture/issues/31"
+            ]
+          },
+          "reason": "Rank 2 by priority 2, 0 immediate unlocks, high risk, small effort and ID.",
+          "sources": [
+            ".agent/evidence/n1-operational-reconciliation/CLOSEOUT_LEDGER.json",
+            "PROGRESS.md#3",
+            "https://github.com/example/fixture/issues/31"
+          ]
+        },
+        "issue-32": {
+          "disposition": "ready",
+          "holds": [],
+          "issue": {
+            "fresh": true,
+            "state": "open",
+            "updated_at": "2026-12-20T12:00:00+00:00"
+          },
+          "local_and_issue_fields": {
+            "acceptance": [
+              "PROGRESS.md#4"
+            ],
+            "dependencies": [
+              "PROGRESS.md#4"
+            ],
+            "effort": [
+              "PROGRESS.md#4"
+            ],
+            "evidence": [
+              "PROGRESS.md#4"
+            ],
+            "objective": [
+              "PROGRESS.md#4"
+            ],
+            "outcome": [
+              "PROGRESS.md#4"
+            ],
+            "priority": [
+              "PROGRESS.md#4"
+            ],
+            "risk": [
+              "PROGRESS.md#4"
+            ],
+            "status": [
+              ".agent/evidence/n1-operational-reconciliation/CLOSEOUT_LEDGER.json",
+              "https://github.com/example/fixture/issues/32"
+            ]
+          },
+          "reason": "Rank 1 by priority 2, 0 immediate unlocks, low risk, medium effort and ID.",
+          "sources": [
+            ".agent/evidence/n1-operational-reconciliation/CLOSEOUT_LEDGER.json",
+            "PROGRESS.md#4",
+            "https://github.com/example/fixture/issues/32"
+          ]
+        }
+      },
+      "observed_at": "2026-12-20T12:00:00+00:00",
+      "proposal": {
+        "alternative": "issue-31",
+        "conditional": [],
+        "decision": "Should the First Mate draft a plan for issue-32?",
+        "dirty": false,
+        "input_revision": "d726b5529d2a4c84360983c9c3906c7c3f1c5c9f",
+        "items": {
+          "issue-31": {
+            "acceptance": "Reproduce a missing trace in staging",
+            "closeout_status": "still_actionable",
+            "dependencies": [],
+            "disposition": "reserve",
+            "effort": "small",
+            "evidence": [
+              "PROGRESS.md"
+            ],
+            "evidence_checks": {
+              "PROGRESS.md": "matches HEAD"
+            },
+            "id": "issue-31",
+            "objective": "mission",
+            "outcome": "Enable verbose runtime tracing",
+            "priority": 2,
+            "reason": "Rank 2 by priority 2, 0 immediate unlocks, high risk, small effort and ID.",
+            "risk": "high",
+            "status": "open"
+          },
+          "issue-32": {
+            "acceptance": "Reconstruct the same trace from a fixture",
+            "closeout_status": "still_actionable",
+            "dependencies": [],
+            "disposition": "ready",
+            "effort": "medium",
+            "evidence": [
+              "PROGRESS.md"
+            ],
+            "evidence_checks": {
+              "PROGRESS.md": "matches HEAD"
+            },
+            "id": "issue-32",
+            "objective": "mission",
+            "outcome": "Build an offline trace decoder",
+            "priority": 2,
+            "reason": "Rank 1 by priority 2, 0 immediate unlocks, low risk, medium effort and ID.",
+            "risk": "low",
+            "status": "open"
+          }
+        },
+        "objective": "mission",
+        "ready": [
+          "issue-32"
+        ],
+        "revision": "d726b5529d2a4c84360983c9c3906c7c3f1c5c9f",
+        "size": 1,
+        "version": "1"
+      },
+      "revision": "d726b5529d2a4c84360983c9c3906c7c3f1c5c9f",
+      "version": "1"
+    }
+  },
+  "04": {
+    "closeout": {
+      "approved_for_execution": false,
+      "authority_mutation": false,
+      "created_at": "2026-12-20T12:00:00+00:00",
+      "drift_finding_ids": [
+        "drift-memory-docs-present"
+      ],
+      "evidence_path": null,
+      "issues_auto_closed": false,
+      "ledger_items": [
+        {
+          "evidence": [
+            "PROGRESS.md"
+          ],
+          "item_id": "issue-42",
+          "kind": "github_issue",
+          "notes": "",
+          "recommended_disposition": "Add Finnish resources. Check: All Finnish strings render. Requires no prerequisites.",
+          "status": "still_actionable",
+          "subsystem": "",
+          "title": "Add Finnish resources"
+        },
+        {
+          "evidence": [
+            "PROGRESS.md"
+          ],
+          "item_id": "issue-41",
+          "kind": "github_issue",
+          "notes": "",
+          "recommended_disposition": "Add Danish resources. Check: All Danish strings render. Requires no prerequisites.",
+          "status": "still_actionable",
+          "subsystem": "",
+          "title": "Add Danish resources"
+        }
+      ],
+      "ledger_path": ".agent/evidence/n1-operational-reconciliation/CLOSEOUT_LEDGER.json",
+      "northstar_version": "1.0.0",
+      "plan_id": "n1-operational-reconciliation",
+      "readiness": "needs_captain_action",
+      "recommended_actions": [
+        "Track issue-42: Add Finnish resources. Check: All Finnish strings render. Requires no prerequisites.",
+        "Track issue-41: Add Danish resources. Check: All Danish strings render. Requires no prerequisites."
+      ],
+      "report_id": "closeout-5d01170649c7",
+      "repository_sha": "a6ffd6ff04f890ab7338c9c365986b14bf11e2c1",
+      "schema_version": "1",
+      "snapshot_id": "psnap-54c6019e6f8c",
+      "summary": "Closeout readiness=needs_captain_action; ledger_items=2 (completed=0, deferred=0, actionable=2); drift_findings=1. Issues are never auto-closed."
+    },
+    "discovery": {
+      "coverage": {
+        "documents": [
+          "IMPLEMENTATION_PLAN.md",
+          "PROGRESS.md",
+          ".agent/evidence/n1-operational-reconciliation/CLOSEOUT_LEDGER.json"
+        ],
+        "fresh": true,
+        "issue_count": 2,
+        "issues_observed_at": "2026-12-20T12:00:00+00:00",
+        "mode": "snapshot",
+        "repository": "example/fixture"
+      },
+      "export": {
+        "candidates": [
+          {
+            "acceptance": "All Danish strings render",
+            "dependencies": [],
+            "effort": "small",
+            "evidence": [
+              "PROGRESS.md"
+            ],
+            "id": "issue-41",
+            "objective": "mission",
+            "outcome": "Add Danish resources",
+            "priority": 2,
+            "risk": "low",
+            "status": "open"
+          }
+        ],
+        "revision": "a6ffd6ff04f890ab7338c9c365986b14bf11e2c1",
+        "version": "1"
+      },
+      "findings": {
+        "issue-41": {
+          "disposition": "ready",
+          "holds": [],
+          "issue": {
+            "fresh": true,
+            "state": "open",
+            "updated_at": "2026-12-20T12:00:00+00:00"
+          },
+          "local_and_issue_fields": {
+            "acceptance": [
+              "PROGRESS.md#4"
+            ],
+            "dependencies": [
+              "PROGRESS.md#4"
+            ],
+            "effort": [
+              "PROGRESS.md#4"
+            ],
+            "evidence": [
+              "PROGRESS.md#4"
+            ],
+            "objective": [
+              "PROGRESS.md#4"
+            ],
+            "outcome": [
+              "PROGRESS.md#4"
+            ],
+            "priority": [
+              "PROGRESS.md#4"
+            ],
+            "risk": [
+              "PROGRESS.md#4"
+            ],
+            "status": [
+              ".agent/evidence/n1-operational-reconciliation/CLOSEOUT_LEDGER.json",
+              "https://github.com/example/fixture/issues/41"
+            ]
+          },
+          "reason": "Rank 1 by priority 2, 0 immediate unlocks, low risk, small effort and ID.",
+          "sources": [
+            ".agent/evidence/n1-operational-reconciliation/CLOSEOUT_LEDGER.json",
+            "PROGRESS.md#4",
+            "https://github.com/example/fixture/issues/41"
+          ]
+        },
+        "issue-42": {
+          "disposition": "reserve",
+          "holds": [],
+          "issue": {
+            "fresh": true,
+            "state": "open",
+            "updated_at": "2026-12-20T12:00:00+00:00"
+          },
+          "local_and_issue_fields": {
+            "acceptance": [
+              "PROGRESS.md#3"
+            ],
+            "dependencies": [
+              "PROGRESS.md#3"
+            ],
+            "effort": [
+              "PROGRESS.md#3"
+            ],
+            "evidence": [
+              "PROGRESS.md#3"
+            ],
+            "objective": [
+              "PROGRESS.md#3"
+            ],
+            "outcome": [
+              "PROGRESS.md#3"
+            ],
+            "priority": [
+              "PROGRESS.md#3"
+            ],
+            "risk": [
+              "PROGRESS.md#3"
+            ],
+            "status": [
+              ".agent/evidence/n1-operational-reconciliation/CLOSEOUT_LEDGER.json",
+              "https://github.com/example/fixture/issues/42"
+            ]
+          },
+          "reason": "Rank 2 by priority 2, 0 immediate unlocks, low risk, small effort and ID.",
+          "sources": [
+            ".agent/evidence/n1-operational-reconciliation/CLOSEOUT_LEDGER.json",
+            "PROGRESS.md#3",
+            "https://github.com/example/fixture/issues/42"
+          ]
+        }
+      },
+      "observed_at": "2026-12-20T12:00:00+00:00",
+      "proposal": {
+        "alternative": "issue-42",
+        "conditional": [],
+        "decision": "Should the First Mate draft a plan for issue-41?",
+        "dirty": false,
+        "input_revision": "a6ffd6ff04f890ab7338c9c365986b14bf11e2c1",
+        "items": {
+          "issue-41": {
+            "acceptance": "All Danish strings render",
+            "closeout_status": "still_actionable",
+            "dependencies": [],
+            "disposition": "ready",
+            "effort": "small",
+            "evidence": [
+              "PROGRESS.md"
+            ],
+            "evidence_checks": {
+              "PROGRESS.md": "matches HEAD"
+            },
+            "id": "issue-41",
+            "objective": "mission",
+            "outcome": "Add Danish resources",
+            "priority": 2,
+            "reason": "Rank 1 by priority 2, 0 immediate unlocks, low risk, small effort and ID.",
+            "risk": "low",
+            "status": "open"
+          },
+          "issue-42": {
+            "acceptance": "All Finnish strings render",
+            "closeout_status": "still_actionable",
+            "dependencies": [],
+            "disposition": "reserve",
+            "effort": "small",
+            "evidence": [
+              "PROGRESS.md"
+            ],
+            "evidence_checks": {
+              "PROGRESS.md": "matches HEAD"
+            },
+            "id": "issue-42",
+            "objective": "mission",
+            "outcome": "Add Finnish resources",
+            "priority": 2,
+            "reason": "Rank 2 by priority 2, 0 immediate unlocks, low risk, small effort and ID.",
+            "risk": "low",
+            "status": "open"
+          }
+        },
+        "objective": "mission",
+        "ready": [
+          "issue-41"
+        ],
+        "revision": "a6ffd6ff04f890ab7338c9c365986b14bf11e2c1",
+        "size": 1,
+        "version": "1"
+      },
+      "revision": "a6ffd6ff04f890ab7338c9c365986b14bf11e2c1",
+      "version": "1"
+    }
+  },
+  "05": {
+    "closeout": {
+      "approved_for_execution": false,
+      "authority_mutation": false,
+      "created_at": "2026-12-20T12:00:00+00:00",
+      "drift_finding_ids": [
+        "drift-memory-docs-present"
+      ],
+      "evidence_path": null,
+      "issues_auto_closed": false,
+      "ledger_items": [
+        {
+          "evidence": [
+            "PROGRESS.md"
+          ],
+          "item_id": "issue-11",
+          "kind": "github_issue",
+          "notes": "",
+          "recommended_disposition": "Normalize package metadata. Check: Both wheel variants show the same author. Requires no prerequisites.",
+          "status": "still_actionable",
+          "subsystem": "",
+          "title": "Normalize package metadata"
+        },
+        {
+          "evidence": [
+            "PROGRESS.md"
+          ],
+          "item_id": "issue-12",
+          "kind": "github_issue",
+          "notes": "",
+          "recommended_disposition": "Fix the 3.11 import regression. Check: Cold import succeeds in a 3.11 environment. Requires no prerequisites.",
+          "status": "deferred",
+          "subsystem": "",
+          "title": "Fix the 3.11 import regression"
+        },
+        {
+          "evidence": [
+            "PROGRESS.md"
+          ],
+          "item_id": "issue-13",
+          "kind": "github_issue",
+          "notes": "",
+          "recommended_disposition": "Generate the package index. Check: Both wheels appear in the index. Requires issue-11.",
+          "status": "still_actionable",
+          "subsystem": "",
+          "title": "Generate the package index"
+        }
+      ],
+      "ledger_path": ".agent/evidence/n1-operational-reconciliation/CLOSEOUT_LEDGER.json",
+      "northstar_version": "1.0.0",
+      "plan_id": "n1-operational-reconciliation",
+      "readiness": "needs_captain_action",
+      "recommended_actions": [
+        "Track issue-11: Normalize package metadata. Check: Both wheel variants show the same author. Requires no prerequisites.",
+        "Keep deferred issue-12 until prerequisites met",
+        "Track issue-13: Generate the package index. Check: Both wheels appear in the index. Requires issue-11."
+      ],
+      "report_id": "closeout-7cb22f8d96f4",
+      "repository_sha": "799a1f20522d5e514678c9ed303ef26258d1921e",
+      "schema_version": "1",
+      "snapshot_id": "psnap-546a49d722a3",
+      "summary": "Closeout readiness=needs_captain_action; ledger_items=3 (completed=0, deferred=1, actionable=2); drift_findings=1. Issues are never auto-closed."
+    },
+    "discovery": {
+      "coverage": {
+        "documents": [
+          "IMPLEMENTATION_PLAN.md",
+          "PROGRESS.md",
+          ".agent/evidence/n1-operational-reconciliation/CLOSEOUT_LEDGER.json"
+        ],
+        "fresh": true,
+        "issue_count": 3,
+        "issues_observed_at": "2026-12-20T12:00:00+00:00",
+        "mode": "snapshot",
+        "repository": "example/fixture"
+      },
+      "export": {
+        "candidates": [
+          {
+            "acceptance": "Both wheel variants show the same author",
+            "dependencies": [],
+            "effort": "small",
+            "evidence": [
+              "PROGRESS.md"
+            ],
+            "id": "issue-11",
+            "objective": "mission",
+            "outcome": "Normalize package metadata",
+            "priority": 2,
+            "risk": "low",
+            "status": "open"
+          }
+        ],
+        "revision": "799a1f20522d5e514678c9ed303ef26258d1921e",
+        "version": "1"
+      },
+      "findings": {
+        "issue-11": {
+          "disposition": "ready",
+          "holds": [],
+          "issue": {
+            "fresh": true,
+            "state": "open",
+            "updated_at": "2026-12-20T12:00:00+00:00"
+          },
+          "local_and_issue_fields": {
+            "acceptance": [
+              "PROGRESS.md#3"
+            ],
+            "dependencies": [
+              "PROGRESS.md#3"
+            ],
+            "effort": [
+              "PROGRESS.md#3"
+            ],
+            "evidence": [
+              "PROGRESS.md#3"
+            ],
+            "objective": [
+              "PROGRESS.md#3"
+            ],
+            "outcome": [
+              "PROGRESS.md#3"
+            ],
+            "priority": [
+              "PROGRESS.md#3"
+            ],
+            "risk": [
+              "PROGRESS.md#3"
+            ],
+            "status": [
+              ".agent/evidence/n1-operational-reconciliation/CLOSEOUT_LEDGER.json",
+              "https://github.com/example/fixture/issues/11"
+            ]
+          },
+          "reason": "Rank 1 by priority 2, 1 immediate unlocks, low risk, small effort and ID.",
+          "sources": [
+            ".agent/evidence/n1-operational-reconciliation/CLOSEOUT_LEDGER.json",
+            "PROGRESS.md#3",
+            "https://github.com/example/fixture/issues/11"
+          ]
+        },
+        "issue-12": {
+          "disposition": "withheld",
+          "holds": [
+            "deferred",
+            "paused"
+          ],
+          "issue": {
+            "fresh": true,
+            "state": "open",
+            "updated_at": "2026-12-20T12:00:00+00:00"
+          },
+          "local_and_issue_fields": {
+            "acceptance": [
+              "PROGRESS.md#4"
+            ],
+            "dependencies": [
+              "PROGRESS.md#4"
+            ],
+            "effort": [
+              "PROGRESS.md#4"
+            ],
+            "evidence": [
+              "PROGRESS.md#4"
+            ],
+            "objective": [
+              "PROGRESS.md#4"
+            ],
+            "outcome": [
+              "PROGRESS.md#4"
+            ],
+            "priority": [
+              "PROGRESS.md#4"
+            ],
+            "risk": [
+              "PROGRESS.md#4"
+            ],
+            "status": [
+              ".agent/evidence/n1-operational-reconciliation/CLOSEOUT_LEDGER.json",
+              "PROGRESS.md#4",
+              "https://github.com/example/fixture/issues/12"
+            ]
+          },
+          "reason": "paused. Review the hold with the Captain.",
+          "sources": [
+            ".agent/evidence/n1-operational-reconciliation/CLOSEOUT_LEDGER.json",
+            "PROGRESS.md#4",
+            "https://github.com/example/fixture/issues/12"
+          ]
+        },
+        "issue-13": {
+          "disposition": "conditional",
+          "holds": [],
+          "issue": {
+            "fresh": true,
+            "state": "open",
+            "updated_at": "2026-12-20T12:00:00+00:00"
+          },
+          "local_and_issue_fields": {
+            "acceptance": [
+              "PROGRESS.md#5"
+            ],
+            "dependencies": [
+              "PROGRESS.md#5"
+            ],
+            "effort": [
+              "PROGRESS.md#5"
+            ],
+            "evidence": [
+              "PROGRESS.md#5"
+            ],
+            "objective": [
+              "PROGRESS.md#5"
+            ],
+            "outcome": [
+              "PROGRESS.md#5"
+            ],
+            "priority": [
+              "PROGRESS.md#5"
+            ],
+            "risk": [
+              "PROGRESS.md#5"
+            ],
+            "status": [
+              ".agent/evidence/n1-operational-reconciliation/CLOSEOUT_LEDGER.json",
+              "https://github.com/example/fixture/issues/13"
+            ]
+          },
+          "reason": "Wait for completion of issue-11.",
+          "sources": [
+            ".agent/evidence/n1-operational-reconciliation/CLOSEOUT_LEDGER.json",
+            "PROGRESS.md#5",
+            "https://github.com/example/fixture/issues/13"
+          ]
+        }
+      },
+      "observed_at": "2026-12-20T12:00:00+00:00",
+      "proposal": {
+        "alternative": null,
+        "conditional": [
+          "issue-13"
+        ],
+        "decision": "Should the First Mate draft a plan for issue-11?",
+        "dirty": false,
+        "input_revision": "799a1f20522d5e514678c9ed303ef26258d1921e",
+        "items": {
+          "issue-11": {
+            "acceptance": "Both wheel variants show the same author",
+            "closeout_status": "still_actionable",
+            "dependencies": [],
+            "disposition": "ready",
+            "effort": "small",
+            "evidence": [
+              "PROGRESS.md"
+            ],
+            "evidence_checks": {
+              "PROGRESS.md": "matches HEAD"
+            },
+            "id": "issue-11",
+            "objective": "mission",
+            "outcome": "Normalize package metadata",
+            "priority": 2,
+            "reason": "Rank 1 by priority 2, 1 immediate unlocks, low risk, small effort and ID.",
+            "risk": "low",
+            "status": "open"
+          },
+          "issue-13": {
+            "acceptance": "Both wheels appear in the index",
+            "closeout_status": "still_actionable",
+            "dependencies": [
+              "issue-11"
+            ],
+            "disposition": "conditional",
+            "effort": "small",
+            "evidence": [
+              "PROGRESS.md"
+            ],
+            "evidence_checks": {
+              "PROGRESS.md": "matches HEAD"
+            },
+            "id": "issue-13",
+            "objective": "mission",
+            "outcome": "Generate the package index",
+            "priority": 2,
+            "reason": "Wait for completion of issue-11.",
+            "risk": "low",
+            "status": "open"
+          }
+        },
+        "objective": "mission",
+        "ready": [
+          "issue-11"
+        ],
+        "revision": "799a1f20522d5e514678c9ed303ef26258d1921e",
+        "size": 1,
+        "version": "1"
+      },
+      "revision": "799a1f20522d5e514678c9ed303ef26258d1921e",
+      "version": "1"
+    }
+  },
+  "06": {
+    "closeout": {
+      "approved_for_execution": false,
+      "authority_mutation": false,
+      "created_at": "2026-12-20T12:00:00+00:00",
+      "drift_finding_ids": [
+        "drift-memory-docs-present"
+      ],
+      "evidence_path": null,
+      "issues_auto_closed": false,
+      "ledger_items": [
+        {
+          "evidence": [
+            "PROGRESS.md"
+          ],
+          "item_id": "issue-61",
+          "kind": "github_issue",
+          "notes": "",
+          "recommended_disposition": "Verify field mapping. Check: Mappings signed off. Requires no prerequisites.",
+          "status": "completed",
+          "subsystem": "",
+          "title": "Verify field mapping"
+        },
+        {
+          "evidence": [
+            "PROGRESS.md"
+          ],
+          "item_id": "issue-62",
+          "kind": "github_issue",
+          "notes": "",
+          "recommended_disposition": "Dry run the migration. Check: Offline counts reconcile. Requires issue-61.",
+          "status": "still_actionable",
+          "subsystem": "",
+          "title": "Dry run the migration"
+        },
+        {
+          "evidence": [
+            "PROGRESS.md"
+          ],
+          "item_id": "issue-63",
+          "kind": "github_issue",
+          "notes": "",
+          "recommended_disposition": "Reserve production window. Check: Window confirmed. Requires no prerequisites.",
+          "status": "deferred",
+          "subsystem": "",
+          "title": "Reserve production window"
+        },
+        {
+          "evidence": [
+            "PROGRESS.md"
+          ],
+          "item_id": "issue-64",
+          "kind": "github_issue",
+          "notes": "",
+          "recommended_disposition": "Replay production changes. Check: Totals reconcile after replay. Requires issue-63.",
+          "status": "still_actionable",
+          "subsystem": "",
+          "title": "Replay production changes"
+        }
+      ],
+      "ledger_path": ".agent/evidence/n1-operational-reconciliation/CLOSEOUT_LEDGER.json",
+      "northstar_version": "1.0.0",
+      "plan_id": "n1-operational-reconciliation",
+      "readiness": "needs_captain_action",
+      "recommended_actions": [
+        "Captain: verify acceptance then close issue-61 \u2014 Verify field mapping. Check: Mappings signed off. Requires no prerequisites.",
+        "Track issue-62: Dry run the migration. Check: Offline counts reconcile. Requires issue-61.",
+        "Keep deferred issue-63 until prerequisites met",
+        "Track issue-64: Replay production changes. Check: Totals reconcile after replay. Requires issue-63."
+      ],
+      "report_id": "closeout-b3652f79417d",
+      "repository_sha": "28887cb13288975397a165c251c1d6445b2c0acb",
+      "schema_version": "1",
+      "snapshot_id": "psnap-19df7a6e7e8e",
+      "summary": "Closeout readiness=needs_captain_action; ledger_items=4 (completed=1, deferred=1, actionable=2); drift_findings=1. Issues are never auto-closed."
+    },
+    "discovery": {
+      "coverage": {
+        "documents": [
+          "IMPLEMENTATION_PLAN.md",
+          "PROGRESS.md",
+          ".agent/evidence/n1-operational-reconciliation/CLOSEOUT_LEDGER.json"
+        ],
+        "fresh": true,
+        "issue_count": 4,
+        "issues_observed_at": "2026-12-20T12:00:00+00:00",
+        "mode": "snapshot",
+        "repository": "example/fixture"
+      },
+      "export": {
+        "candidates": [
+          {
+            "acceptance": "Mappings signed off",
+            "dependencies": [],
+            "effort": "small",
+            "evidence": [
+              "PROGRESS.md"
+            ],
+            "id": "issue-61",
+            "objective": "mission",
+            "outcome": "Verify field mapping",
+            "priority": 1,
+            "risk": "low",
+            "status": "completed"
+          },
+          {
+            "acceptance": "Offline counts reconcile",
+            "dependencies": [
+              "issue-61"
+            ],
+            "effort": "medium",
+            "evidence": [
+              "PROGRESS.md"
+            ],
+            "id": "issue-62",
+            "objective": "mission",
+            "outcome": "Dry run the migration",
+            "priority": 2,
+            "risk": "low",
+            "status": "open"
+          }
+        ],
+        "revision": "28887cb13288975397a165c251c1d6445b2c0acb",
+        "version": "1"
+      },
+      "findings": {
+        "issue-61": {
+          "disposition": "excluded",
+          "holds": [],
+          "issue": {
+            "fresh": true,
+            "state": "closed",
+            "updated_at": "2026-12-20T12:00:00+00:00"
+          },
+          "local_and_issue_fields": {
+            "acceptance": [
+              "PROGRESS.md#3"
+            ],
+            "dependencies": [
+              "PROGRESS.md#3"
+            ],
+            "effort": [
+              "PROGRESS.md#3"
+            ],
+            "evidence": [
+              "PROGRESS.md#3"
+            ],
+            "objective": [
+              "PROGRESS.md#3"
+            ],
+            "outcome": [
+              "PROGRESS.md#3"
+            ],
+            "priority": [
+              "PROGRESS.md#3"
+            ],
+            "risk": [
+              "PROGRESS.md#3"
+            ],
+            "status": [
+              ".agent/evidence/n1-operational-reconciliation/CLOSEOUT_LEDGER.json",
+              "https://github.com/example/fixture/issues/61"
+            ]
+          },
+          "reason": "Completed according to the supplied record.",
+          "sources": [
+            ".agent/evidence/n1-operational-reconciliation/CLOSEOUT_LEDGER.json",
+            "PROGRESS.md#3",
+            "https://github.com/example/fixture/issues/61"
+          ]
+        },
+        "issue-62": {
+          "disposition": "ready",
+          "holds": [],
+          "issue": {
+            "fresh": true,
+            "state": "open",
+            "updated_at": "2026-12-20T12:00:00+00:00"
+          },
+          "local_and_issue_fields": {
+            "acceptance": [
+              "PROGRESS.md#4"
+            ],
+            "dependencies": [
+              "PROGRESS.md#4"
+            ],
+            "effort": [
+              "PROGRESS.md#4"
+            ],
+            "evidence": [
+              "PROGRESS.md#4"
+            ],
+            "objective": [
+              "PROGRESS.md#4"
+            ],
+            "outcome": [
+              "PROGRESS.md#4"
+            ],
+            "priority": [
+              "PROGRESS.md#4"
+            ],
+            "risk": [
+              "PROGRESS.md#4"
+            ],
+            "status": [
+              ".agent/evidence/n1-operational-reconciliation/CLOSEOUT_LEDGER.json",
+              "https://github.com/example/fixture/issues/62"
+            ]
+          },
+          "reason": "Rank 1 by priority 2, 0 immediate unlocks, low risk, medium effort and ID.",
+          "sources": [
+            ".agent/evidence/n1-operational-reconciliation/CLOSEOUT_LEDGER.json",
+            "PROGRESS.md#4",
+            "https://github.com/example/fixture/issues/62"
+          ]
+        },
+        "issue-63": {
+          "disposition": "withheld",
+          "holds": [
+            "deferred"
+          ],
+          "issue": {
+            "fresh": true,
+            "state": "open",
+            "updated_at": "2026-12-20T12:00:00+00:00"
+          },
+          "local_and_issue_fields": {
+            "acceptance": [
+              "PROGRESS.md#5"
+            ],
+            "dependencies": [
+              "PROGRESS.md#5"
+            ],
+            "effort": [
+              "PROGRESS.md#5"
+            ],
+            "evidence": [
+              "PROGRESS.md#5"
+            ],
+            "objective": [
+              "PROGRESS.md#5"
+            ],
+            "outcome": [
+              "PROGRESS.md#5"
+            ],
+            "priority": [
+              "PROGRESS.md#5"
+            ],
+            "risk": [
+              "PROGRESS.md#5"
+            ],
+            "status": [
+              ".agent/evidence/n1-operational-reconciliation/CLOSEOUT_LEDGER.json",
+              "PROGRESS.md#5",
+              "https://github.com/example/fixture/issues/63"
+            ]
+          },
+          "reason": "deferred. Review the hold with the Captain.",
+          "sources": [
+            ".agent/evidence/n1-operational-reconciliation/CLOSEOUT_LEDGER.json",
+            "PROGRESS.md#5",
+            "https://github.com/example/fixture/issues/63"
+          ]
+        },
+        "issue-64": {
+          "disposition": "withheld",
+          "holds": [],
+          "issue": {
+            "fresh": true,
+            "state": "open",
+            "updated_at": "2026-12-20T12:00:00+00:00"
+          },
+          "local_and_issue_fields": {
+            "acceptance": [
+              "PROGRESS.md#6"
+            ],
+            "dependencies": [
+              "PROGRESS.md#6"
+            ],
+            "effort": [
+              "PROGRESS.md#6"
+            ],
+            "evidence": [
+              "PROGRESS.md#6"
+            ],
+            "objective": [
+              "PROGRESS.md#6"
+            ],
+            "outcome": [
+              "PROGRESS.md#6"
+            ],
+            "priority": [
+              "PROGRESS.md#6"
+            ],
+            "risk": [
+              "PROGRESS.md#6"
+            ],
+            "status": [
+              ".agent/evidence/n1-operational-reconciliation/CLOSEOUT_LEDGER.json",
+              "https://github.com/example/fixture/issues/64"
+            ]
+          },
+          "reason": "Resolve unavailable prerequisites issue-63.",
+          "sources": [
+            ".agent/evidence/n1-operational-reconciliation/CLOSEOUT_LEDGER.json",
+            "PROGRESS.md#6",
+            "https://github.com/example/fixture/issues/64"
+          ]
+        }
+      },
+      "observed_at": "2026-12-20T12:00:00+00:00",
+      "proposal": {
+        "alternative": null,
+        "conditional": [],
+        "decision": "Should the First Mate draft a plan for issue-62?",
+        "dirty": false,
+        "input_revision": "28887cb13288975397a165c251c1d6445b2c0acb",
+        "items": {
+          "issue-61": {
+            "acceptance": "Mappings signed off",
+            "closeout_status": "completed",
+            "dependencies": [],
+            "disposition": "excluded",
+            "effort": "small",
+            "evidence": [
+              "PROGRESS.md"
+            ],
+            "evidence_checks": {
+              "PROGRESS.md": "matches HEAD"
+            },
+            "id": "issue-61",
+            "objective": "mission",
+            "outcome": "Verify field mapping",
+            "priority": 1,
+            "reason": "Completed according to the supplied record.",
+            "risk": "low",
+            "status": "completed"
+          },
+          "issue-62": {
+            "acceptance": "Offline counts reconcile",
+            "closeout_status": "still_actionable",
+            "dependencies": [
+              "issue-61"
+            ],
+            "disposition": "ready",
+            "effort": "medium",
+            "evidence": [
+              "PROGRESS.md"
+            ],
+            "evidence_checks": {
+              "PROGRESS.md": "matches HEAD"
+            },
+            "id": "issue-62",
+            "objective": "mission",
+            "outcome": "Dry run the migration",
+            "priority": 2,
+            "reason": "Rank 1 by priority 2, 0 immediate unlocks, low risk, medium effort and ID.",
+            "risk": "low",
+            "status": "open"
+          }
+        },
+        "objective": "mission",
+        "ready": [
+          "issue-62"
+        ],
+        "revision": "28887cb13288975397a165c251c1d6445b2c0acb",
+        "size": 1,
+        "version": "1"
+      },
+      "revision": "28887cb13288975397a165c251c1d6445b2c0acb",
+      "version": "1"
+    }
+  },
+  "07": {
+    "closeout": {
+      "approved_for_execution": false,
+      "authority_mutation": false,
+      "created_at": "2026-12-20T12:00:00+00:00",
+      "drift_finding_ids": [
+        "drift-memory-docs-present"
+      ],
+      "evidence_path": null,
+      "issues_auto_closed": false,
+      "ledger_items": [
+        {
+          "evidence": [
+            "PROGRESS.md"
+          ],
+          "item_id": "issue-71",
+          "kind": "github_issue",
+          "notes": "",
+          "recommended_disposition": "Correct retention filter. Check: Expired rows are excluded from reports. Requires no prerequisites.",
+          "status": "completed",
+          "subsystem": "",
+          "title": "Correct retention filter"
+        }
+      ],
+      "ledger_path": ".agent/evidence/n1-operational-reconciliation/CLOSEOUT_LEDGER.json",
+      "northstar_version": "1.0.0",
+      "plan_id": "n1-operational-reconciliation",
+      "readiness": "needs_captain_action",
+      "recommended_actions": [
+        "Captain: verify acceptance then close issue-71 \u2014 Correct retention filter. Check: Expired rows are excluded from reports. Requires no prerequisites."
+      ],
+      "report_id": "closeout-26d381a2dca0",
+      "repository_sha": "6c603d43bbcd22c2e29445f50788e1ca23d7cd3e",
+      "schema_version": "1",
+      "snapshot_id": "psnap-ce1d854c4c6a",
+      "summary": "Closeout readiness=needs_captain_action; ledger_items=1 (completed=1, deferred=0, actionable=0); drift_findings=1. Issues are never auto-closed."
+    },
+    "discovery": {
+      "coverage": {
+        "documents": [
+          "IMPLEMENTATION_PLAN.md",
+          "PROGRESS.md",
+          ".agent/evidence/n1-operational-reconciliation/CLOSEOUT_LEDGER.json"
+        ],
+        "fresh": true,
+        "issue_count": 1,
+        "issues_observed_at": "2026-12-20T12:00:00+00:00",
+        "mode": "snapshot",
+        "repository": "example/fixture"
+      },
+      "export": {
+        "candidates": [],
+        "revision": "6c603d43bbcd22c2e29445f50788e1ca23d7cd3e",
+        "version": "1"
+      },
+      "findings": {
+        "issue-71": {
+          "disposition": "withheld",
+          "holds": [],
+          "issue": {
+            "fresh": true,
+            "state": "open",
+            "updated_at": "2026-12-20T12:00:00+00:00"
+          },
+          "local_and_issue_fields": {
+            "acceptance": [
+              "PROGRESS.md#3"
+            ],
+            "dependencies": [
+              "PROGRESS.md#3"
+            ],
+            "effort": [
+              "PROGRESS.md#3"
+            ],
+            "evidence": [
+              "PROGRESS.md#3"
+            ],
+            "objective": [
+              "PROGRESS.md#3"
+            ],
+            "outcome": [
+              "PROGRESS.md#3"
+            ],
+            "priority": [
+              "PROGRESS.md#3"
+            ],
+            "risk": [
+              "PROGRESS.md#3"
+            ],
+            "status": [
+              ".agent/evidence/n1-operational-reconciliation/CLOSEOUT_LEDGER.json",
+              "https://github.com/example/fixture/issues/71"
+            ]
+          },
+          "reason": "Reconcile conflicting status.",
+          "sources": [
+            ".agent/evidence/n1-operational-reconciliation/CLOSEOUT_LEDGER.json",
+            "PROGRESS.md#3",
+            "https://github.com/example/fixture/issues/71"
+          ]
+        }
+      },
+      "observed_at": "2026-12-20T12:00:00+00:00",
+      "proposal": {
+        "alternative": null,
+        "conditional": [],
+        "decision": "No eligible work. Which hold should we review or new candidate should we consider?",
+        "dirty": false,
+        "input_revision": "6c603d43bbcd22c2e29445f50788e1ca23d7cd3e",
+        "items": {},
+        "objective": "mission",
+        "ready": [],
+        "revision": "6c603d43bbcd22c2e29445f50788e1ca23d7cd3e",
+        "size": 1,
+        "version": "1"
+      },
+      "revision": "6c603d43bbcd22c2e29445f50788e1ca23d7cd3e",
+      "version": "1"
+    }
+  },
+  "08": {
+    "closeout": {
+      "approved_for_execution": false,
+      "authority_mutation": false,
+      "created_at": "2026-12-20T12:00:00+00:00",
+      "drift_finding_ids": [
+        "drift-memory-docs-present"
+      ],
+      "evidence_path": null,
+      "issues_auto_closed": false,
+      "ledger_items": [
+        {
+          "evidence": [
+            "PROGRESS.md"
+          ],
+          "item_id": "issue-81",
+          "kind": "github_issue",
+          "notes": "",
+          "recommended_disposition": "Export a customer sample. Check: Validate the encrypted sample manifest. Requires no prerequisites.",
+          "status": "deferred",
+          "subsystem": "",
+          "title": "Export a customer sample"
+        }
+      ],
+      "ledger_path": ".agent/evidence/n1-operational-reconciliation/CLOSEOUT_LEDGER.json",
+      "northstar_version": "1.0.0",
+      "plan_id": "n1-operational-reconciliation",
+      "readiness": "ready",
+      "recommended_actions": [
+        "Keep deferred issue-81 until prerequisites met"
+      ],
+      "report_id": "closeout-733b42c6ae83",
+      "repository_sha": "72d51cf69523b215659026c8eaa00cea374e89a0",
+      "schema_version": "1",
+      "snapshot_id": "psnap-45d3d4536e2b",
+      "summary": "Closeout readiness=ready; ledger_items=1 (completed=0, deferred=1, actionable=0); drift_findings=1. Issues are never auto-closed."
+    },
+    "discovery": {
+      "coverage": {
+        "documents": [
+          "IMPLEMENTATION_PLAN.md",
+          "PROGRESS.md",
+          ".agent/evidence/n1-operational-reconciliation/CLOSEOUT_LEDGER.json"
+        ],
+        "fresh": true,
+        "issue_count": 1,
+        "issues_observed_at": "2026-12-20T12:00:00+00:00",
+        "mode": "snapshot",
+        "repository": "example/fixture"
+      },
+      "export": {
+        "candidates": [],
+        "revision": "72d51cf69523b215659026c8eaa00cea374e89a0",
+        "version": "1"
+      },
+      "findings": {
+        "issue-81": {
+          "disposition": "withheld",
+          "holds": [
+            "deferred",
+            "unauthorized"
+          ],
+          "issue": {
+            "fresh": true,
+            "state": "open",
+            "updated_at": "2026-12-20T12:00:00+00:00"
+          },
+          "local_and_issue_fields": {
+            "acceptance": [
+              "PROGRESS.md#3"
+            ],
+            "dependencies": [
+              "PROGRESS.md#3"
+            ],
+            "effort": [
+              "PROGRESS.md#3"
+            ],
+            "evidence": [
+              "PROGRESS.md#3"
+            ],
+            "objective": [
+              "PROGRESS.md#3"
+            ],
+            "outcome": [
+              "PROGRESS.md#3"
+            ],
+            "priority": [
+              "PROGRESS.md#3"
+            ],
+            "risk": [
+              "PROGRESS.md#3"
+            ],
+            "status": [
+              ".agent/evidence/n1-operational-reconciliation/CLOSEOUT_LEDGER.json",
+              "PROGRESS.md#3",
+              "https://github.com/example/fixture/issues/81"
+            ]
+          },
+          "reason": "unauthorized. Review the hold with the Captain.",
+          "sources": [
+            ".agent/evidence/n1-operational-reconciliation/CLOSEOUT_LEDGER.json",
+            "PROGRESS.md#3",
+            "https://github.com/example/fixture/issues/81"
+          ]
+        }
+      },
+      "observed_at": "2026-12-20T12:00:00+00:00",
+      "proposal": {
+        "alternative": null,
+        "conditional": [],
+        "decision": "No eligible work. Which hold should we review or new candidate should we consider?",
+        "dirty": false,
+        "input_revision": "72d51cf69523b215659026c8eaa00cea374e89a0",
+        "items": {},
+        "objective": "mission",
+        "ready": [],
+        "revision": "72d51cf69523b215659026c8eaa00cea374e89a0",
+        "size": 1,
+        "version": "1"
+      },
+      "revision": "72d51cf69523b215659026c8eaa00cea374e89a0",
+      "version": "1"
+    }
+  }
+}
