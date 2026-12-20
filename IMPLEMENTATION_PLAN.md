@@ -1,28 +1,37 @@
-# Automatic T3 quota refresh for Cursor and Antigravity
+# First Mate PR 2 — automatic sprint candidate discovery
 
-- Status: APPROVED by Captain on 2026-12-18
-- Plan ID: provider-refresh
-- Dependency: #402 merged at 9f7b217 on December 18, 2026
-- Issue: #403
+Status: **APPROVED** · #405 · first-mate-discovery · 20 December 2026
 
-## Goal and evidence
+- Issue: #405
 
-Ask T3 to refresh provider limits before they go stale, then verify the resulting observation. The #402 watcher reads existing status only. At 08:12 UTC both providers had newer observations, but passive reads cannot guarantee the next refresh.
+## Decision
 
-The installed T3 server defines server.refreshProviders with instanceId and limitsOnly. Results arrive separately. Its interface reserves fresh=true for explicit user refreshes. There is no direct refresh action in the exposed agent tools. Supported access from the local CLI remains unverified.
+Approve a read-only discovery command for one Git repository and its GitHub issues. The Captain supplies an objective. NorthStar finds possible work, cites its sources, identifies missing decisions and passes eligible candidates to PR 1's ranking logic. Discovery never grants authority. Quality evaluation remains PR 3.
 
-## Work after approval
+## Verified starting point
 
-1. Recheck the base. Use merged #402 if available, otherwise stack on its verified head without changing that PR. Open an issue, create the rollback checkpoint, branch, isolated worktree and budget ledger. Recheck weekly Codex capacity at phase boundaries.
-2. Verify an authorized local T3 client can request limits for each instance independently and publish a newer usageLimits.checkedAt that NorthStar can read. Prefer an existing supported client or authenticated local session. Do not extract secrets, pair new clients, read account history, automate UI clicks, edit T3, call external provider endpoints directly, spend reset credits or run models to trigger refresh. If no supported access works, document the precise blocker and retain passive monitoring.
-3. With the usage gate enabled, request only the due Cursor and Antigravity windows in quota checks, the foreground watcher and pre-routing checks. Initial due threshold is four minutes for the existing five-minute freshness limit. Skip fresh windows. Respect T3 throttling, coalesce overlapping requests, bound wait time and back off failures. Never force a user-only refresh on a timer. Add a passive-only escape hatch. No daemon or unrelated provider changes.
-4. Compare each post-request observation with its prior timestamp and freshness deadline. Acknowledgment, file modification time, unchanged timestamps and local read time cannot establish a refresh. Preserve per-provider failure reasons, manual fallback, fail-closed routing, the Codex 12% stop and the 10% reserve. Keep all diagnostics sanitized.
-5. Test with synthetic clients and clocks for refresh timing, simultaneous callers, backoff, partial failure, stale and future timestamps, timeouts, permission denial, recovery, watch cancellation and redaction. Run repository validation and security and accessibility review. Update docs and evidence. Prepare a PR with rollback instructions.
+PR #395 merged at 37cc1c5 with five checks passing. Remote main is 9eb7989 after #400, #402 and #404. The canonical checkout is nine commits behind with unrelated untracked files. Leave it intact. The latest approved plan concerns provider refresh only. Captain approval received for PR 2. Checkpoint rollback/pre-first-mate-discovery.
 
-## Acceptance
+The sprint dispatch in scripts/northstar bypasses provider and environment profile expansion. Preserve that boundary. Reuse orchestrator/sprint.py, the v1 candidate schema, local Git evidence checks, graph validation, Markdown escaping and the N1 closeout ledger. PR 1 accepts explicit records and checks file identity. A Git hash alone cannot prove that a remote issue is current.
 
-Capture before and after timestamps for both providers during an automated run without manual intervention. Record a refresh as unverified if the request cannot be linked to a newer valid observation. Check no duplicate requests for fresh readings, no unrelated account changes and no model charges. Confirm passive mode and legacy Codex checks still work. CLI scope has no browser build or deployment. Roll back by disabling active refresh or reverting the feature commit.
+## Proposed behavior
 
-## Proposed budget
+- Add `northstar sprint discover --repo DIR --objective ID`. Inspect local tracked evidence by default. Accept either a saved GitHub issue snapshot for reproducible offline runs or an explicit `--github OWNER/REPO` for live read-only discovery. Support the existing size and display choices. Keep `sprint propose` and its v1 input compatible.
+- Collect structured open or deferred work from the existing closeout ledger, issue identifiers and dispositions from tracked plan and progress records, and issue metadata from the selected source. Use explicit references and recognized status fields. Never turn arbitrary prose, examples or historical mentions into instructions. Group matching records by repository and issue number, preserving source-only items when no reliable link exists. Ignore PRs and avoid resurrecting closed issues. Do not assume silence means completion.
+- In live mode verify repository identity against the selected checkout, use the existing authenticated GitHub CLI for bounded read-only requests, and handle pagination. Never install or log credentials. Fail visibly on mismatch, missing authentication, timeout, rate limit, malformed data or incomplete coverage. No silent fallback to stale observations. No background process, account refresh, model, Docker or agent launch.
+- Each record shows a stable ID, source reference, observation time, issue update time where available, Git revision, disposition and reason. Separate Captain decisions from observed facts. Redact sensitive content and escape untrusted text. Do not print raw bodies, private file contents or credentials.
+- Accept optional local Captain annotations keyed by canonical ID for objective, holds, priorities, dependencies, acceptance checks, risk, effort and evidence. Derive fields from explicit structured sources where available. List incomplete items with targeted questions rather than fabricating facts. Unrelated issues remain outside the sprint. A hold, conflict, stale source, unresolved dependency or dirty evidence takes precedence over priority. Discovered text cannot relax a hold.
+- Proposed freshness defaults are a matching HEAD and a maximum 24-hour issue snapshot age. Reject future or missing observation times for ranking. Preserve source timestamps on replay. Recheck live state on a new invocation. Report changed decisions using paired snapshots in the guide. No automatic writes to the project, tracker, plans or wave ledger.
+- Return a versioned discovery report with source coverage, findings, unresolved questions and the existing proposal result for eligible items. An empty result is valid. Provide a reviewable v1 candidate export for eligible records with satisfied prerequisites. Recheck remote freshness through discovery before acting on exported data. Export itself is a point-in-time artifact.
 
-Three implementation cycles, two failed validation cycles, 60 minutes, no additional paid spend. Track usage in .agent/budgets/provider-refresh.md and stop at any limit with a report in .agent/evidence/provider-refresh/BUDGET_STOP_REPORT.md.
+## Acceptance and review
+
+1. Freeze synthetic examples before coding. Demonstrate automatic discovery of an eligible item without a full hand-authored candidate file. Show a change to its issue state or tracked evidence removing it from the next recommendation. Show a blocked branch and a valid completed prerequisite.
+2. Model the December 20 backlog as a dated fixture with explicit Captain holds. #392 and #393 remain paused. #237 remains deferred. Expect zero ready items and visible reasons. Do not hard-code these IDs or access the blind evaluation key. Test an open issue lacking a recorded hold and sufficient metadata separately. Its state alone cannot qualify it.
+3. Test deduplication, cross-repository collisions, PR filtering, missing fields, conflicting dispositions, pagination limits, stale and future observations, hostile text, invalid paths, links, invalid GitHub targets and failed transport. Confirm stable order, Markdown/JSON agreement, no file mutations and zero outbound calls in offline mode.
+4. Run focused schema, unit, CLI and integration checks, original sprint tests, static checks, doctor and repository suite. Use a mocked GitHub transport in CI. Run one scoped read-only live smoke check if available. Inspect the final diff for authority escalation and disclosure. Record results, examples and limitations. No UI or deployment changes.
+5. After approval verify upstream, create the issue, feature branch, rollback checkpoint, isolated worktree under NorthStar/worktrees and budget ledger. Deliver one PR with operator documentation and test evidence. Captain retains merge authority. Roll back by reverting the PR. No service, stored state or migration needs cleanup.
+
+## Proposed autonomy budget
+
+Three implementation and validation cycles, up to two failed cycles, 60 active minutes, $5 estimated coordination and $0 paid inference. Track actual counters and estimated spend separately in .agent/budgets/first-mate-discovery.md. Stop at any limit and write .agent/evidence/first-mate-discovery/BUDGET_STOP_REPORT.md. No automatic expansion to PR 3.

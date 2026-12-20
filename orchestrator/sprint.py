@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 import re
 import subprocess
+import sys
 
 from orchestrator.planner.validate_graph import validate_task_graph
 from orchestrator.schemas.validate import ValidationError, validate_document
@@ -265,7 +266,10 @@ def markdown(result):
 
 
 def main():
-    parser = argparse.ArgumentParser(prog="northstar sprint")
+    if sys.argv[1:2] == ["discover"]:
+        from orchestrator.sprint_discovery import main as discover
+        return discover(sys.argv[2:])
+    parser = argparse.ArgumentParser(prog="northstar sprint", description="Use northstar sprint discover --help for discovery.")
     parser.add_argument("action", choices=["propose"])
     parser.add_argument("--repo", type=Path, default=Path.cwd())
     parser.add_argument("--objective", required=True)
