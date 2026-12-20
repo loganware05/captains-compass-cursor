@@ -49,6 +49,7 @@ NorthStar launcher — Skills Learning Loop + Code Reviewer (one product)
 
 Usage:
   northstar help
+  northstar sprint discover --objective ID [--repo DIR] [--snapshot FILE | --github OWNER/REPO] [--annotations FILE]
   northstar sprint propose --repo DIR --objective ID --candidates FILE [--size N] [--format markdown|json]
   northstar skills <subcommand> …
   northstar review …

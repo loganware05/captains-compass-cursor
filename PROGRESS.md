@@ -1,5 +1,13 @@
 # Progress
 
+## Sprint discovery (#405)
+
+The [discovery guide](docs/guides/sprint-discovery.md) describes the read-only preview and its evidence requirements. Independent evaluation remains a separate decision. The Captain moved away from local inference and deferred specialized training. Preserve these holds across issue refreshes.
+
+Sprint: {"id":"issue-392","status":"paused"}
+Sprint: {"id":"issue-393","status":"paused"}
+Sprint: {"id":"issue-237","status":"deferred"}
+
 ## Provider refresh (#403)
 
 See [provider routing](docs/guides/provider-routing.md) for due checks, passive fallback and per-provider outcomes.
@@ -10,7 +18,7 @@ See [provider routing](docs/guides/provider-routing.md) for due checks, passive 
 
 ## Provider routing (#399)
 
-[Provider checks](docs/guides/provider-routing.md) add gated quota and model recommendations. Manual readings remain available. Sprint candidate discovery remains paused.
+[Provider checks](docs/guides/provider-routing.md) add gated quota and model recommendations. Manual readings remain available. The Captain resumed sprint discovery in #405.
 
 ## Current status
 

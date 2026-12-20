@@ -1055,3 +1055,7 @@ See the [protocol](docs/plans/LAUNCHPAD_A_BASELINE.md) for the blind-run boundar
 Run `PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=. python3 -m unittest discover -s tests/orchestrator -p 'test_sprint*.py' -v`.
 The [guide](docs/guides/first-mate-sprint.md) includes an offline example and a dirty-evidence counterexample.
 The command uses local Git and the Python standard library. No provider credentials are required.
+
+## First Mate discovery (#405)
+
+Run `PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=. python3 -m unittest discover -s tests/orchestrator -p 'test_sprint*.py' -v`. The [discovery guide](docs/guides/sprint-discovery.md) reproduces an open, closed and held issue offline. Live reads require explicit opt-in outside CI.
