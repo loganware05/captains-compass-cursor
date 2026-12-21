@@ -7,6 +7,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+from orchestrator.kernel.authority import Action, valid_id
 from orchestrator.plan_waves.errors import PlanWavesError
 from orchestrator.plan_waves.gh_pr import GhPrView, require_merged_pr
 from orchestrator.plan_waves.parse import (
@@ -31,7 +32,14 @@ def plans_dir(repo_root: Path) -> Path:
 
 
 def ledger_path(repo_root: Path, plan_id: str) -> Path:
-    return plans_dir(repo_root) / plan_id / "wave-ledger.json"
+    if not valid_id(plan_id):
+        raise PlanWavesError("invalid plan ID")
+    path = Path(repo_root)
+    for part in (".agent", "plans", plan_id, "wave-ledger.json"):
+        path = path / part
+        if path.is_symlink():
+            raise PlanWavesError("unsafe ledger path")
+    return path
 
 
 def _validate(ledger: dict[str, Any]) -> None:
@@ -52,9 +60,7 @@ def load_wave_ledger(repo_root: Path, plan_id: str) -> dict[str, Any]:
         raise PlanWavesError(f"wave ledger missing: {path}")
     ledger = json.loads(path.read_text(encoding="utf-8"))
     if ledger.get("plan_id") != plan_id:
-        raise PlanWavesError(
-            f"ledger plan_id {ledger.get('plan_id')!r} != requested {plan_id!r}"
-        )
+        raise PlanWavesError("ledger plan ID mismatch")
     _validate(ledger)
     return ledger
 
@@ -96,6 +102,33 @@ def _refresh_derived(ledger: dict[str, Any]) -> None:
     ledger["updated_at"] = _utc_now()
 
 
+def _current_plan(
+    root: Path, plan_id: str, action: Action, source: Path | None = None
+) -> str:
+    path = Path(root) / "IMPLEMENTATION_PLAN.md"
+    if path.is_symlink() or not path.is_file():
+        raise PlanWavesError("active plan missing or unsafe")
+    if source is not None and Path(source).resolve() != path.resolve():
+        raise PlanWavesError("source must be the active implementation plan")
+    text = path.read_text(encoding="utf-8")
+    require_approved_plan(text, plan_id, action)
+    return text
+
+
+def _existing(root: Path, plan_id: str, text: str) -> dict[str, Any] | None:
+    if not ledger_path(root, plan_id).exists():
+        return None
+    ledger = load_wave_ledger(root, plan_id)
+    if ledger["approved_revision"] != revision_hash(text):
+        raise PlanWavesError("stale_revision — reconcile ledger with current plan")
+    return ledger
+
+
+def _require_running(ledger: dict[str, Any]) -> None:
+    if ledger.get("pause_between_waves") or ledger["plan_status"] in ("PAUSED", "REFUSED"):
+        raise PlanWavesError("pause_between_waves or stopped ledger — refuse auto-continue")
+
+
 def init_wave_ledger(
     repo_root: Path,
     *,
@@ -104,21 +137,20 @@ def init_wave_ledger(
     pause_between_waves: bool = False,
     force: bool = False,
 ) -> dict[str, Any]:
-    plan_path = Path(from_path) if from_path else Path(repo_root) / "IMPLEMENTATION_PLAN.md"
-    if not plan_path.is_file():
-        raise PlanWavesError(f"plan document missing: {plan_path}")
-    text = plan_path.read_text(encoding="utf-8")
-    require_approved_plan(text, plan_id)
+    text = _current_plan(repo_root, plan_id, Action.WAVE_INIT, from_path)
+    existing = _existing(repo_root, plan_id, text)
+    if existing is not None:
+        if not force:
+            return {"ok": True, "action": "exists",
+                    "path": str(ledger_path(repo_root, plan_id)), "ledger": existing}
+        _require_running(existing)
+    ledger = _new_ledger(text, plan_id, pause_between_waves)
+    written = _write_ledger(repo_root, plan_id, ledger)
+    return {"ok": True, "action": "init", "path": str(written), "ledger": ledger}
+
+
+def _new_ledger(text: str, plan_id: str, pause_between_waves: bool) -> dict[str, Any]:
     rev = revision_hash(text)
-    path = ledger_path(repo_root, plan_id)
-    if path.is_file() and not force:
-        existing = load_wave_ledger(repo_root, plan_id)
-        return {
-            "ok": True,
-            "action": "exists",
-            "path": str(path),
-            "ledger": existing,
-        }
     parsed = parse_waves_from_plan(text)
     waves = []
     for entry in parsed:
@@ -153,12 +185,15 @@ def init_wave_ledger(
         "auto_merge": False,
     }
     _refresh_derived(ledger)
-    written = _write_ledger(repo_root, plan_id, ledger)
-    return {"ok": True, "action": "init", "path": str(written), "ledger": ledger}
+    return ledger
 
 
 def wave_ledger_status(repo_root: Path, plan_id: str) -> dict[str, Any]:
-    ledger = load_wave_ledger(repo_root, plan_id)
+    return _status(load_wave_ledger(repo_root, plan_id))
+
+
+def _status(ledger: dict[str, Any]) -> dict[str, Any]:
+    plan_id = ledger["plan_id"]
     idx = _next_pending_index(ledger["waves"])
     next_wave = ledger["waves"][idx] if idx is not None else None
     return {
@@ -200,12 +235,41 @@ def advance_wave(
     pr_url: str,
     gh_pr_view: GhPrView | None = None,
 ) -> dict[str, Any]:
-    ledger = load_wave_ledger(repo_root, plan_id)
-    if ledger.get("pause_between_waves"):
-        raise PlanWavesError(
-            "pause_between_waves=true — Captain opt-in pause; refuse auto-continue"
-        )
+    return _advance(repo_root, plan_id, pr_url, gh_pr_view, Action.WAVE_ADVANCE)
+
+
+def _advance(
+    repo_root: Path, plan_id: str, pr_url: str, gh_pr_view: GhPrView | None,
+    action: Action, source: Path | None = None,
+) -> dict[str, Any]:
+    text = _current_plan(repo_root, plan_id, action, source)
+    existing = _existing(repo_root, plan_id, text)
+    if existing is None and action is Action.WAVE_ADVANCE:
+        raise PlanWavesError("wave ledger missing")
+    ledger = existing or _new_ledger(text, plan_id, False)
+    _require_running(ledger)
+    before = _status(ledger)
+    if action is Action.WAVE_CONTINUE and before["next_action"] == "settle_complete":
+        raise PlanWavesError("no remaining waves — refuse continue-after-merge")
+    _find_wave_for_pr(ledger, pr_url)
     merge = require_merged_pr(pr_url, gh_pr_view=gh_pr_view)
+    # Verification may block while the Captain edits the plan or pauses a wave.
+    if _current_plan(repo_root, plan_id, action, source) != text:
+        raise PlanWavesError("stale_revision during merge verification")
+    if _existing(repo_root, plan_id, text) != existing:
+        raise PlanWavesError("ledger changed during merge verification")
+    result = _record_merge(repo_root, plan_id, ledger, merge)
+    if action is Action.WAVE_CONTINUE:
+        result["status_before"] = {
+            key: before[key] for key in ("next_action", "active_wave_id", "remaining_count")
+        }
+        result["command"] = "continue-after-merge"
+    return result
+
+
+def _record_merge(
+    repo_root: Path, plan_id: str, ledger: dict[str, Any], merge: dict[str, Any]
+) -> dict[str, Any]:
     idx = _find_wave_for_pr(ledger, merge["pr_url"])
     wave = ledger["waves"][idx]
 
@@ -240,16 +304,12 @@ def advance_wave(
     wave["merged_sha"] = merge["merged_sha"]
     wave["merged_at"] = merge["merged_at"]
     wave["status"] = "complete"
-    _refresh_derived(ledger)
-    _write_ledger(repo_root, plan_id, ledger)
-
     next_idx = _next_pending_index(ledger["waves"])
     next_wave = ledger["waves"][next_idx] if next_idx is not None else None
     if next_wave and next_wave.get("status") == "pending":
         next_wave["status"] = "in_progress"
-        _refresh_derived(ledger)
-        _write_ledger(repo_root, plan_id, ledger)
-        next_wave = ledger["waves"][next_idx]
+    _refresh_derived(ledger)
+    _write_ledger(repo_root, plan_id, ledger)
 
     return {
         "ok": True,
@@ -291,36 +351,4 @@ def continue_after_merge(
     gh_pr_view: GhPrView | None = None,
 ) -> dict[str, Any]:
     """Refuse unless plan APPROVED, PR MERGED, and waves remain (or idempotent)."""
-    doc = Path(plan_path) if plan_path else Path(repo_root) / "IMPLEMENTATION_PLAN.md"
-    if not doc.is_file():
-        raise PlanWavesError(f"plan document missing: {doc}")
-    text = doc.read_text(encoding="utf-8")
-    require_approved_plan(text, plan_id)
-
-    if not ledger_path(repo_root, plan_id).is_file():
-        init_wave_ledger(repo_root, plan_id=plan_id, from_path=doc)
-
-    status_before = wave_ledger_status(repo_root, plan_id)
-    if status_before["next_action"] == "settle_complete":
-        raise PlanWavesError("no remaining waves — refuse continue-after-merge")
-    if status_before["pause_between_waves"]:
-        raise PlanWavesError(
-            "pause_between_waves=true — Captain opt-in pause; refuse auto-continue"
-        )
-
-    result = advance_wave(
-        repo_root, plan_id=plan_id, pr_url=pr_url, gh_pr_view=gh_pr_view
-    )
-    if result.get("next_wave") is None and result.get("action") != "idempotent":
-        # Final wave just completed — ok, emit settle prompt
-        pass
-    elif result.get("next_wave") is None and status_before["remaining_count"] <= 1:
-        pass
-
-    result["status_before"] = {
-        "next_action": status_before["next_action"],
-        "active_wave_id": status_before["active_wave_id"],
-        "remaining_count": status_before["remaining_count"],
-    }
-    result["command"] = "continue-after-merge"
-    return result
+    return _advance(repo_root, plan_id, pr_url, gh_pr_view, Action.WAVE_CONTINUE, plan_path)

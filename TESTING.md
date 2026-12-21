@@ -1,5 +1,9 @@
 # Testing
 
+## Kernel plan authority (#409)
+
+Run `python3 -m unittest discover -s tests/orchestrator -p 'test_kernel*.py'` for the [authority matrix](docs/guides/kernel-plan-authority.md) and denial tests. Run `./tests/run.sh` for approval hooks, T3, waves and sprint regressions. Use disposable roots and mocked transports. Keep real execution disabled.
+
 ## Provider refresh (#403)
 
 Run `python3 -m unittest discover -s tests/orchestrator -p "test_provider_*.py"`. During a local smoke check compare passive timestamps with the active result and verify that fresh windows do not trigger repeat requests.

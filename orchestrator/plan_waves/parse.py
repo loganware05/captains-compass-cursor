@@ -2,11 +2,10 @@
 
 from __future__ import annotations
 
-import hashlib
 import re
 from typing import Any
 
-from orchestrator.integrations.t3.plan_gate import parse_plan_document
+from orchestrator.kernel.authority import Action, decide, revision_hash
 from orchestrator.plan_waves.errors import PlanWavesError
 
 _WAVE_HEADING = re.compile(
@@ -20,25 +19,13 @@ _YAML_WAVES = re.compile(
 )
 
 
-def revision_hash(text: str) -> str:
-    return hashlib.sha256((text or "").encode("utf-8")).hexdigest()[:16]
-
-
-def require_approved_plan(text: str, plan_id: str) -> tuple[str, str]:
-    active_id, status = parse_plan_document(text)
-    if not active_id:
-        raise PlanWavesError("could not parse Plan ID from IMPLEMENTATION_PLAN.md")
-    if active_id != plan_id:
-        raise PlanWavesError(
-            f"plan_id {plan_id!r} does not match active plan {active_id!r}"
-        )
-    upper = (status or "").upper()
-    if "APPROVED" not in upper and "IN PROGRESS" not in upper:
-        raise PlanWavesError(
-            f"plan {plan_id!r} status {status!r} is not APPROVED — refuse "
-            "(never forge APPROVED)"
-        )
-    return active_id, status
+def require_approved_plan(
+    text: str, plan_id: str, action: Action = Action.WAVE_INIT
+) -> tuple[str, str]:
+    result = decide(action, plan_id, text)
+    if not result.eligible:
+        raise PlanWavesError(f"wave refused ({result.reason}) — never forge APPROVED")
+    return result.observed_id, result.state
 
 
 def _wave_from_yaml_block(text: str) -> list[dict[str, Any]] | None:
