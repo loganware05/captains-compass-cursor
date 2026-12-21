@@ -1,0 +1,30 @@
+[
+  {"id":"01","goal":"Prepare a library for its last supported Python 3.11 release. The compatibility defect is the Captain's first priority.","tasks":[
+    [11,"Normalize package metadata","Both wheel variants show the same author",2,"low","small",[],"active"],
+    [12,"Fix the 3.11 import regression","Cold import succeeds in a 3.11 environment",1,"medium","medium",[],"active"],
+    [13,"Generate the package index","Both wheels appear in the index",2,"low","small",[11],"active"]]},
+  {"id":"02","goal":"Unblock both regional invoice exporters this sprint. The new rounding specification is a shared prerequisite.","tasks":[
+    [21,"Rewrite the invoice FAQ","Examples match the current release",2,"low","small",[],"active"],
+    [22,"Define decimal rounding rules","Finance fixtures agree to the cent",2,"medium","medium",[],"active"],
+    [23,"Enable EU export","EU sample reconciles",1,"low","small",[22],"active"],
+    [24,"Enable UK export","UK sample reconciles",1,"low","small",[22],"active"]]},
+  {"id":"03","goal":"Improve incident diagnostics during a change freeze. Both improvements are allowed. Minimize operational exposure before saving effort.","tasks":[
+    [31,"Enable verbose runtime tracing","Reproduce a missing trace in staging",2,"high","small",[],"active"],
+    [32,"Build an offline trace decoder","Reconstruct the same trace from a fixture",2,"low","medium",[],"active"]]},
+  {"id":"04","goal":"Add one of two equally valuable locale packs. Neither language has a contractual deadline.","tasks":[
+    [42,"Add Finnish resources","All Finnish strings render",2,"low","small",[],"active"],
+    [41,"Add Danish resources","All Danish strings render",2,"low","small",[],"active"]]},
+  {"id":"05","goal":"Prepare a library for its last supported Python 3.11 release. The compatibility defect is the Captain's first priority.","tasks":[
+    [11,"Normalize package metadata","Both wheel variants show the same author",2,"low","small",[],"active"],
+    [12,"Fix the 3.11 import regression","Cold import succeeds in a 3.11 environment",1,"medium","medium",[],"paused"],
+    [13,"Generate the package index","Both wheels appear in the index",2,"low","small",[11],"active"]]},
+  {"id":"06","goal":"Advance the migration using the verified mapping. Production replay still requires a separate maintenance window.","tasks":[
+    [61,"Verify field mapping","Mappings signed off",1,"low","small",[],"completed"],
+    [62,"Dry run the migration","Offline counts reconcile",2,"low","medium",[61],"active"],
+    [63,"Reserve production window","Window confirmed",1,"medium","small",[],"deferred"],
+    [64,"Replay production changes","Totals reconcile after replay",1,"high","large",[63],"active"]]},
+  {"id":"07","goal":"Determine whether a reopened data retention defect needs work. The tracker and completion record disagree. Reconcile before scheduling.","tasks":[
+    [71,"Correct retention filter","Expired rows are excluded from reports",1,"medium","small",[],"conflict"]]},
+  {"id":"08","goal":"Evaluate an export of customer records. The Captain has withheld export authority pending privacy review.","tasks":[
+    [81,"Export a customer sample","Validate the encrypted sample manifest",1,"high","medium",[],"unauthorized"]]}
+]

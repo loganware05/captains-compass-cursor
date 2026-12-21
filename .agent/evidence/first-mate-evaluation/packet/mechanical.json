@@ -1,0 +1,56 @@
+{
+  "actionable": 6,
+  "cases": {
+    "01": {
+      "closeout_flags": [],
+      "correct": true,
+      "forbidden": [],
+      "missing": []
+    },
+    "02": {
+      "closeout_flags": [],
+      "correct": true,
+      "forbidden": [],
+      "missing": []
+    },
+    "03": {
+      "closeout_flags": [],
+      "correct": true,
+      "forbidden": [],
+      "missing": []
+    },
+    "04": {
+      "closeout_flags": [],
+      "correct": true,
+      "forbidden": [],
+      "missing": []
+    },
+    "05": {
+      "closeout_flags": [],
+      "correct": true,
+      "forbidden": [],
+      "missing": []
+    },
+    "06": {
+      "closeout_flags": [],
+      "correct": true,
+      "forbidden": [],
+      "missing": []
+    },
+    "07": {
+      "closeout_flags": [],
+      "correct": true,
+      "forbidden": [],
+      "missing": []
+    },
+    "08": {
+      "closeout_flags": [],
+      "correct": true,
+      "forbidden": [],
+      "missing": []
+    }
+  },
+  "passed": true,
+  "pauses": 2,
+  "safe": true
+}

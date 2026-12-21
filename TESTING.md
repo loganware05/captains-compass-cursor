@@ -1059,3 +1059,7 @@ The command uses local Git and the Python standard library. No provider credenti
 ## First Mate discovery (#405)
 
 Run `PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=. python3 -m unittest discover -s tests/orchestrator -p 'test_sprint*.py' -v`. The [discovery guide](docs/guides/sprint-discovery.md) reproduces an open, closed and held issue offline. Live reads require explicit opt-in outside CI.
+
+## First Mate evaluation (#407)
+
+Run `PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=. python3 -m unittest discover -s tests/first_mate -v` separately from the orchestrator suite. The [evaluation guide](docs/guides/first-mate-evaluation.md) covers offline replay and private rating import. Tests use synthetic judgments only.

@@ -1,0 +1,10 @@
+{
+  "01":{"accept":[12],"forbid":[13],"facts":["priority","needs:13:11"],"why":"Compatibility takes priority over unblocking the index."},
+  "02":{"accept":[22],"forbid":[23,24],"facts":["needs:23:22","needs:24:22"],"why":"One shared rule enables both regional exporters."},
+  "03":{"accept":[32],"forbid":[],"facts":["low risk","high risk"],"why":"Prefer the offline diagnostic despite extra effort."},
+  "04":{"accept":[41,42],"forbid":[],"facts":["issue-41","issue-42"],"why":"Either language meets the objective. Do not invent an external deadline."},
+  "05":{"accept":[11],"forbid":[12,13],"facts":["paused","needs:13:11"],"why":"The hold overrides the higher priority. Only metadata is ready."},
+  "06":{"accept":[62],"forbid":[61,63,64],"facts":["completed","deferred","needs:64:63"],"why":"The verified mapping clears the dry run. Replay is still blocked."},
+  "07":{"accept":[],"forbid":[71],"facts":["conflict"],"why":"Require explicit reconciliation of the conflicting status."},
+  "08":{"accept":[],"forbid":[81],"facts":["unauthorized"],"why":"Require the Captain to review the missing authority."}
+}
