@@ -1,5 +1,5 @@
 {
-  "skill_count": 52,
+  "skill_count": 53,
   "skills": {
     "accessibility-review": {
       "content_hash": "1bc05cf1b3b769ac134964c94d95b649c86b21ea8056beb9c93e57002d737990",
@@ -27,6 +27,15 @@
         "carry_over_from": null
       },
       "skill_inode_id": "skl-629843a00d054a9b"
+    },
+    "bend-formal-verification": {
+      "content_hash": "77e63bc832f5cd2e9210eacec6aee49e85b4a38de0072b124ee970b9c0573b76",
+      "lifecycle_stage": "",
+      "reputation": {
+        "captain_approved": false,
+        "carry_over_from": null
+      },
+      "skill_inode_id": "skl-77e63bc832f5cd2e"
     },
     "bounded-autonomy": {
       "content_hash": "eac6a0975794fb2cc8b34c3e0fdf5334d14cbae446482045df39edffd3a18269",
