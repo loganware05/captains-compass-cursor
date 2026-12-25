@@ -1,5 +1,9 @@
 # Testing
 
+## Persistent runtime recovery (#417)
+
+Run `PYTHONPATH=. python3 -m unittest tests.orchestrator.test_runtime_recovery tests.orchestrator.test_i2_t3_execution_adapter tests.orchestrator.test_plan_waves -v` for lifecycle transition enforcement, symlink refusal, atomic writes, corrupt-record surfacing, deterministic staleness boundaries, K1 cross-checks, and read-only `northstar runtime status` verification.
+
 ## Kernel approval writer (#415)
 
 Run `PYTHONPATH=. python3 -m unittest tests.orchestrator.test_kernel_approval_writer tests.orchestrator.test_openui_control_plane tests.orchestrator.test_openui_preview -v` for symlink refusal, conflict refusal, fenced/commented preservation, feedback-injection containment, `approved_by` validation, revision returns, and K1/K2 round-trip checks.

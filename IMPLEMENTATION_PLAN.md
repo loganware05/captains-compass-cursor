@@ -1,37 +1,29 @@
-# NorthStar Kernel K3 — harden the plan approval writer
+# Persistent Runtime PR 1 — crash-safe execution state & read-only recovery
 
 - Status: **APPROVED**
-- Plan ID: kernel-approval-writer
-- Issue: #415
+- Plan ID: runtime-session-recovery
+- Issue: #417
 - Approved December 24, 2026
-
-## Transition decision
-
-PR #414 (Kernel K2 — `kernel-hook-authority`, issue #413) merged to `main` at `8da46f1737d24f52b132f0d023ac8971a4bbbbe1` on December 25, 2026 UTC with all five checks passing. Only suspended/deferred issues remain open (#237, #392, #393).
-
-K1 (`orchestrator/kernel/authority.py`) and K2 (`.cursor/hooks/plan-approval-check.sh`, `.cursor/hooks/pr-evidence-validation.sh`) hardened the readers of `IMPLEMENTATION_PLAN.md`. This plan hardens the sole Python writer of `IMPLEMENTATION_PLAN.md` approval status: `orchestrator/openui/approval.py`.
 
 ## Scope
 
-1. Reject symlinked or missing `IMPLEMENTATION_PLAN.md` (and symlinked `.agent/sessions/openui-plan-reject.md` or `.agent/sessions` directory).
-2. Validate existing `Status` declarations with K1 rules before mutating; refuse missing or conflicting `Status` declarations with `ApprovalError` without modifying disk.
-3. Line-aware updates skipping fenced code blocks (backticks/tildes), indented blocks, and HTML comments (matching K1 comment tracking). Update all active `Status` declarations consistently (supporting bullet, bare `Status:`, and two-column Markdown table rows; plain, `*`, `**`, and backtick values).
-4. Validate `approved_by` (single-line, non-empty, non-placeholder, no `|` or control/newline characters) and update active `Approved by` / `Approval date` / `Notes` declarations consistently without touching fenced/indented/commented blocks.
-5. Contain rejection `feedback` in a fenced Markdown block (using a backtick fence longer than any backtick run in `feedback`) so feedback text cannot inject `Status:`, `Plan ID:`, or `Approved by:` declarations.
-6. Verify candidate output in-memory with `orchestrator.kernel.authority.parse_plan_document()` before writing: `approve` must parse to `APPROVED` with preserved `Plan ID`; `reject` must parse to `AWAITING APPROVAL` with preserved `Plan ID`.
-7. Write atomically via temp file + `os.replace`; write `openui-plan-reject.md` only after the plan update succeeds. Return `previous_revision` and `revision` hashes alongside existing return keys.
-8. Add frozen tests in `tests/orchestrator/test_kernel_approval_writer.py`, update `docs/guides/kernel-plan-authority.md`, `PROGRESS.md`, and `TESTING.md`, and run full validation.
+1. Pure transition validator and deterministic staleness helpers (`orchestrator/runtime/state.py`).
+2. Symlink-safe, atomic writes in `orchestrator/integrations/t3/store.py` and `orchestrator/plan_waves/service.py`, plus read-only `scan_executions()` surfacing corrupted/tampered/symlinked records.
+3. Legal lifecycle transition enforcement in `orchestrator/integrations/t3/service.py` before adapter calls or store writes.
+4. Read-only recovery inspection (`orchestrator/runtime/recovery.py`) + CLI (`northstar runtime status [--repo PATH] [--stale-minutes N] [--json]`) cross-checking active/stale runs against Kernel K1 plan authority and flagging corrupt wave ledgers.
+5. Frozen tests (`tests/orchestrator/test_runtime_recovery.py`), docs (`docs/guides/runtime-recovery.md`, `docs/INDEX.md`, `PROGRESS.md`, `TESTING.md`), and full validation.
 
 ## Non-goals
 
-- No changes to `orchestrator/kernel/authority.py` decision rules for T3/waves.
-- No changes to `.cursor/hooks/` or M38 inline `COMPASS_CAPTAIN_APPROVE=1` contract.
-- No human-identity authentication or cryptographic signing.
-- No changes to OpenUI frontend/emitters, suspended issues (#237, #392, #393), or deployment code.
+- No background daemon, scheduler, or auto-restart.
+- No live T3 calls, paid inference, or Docker.
+- No schema-breaking changes to `t3-execution-run.schema.json` or `wave-ledger.schema.json`.
+- No auto-cancellation, auto-resume, or mutation of `IMPLEMENTATION_PLAN.md`.
+- No changes to suspended issues (`#237`, `#392`, `#393`) or UI/deployment code.
 
 ## Rollback
 
-Revert the K3 commit. No schema migration or persistent state format change.
+Revert the PR commit. No schema migration or persistent format change.
 
 ## Autonomy budget
 
