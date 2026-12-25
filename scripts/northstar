@@ -25,7 +25,69 @@ if [[ "${1:-}" == runtime ]]; then
 fi
 if [[ "${1:-}" == bridge ]]; then
   shift
+  if [[ "${1:-}" == watch ]]; then
+    shift
+    exec python3 -I -B -c 'import sys; sys.path.insert(0, sys.argv.pop(1)); from orchestrator.bridge.watch import main; main()' "$ROOT" "$@"
+  fi
   exec python3 -I -B -c 'import sys; sys.path.insert(0, sys.argv.pop(1)); from orchestrator.bridge.cli import main; main()' "$ROOT" "$@"
+fi
+if [[ "${1:-}" == portfolio ]]; then
+  shift
+  if [[ "${1:-}" != status ]]; then
+    echo "error: usage: northstar portfolio status --manifest PATH [--allowed-root PATH] [--stale-minutes N] [--log-limit N] [--codex-weekly-remaining PCT] [--format markdown|json|html]" >&2
+    exit 2
+  fi
+  shift
+  exec python3 -I -B -c 'import sys; sys.path.insert(0, sys.argv.pop(1)); from orchestrator.portfolio.coordinator import main; main()' "$ROOT" "$@"
+fi
+if [[ "${1:-}" == calibrate ]]; then
+  shift
+  if [[ "${1:-}" != report ]]; then
+    echo "error: usage: northstar calibrate report --ledger PATH [--min-samples N] [--format markdown|json|html]" >&2
+    exit 2
+  fi
+  shift
+  exec python3 -I -B -c 'import sys; sys.path.insert(0, sys.argv.pop(1)); from orchestrator.calibration.scorer import main; main()' "$ROOT" "$@"
+fi
+if [[ "${1:-}" == domain ]]; then
+  shift
+  if [[ "${1:-}" != list ]]; then
+    echo "error: usage: northstar domain list [--json]" >&2
+    exit 2
+  fi
+  shift
+  exec python3 -I -B -c '
+import json, sys
+root = sys.argv.pop(1)
+args = sys.argv[1:]
+as_json = False
+if args == ["--json"]:
+    as_json = True
+elif args:
+    print("error: usage: northstar domain list [--json]", file=sys.stderr)
+    sys.exit(2)
+sys.path.insert(0, root)
+from orchestrator.domain_sdk.fixtures import build_fixture_domain_registry
+registry = build_fixture_domain_registry(enable_all=False)
+matrix = registry.capabilities_matrix()
+if as_json:
+    payload = {
+        "schema_version": "northstar.domain_registry_list.v1",
+        "fixture_only": True,
+        "read_only": True,
+        "disabled_by_default": True,
+        "domains": matrix,
+    }
+    print(json.dumps(payload, indent=2, sort_keys=True))
+else:
+    print("Domain SDK fixtures (read-only, disabled_by_default):")
+    for domain_id in sorted(matrix):
+        entry = matrix[domain_id]
+        state = "enabled" if entry.get("enabled") else "disabled"
+        risk = entry.get("risk_tier", "unknown")
+        title = entry.get("title", "")
+        print(f"  - {domain_id} ({risk} risk, {state}): {title}")
+' "$ROOT" "$@"
 fi
 
 # Require explicit gates for account observations, independent of profiles.
@@ -58,6 +120,10 @@ NorthStar launcher — Skills Learning Loop + Code Reviewer (one product)
 Usage:
   northstar help
   northstar bridge snapshot [--repo PATH] [--stale-minutes N] [--log-limit N] [--format markdown|json|html]
+  northstar bridge watch [--repo PATH] [--previous FILE] [--stale-minutes N] [--log-limit N] [--format markdown|json] [--out FILE]
+  northstar portfolio status --manifest PATH [--allowed-root PATH] [--stale-minutes N] [--log-limit N] [--codex-weekly-remaining PCT] [--format markdown|json|html]
+  northstar calibrate report --ledger PATH [--min-samples N] [--format markdown|json|html]
+  northstar domain list [--json]
   northstar runtime status [--repo PATH] [--stale-minutes N] [--json]
   northstar runtime mark-failed --execution-id ID --reason TEXT [--apply] [--repo PATH] [--json]
   northstar runtime quarantine --file NAME --reason TEXT [--apply] [--repo PATH] [--json]
@@ -130,7 +196,10 @@ Surfaces (one-line purpose):
   attempts   SIM-style attempt memory — append requires COMPASS_ATTEMPTS_ENABLED=1; list/show/compare ungated
   conversation ChatGPT/Obsidian trajectory ingest — requires COMPASS_CONVERSATION_INGEST_ENABLED=1
   sentry      Read-only Sentry incident packets (I1) — requires COMPASS_SENTRY_INGEST_ENABLED=1
-  bridge     Read-only Captain's Bridge mission-control snapshot (JSON/MD/HTML)
+  bridge     Read-only Captain's Bridge mission-control snapshot & watch diff (JSON/MD/HTML)
+  portfolio  Read-only cross-repo portfolio status & Codex contention report (JSON/MD/HTML)
+  calibrate  Read-only, proposal-only outcome calibration report (JSON/MD/HTML)
+  domain     Read-only Domain SDK fixture registry listing (disabled by default)
   runtime    Execution recovery status, dry-run reconcile actions, and audit log
   t3         T3 Code ExecutionAdapter (I2) — requires COMPASS_T3_EXEC_ENABLED=1
   apify      Apify research / TI (I3) — requires COMPASS_APIFY_ENABLED=1

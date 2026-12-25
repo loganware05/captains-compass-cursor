@@ -1,5 +1,29 @@
 # Testing
 
+## NorthStar 2027 Batch 2 (#431/#432/#433) + Unified CLI (#437)
+
+Run the Track A/B/C unit suites and Batch 1+2 CLI wiring tests:
+
+- **T3 Execution Bridge (#431):** `PYTHONPATH=. python3 -B -m unittest tests.orchestrator.test_t3_execution_bridge -v` (50 tests)
+- **Outcome Calibration (#432):** `PYTHONPATH=. python3 -B -m unittest tests.orchestrator.test_outcome_calibration -v` (22 tests)
+- **Domain SDK (#433):** `PYTHONPATH=. python3 -B -m unittest tests.orchestrator.test_domain_sdk -v` (29 tests)
+- **Batch 1+2 CLI Wiring (#437):** `PYTHONPATH=. python3 -B -m unittest tests.orchestrator.test_northstar_batch2_cli -v`
+
+Combined command:
+
+```bash
+PYTHONPATH=. python3 -B -m unittest tests.orchestrator.test_t3_execution_bridge tests.orchestrator.test_outcome_calibration tests.orchestrator.test_domain_sdk tests.orchestrator.test_northstar_batch2_cli -v
+```
+
+New read-only `northstar` CLI commands (profile-bypassing, zero writes by default, exit 2 on unknown subcommands):
+
+```bash
+./scripts/northstar bridge watch --repo . --format json
+./scripts/northstar portfolio status --manifest <manifest.json> --format json
+./scripts/northstar calibrate report --ledger <ledger.json> --format json
+./scripts/northstar domain list --json
+```
+
 ## NorthStar 2027 Batch 1 (#423/#424/#425)
 
 Run the Track A/B/C unit suites:

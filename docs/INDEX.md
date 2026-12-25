@@ -15,7 +15,11 @@ Launcher: `scripts/northstar` (control repo only).
 | Bridge diff & dry-run checklist | [Captain's Bridge Watch](guides/captains-bridge-watch.md) |
 | Multi-model dispatch planning | [Execution Registry](guides/multi-model-execution.md) |
 | Cross-repo portfolio briefing | [Global Project Manager](guides/global-project-manager.md) |
+| T3 execution bridge | [Multi-Model T3 Bridge](guides/multi-model-t3-bridge.md) |
+| Outcome calibration ledger | [Outcome Calibration](guides/outcome-calibration.md) |
+| Non-engineering domain packs | [Domain SDK](guides/domain-sdk.md) |
 | NorthStar 2027 Batch 1 plan | [Batch 1 Implementation Plan](plans/northstar-2027-batch-1/IMPLEMENTATION_PLAN.md) |
+| NorthStar 2027 Batch 2 plan | [Batch 2 Implementation Plan](plans/northstar-2027-batch-2/IMPLEMENTATION_PLAN.md) |
 | Review First Mate decisions | [A/B evaluation guide](guides/first-mate-evaluation.md) |
 | Discover sprint candidates | [Local and GitHub discovery](guides/sprint-discovery.md) |
 | Propose an engineering sprint | [First Mate sprint proposals](guides/first-mate-sprint.md) |
