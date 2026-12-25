@@ -1,5 +1,15 @@
 # Progress
 
+## NorthStar 2027 Batch 2 (#431/#432/#433) + Unified CLI (#437)
+
+Completed three disjoint parallel tracks under approved plan [`northstar-2027-batch-2`](docs/plans/northstar-2027-batch-2/IMPLEMENTATION_PLAN.md) with zero file overlap (`OVERLAP_ANY=False`) and zero rebases (~33s merge window, `2026-12-25T06:26:06Z`–`06:26:39Z`):
+
+- **Track A — M5 T3 Bridge (#431):** [PR #434](https://github.com/loganware05/captains-compass-cursor/pull/434) merged @ `3e4a9b0` (`codex` / `gpt-6.3-astra`, 50 targeted tests, [guide](docs/guides/multi-model-t3-bridge.md)).
+- **Track C — M8 Domain SDK (#433):** [PR #435](https://github.com/loganware05/captains-compass-cursor/pull/435) merged @ `9f4d009` (`antigravity` / `gemini-helium`, 29 targeted tests, [guide](docs/guides/domain-sdk.md)).
+- **Track B — M7 Outcome Calibration (#432):** [PR #436](https://github.com/loganware05/captains-compass-cursor/pull/436) merged @ `7f08f6b` (`antigravity` / `gemini-helium`, 22 targeted tests, [guide](docs/guides/outcome-calibration.md)).
+
+Track D (**#437**) wires the unified read-only `scripts/northstar` CLI surface (`bridge watch`, `portfolio status`, `calibrate report`, `domain list`), adds `tests/orchestrator/test_northstar_batch2_cli.py`, records ADR-128, updates docs, and runs full integrated validation.
+
 ## NorthStar 2027 Batch 1 (#423/#424/#425)
 
 Completed three disjoint parallel tracks under approved plan [`northstar-2027-batch-1`](docs/plans/northstar-2027-batch-1/IMPLEMENTATION_PLAN.md) with zero file overlap and zero rebases (closeout: #429):
