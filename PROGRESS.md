@@ -1,5 +1,9 @@
 # Progress
 
+## Persistent runtime recovery (#417)
+
+Added legal T3 execution transition enforcement (`orchestrator/runtime/state.py`), symlink-safe atomic writes for T3 records and wave ledgers, explicit corrupt-record surfacing via `scan_executions()`, and read-only [`northstar runtime status`](docs/guides/runtime-recovery.md) cross-checked against Kernel K1 plan authority.
+
 ## Kernel approval writer (#415)
 
 Hardened `orchestrator/openui/approval.py` to match [K1/K2 exact-value plan rules](docs/guides/kernel-plan-authority.md): symlink guards, conflict refusal, scoped multi-declaration updates, `approved_by` validation, fenced rejection feedback, atomic writes, pre-write K1 invariant verification, and revision hash returns.

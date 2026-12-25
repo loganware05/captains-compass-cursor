@@ -24,6 +24,7 @@ from orchestrator.integrations.t3.store import (
     write_execution,
 )
 from orchestrator.integrations.transport import HttpTransport
+from orchestrator.runtime.state import TransitionError, validate_transition
 
 # Process-local fixture adapter so status/collect share state within a CLI process.
 _FIXTURE = FixtureT3ExecutionAdapter()
@@ -163,6 +164,13 @@ def start_execution(
     }
 
 
+def _check_transition(current: str, target: str) -> None:
+    try:
+        validate_transition(current, target)
+    except TransitionError as exc:
+        raise T3ServiceError(str(exc)) from exc
+
+
 def status_execution(repo_root: Path, execution_id: str) -> dict[str, Any]:
     require_t3_exec_enabled()
     try:
@@ -172,10 +180,13 @@ def status_execution(repo_root: Path, execution_id: str) -> dict[str, Any]:
     if doc.get("mode") == "fixture":
         try:
             live = _FIXTURE.status(execution_id)
-            _timeline_append(doc, str(live.get("status") or doc["status"]), "fixture-status")
+            target = str(live.get("status") or doc["status"])
+            _check_transition(str(doc["status"]), target)
+            _timeline_append(doc, target, "fixture-status")
         except KeyError:
             # Persist-only status if process-local fixture state was lost.
             if doc["status"] == "started":
+                _check_transition(str(doc["status"]), "running")
                 _timeline_append(doc, "running", "persisted-status-advance")
     elif doc.get("mode") == "live":
         require_t3_exec_live_enabled()
@@ -184,7 +195,9 @@ def status_execution(repo_root: Path, execution_id: str) -> dict[str, Any]:
             live = _live_adapter().status(thread_ref)
         except RuntimeError as exc:
             raise T3ServiceError(str(exc)) from exc
-        _timeline_append(doc, str(live.get("status") or doc["status"]), "live-status")
+        target = str(live.get("status") or doc["status"])
+        _check_transition(str(doc["status"]), target)
+        _timeline_append(doc, target, "live-status")
     try:
         write_execution(repo_root, doc)
     except T3StoreError as exc:
@@ -198,6 +211,7 @@ def collect_execution(repo_root: Path, execution_id: str) -> dict[str, Any]:
         doc = load_execution(repo_root, execution_id)
     except T3StoreError as exc:
         raise T3ServiceError(str(exc)) from exc
+    _check_transition(str(doc["status"]), "completed")
     if doc.get("mode") == "fixture":
         try:
             collected = _FIXTURE.collect(execution_id)
@@ -217,11 +231,11 @@ def collect_execution(repo_root: Path, execution_id: str) -> dict[str, Any]:
             collected = _live_adapter().collect(thread_ref)
         except RuntimeError as exc:
             raise T3ServiceError(str(exc)) from exc
+        target = str(collected.get("status") or "completed")
+        _check_transition(str(doc["status"]), target)
         doc["artifacts"] = list(collected.get("artifacts") or [])
         doc["collected_summary"] = str(collected.get("collected_summary") or "")
-        _timeline_append(
-            doc, str(collected.get("status") or "completed"), "live-collect"
-        )
+        _timeline_append(doc, target, "live-collect")
     else:
         raise T3ServiceError(f"unknown t3 mode: {doc.get('mode')!r}")
     try:
@@ -237,6 +251,7 @@ def cancel_execution(repo_root: Path, execution_id: str) -> dict[str, Any]:
         doc = load_execution(repo_root, execution_id)
     except T3StoreError as exc:
         raise T3ServiceError(str(exc)) from exc
+    _check_transition(str(doc["status"]), "cancelled")
     if doc.get("mode") == "fixture":
         try:
             _FIXTURE.cancel(execution_id)
