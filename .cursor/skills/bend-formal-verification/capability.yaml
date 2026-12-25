@@ -1,0 +1,32 @@
+id: bend-formal-verification
+version: "1.0.0"
+kind: skill
+source:
+  type: compass-skill
+  path: .cursor/skills/bend-formal-verification/SKILL.md
+provenance:
+  authored_by: compass
+  inferred: false
+  confidence: 0.9
+lifecycle_stage: AVAILABLE_SKILL
+categories: [verification, formal, governance, process]
+tags:
+  - bend
+  - formal-verification
+  - lean
+  - contracts
+  - proof-repair
+capabilities_provided:
+  - bend-formal-verification
+  - contract-first-proof-loop
+  - exhaustive-contract-checks
+compatible_stacks:
+  - python
+  - any
+security_sensitivity: high
+agent_affinity:
+  - architecture-agent
+  - implementation-agent
+  - test-engineer
+maturity: available
+confidence: 0.9

@@ -50,7 +50,7 @@ class RegistryCompileTests(unittest.TestCase):
     def test_compile_control_repo_registry(self) -> None:
         result = compile_registry(ROOT)
         # 51 prior + post-merge-wave-continue (#274)
-        self.assertEqual(len(result.registry["skills"]), 52)
+        self.assertEqual(len(result.registry["skills"]), 53)
         self.assertEqual(len(result.registry["reference_profiles"]), 11)
         # SKILL_SLUGS must cover every on-disk Skill directory.
         self.assertEqual(result.warnings, [])
