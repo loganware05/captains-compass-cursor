@@ -55,12 +55,30 @@ if [[ "${1:-}" == portfolio ]]; then
 fi
 if [[ "${1:-}" == calibrate ]]; then
   shift
-  if [[ "${1:-}" != report ]]; then
-    echo "error: usage: northstar calibrate report --ledger PATH [--min-samples N] [--format markdown|json|html]" >&2
+  sub="${1:-}"
+  if [[ "$sub" == report ]]; then
+    shift
+    exec python3 -I -B -c 'import sys; sys.path.insert(0, sys.argv.pop(1)); from orchestrator.calibration.scorer import main; main()' "$ROOT" "$@"
+  fi
+  if [[ "$sub" == append ]]; then
+    shift
+    exec python3 -I -B -c 'import sys; sys.path.insert(0, sys.argv.pop(1)); from orchestrator.calibration.writer import main; main(sys.argv[1:])' "$ROOT" "$@"
+  fi
+  echo "error: usage: northstar calibrate report --ledger PATH [--min-samples N] [--format markdown|json|html] | northstar calibrate append --ledger PATH [--record-json PATH] [--apply] [--format json]" >&2
+  exit 2
+fi
+if [[ "${1:-}" == kernel ]]; then
+  shift
+  if [[ "${1:-}" != verify-attestation ]]; then
+    echo "error: usage: northstar kernel verify-attestation --plan PATH --attestation PATH --plan-id ID --key-env ENV_NAME [--json]" >&2
     exit 2
   fi
   shift
-  exec python3 -I -B -c 'import sys; sys.path.insert(0, sys.argv.pop(1)); from orchestrator.calibration.scorer import main; main()' "$ROOT" "$@"
+  exec python3 -I -B -c 'import sys; sys.path.insert(0, sys.argv.pop(1)); from orchestrator.kernel.attestation import main; raise SystemExit(main(["verify", *sys.argv[1:]]))' "$ROOT" "$@"
+fi
+if [[ "${1:-} ${2:-}" == "formal contracts" ]]; then
+  shift 2
+  exec python3 -I -B -c 'import sys; sys.path.insert(0, sys.argv.pop(1)); from orchestrator.formal.contracts import main; raise SystemExit(main(sys.argv[1:]))' "$ROOT" "$@"
 fi
 if [[ "${1:-}" == domain ]]; then
   shift
@@ -143,6 +161,8 @@ Usage:
   northstar exec verify-receipt --path PATH [--json]
   northstar portfolio status --manifest PATH [--allowed-root PATH] [--stale-minutes N] [--log-limit N] [--codex-weekly-remaining PCT] [--format markdown|json|html]
   northstar calibrate report --ledger PATH [--min-samples N] [--format markdown|json|html]
+  northstar calibrate append --ledger PATH [--record-json PATH] [--apply] [--format json]
+  northstar kernel verify-attestation --plan PATH --attestation PATH --plan-id ID --key-env ENV_NAME [--json]
   northstar domain list [--json]
   northstar domain audit --manifest PATH [--format markdown|json]
   northstar runtime status [--repo PATH] [--stale-minutes N] [--json]
@@ -220,7 +240,8 @@ Surfaces (one-line purpose):
   bridge     Read-only Captain's Bridge snapshot, watch diff, and unified mission-control briefing (JSON/MD/HTML)
   exec       Read-only verification of content-addressed dry-run dispatch receipts
   portfolio  Read-only cross-repo portfolio status & Codex contention report (JSON/MD/HTML)
-  calibrate  Read-only, proposal-only outcome calibration report (JSON/MD/HTML)
+  calibrate  Outcome calibration report (read-only) and dry-run-first ledger append (--apply to persist)
+  kernel     Offline HMAC-SHA256 verification of Kernel K1 approval attestations (reads key from --key-env)
   domain     Read-only Domain SDK fixture registry listing and offline manifest policy audit
   runtime    Execution recovery status, dry-run reconcile actions, and audit log
   t3         T3 Code ExecutionAdapter (I2) — requires COMPASS_T3_EXEC_ENABLED=1
@@ -232,7 +253,7 @@ Surfaces (one-line purpose):
   validate   I6 cross-provider validation — requires COMPASS_I6_VALIDATE_ENABLED=1
   evidence   XRV Experience Evidence Record + release drift — EER validate requires COMPASS_XRV_EER_ENABLED=1
   plan       Multi-wave ledger + continue-after-merge — never auto-merge / forge APPROVED
-  formal     Opt-in Bend proof spike for the policy lifecycle (#278) — requires COMPASS_BEND_PROOF_ENABLED=1
+  formal     Exhaustive Python contract checks (formal contracts) and opt-in Bend proof spike (#278, requires COMPASS_BEND_PROOF_ENABLED=1)
   profile    Additive COMPASS_PROFILE=core|integrations expand (v0); individual flags win
   usage      Local T3 usage snapshot — requires COMPASS_T3_USAGE_ENABLED=1; never invents figures
 
@@ -379,6 +400,7 @@ Commands:
   northstar evidence reconstruct [--path PATH] [--repo PATH]
   northstar evidence live-local [--tip-sha SHA] [--smoke-id ID] [--skip-doctor] [--repo PATH]
   northstar evidence drift [--repo PATH]
+  northstar formal contracts [--json]
   northstar formal check policy-lifecycle [--no-mutations] [--no-verdict] [--no-write] [--require-tool] [--strict-laws]
   northstar formal lock policy-lifecycle
   northstar profile list

@@ -21,9 +21,13 @@ Launcher: `scripts/northstar` (control repo only).
 | Unified mission-control briefing | [Mission Control](guides/mission-control.md) |
 | Content-addressed dispatch receipts | [Execution Receipts](guides/execution-receipts.md) |
 | Domain manifest loader & audit | [Domain Manifest](guides/domain-manifest.md) |
+| Exhaustive Python formal contracts | [Formal Contracts](guides/formal-contracts.md) |
+| Dry-run-first calibration ledger writer | [Calibration Writer](guides/calibration-writer.md) |
+| Offline HMAC K1 approval attestation | [Kernel Attestation](guides/kernel-attestation.md) |
 | NorthStar 2027 Batch 1 plan | [Batch 1 Implementation Plan](plans/northstar-2027-batch-1/IMPLEMENTATION_PLAN.md) |
 | NorthStar 2027 Batch 2 plan | [Batch 2 Implementation Plan](plans/northstar-2027-batch-2/IMPLEMENTATION_PLAN.md) |
 | NorthStar 2027 Batch 3 plan | [Batch 3 Implementation Plan](plans/northstar-2027-batch-3/IMPLEMENTATION_PLAN.md) |
+| NorthStar 2027 Batch 4 plan | [Batch 4 Implementation Plan](plans/northstar-2027-batch-4/IMPLEMENTATION_PLAN.md) |
 | Review First Mate decisions | [A/B evaluation guide](guides/first-mate-evaluation.md) |
 | Discover sprint candidates | [Local and GitHub discovery](guides/sprint-discovery.md) |
 | Propose an engineering sprint | [First Mate sprint proposals](guides/first-mate-sprint.md) |
@@ -51,7 +55,8 @@ Launcher: `scripts/northstar` (control repo only).
 | `status` | Project Overseer snapshot/explain/compare/reconcile/**closeout** | [`plans/M51_PROJECT_OVERSEER.md`](plans/M51_PROJECT_OVERSEER.md), [`plans/N1_OPERATIONAL_RECONCILIATION.md`](plans/N1_OPERATIONAL_RECONCILIATION.md) |
 | `provenance` / `examples` | Execution provenance + exemplars (M53) | [`plans/M53_PROMPT_POLICY_PROVENANCE.md`](plans/M53_PROMPT_POLICY_PROVENANCE.md) |
 | `attempts` | SIM attempt memory; C4/C2 + status/oversight bridge | [`plans/SIM_ATTEMPT_MEMORY.md`](plans/SIM_ATTEMPT_MEMORY.md), [`plans/ATTEMPTS_LEARNING_BRIDGE.md`](plans/ATTEMPTS_LEARNING_BRIDGE.md), [`plans/ATTEMPTS_STATUS_OVERSIGHT.md`](plans/ATTEMPTS_STATUS_OVERSIGHT.md) |
-| `formal` | Opt-in Bend proof spike for the policy lifecycle (#278) | [`integrations/bend-policy-proof.md`](integrations/bend-policy-proof.md) |
+| `formal` | Exhaustive Python contracts (`formal contracts`) + opt-in Bend proof spike (#278) | [`guides/formal-contracts.md`](guides/formal-contracts.md), [`integrations/bend-policy-proof.md`](integrations/bend-policy-proof.md) |
+| `kernel` | Offline HMAC-SHA256 verification of K1 approval attestations (`--key-env`) | [`guides/kernel-attestation.md`](guides/kernel-attestation.md) |
 | `conversation` | ChatGPT / Obsidian trajectory ingest | [`integrations/conversation-ingest.md`](integrations/conversation-ingest.md) |
 | `sentry` | Read-only Sentry incident packets (I1) | [`integrations/sentry.md`](integrations/sentry.md) |
 | `profile` | Additive `COMPASS_PROFILE=core\|integrations` expand (v0) | [`integrations/compass-profiles.md`](integrations/compass-profiles.md) |

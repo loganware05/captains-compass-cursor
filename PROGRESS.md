@@ -1,5 +1,15 @@
 # Progress
 
+## NorthStar 2027 Batch 4 (#447/#448/#449) + Closeout, CLI & ADR-130 (#453)
+
+Completed three disjoint parallel tracks under approved plan [`northstar-2027-batch-4`](docs/plans/northstar-2027-batch-4/IMPLEMENTATION_PLAN.md) with zero file overlap (`OVERLAP_ANY=False`) and zero rebases (`2026-12-25T07:20:33Z`–`07:26:23Z`):
+
+- **Track C — M2 K1 Attestation (#449):** [PR #450](https://github.com/loganware05/captains-compass-cursor/pull/450) merged @ `ab489fc` (`antigravity` / `gemini-helium` `high`, 14 new tests / 20/20 combined w/ `test_kernel_authority`, [guide](docs/guides/kernel-attestation.md)).
+- **Track B — M7 Calibration Writer (#448):** [PR #451](https://github.com/loganware05/captains-compass-cursor/pull/451) merged @ `056e1bb` (`antigravity` / `gemini-helium` `high`, 15 new tests / 37/37 combined w/ `test_outcome_calibration`, [guide](docs/guides/calibration-writer.md)).
+- **Track A — Formal Contracts & Bend Proof Skill (#447):** [PR #452](https://github.com/loganware05/captains-compass-cursor/pull/452) merged @ `8f6624f` (`codex` / `gpt-6.3-astra` `medium`, 248 contract checks + new `bend-formal-verification` Skill registered via `f3c1c52`, **53** total Skills indexed, [guide](docs/guides/formal-contracts.md)).
+
+Track D (**#453**) wires the Batch 4 `scripts/northstar` CLI surface (`formal contracts`, `calibrate append`, `kernel verify-attestation`), adds `tests/orchestrator/test_northstar_batch4_cli.py`, fixes the stale Batch 1 CLI note below, records ADR-130, updates docs, and runs full integrated validation. Across Batches 1–4, **12/12 parallel feature PRs** merged conflict-free with `OVERLAP_ANY=False` and zero rebases, and **53 Skills** are indexed.
+
 ## NorthStar 2027 Batch 3 (#439/#440/#441) + Closeout, CLI & Calibration Fixture (#445)
 
 Completed three disjoint parallel tracks under approved plan [`northstar-2027-batch-3`](docs/plans/northstar-2027-batch-3/IMPLEMENTATION_PLAN.md) with zero file overlap (`OVERLAP_ANY=False`) and zero rebases (~23s merge window, `2026-12-25T06:45:59Z`–`06:46:22Z`):
@@ -28,7 +38,7 @@ Completed three disjoint parallel tracks under approved plan [`northstar-2027-ba
 - **Track A — M4 Bridge Watch (#423):** [PR #427](https://github.com/loganware05/captains-compass-cursor/pull/427) merged @ `9f48607` (`orchestrator/bridge/watch.py`, 8 tests, [guide](docs/guides/captains-bridge-watch.md)).
 - **Track B — M5 Execution Registry (#424):** [PR #428](https://github.com/loganware05/captains-compass-cursor/pull/428) merged @ `6753a93` (`orchestrator/execution/`, 31 tests, [guide](docs/guides/multi-model-execution.md)).
 
-Optional `scripts/northstar` CLI wiring for these three surfaces remains deferred.
+`scripts/northstar` CLI wiring for these three surfaces was completed in Batch 2D (#437) and Batch 3D (#445).
 
 ## Captain's Bridge snapshot (#421)
 
