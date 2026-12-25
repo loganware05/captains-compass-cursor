@@ -1,5 +1,15 @@
 # Progress
 
+## NorthStar 2027 Batch 1 (#423/#424/#425)
+
+Completed three disjoint parallel tracks under approved plan [`northstar-2027-batch-1`](docs/plans/northstar-2027-batch-1/IMPLEMENTATION_PLAN.md) with zero file overlap and zero rebases (closeout: #429):
+
+- **Track C — M6 Portfolio Coordinator (#425):** [PR #426](https://github.com/loganware05/captains-compass-cursor/pull/426) merged @ `95d99a3` (`orchestrator/portfolio/`, 12 tests, [guide](docs/guides/global-project-manager.md)).
+- **Track A — M4 Bridge Watch (#423):** [PR #427](https://github.com/loganware05/captains-compass-cursor/pull/427) merged @ `9f48607` (`orchestrator/bridge/watch.py`, 8 tests, [guide](docs/guides/captains-bridge-watch.md)).
+- **Track B — M5 Execution Registry (#424):** [PR #428](https://github.com/loganware05/captains-compass-cursor/pull/428) merged @ `6753a93` (`orchestrator/execution/`, 31 tests, [guide](docs/guides/multi-model-execution.md)).
+
+Optional `scripts/northstar` CLI wiring for these three surfaces remains deferred.
+
 ## Captain's Bridge snapshot (#421)
 
 Added read-only [`northstar bridge snapshot`](docs/guides/captains-bridge.md) (`json`, `markdown`, and zero-JS CSP-restricted `html`) composing Kernel K1 authority, Runtime recovery, audit history, and repo inventory. Aligned `orchestrator/openui/emitters.py::emit_plan_approval()` with K1 exact-value parsing and symlink refusal.
