@@ -1,5 +1,9 @@
 # Testing
 
+## Runtime reconcile actions & audit trail (#419)
+
+Run `PYTHONPATH=. python3 -m unittest tests.orchestrator.test_runtime_reconcile tests.orchestrator.test_runtime_recovery tests.orchestrator.test_i2_t3_execution_adapter -v` for dry-run defaults, `mark-failed` / `quarantine` apply behavior, symlink refusal, audit log guards, safe `collect_execution_refs()`, and CLI round-trip checks.
+
 ## Persistent runtime recovery (#417)
 
 Run `PYTHONPATH=. python3 -m unittest tests.orchestrator.test_runtime_recovery tests.orchestrator.test_i2_t3_execution_adapter tests.orchestrator.test_plan_waves -v` for lifecycle transition enforcement, symlink refusal, atomic writes, corrupt-record surfacing, deterministic staleness boundaries, K1 cross-checks, and read-only `northstar runtime status` verification.

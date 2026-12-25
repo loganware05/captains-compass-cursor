@@ -92,23 +92,24 @@ def collect_conversation_refs(
 def collect_execution_refs(
     repo_root: Path, *, limit: int = MAX_EXECUTION_REFS
 ) -> list[dict[str, str]]:
-    """Newest-ish T3 execution run refs (empty if store missing)."""
-    root = Path(repo_root) / ".agent" / "executions" / "t3"
-    if not root.is_dir():
+    """Newest-ish validated, non-symlinked T3 execution run refs (empty if store missing)."""
+    from orchestrator.integrations.t3.store import executions_root, scan_executions
+
+    root = executions_root(repo_root)
+    valid, _ = scan_executions(repo_root)
+    if not valid:
         return []
     items: list[tuple[str, dict[str, Any], Path]] = []
-    for path in sorted(root.glob("*.json")):
-        doc = _read_json(path)
-        if not doc:
+    for doc in valid:
+        exec_id = str(doc.get("execution_id") or "")
+        if not exec_id:
             continue
         updated = str(doc.get("updated_at") or doc.get("created_at") or "")
-        items.append((updated, doc, path))
+        items.append((updated, doc, root / f"{exec_id}.json"))
     items.sort(key=lambda t: (t[0], t[1].get("execution_id") or ""), reverse=True)
     out: list[dict[str, str]] = []
     for _, doc, path in items[: max(0, limit)]:
         exec_id = str(doc.get("execution_id") or "")
-        if not exec_id:
-            continue
         out.append(
             {
                 "execution_id": exec_id,

@@ -1,5 +1,9 @@
 # Progress
 
+## Runtime reconcile actions & audit trail (#419)
+
+Added dry-run-first `northstar runtime mark-failed`, `quarantine`, and read-only `log` commands backed by a symlink-guarded append-only audit log (`.agent/runtime/recovery-log.jsonl`), plus symlink-safe `collect_execution_refs()` reusing `scan_executions()`. See [runtime recovery](docs/guides/runtime-recovery.md).
+
 ## Persistent runtime recovery (#417)
 
 Added legal T3 execution transition enforcement (`orchestrator/runtime/state.py`), symlink-safe atomic writes for T3 records and wave ledgers, explicit corrupt-record surfacing via `scan_executions()`, and read-only [`northstar runtime status`](docs/guides/runtime-recovery.md) cross-checked against Kernel K1 plan authority.
