@@ -1,4 +1,4 @@
-"""Read only the two local T3 provider status snapshots. Never export their metadata."""
+"""Read the local T3 provider status snapshots. Never export their metadata."""
 from __future__ import annotations
 
 from datetime import datetime
@@ -7,7 +7,11 @@ import os
 from pathlib import Path
 import stat
 
-MODELS = {"cursor": "grok-4.7", "antigravity": "gemini-4-hydrogen"}
+MODELS = {
+    "cursor": "claude-opus-5-6",
+    "antigravity": "gemini-helium",
+    "codex": "gpt-6.3-astra",
+}
 # Distinct pools can have the same duration. Keep unscoped windows separate.
 POOLS = {
     "cursor": {
@@ -18,6 +22,10 @@ POOLS = {
     "antigravity": {
         "gemini-5h": ("session", "short"),
         "gemini-weekly": ("weekly", "weekly"),
+    },
+    "codex": {
+        "primary": ("session", "short"),
+        "secondary": ("weekly", "weekly"),
     },
 }
 MAX_BYTES = 2 * 1024 * 1024

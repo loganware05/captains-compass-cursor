@@ -27,11 +27,13 @@ class Monitoring(unittest.TestCase):
         self.home = Path(folder.name)
         (self.home / "caches").mkdir()
         self.now = int(time.time())
-        self.cursor = self.snapshot("cursor", "grok-4.7", [
+        self.cursor = self.snapshot("cursor", "claude-opus-5-6", [
             ("totalPercentUsed", "monthly", 20), ("autoPercentUsed", "monthly", 40),
             ("apiPercentUsed", "monthly", 0)])
-        self.gemini = self.snapshot("antigravity", "gemini-4-hydrogen", [
+        self.gemini = self.snapshot("antigravity", "gemini-helium", [
             ("gemini-5h", "session", 5), ("gemini-weekly", "weekly", 2)])
+        self.codex = self.snapshot("codex", "gpt-6.3-astra", [
+            ("primary", "session", 0), ("secondary", "weekly", 53)])
         self.save()
 
     def snapshot(self, name, model, pools):
@@ -42,7 +44,8 @@ class Monitoring(unittest.TestCase):
                         for i, k, u in pools]))
 
     def save(self):
-        for name, snapshot in (("cursor", self.cursor), ("antigravity", self.gemini)):
+        for name, snapshot in (("cursor", self.cursor), ("antigravity", self.gemini),
+                               ("codex", self.codex)):
             (self.home/"caches"/(name+".json")).write_text(json.dumps(snapshot))
 
     def rows(self, **kwargs):
@@ -69,7 +72,7 @@ class Monitoring(unittest.TestCase):
 
     def test_scope(self):
         a,b,c = self.cursor["usageLimits"]["windows"]
-        a.update(modelIds=["grok-4.7"], providerIds=["cursor"])
+        a.update(modelIds=["claude-opus-5-6"], providerIds=["cursor"])
         b.update(modelIds=["other"])
         c.update(providerIds=["antigravity"])
         self.assertEqual(list(self.rows()), ["monthly"])
@@ -106,7 +109,29 @@ class Monitoring(unittest.TestCase):
     def test_manual_conflict(self):
         rows = self.rows(readings=[f"cursor,monthly,99,{self.now},{self.now+900}"])
         self.assertEqual(rows["monthly"]["status"], "conflict")
+        self.assertEqual(rows["monthly"]["source"], "t3-status+manual")
         self.assertIsNone(rows["monthly"]["remaining"])
+
+    def test_codex_status_and_boundaries(self):
+        rows = {r["window"]: r for r in report(self.home, self.now) if r["provider"] == "codex"}
+        self.assertEqual((rows["short"]["remaining"], rows["weekly"]["remaining"]), (100, 47))
+        self.assertEqual(rows["weekly"]["source"], "t3-status")
+        # Missing slug or accountId invalidates the snapshot cleanly.
+        bad = dict(self.codex, models=[dict(slug="other")])
+        (self.home/"caches/codex.json").write_text(json.dumps(bad))
+        rows = {r["window"]: r for r in report(self.home, self.now) if r["provider"] == "codex"}
+        self.assertEqual(rows["weekly"]["status"], "unknown")
+        bad = dict(self.codex, accountId="PRIVATE")
+        (self.home/"caches/codex.json").write_text(json.dumps(bad))
+        rows = {r["window"]: r for r in report(self.home, self.now) if r["provider"] == "codex"}
+        self.assertEqual(rows["weekly"]["status"], "unknown")
+        # Symlinked codex.json is refused without affecting other providers.
+        path = self.home/"caches/codex.json"
+        path.unlink()
+        path.symlink_to(self.home/"caches/antigravity.json")
+        rows = report(self.home, self.now)
+        self.assertTrue(all(r["status"] == "unknown" for r in rows if r["provider"] == "codex"))
+        self.assertEqual(len([r for r in rows if r["provider"] == "antigravity"]), 2)
 
     def test_file_boundary(self):
         path = self.home/"caches/cursor.json"
@@ -117,8 +142,8 @@ class Monitoring(unittest.TestCase):
         self.assertEqual(len([r for r in rows if r["provider"]=="antigravity"]), 2)
 
     def test_routing_refresh(self):
-        args = ("model","provider","--task","coding","--available","grok-4.7")
-        self.assertEqual(json.loads(self.cli(*args))["recommendation"]["model"], "grok-4.7")
+        args = ("model","provider","--task","coding","--available","claude-opus-5-6")
+        self.assertEqual(json.loads(self.cli(*args))["recommendation"]["model"], "claude-opus-5-6")
         self.cursor["usageLimits"]["windows"][0]["usedPercent"] = 100
         self.save()
         result = json.loads(self.cli(*args))

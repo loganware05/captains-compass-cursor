@@ -128,8 +128,12 @@ def report(home, now, readings=(), confirmed=False, *, automatic=True):
         key = row["provider"], row["window"]
         prev = merged.get(key)
         if prev and prev["status"] in ("fresh", "conflict") and row["status"] == "fresh":
-            if prev["status"] == "conflict" or (prev["remaining"], prev["reset_at"]) != (row["remaining"], row["reset_at"]):
-                prev.update(status="conflict", remaining=None, source="t3+manual")
+            if prev["status"] == "conflict":
+                prev.update(remaining=None)
+                continue
+            if (prev["remaining"], prev["reset_at"]) != (row["remaining"], row["reset_at"]):
+                sources = "+".join(dict.fromkeys(s for s in (prev["source"], row["source"]) if s))
+                prev.update(status="conflict", remaining=None, source=sources)
                 continue
         if (not prev or prev["observed_at"] < row["observed_at"]
                 or (prev["status"] == "missing_reset" and row["status"] == "fresh")):
