@@ -54,6 +54,9 @@ NorthStar launcher — Skills Learning Loop + Code Reviewer (one product)
 Usage:
   northstar help
   northstar runtime status [--repo PATH] [--stale-minutes N] [--json]
+  northstar runtime mark-failed --execution-id ID --reason TEXT [--apply] [--repo PATH] [--json]
+  northstar runtime quarantine --file NAME --reason TEXT [--apply] [--repo PATH] [--json]
+  northstar runtime log [--repo PATH] [--json]
   northstar sprint discover --objective ID [--repo DIR] [--snapshot FILE | --github OWNER/REPO] [--annotations FILE]
   northstar sprint propose --repo DIR --objective ID --candidates FILE [--size N] [--format markdown|json]
   northstar skills <subcommand> …
@@ -122,7 +125,7 @@ Surfaces (one-line purpose):
   attempts   SIM-style attempt memory — append requires COMPASS_ATTEMPTS_ENABLED=1; list/show/compare ungated
   conversation ChatGPT/Obsidian trajectory ingest — requires COMPASS_CONVERSATION_INGEST_ENABLED=1
   sentry      Read-only Sentry incident packets (I1) — requires COMPASS_SENTRY_INGEST_ENABLED=1
-  runtime    Read-only execution and wave-ledger recovery status
+  runtime    Execution recovery status, dry-run reconcile actions, and audit log
   t3         T3 Code ExecutionAdapter (I2) — requires COMPASS_T3_EXEC_ENABLED=1
   apify      Apify research / TI (I3) — requires COMPASS_APIFY_ENABLED=1
   explain    Scrimba Explain packets (I4) — requires COMPASS_EXPLAIN_ENABLED=1
