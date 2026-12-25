@@ -18,8 +18,12 @@ Launcher: `scripts/northstar` (control repo only).
 | T3 execution bridge | [Multi-Model T3 Bridge](guides/multi-model-t3-bridge.md) |
 | Outcome calibration ledger | [Outcome Calibration](guides/outcome-calibration.md) |
 | Non-engineering domain packs | [Domain SDK](guides/domain-sdk.md) |
+| Unified mission-control briefing | [Mission Control](guides/mission-control.md) |
+| Content-addressed dispatch receipts | [Execution Receipts](guides/execution-receipts.md) |
+| Domain manifest loader & audit | [Domain Manifest](guides/domain-manifest.md) |
 | NorthStar 2027 Batch 1 plan | [Batch 1 Implementation Plan](plans/northstar-2027-batch-1/IMPLEMENTATION_PLAN.md) |
 | NorthStar 2027 Batch 2 plan | [Batch 2 Implementation Plan](plans/northstar-2027-batch-2/IMPLEMENTATION_PLAN.md) |
+| NorthStar 2027 Batch 3 plan | [Batch 3 Implementation Plan](plans/northstar-2027-batch-3/IMPLEMENTATION_PLAN.md) |
 | Review First Mate decisions | [A/B evaluation guide](guides/first-mate-evaluation.md) |
 | Discover sprint candidates | [Local and GitHub discovery](guides/sprint-discovery.md) |
 | Propose an engineering sprint | [First Mate sprint proposals](guides/first-mate-sprint.md) |

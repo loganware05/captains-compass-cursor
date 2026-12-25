@@ -1,5 +1,15 @@
 # Progress
 
+## NorthStar 2027 Batch 3 (#439/#440/#441) + Closeout, CLI & Calibration Fixture (#445)
+
+Completed three disjoint parallel tracks under approved plan [`northstar-2027-batch-3`](docs/plans/northstar-2027-batch-3/IMPLEMENTATION_PLAN.md) with zero file overlap (`OVERLAP_ANY=False`) and zero rebases (~23s merge window, `2026-12-25T06:45:59Z`–`06:46:22Z`):
+
+- **Track C — M8 Domain Manifest (#441):** [PR #442](https://github.com/loganware05/captains-compass-cursor/pull/442) merged @ `45e1bfb` (`antigravity` / `gemini-helium`, 41 targeted tests incl. `test_domain_sdk` in `test_domain_manifest.py` + `test_domain_sdk.py`, [guide](docs/guides/domain-manifest.md)).
+- **Track B — M5 Dispatch Receipts (#440):** [PR #443](https://github.com/loganware05/captains-compass-cursor/pull/443) merged @ `f0f0b8e` (`antigravity` / `gemini-helium`, 16 new receipt tests, 47/47 combined w/ `test_multi_model_execution`, [guide](docs/guides/execution-receipts.md)).
+- **Track A — M4 Mission Control (#439):** [PR #444](https://github.com/loganware05/captains-compass-cursor/pull/444) merged @ `c8970e8` (`codex` / `gpt-6.3-astra`, 20 targeted tests across mission control/bridge/watch, [guide](docs/guides/mission-control.md)).
+
+Track D (**#445**) wires the Batch 3 read-only `scripts/northstar` CLI surface (`bridge mission-control`, `exec verify-receipt`, `domain audit`), adds the factual Batch 1–3 outcome calibration fixture (`tests/fixtures/calibration/northstar-2027-batches.json`) with `null` for unmeasured per-PR metrics, adds `tests/orchestrator/test_northstar_batch3_cli.py`, records ADR-129, updates docs, and runs full integrated validation. Across Batches 1–3, **9/9 parallel feature PRs** merged conflict-free with zero rebases across 3 closeout PRs (#429, #438, #445).
+
 ## NorthStar 2027 Batch 2 (#431/#432/#433) + Unified CLI (#437)
 
 Completed three disjoint parallel tracks under approved plan [`northstar-2027-batch-2`](docs/plans/northstar-2027-batch-2/IMPLEMENTATION_PLAN.md) with zero file overlap (`OVERLAP_ANY=False`) and zero rebases (~33s merge window, `2026-12-25T06:26:06Z`–`06:26:39Z`):

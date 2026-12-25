@@ -29,7 +29,20 @@ if [[ "${1:-}" == bridge ]]; then
     shift
     exec python3 -I -B -c 'import sys; sys.path.insert(0, sys.argv.pop(1)); from orchestrator.bridge.watch import main; main()' "$ROOT" "$@"
   fi
+  if [[ "${1:-}" == mission-control ]]; then
+    shift
+    exec python3 -I -B -c 'import sys; sys.path.insert(0, sys.argv.pop(1)); from orchestrator.bridge.mission_control import main; main()' "$ROOT" "$@"
+  fi
   exec python3 -I -B -c 'import sys; sys.path.insert(0, sys.argv.pop(1)); from orchestrator.bridge.cli import main; main()' "$ROOT" "$@"
+fi
+if [[ "${1:-}" == exec ]]; then
+  shift
+  if [[ "${1:-}" != verify-receipt ]]; then
+    echo "error: usage: northstar exec verify-receipt --path PATH [--json]" >&2
+    exit 2
+  fi
+  shift
+  exec python3 -I -B -c 'import sys; sys.path.insert(0, sys.argv.pop(1)); from orchestrator.execution.receipts import main; raise SystemExit(main(["verify", *sys.argv[1:]]))' "$ROOT" "$@"
 fi
 if [[ "${1:-}" == portfolio ]]; then
   shift
@@ -51,8 +64,13 @@ if [[ "${1:-}" == calibrate ]]; then
 fi
 if [[ "${1:-}" == domain ]]; then
   shift
-  if [[ "${1:-}" != list ]]; then
-    echo "error: usage: northstar domain list [--json]" >&2
+  sub="${1:-}"
+  if [[ "$sub" == audit ]]; then
+    shift
+    exec python3 -I -B -c 'import sys; sys.path.insert(0, sys.argv.pop(1)); from orchestrator.domain_sdk.manifest import main; main(sys.argv[1:])' "$ROOT" "$@"
+  fi
+  if [[ "$sub" != list ]]; then
+    echo "error: usage: northstar domain list [--json] | northstar domain audit --manifest PATH [--format markdown|json]" >&2
     exit 2
   fi
   shift
@@ -121,9 +139,12 @@ Usage:
   northstar help
   northstar bridge snapshot [--repo PATH] [--stale-minutes N] [--log-limit N] [--format markdown|json|html]
   northstar bridge watch [--repo PATH] [--previous FILE] [--stale-minutes N] [--log-limit N] [--format markdown|json] [--out FILE]
+  northstar bridge mission-control [--repo PATH] [--previous FILE] [--portfolio-manifest FILE] [--allowed-root PATH] [--calibration-ledger FILE] [--min-samples N] [--stale-minutes N] [--log-limit N] [--codex-weekly-remaining PCT] [--format markdown|json|html] [--out FILE]
+  northstar exec verify-receipt --path PATH [--json]
   northstar portfolio status --manifest PATH [--allowed-root PATH] [--stale-minutes N] [--log-limit N] [--codex-weekly-remaining PCT] [--format markdown|json|html]
   northstar calibrate report --ledger PATH [--min-samples N] [--format markdown|json|html]
   northstar domain list [--json]
+  northstar domain audit --manifest PATH [--format markdown|json]
   northstar runtime status [--repo PATH] [--stale-minutes N] [--json]
   northstar runtime mark-failed --execution-id ID --reason TEXT [--apply] [--repo PATH] [--json]
   northstar runtime quarantine --file NAME --reason TEXT [--apply] [--repo PATH] [--json]
@@ -196,10 +217,11 @@ Surfaces (one-line purpose):
   attempts   SIM-style attempt memory — append requires COMPASS_ATTEMPTS_ENABLED=1; list/show/compare ungated
   conversation ChatGPT/Obsidian trajectory ingest — requires COMPASS_CONVERSATION_INGEST_ENABLED=1
   sentry      Read-only Sentry incident packets (I1) — requires COMPASS_SENTRY_INGEST_ENABLED=1
-  bridge     Read-only Captain's Bridge mission-control snapshot & watch diff (JSON/MD/HTML)
+  bridge     Read-only Captain's Bridge snapshot, watch diff, and unified mission-control briefing (JSON/MD/HTML)
+  exec       Read-only verification of content-addressed dry-run dispatch receipts
   portfolio  Read-only cross-repo portfolio status & Codex contention report (JSON/MD/HTML)
   calibrate  Read-only, proposal-only outcome calibration report (JSON/MD/HTML)
-  domain     Read-only Domain SDK fixture registry listing (disabled by default)
+  domain     Read-only Domain SDK fixture registry listing and offline manifest policy audit
   runtime    Execution recovery status, dry-run reconcile actions, and audit log
   t3         T3 Code ExecutionAdapter (I2) — requires COMPASS_T3_EXEC_ENABLED=1
   apify      Apify research / TI (I3) — requires COMPASS_APIFY_ENABLED=1
