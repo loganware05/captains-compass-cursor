@@ -1,5 +1,9 @@
 # Testing
 
+## Captain's Bridge snapshot (#421)
+
+Run `PYTHONPATH=. python3 -m unittest tests.orchestrator.test_captains_bridge tests.orchestrator.test_openui_control_plane tests.orchestrator.test_openui_preview -v` for snapshot composition, XSS/Markdown escaping, symlink fail-closed alerts, K1 emitter alignment, and read-only CLI checks across all output formats.
+
 ## Runtime reconcile actions & audit trail (#419)
 
 Run `PYTHONPATH=. python3 -m unittest tests.orchestrator.test_runtime_reconcile tests.orchestrator.test_runtime_recovery tests.orchestrator.test_i2_t3_execution_adapter -v` for dry-run defaults, `mark-failed` / `quarantine` apply behavior, symlink refusal, audit log guards, safe `collect_execution_refs()`, and CLI round-trip checks.

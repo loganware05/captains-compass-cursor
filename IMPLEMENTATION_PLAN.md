@@ -1,28 +1,27 @@
-# Persistent Runtime PR 2 — dry-run-first recovery actions & audit trail
+# Captain's Bridge PR 1 — unified read-only mission-control snapshot
 
 - Status: **APPROVED**
-- Plan ID: runtime-reconcile
-- Issue: #419
+- Plan ID: captains-bridge-snapshot
+- Issue: #421
 - Approved December 24, 2026
 
 ## Scope
 
-1. Add `orchestrator/runtime/reconcile.py` with dry-run-by-default `mark_execution_failed()`, `quarantine_corrupt_record()`, and symlink-guarded append-only audit log (`.agent/runtime/recovery-log.jsonl`) + `read_recovery_log()`.
-2. Extend `orchestrator/runtime/cli.py` and `scripts/northstar` with `runtime mark-failed`, `runtime quarantine`, and `runtime log`.
-3. Align `orchestrator/status/development_refs.py::collect_execution_refs()` with `scan_executions()` so symlinked and schema-invalid execution records are skipped.
-4. Add frozen tests in `tests/orchestrator/test_runtime_reconcile.py`, update `docs/guides/runtime-recovery.md`, `PROGRESS.md`, and `TESTING.md`, and run full validation.
+1. Add `orchestrator/bridge/snapshot.py` composing K1 plan authority (`T3_START` & `WAVE_INIT`), Runtime PR 1 `inspect_runtime()`, Runtime PR 2 `read_recovery_log()`, repo inventory counts, and deterministic `alerts[]`.
+2. Add `orchestrator/bridge/render.py` with escaped Markdown and CSP-restricted, zero-JS, zero-external-asset HTML renderers.
+3. Add `orchestrator/bridge/cli.py` + `scripts/northstar` `bridge snapshot [--repo PATH] [--stale-minutes N] [--log-limit N] [--format json|markdown|html]`.
+4. Align `orchestrator/openui/emitters.py::emit_plan_approval()` with symlink refusal and `orchestrator.kernel.authority.parse_plan_document()`.
+5. Add frozen tests in `tests/orchestrator/test_captains_bridge.py`, docs (`docs/guides/captains-bridge.md`, `docs/INDEX.md`, `PROGRESS.md`, `TESTING.md`), and run full validation.
 
 ## Non-goals
 
-- No background daemon, scheduler, or auto-restart.
-- No auto-resume, auto-cancel, live T3 calls, paid inference, or Docker.
-- No mutation of `IMPLEMENTATION_PLAN.md` or authority locks.
-- No schema-breaking changes to `t3-execution-run.schema.json` or `wave-ledger.schema.json`.
-- No changes to suspended issues (`#237`, `#392`, `#393`) or UI/deployment code.
+- No background web server, WebSocket, Node/React build changes, or live network calls.
+- No mutating actions inside Captain's Bridge.
+- No changes to suspended issues (`#237`, `#392`, `#393`), K1–K3 semantics, or deployment code.
 
 ## Rollback
 
-Revert the PR commit. Existing execution records and wave ledgers stay compatible.
+Revert the PR commit. No schema migration or persistent state format change.
 
 ## Autonomy budget
 

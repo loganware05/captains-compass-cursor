@@ -11,6 +11,7 @@ Launcher: `scripts/northstar` (control repo only).
 | Check quota before delegation | [First Mate provider checks](guides/provider-routing.md) |
 | Check plan eligibility | [Kernel authority](guides/kernel-plan-authority.md) |
 | Inspect execution recovery | [Runtime recovery](guides/runtime-recovery.md) |
+| Mission-control snapshot | [Captain's Bridge](guides/captains-bridge.md) |
 | Review First Mate decisions | [A/B evaluation guide](guides/first-mate-evaluation.md) |
 | Discover sprint candidates | [Local and GitHub discovery](guides/sprint-discovery.md) |
 | Propose an engineering sprint | [First Mate sprint proposals](guides/first-mate-sprint.md) |

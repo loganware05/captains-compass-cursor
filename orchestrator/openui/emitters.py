@@ -7,6 +7,7 @@ import re
 from pathlib import Path
 from typing import Any
 
+from orchestrator.kernel.authority import parse_plan_document
 from orchestrator.openui.lang import call, join_list, program
 
 PLAN_ID_RE = re.compile(
@@ -22,24 +23,17 @@ def _read_text(path: Path) -> str:
 
 
 def _parse_plan_meta(text: str) -> dict[str, str]:
-    status = "UNKNOWN"
-    m = re.search(r"(?im)^-\s*Status:\s*\*?\*?([^*\n]+)", text)
-    if m:
-        status = m.group(1).strip().strip("*").strip()
-    else:
-        m2 = re.search(r"(?im)^\|\s*Status\s*\|\s*([^|]+)\|", text)
-        if m2:
-            status = m2.group(1).strip().strip("*").strip()
-    plan_id = "unknown"
-    m3 = PLAN_ID_RE.search(text)
-    if m3:
-        plan_id = m3.group(1).strip()
+    plan_id, state = parse_plan_document(text)
     title = "Implementation Plan"
     for line in text.splitlines():
         if line.startswith("# "):
             title = line[2:].strip() or title
             break
-    return {"status": status, "plan_id": plan_id, "title": title}
+    return {
+        "status": state or "MISSING_OR_CONFLICTING",
+        "plan_id": plan_id or "unknown",
+        "title": title,
+    }
 
 
 def _list_skills(repo: Path, limit: int = 8) -> list[str]:
@@ -92,8 +86,16 @@ def _budget_summary(repo: Path) -> str:
 
 def emit_plan_approval(repo_root: Path) -> str:
     plan_path = Path(repo_root) / "IMPLEMENTATION_PLAN.md"
-    text = _read_text(plan_path)
-    meta = _parse_plan_meta(text)
+    if plan_path.is_symlink():
+        text = ""
+        meta = {
+            "status": "UNSAFE_PLAN_PATH",
+            "plan_id": "unknown",
+            "title": "Implementation Plan",
+        }
+    else:
+        text = _read_text(plan_path)
+        meta = _parse_plan_meta(text)
     hooks = _list_hooks(Path(repo_root))
     agents = _list_agents(Path(repo_root))
     # crude affected-files hint from plan table if present

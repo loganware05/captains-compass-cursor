@@ -1,5 +1,9 @@
 # Progress
 
+## Captain's Bridge snapshot (#421)
+
+Added read-only [`northstar bridge snapshot`](docs/guides/captains-bridge.md) (`json`, `markdown`, and zero-JS CSP-restricted `html`) composing Kernel K1 authority, Runtime recovery, audit history, and repo inventory. Aligned `orchestrator/openui/emitters.py::emit_plan_approval()` with K1 exact-value parsing and symlink refusal.
+
 ## Runtime reconcile actions & audit trail (#419)
 
 Added dry-run-first `northstar runtime mark-failed`, `quarantine`, and read-only `log` commands backed by a symlink-guarded append-only audit log (`.agent/runtime/recovery-log.jsonl`), plus symlink-safe `collect_execution_refs()` reusing `scan_executions()`. See [runtime recovery](docs/guides/runtime-recovery.md).
