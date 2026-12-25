@@ -6,19 +6,22 @@ Configured in `.cursor/hooks.json` (`beforeShellExecution` + `preToolUse`):
 2. **protected-branch** — block mutations on main/master/develop/release/production (**fail-closed**).
    Parses `git -C`, push refspecs (`HEAD:main`, `origin main`), and does **not**
    short-circuit on a `checkout -b feature/` substring in the same command.
-3. **plan-approval-check** — block product source edits without a **committed**
-   APPROVED plan (**fail-closed**). Writing `APPROVED` into `IMPLEMENTATION_PLAN.md`
-   requires `COMPASS_CAPTAIN_APPROVE=1` so agents cannot self-serve the gate.
-   Status is read from the metadata table (`| Status | … |`) or `- Status:` lines;
-   `Approved by` + `Approval date` must be real (not empty / TBD). Working-tree-only
-   approval does not unlock product files.
+3. **plan-approval-check** — block product source edits without a **committed**,
+   non-symlinked APPROVED plan (**fail-closed**). Writing `APPROVED` into
+   `IMPLEMENTATION_PLAN.md` requires `COMPASS_CAPTAIN_APPROVE=1` so agents cannot
+   self-serve the gate. Status, `Approved by`, and `Approval date` use exact-value
+   parsing aligned with Kernel K1/K2 (`orchestrator/kernel/authority.py`) — fenced
+   code blocks, indented blocks, and HTML comments are ignored, and negated,
+   substring, or conflicting declarations are rejected. `Approved by` +
+   `Approval date` must be real (not empty / TBD). Working-tree-only approval
+   does not unlock product files.
    **M38:** also runs on `beforeShellExecution` and denies **any** shell write
    to `IMPLEMENTATION_PLAN.md` (redirects/`tee`/`cp`/opaque `cat >`) unless
    `COMPASS_CAPTAIN_APPROVE=1`. Bare reads (`cat`/`grep`) remain allowed.
 4. **branch-name-validation** — require `feature|fix|chore|docs|agent|hotfix/<name>` (fail-open)
 5. **pre-commit-formatting** — run `npm run format` or `lint` before commit when present (`COMPASS_SKIP_FORMAT=1`) (fail-open)
 6. **pre-push-tests** — run `npm test` before push when present (`COMPASS_SKIP_TESTS=1`) (fail-open)
-7. **pr-evidence-validation** — require plan + `.agent/evidence/` files before `gh pr create` (`COMPASS_SKIP_PR_EVIDENCE=1`) (fail-open)
+7. **pr-evidence-validation** — require an exact-value APPROVED / IN PROGRESS / VALIDATING / COMPLETE, non-symlinked plan (table row or dedicated line, K1/K2-aligned) + `.agent/evidence/` files before `gh pr create` (`COMPASS_SKIP_PR_EVIDENCE=1`) (fail-open)
 
 ## Captain approval env
 
