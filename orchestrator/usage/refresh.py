@@ -9,9 +9,9 @@ import subprocess
 import sys
 import time
 
-from .provider_status import MODELS
 from .quota import report
 
+REFRESH_PROVIDERS = ("cursor", "antigravity")
 CLIENT = Path(__file__).resolve().parents[2] / "scripts/t3-limits-client.py"
 
 
@@ -32,7 +32,7 @@ def send(providers):
 
 
 def stamps(rows):
-    return {r["provider"]: r["observed_at"] for r in rows if r["provider"] in MODELS
+    return {r["provider"]: r["observed_at"] for r in rows if r["provider"] in REFRESH_PROVIDERS
             and r["source"] == "t3-status"}
 
 
@@ -40,7 +40,7 @@ def refresh(home, rows, *, request=send, clock=time.time, sleep=time.sleep, cach
     if home != Path.home() / ".t3" and cache is None:
         return {}
     before = stamps(rows)
-    due = [p for p in MODELS if p not in before or clock() - before[p] >= 240
+    due = [p for p in REFRESH_PROVIDERS if p not in before or clock() - before[p] >= 240
            or any(r["provider"] == p and r["status"] == "expired" for r in rows)]
     if not due:
         return {}
@@ -62,7 +62,7 @@ def refresh(home, rows, *, request=send, clock=time.time, sleep=time.sleep, cach
         retry = {}
         for line in lock.read(512).splitlines():
             parts = line.split()
-            if len(parts) == 3 and parts[0] in MODELS and all(x.isdecimal() for x in parts[1:]):
+            if len(parts) == 3 and parts[0] in REFRESH_PROVIDERS and all(x.isdecimal() for x in parts[1:]):
                 retry[parts[0]] = tuple(map(int, parts[1:]))
         outcome = {p: "backoff" for p in due if retry.get(p, (0, 0))[0] > clock()}
         targets = [p for p in due if p not in outcome]

@@ -1,5 +1,9 @@
 # Progress
 
+## Provider routing Dec 2026 (#411)
+
+Updated [provider routing](docs/guides/provider-routing.md) to `claude-opus-5-6` (`cursor`), `gemini-helium` (`antigravity`), and `gpt-6.3-astra` (`codex`), raised Codex weekly reserve to 20% protected / 22% early stop, and added passive `codex.json` status reads with accurate conflict source labels. Active refresh remains scoped to `cursor` and `antigravity`.
+
 ## First Mate evaluation (#407)
 
 Eight frozen pairs are available for [Captain review](.agent/evidence/first-mate-evaluation/packet/REVIEW.md). Human scoring is pending. No readiness or comparative preference verdict has been issued. See the [review guide](docs/guides/first-mate-evaluation.md).

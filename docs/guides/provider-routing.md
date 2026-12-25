@@ -11,18 +11,30 @@ Use this workflow before delegating NorthStar work across T3 providers. Respect 
 
 ```sh
 export COMPASS_T3_USAGE_ENABLED=1 COMPASS_ROUTE_ENABLED=1
-scripts/northstar usage quota --confirm-single-account
-scripts/northstar model provider --task coding --available grok-4.7
-scripts/northstar model provider --task execution --available gemini-4-hydrogen
-scripts/northstar model provider --task decision --available gpt-6.3-astra \
-  --confirm-single-account --cost 1
+scripts/northstar usage quota --passive
+scripts/northstar model provider --passive --task coding --available claude-opus-5-6
+scripts/northstar model provider --passive --task execution --available gemini-helium
+scripts/northstar model provider --passive --task decision --available gpt-6.3-astra --cost 1
 ```
 
-The last example assumes a measured upper bound of one percentage point in each window. Omit the cost when uncertain. Pass `--concurrent` for outstanding Codex work. Treat 10% weekly as protected plus two points for lag and rounding. At 19% only seven points separate the reading from the stop. Keep Astra coordination brief. A running parent or other user can consume quota between checks.
+The last example assumes a measured upper bound of one percentage point in each window. Omit the cost when uncertain. Pass `--concurrent` for outstanding Codex work. Treat **20%** weekly as protected plus two points for lag and rounding (**22%** early stop). At 47% weekly remaining, 25 points separate the reading from the stop. Keep Astra coordination brief. A running parent or other user can consume quota between checks.
+
+## December 2026 model lineup & effort tiers
+
+Direct `claudeAgent` is optional; when authenticated via Grok Build (`cursor`), `claude-opus-5-6` draws from Cursor's `apiPercentUsed` (`monthly-other`) and `totalPercentUsed` (`monthly`) pools.
+
+| Task class | Primary model (T3 provider) | Recommended effort | Notes / manual fallback |
+| --- | --- | --- | --- |
+| `coding` | `claude-opus-5-6` (`cursor` / Grok Build) | `medium` (escalate to `high`–`max` only for deadlocks) | Manual fallback if `monthly-other` is tight: `grok-4.7` / `composer-2.5` (`Cursor Models`) or `gemini-helium` (`xhigh`) |
+| `review` | `claude-opus-5-6` (`cursor` / Grok Build) | `low` (strong bug recall, saves monthly pool) | Pair with `gpt-6.3-astra` for cross-vendor review on high-risk PRs |
+| `execution` | `gemini-helium` (`antigravity`) | `low` (mechanical) / `medium`–`high` (default) / `xhigh` (sweeps) | Spend expiring short/weekly Antigravity balance first |
+| `decision` / `--high-risk` | `gpt-6.3-astra` (`codex`) | `medium` default; `high`/`xhigh` deep arch; `persistent` unattended | Pace above the 22% early stop (20% protected reserve) |
+
+Never silently substitute providers in the CLI. Use burn-order priority based on reset urgency: consume expiring Antigravity capacity first, pace Codex ahead of its weekly reset while preserving the 20% protected reserve, and conserve Cursor's monthly `monthly-other` pool across its billing cycle.
 
 ## Automatic provider monitoring
 
-Both commands read the local T3 provider status files in `~/.t3/caches/` on each invocation. Only `cursor.json` and `antigravity.json` are considered. In the default T3 home, each automatic check requests a limits-only update when a reading reaches four minutes, expires or is missing. Fresh readings under four minutes skip the request. T3 controls provider throttling. The watcher never forces a user-only refresh. A five-minute-old observation still expires even after a successful request.
+Both commands read the local T3 provider status files in `~/.t3/caches/` on each invocation: `cursor.json`, `antigravity.json`, and `codex.json`. In the default T3 home, each automatic check requests a limits-only update for **Cursor and Antigravity only** when a reading reaches four minutes, expires or is missing (`codex.json` is read passively without invoking `t3-limits-client.py`). Fresh readings under four minutes skip the request. T3 controls provider throttling. The watcher never forces a user-only refresh. A five-minute-old observation still expires even after a successful request.
 
 Active checks require the local T3 desktop CLI at `~/.t3/bin/t3`, a loopback server, and Python with `websockets` 15 available in isolated mode. They issue a 30-second `orchestration:read` session for each due batch. The scope permits reading orchestration data. The helper sends only limits requests for Cursor and Antigravity. Its bearer stays in memory and expires automatically. No pairing or provider inference is involved. Only use active checks on a trusted machine. Add `--passive` for the previous local snapshot behavior without session issuance. Custom homes, manual readings and `--no-provider-status` also skip active requests.
 
@@ -41,15 +53,17 @@ The foreground watcher emits one JSON line on startup and when a percentage, sou
 | Cursor Other Models | monthly-other |
 | Gemini Models 5-hour | short |
 | Gemini Models weekly | weekly |
+| Codex Session (`primary`) | short |
+| Codex Weekly (`secondary`) | weekly |
 
-T3 can supply model or provider filters. The reader honors those filters and conservatively considers every unscoped pool for the selected provider. A stale or exhausted pool can therefore hold work even when a different pool has room. No account details appear in reports. Use only a trusted local T3 home. If T3 switches accounts, verify the active account before relying on the new snapshot.
+T3 can supply model or provider filters. The reader honors those filters and conservatively considers every unscoped pool for the selected provider. A stale or exhausted pool can therefore hold work even when a different pool has room. No account details appear in reports. Use only a trusted local T3 home. Like `cursor.json` and `antigravity.json`, `codex.json` carries no account ID; pass `--no-provider-status` if switching accounts. Conflicts between sources report the exact pair (for example `t3+t3-status` or `t3-status+manual`). `codex.json` `resetCredits` is intentionally ignored.
 
 ## Missing readings
 
-Use `--no-provider-status` to disable these two automatic sources for this invocation. Manual observations still work. A conflicting fresh automatic and manual reading blocks selection. Supply provider, window (short, daily, weekly, monthly, or a Cursor pool above), percent remaining, actual observation and reset in Unix seconds. Include every applicable window. Record the original time, never refresh a stale value by changing its timestamp.
+Use `--no-provider-status` to disable these three automatic sources for this invocation. Manual observations still work. A conflicting fresh automatic and manual reading blocks selection. Supply provider, window (short, daily, weekly, monthly, or a Cursor pool above), percent remaining, actual observation and reset in Unix seconds. Include every applicable window. Record the original time, never refresh a stale value by changing its timestamp.
 
 ```sh
-scripts/northstar model provider --task review --available grok-4.7 \
+scripts/northstar model provider --task review --available claude-opus-5-6 \
   --reading "cursor,monthly,$REMAINING,$OBSERVED_EPOCH,$RESET_EPOCH"
 ```
 
@@ -57,9 +71,9 @@ Missing readings stay unknown. Readings older than five minutes require refresh.
 
 ## Assignment record
 
-Use Grok for bounded coding, debugging and review, Hydrogen for prescribed execution and verification, and Astra for high-risk decisions when eligible. Apply acceptance tests independently. Append one row per assignment to the plan's budget ledger or sanitized evidence. Use unknown for unobserved values. Attribute no usage delta to an individual task during concurrent work.
+Use Opus 5.6 (via Grok Build) for bounded coding, debugging and review, Helium for prescribed execution, discovery and verification, and Astra for high-risk decisions, UI/migrations and cross-checks when eligible. Apply acceptance tests independently. Append one row per assignment to the plan's budget ledger or sanitized evidence. Use unknown for unobserved values. Attribute no usage delta to an individual task during concurrent work.
 
 | UTC | Task class | Requested / observed model | Probe | Verification | Rework | Elapsed | Window delta / attribution |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 
-After five comparable assignments per class, compare acceptance without rework, elapsed time and attributable usage. Bring proposed changes to the Captain. Disable by unsetting both gates. Revert the feature commit to remove the commands. The rollback checkpoint is `rollback/pre-provider-routing` at `37cc1c5`.
+After five comparable assignments per class, compare acceptance without rework, elapsed time and attributable usage. Bring proposed changes to the Captain. Disable by unsetting both gates. Revert the feature commit to remove the commands. Prior rollback checkpoint: `rollback/pre-provider-routing` at `37cc1c5`; December 2026 rollback checkpoint: `rollback/pre-provider-routing-dec2026` at `71ee0a7`.

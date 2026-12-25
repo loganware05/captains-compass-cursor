@@ -1,5 +1,9 @@
 # Testing
 
+## Provider routing Dec 2026 (#411)
+
+Run `python3 -B -m unittest discover -s tests/orchestrator -p "test_provider_*.py" -v`. Covers `claude-opus-5-6` / `gemini-helium` / `gpt-6.3-astra` defaults, 20% protected / 22% early-stop Codex reserve boundaries, `codex.json` snapshot parsing and symlinks/accountId guards, `t3+t3-status` / `t3-status+manual` conflict source labels, and confirming `refresh.py` never passes `codex` to `t3-limits-client.py`.
+
 ## Provider refresh (#403)
 
 Run `python3 -m unittest discover -s tests/orchestrator -p "test_provider_*.py"`. During a local smoke check compare passive timestamps with the active result and verify that fresh windows do not trigger repeat requests.
