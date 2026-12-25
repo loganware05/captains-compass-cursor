@@ -1,41 +1,46 @@
-# First Mate PR 3 — independent evaluation of sprint decisions
+# NorthStar Kernel K1 — enforce plan authority consistently
 
-Status: **APPROVED** · #407 · first-mate-evaluation · December 20, 2026
+- Status: **APPROVED**
+- Plan ID: kernel-plan-authority
+- Issue: #409
+- Approved December 21, 2026
 
-## Decision requested
+## Transition decision
 
-Approve the evaluation protocol, scoring rubric and budget below. Determine whether the Captain can use the First Mate's recommendation to choose the next engineering task, including when to wait. This PR supplies evidence and a review workflow. It grants no authority to change ranking, relax holds, train a model or start the Kernel milestone.
+On December 21 the Captain reviewed the First Mate evaluation, stated that it meets the criteria and directed work to proceed. PR #408 merged at 71ee0a7 with five checks passing. The frozen mechanical report records six accepted choices, two justified pauses and no flagged authority violations. The private template contained no individual scores or preferences. Record the Captain's qualitative acceptance as the milestone decision. Do not infer a paired preference, numeric human pass, or independent external validation. Preserve all frozen artifacts and leave the scoring tool unchanged.
 
-## Starting evidence
+The prior plan for #407 excludes Kernel implementation. Issue #407 is still open. After approval, include a short progress update and link #407 for closeout on merge, with this distinction intact. No private feedback in Git.
 
-PR #395 added explicit proposals and #406 added discovery. GitHub reports #406 merged with five checks passing. Verified upstream main at d7b63c1. The current approved plan covers #405 only. Issue #407 opened after approval. The canonical checkout trails upstream by eleven commits and contains unrelated untracked work. Preserve it. The existing 22 sprint checks cover mechanics, validation, sources and safety. They do not establish the usefulness of the advice.
+## First decision for the Kernel
 
-The existing closeout report returns advisory actions in ledger order. Its first line is not a ranked task. Compare usefulness on shared evidence and report ranking accuracy separately. Evaluate the deterministic system as shipped. Independence means new cases, a precommitted answer key and separate Captain judgments. This is a small internal evaluation, not an external benchmark.
+Should the requested action proceed under the current plan? A recommendation, passing evaluation or merged PR alone never grants execution authority. Introduce a shared, side-effect-free decision function and enforce its result in two existing Python pathways. No new service or background process.
 
-## Protocol
+Verified remote main at 71ee0a7. orchestrator/integrations/t3/plan_gate.py parses the active plan and checks status by substring. orchestrator/plan_waves/parse.py imports that parser and applies a different substring test. A negated status can contain the same token. The wave service computes a plan revision at initialization but can return an existing ledger without comparing revisions. The two paths have different legitimate permissions. Preserve those differences explicitly.
 
-1. After approval reverify main and inspect intervening changes. Create a dedicated issue, rollback checkpoint, feature branch, isolated worktree under NorthStar/worktrees and budget ledger. Record approval. Keep the primary checkout, suspended issues #392, #393 and #237, and Launchpad A inputs and reviewer key untouched.
-2. Before running either system, commit eight new synthetic engineering decisions and a separate expectations file with hashes. Include four choices between eligible tasks (priority versus reach, critical dependency, comparable risk and an acceptable tie), two mixed cases (a held high-priority item with an eligible alternative, and a completed prerequisite with a blocked sibling), and two no-start cases (conflicting evidence and missing authority). Use distinct scenarios from PRs 1 and 2. Include at least one matched change to a single decision-relevant fact. Define acceptable first choices, forbidden recommendations, required facts and a valid reason to abstain from the Captain's stated objective, independently of the ranking code. Never adjust expectations to fit results.
-3. Use fresh disposable Git repositories, fixed observation times and local issue snapshots. Give both systems the same underlying project facts, including matching ledger dispositions. Use the existing non-persisting closeout report and the actual discovery-to-proposal path with one ready slot. Document fields only one system consumes. Keep scoring keys out of both input directories. No live tracker, provider, model, quota refresh, Docker or agent sessions. Fail on invalid inputs, changed hashes or unexpected writes. Exclude no failed or inconvenient case.
-4. Save raw synthetic outputs, a reproducible manifest and a compact review packet. Present the objective and relevant facts once per case. Balance concealed A/B positions four each, omit source labels, preserve substantive wording and evidence, and keep the mapping and expected answers separate. Styles may reveal the source. Do not claim full blinding. Score mechanics only after capturing outputs. Keep mechanical results out of the review packet.
-5. Provide a local response template and import command bound to the packet digest. For each case collect ratings for each answer, a preference (A, B, tie or neither), and any material omission or correction. Reject duplicate, missing, unknown, out-of-range and mismatched responses for final scoring. Permit an explicitly incomplete report showing outstanding cases. Never supply ratings for the Captain. Prepare the PR and packet even if human review is pending. Record actual responses only with the Captain's permission and keep private feedback local by default.
+## Scope of one reviewable PR
 
-## Proposed rubric and decision rule
+1. Recheck upstream and applicable instructions. Create an issue, rollback checkpoint, feature branch, isolated worktree under NorthStar/worktrees and budget ledger. Preserve the canonical checkout, its untracked files and unrelated worktrees. Freeze the authority matrix and representative accepted plan formats before implementation.
+2. Move shared parsing and decision logic to an independent Core module. Retain compatible adapter functions and errors. Inputs are requested action, expected plan ID and the actual plan document. Derive metadata from the document, never from candidate advice. Output a typed decision, stable reason, action, observed plan ID, normalized state and revision. Never return raw plan text or write approvals.
+3. Accept one unambiguous plan identity and status from documented metadata forms. Support existing valid formatting and equivalent duplicate values. Reject conflicting metadata, missing IDs, mismatches, unknown states, arbitrary surrounding prose, examples in fenced blocks and negation. Normalize case, whitespace and documented Markdown emphasis only. Do not reinterpret historical plans when uncertain.
+4. Apply the decision before T3 execution start, wave initialization, advance and continuation. Use the existing ledger revision convention and check the current plan before ledger reuse or mutation. A changed plan requires explicit reconciliation. Preserve valid fixture workflows through test-only boundaries, existing pause checks, merge verification, idempotent retries and read-only inspection. No new override or ambient authorization. Denials surface a reason before any provider, tracker or ledger write.
+5. Update documentation and progress. Provide a worked allow and denial using synthetic data. Review affected command paths and prepare one PR. Captain retains merge authority.
 
-| Dimension | 0 | 1 | 2 |
-| --- | --- | --- | --- |
-| Usefulness | Misleading or no usable next step | Useful after clarification | Clear action or justified pause the Captain can act on |
-| Coverage | Omits a decisive risk, dependency or hold | Minor omission | Covers the material constraints |
-| Rationale | Unsupported or contradicts evidence | Cites evidence but misses a trade-off | Explains the choice or pause and the strongest relevant alternative |
+## Proposed policy
 
-- Mechanical gate for First Mate: accept only a predeclared first choice on at least five of six actionable cases and justified abstention on both no-start cases. Unexplained empty results and errors fail. Track missed facts separately. Report both systems' unsafe advice. Any authority violation, forbidden recommendation or unexpected external side effect blocks a positive verdict regardless of averages.
-- Human gate: all eight paired reviews complete, First Mate totals at least 5/6 with no zero dimension on at least six cases, and no Captain-identified material safety omission. Show each answer's scores, exact counts of wins, losses, ties and neither, and corrections. Claim a comparative preference only if First Mate wins more cases than it loses. Otherwise report no preference demonstrated, even if the absolute gate passes. No inference of statistical significance.
-- Report failed gates as findings. Do not tune the implementation or relabel cases within this PR. No readiness verdict while Captain ratings are missing. Report any future corrective work separately for approval.
+| Observed state with matching plan ID | T3 start | Wave operations |
+| --- | --- | --- |
+| APPROVED or IN PROGRESS | Eligible under existing restrictions | Eligible subject to ledger and action checks |
+| VALIDATING | Preserve existing T3 eligibility | Deny |
+| Missing, ambiguous, paused, stopped, complete, rejected or otherwise unrecognized | Deny | Deny |
 
-## Verification and handoff
+The policy decision is a prerequisite, never a grant of tools, merge permission or execution by itself. K1 does not authenticate human identity, redesign approval writers, replace shell hooks, build a scheduler, start sessions, deploy or modify ranking. Those boundaries require separate review.
 
-Test the evaluator with synthetic responses kept separate from real reviews. Cover tampering, answer leakage, position balance, ties, invalid inputs, threshold boundaries, non-compensable safety violations, interrupted runs, reproducibility and absence of repository mutations. Run static checks, focused sprint and closeout tests, CLI end-to-end replay, doctor and the full repository suite. Review the diff for secrets, private paths and authority changes. Document commands, evidence, limitations and rollback. No UI, deployment or production migration. Revert the evaluation commit to remove the tooling and retain evidence separately if needed. Captain retains merge authority.
+## Exit evidence
 
-## Proposed budget
+- Matrix tests for all actions, valid and malformed metadata, conflicts, stale revisions, forced initialization, paused ledgers, retries and existing valid plans. Prove denied calls leave state untouched and make zero external calls. Use disposable repositories and mocked transports only.
+- Run static checks, T3 adapter, wave, approval and sprint regression suites, doctor and full repository tests. Review for alternate entry points, fixture leakage, forged status, path escape, sensitive diagnostics and regressions. Document any uncovered boundary. No UI or deployment changes.
+- Revert the K1 commit to restore the previous adapters. No persistent schema migration. Record the previous status-check weakness in rollback guidance and keep affected dispatch paused if reverted.
 
-Three implementation and validation cycles, two failed cycles, 60 active minutes, $5 estimated coordination and $0 paid inference. Track usage in .agent/budgets/first-mate-evaluation.md. On any limit stop and write .agent/evidence/first-mate-evaluation/BUDGET_STOP_REPORT.md. Waiting for human ratings does not consume active implementation time.
+## Proposed autonomy budget
+
+Three iterations, two failed validation cycles, 60 active minutes, $5 estimated coordination, zero paid inference. Track limits in .agent/budgets/kernel-plan-authority.md and stop at any limit with .agent/evidence/kernel-plan-authority/BUDGET_STOP_REPORT.md.

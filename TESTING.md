@@ -1,5 +1,9 @@
 # Testing
 
+## Kernel plan authority (#409)
+
+Run `python3 -m unittest discover -s tests/orchestrator -p 'test_kernel*.py'` for the [authority matrix](docs/guides/kernel-plan-authority.md) and denial tests. Run `./tests/run.sh` for approval hooks, T3, waves and sprint regressions. Use disposable roots and mocked transports. Keep real execution disabled.
+
 ## Provider routing Dec 2026 (#411)
 
 Run `python3 -B -m unittest discover -s tests/orchestrator -p "test_provider_*.py" -v`. Covers `claude-opus-5-6` / `gemini-helium` / `gpt-6.3-astra` defaults, 20% protected / 22% early-stop Codex reserve boundaries, `codex.json` snapshot parsing and symlinks/accountId guards, `t3+t3-status` / `t3-status+manual` conflict source labels, and confirming `refresh.py` never passes `codex` to `t3-limits-client.py`.

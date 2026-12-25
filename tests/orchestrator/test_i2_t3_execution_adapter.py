@@ -273,6 +273,9 @@ class LiveAdapterTests(unittest.TestCase):
         transport = self._transport()
         with tempfile.TemporaryDirectory() as tmp:
             repo = Path(tmp)
+            (repo / "IMPLEMENTATION_PLAN.md").write_text(
+                "- Status: APPROVED\n- Plan ID: t3-mcp-live-adapter\n"
+            )
             with mock.patch.dict(os.environ, LIVE_ENV, clear=False):
                 configure_live_adapter_for_tests(
                     transport=transport,

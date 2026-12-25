@@ -31,6 +31,12 @@ def _mk_repo(case: unittest.TestCase) -> Path:
     return Path(directory.name)
 
 
+def _install_plan(repo: Path, name: str = "two-wave-plan.md") -> Path:
+    path = repo / "IMPLEMENTATION_PLAN.md"
+    path.write_bytes((FIXTURES / name).read_bytes())
+    return path
+
+
 def _gh_from_fixture(name: str):
     payload = json.loads((FIXTURES / name).read_text(encoding="utf-8"))
 
@@ -52,7 +58,7 @@ class PlanWavesParseTests(unittest.TestCase):
 class PlanWavesServiceTests(unittest.TestCase):
     def test_init_status_advance_continue(self) -> None:
         repo = _mk_repo(self)
-        plan = FIXTURES / "two-wave-plan.md"
+        plan = _install_plan(repo)
         init = init_wave_ledger(
             repo, plan_id="fixture-two-wave", from_path=plan
         )
@@ -115,13 +121,13 @@ class PlanWavesServiceTests(unittest.TestCase):
             init_wave_ledger(
                 repo,
                 plan_id="fixture-draft",
-                from_path=FIXTURES / "draft-plan.md",
+                from_path=_install_plan(repo, "draft-plan.md"),
             )
         self.assertIn("never forge APPROVED", str(ctx.exception))
 
     def test_refuse_open_pr(self) -> None:
         repo = _mk_repo(self)
-        plan = FIXTURES / "two-wave-plan.md"
+        plan = _install_plan(repo)
         init_wave_ledger(repo, plan_id="fixture-two-wave", from_path=plan)
         with self.assertRaises(PlanWavesError) as ctx:
             continue_after_merge(
@@ -135,7 +141,7 @@ class PlanWavesServiceTests(unittest.TestCase):
 
     def test_refuse_no_remaining_waves(self) -> None:
         repo = _mk_repo(self)
-        plan = FIXTURES / "two-wave-plan.md"
+        plan = _install_plan(repo)
         init_wave_ledger(repo, plan_id="fixture-two-wave", from_path=plan)
         # Complete both waves
         advance_wave(
@@ -172,7 +178,7 @@ class PlanWavesServiceTests(unittest.TestCase):
 
     def test_pause_between_waves(self) -> None:
         repo = _mk_repo(self)
-        plan = FIXTURES / "two-wave-plan.md"
+        plan = _install_plan(repo)
         init_wave_ledger(
             repo,
             plan_id="fixture-two-wave",
@@ -205,7 +211,7 @@ class PlanWavesServiceTests(unittest.TestCase):
 class PlanWavesCliTests(unittest.TestCase):
     def test_cli_init_and_status(self) -> None:
         repo = _mk_repo(self)
-        plan = FIXTURES / "two-wave-plan.md"
+        plan = _install_plan(repo)
         proc = subprocess.run(
             [
                 str(ROOT / "scripts" / "run-plan-waves.sh"),
@@ -250,7 +256,7 @@ class PlanWavesCliTests(unittest.TestCase):
 
     def test_cli_refuse_open_via_continue(self) -> None:
         repo = _mk_repo(self)
-        plan = FIXTURES / "two-wave-plan.md"
+        plan = _install_plan(repo)
         init_wave_ledger(repo, plan_id="fixture-two-wave", from_path=plan)
         # Mock gh by patching PATH with a fake gh
         fake_bin = repo / "bin"

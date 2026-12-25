@@ -30,8 +30,9 @@ Usage:
   run-t3-exec.sh list [--repo-root PATH]
 
 Requires COMPASS_T3_EXEC_ENABLED=1.
-start refuses unless IMPLEMENTATION_PLAN matches plan-id and is APPROVED
-(or pass --allow-fixture-plan for hermetic tests).
+start refuses unless IMPLEMENTATION_PLAN matches plan-id and is APPROVED,
+IN PROGRESS or VALIDATING
+(--allow-fixture-plan only simulates a missing file in fixture mode).
 USAGE
 }
 

@@ -96,16 +96,16 @@ def start_execution(
         raise T3ServiceError("--plan-id is required")
     if not objective.strip():
         raise T3ServiceError("--objective is required")
+    use_live = force_live or t3_exec_live_enabled()
     try:
         binding = require_plan_binding(
             repo_root,
             plan_id=plan_id.strip(),
-            allow_fixture_plan=allow_fixture_plan,
+            allow_fixture_plan=allow_fixture_plan and not use_live,
         )
     except PlanGateError as exc:
         raise T3ServiceError(str(exc)) from exc
 
-    use_live = force_live or t3_exec_live_enabled()
     if use_live:
         require_t3_exec_live_enabled()
         adapter = _live_adapter()

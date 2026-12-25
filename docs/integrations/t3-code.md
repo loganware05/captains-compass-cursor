@@ -32,7 +32,8 @@ COMPASS_T3_EXEC_ENABLED=1 ./scripts/northstar t3 list
 ```
 
 `start` requires `IMPLEMENTATION_PLAN.md` Plan ID match and status in
-APPROVED / IN PROGRESS / VALIDATING, unless `--allow-fixture-plan`.
+APPROVED / IN PROGRESS / VALIDATING. Only the fixture adapter can simulate a missing plan in a test root without a `.git` entry with
+`--allow-fixture-plan`. See [plan authority](../guides/kernel-plan-authority.md).
 
 ## Live HTTPS allowlist
 

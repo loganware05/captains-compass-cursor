@@ -1,5 +1,7 @@
 # Post-merge wave continue (T3 + NorthStar)
 
+See [plan authority](kernel-plan-authority.md) for active plan and revision checks, including forced initialization.
+
 ## Problem
 
 T3 `link_pull_request` settles the thread when a linked PR merges.
