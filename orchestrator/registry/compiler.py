@@ -89,6 +89,7 @@ SKILL_SLUGS = (
     "finishing-a-development-branch",
     "subagent-driven-development",
     "post-merge-wave-continue",
+    "bend-formal-verification",
 )
 
 AGENT_PROFILES = (

@@ -1,0 +1,15 @@
+{
+  "content_hash": "d0f66e9c02fbc7598c4a696c3ce567deca1e37abd93fa0eba7eb0498db06a4d3",
+  "lifecycle_stage": "AVAILABLE_SKILL",
+  "reputation": {
+    "captain_approved": false,
+    "carry_over_from": null
+  },
+  "skill_inode_id": "skl-d0f66e9c02fbc759",
+  "slug": "bend-formal-verification",
+  "sources": [
+    "SKILL.md",
+    "capability.yaml"
+  ],
+  "store_version": "1.0.0"
+}
