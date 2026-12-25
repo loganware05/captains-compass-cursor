@@ -6,12 +6,12 @@ Reusable **Cursor IDE** agentic engineering workflow template.
 
 This is a **control repository**. It owns rules, Skills, subagents, hooks, document templates, and scripts. Product application code does not live here.
 
-## Current version: 1.102.0
+## Current version: 1.103.0
 
 ### Included
 
 - Approval-gated operating model (`AGENTS.md` + five core rules)
-- Fifty-two Skills (including Wave 1 `agent-skills-packaging`,
+- Fifty-three Skills (including Wave 1 `agent-skills-packaging`,
   `goose-agent-orchestration`, `security-audit-procedures`, plus
   skill-learning-loop, knowledge-steward, code-reviewer, persistent-role-promotion,
   bounded-autonomy, compass-evaluator, experience-routing, capability-planning,

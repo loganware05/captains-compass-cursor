@@ -1,10 +1,28 @@
 # Changelog
 
+## 1.103.0 — 2026-12-25
 
+### Planning and execution
 
-## Unreleased
+- First Mate Competence adds sprint proposals, candidate discovery and an eight-pair evaluation (#395, #406, #408).
+- Provider routing gains monitoring, refresh support and the December 2026 lineup (#400, #402, #404, #412, ADR-123–126).
+- The kernel enforces K1–K3 plan authority (#410, #414, #416) and supports offline HMAC-SHA256 attestation of K1 approval (#450).
+- Persistent Runtime enforces state transitions and adds atomic storage, read-only recovery and dry-run reconciliation (#418, #420).
+- Multi-Model Execution adds a registry, dry-run T3 bridge and verifiable dispatch receipts (#428, #434, #443).
 
-### Added (unversioned; still on tip 1.102.0)
+### Oversight and calibration
+
+- Captain's Bridge adds snapshots, watch diffs and mission control views (#422, #427, #444). Global Project Manager adds portfolio status (#426).
+- Outcome Calibration scores proposals (#436) and adds a dry-run-first ledger writer (#448, #451). The Batch 1–3 ledger leaves unmeasured metrics null (#446).
+- The Domain SDK adds domain packs, manifest loading and policy audits (#435, #442).
+- `scripts/northstar` unifies read-only and dry-run commands across four batches (#430, #438, #446, #454, ADR-127–130).
+
+### Verification
+
+- Formal Contracts adds exhaustive Python checks and the `bend-formal-verification` Skill, bringing the index to 53 Skills (#452).
+- Default CI runs `northstar formal contracts --json` after harness evals (#455).
+
+### Workspace and tooling
 
 - Local workspace layout docs: `docs/ops/WORKSPACE_LAYOUT.md` (#396)
 - Experience-routing reputation carry-over (#344 / #345)
