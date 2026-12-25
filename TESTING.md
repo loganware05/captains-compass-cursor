@@ -1,5 +1,19 @@
 # Testing
 
+## NorthStar 2027 Batch 1 (#423/#424/#425)
+
+Run the Track A/B/C unit suites:
+
+- **Bridge Watch (#423):** `PYTHONPATH=. python3 -B -m unittest tests.orchestrator.test_bridge_watch -v` (8 tests — snapshot diff, dry-run checklist, escaping, symlink fail-closed guards).
+- **Execution Registry (#424):** `PYTHONPATH=. python3 -B -m unittest tests.orchestrator.test_multi_model_execution -v` (31 tests — `AdapterRegistry`, K1/quota dispatch planning, dry-run locks, large-integer cost guards).
+- **Portfolio Coordinator (#425):** `PYTHONPATH=. python3 -B -m unittest tests.orchestrator.test_global_portfolio_coordinator -v` (12 tests — manifest validation, attention ranking, Codex contention/reserve risk, CSP HTML/Markdown escaping, symlink refusal).
+
+Combined command:
+
+```bash
+PYTHONPATH=. python3 -B -m unittest tests.orchestrator.test_bridge_watch tests.orchestrator.test_multi_model_execution tests.orchestrator.test_global_portfolio_coordinator -v
+```
+
 ## Captain's Bridge snapshot (#421)
 
 Run `PYTHONPATH=. python3 -m unittest tests.orchestrator.test_captains_bridge tests.orchestrator.test_openui_control_plane tests.orchestrator.test_openui_preview -v` for snapshot composition, XSS/Markdown escaping, symlink fail-closed alerts, K1 emitter alignment, and read-only CLI checks across all output formats.
