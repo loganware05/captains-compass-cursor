@@ -1,5 +1,9 @@
 # Progress
 
+## Kernel hook authority (#413)
+
+Aligned `.cursor/hooks/plan-approval-check.sh` and `.cursor/hooks/pr-evidence-validation.sh` with [K1 exact-value plan parsing](docs/guides/kernel-plan-authority.md) while keeping both hooks standalone for product repositories. M38's inline `COMPASS_CAPTAIN_APPROVE=1` command-string prefix contract is preserved.
+
 ## Kernel plan authority (#409)
 
 T3 start and wave operations share [plan eligibility checks](docs/guides/kernel-plan-authority.md). A changed plan blocks ledger reuse until reconciliation.

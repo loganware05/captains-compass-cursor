@@ -1,5 +1,9 @@
 # Testing
 
+## Kernel hook authority (#413)
+
+Run `PYTHONPATH=. python3 -m unittest tests.orchestrator.test_kernel_hook_authority tests.orchestrator.test_m36_hook_security_hardening tests.orchestrator.test_m38_shell_forge_gate -v` for K1/K2 parser parity, approval-record hygiene, symlink denial, and standalone installed product-repo execution.
+
 ## Kernel plan authority (#409)
 
 Run `python3 -m unittest discover -s tests/orchestrator -p 'test_kernel*.py'` for the [authority matrix](docs/guides/kernel-plan-authority.md) and denial tests. Run `./tests/run.sh` for approval hooks, T3, waves and sprint regressions. Use disposable roots and mocked transports. Keep real execution disabled.

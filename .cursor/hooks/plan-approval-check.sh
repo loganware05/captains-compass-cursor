@@ -2,6 +2,8 @@
 # Before Write/StrReplace on product source, require a *committed* APPROVED plan.
 # Writing APPROVED into IMPLEMENTATION_PLAN.md requires COMPASS_CAPTAIN_APPROVE=1
 # so the agent cannot self-serve the fail-closed gate by editing the exempt plan file.
+# Standalone (copied to product repos without orchestrator/); keeps parity with
+# orchestrator/kernel/authority.py (Kernel K1/K2).
 set -euo pipefail
 
 input="$(cat)"
@@ -12,14 +14,24 @@ from __future__ import annotations
 import json, os, re, subprocess, sys
 
 PROTECTED = {"main", "master", "develop", "release", "production"}
-APPROVED_RE = re.compile(
-    r"(?i)\b(APPROVED|IN PROGRESS|VALIDATING|COMPLETE)\b"
-)
+ALLOWED_STATES = {"APPROVED", "IN PROGRESS", "VALIDATING", "COMPLETE"}
 PLACEHOLDER_BY = re.compile(
     r"(?i)^(tbd|todo|n/?a|none|unknown|<\s*captain\s*>|your name|changeme|\s*)$"
 )
 PLACEHOLDER_DATE = re.compile(
     r"(?i)^(tbd|todo|n/?a|none|unknown|yyyy-mm-dd|\s*)$"
+)
+_FENCE = re.compile(r"(`{3,}|~{3,})")
+_FIELD = re.compile(
+    r"(?:-\s+)?(status|approved\s+by|approval\s+date)\s*:(.*)",
+    re.I | re.ASCII,
+)
+_ROW = re.compile(
+    r"\|\s*(status|approved\s+by|approval\s+date)\s*\|(.*)",
+    re.I | re.ASCII,
+)
+_CMD_STATUS = re.compile(
+    r"(?i)(?:\|\s*status\s*\|\s*([^|\r\n]+?)\s*\||(?:-\s+)?status\s*:\s*([^\r\n\"';|]+))"
 )
 
 
@@ -82,6 +94,63 @@ def shell_command(d: dict) -> str:
     )
 
 
+def _unwrap(value: str) -> str:
+    value = value.strip()
+    for marker in ("**", "*", "`"):
+        if value.startswith(marker) and value.endswith(marker):
+            return value[len(marker):-len(marker)].strip()
+    return value
+
+
+def _norm_status(value: str) -> str:
+    return " ".join(value.split()).upper() if value.isascii() else ""
+
+
+def _extract_fields(text: str) -> dict[str, set[str]]:
+    """Extract Status / Approved by / Approval date using K1-equivalent rules."""
+    found: dict[str, set[str]] = {
+        "status": set(),
+        "approved by": set(),
+        "approval date": set(),
+    }
+    comment = False
+    fence = ""
+    for line in (text or "").splitlines():
+        stripped = line.strip()
+        if fence:
+            if stripped.startswith(fence) and not stripped.strip(fence[0]):
+                fence = ""
+            continue
+        if comment:
+            if "-->" in line:
+                comment = line.rfind("<!--") > line.rfind("-->")
+            continue
+        opening = _FENCE.match(stripped)
+        if opening:
+            fence = opening[1]
+            continue
+        if line.startswith("    ") or line.lstrip(" ").startswith("\t"):
+            continue
+        # A comment after a declaration must not hide a conflicting value.
+        comment = line.rfind("<!--") > line.rfind("-->")
+        match = _FIELD.fullmatch(stripped)
+        if match:
+            key, value = match.groups()
+        else:
+            row = _ROW.fullmatch(stripped)
+            if not row:
+                continue
+            key, cell = row.groups()
+            value = cell[:-1] if cell.endswith("|") and cell.count("|") == 1 else ""
+        norm_key = " ".join(key.lower().split())
+        value = _unwrap(value)
+        if norm_key == "status":
+            found["status"].add(_norm_status(value))
+        else:
+            found[norm_key].add(value)
+    return found
+
+
 _PLAN_FILE = r"IMPLEMENTATION_PLAN\.md"
 # Redirects / tee / dd / cp that target the plan file.
 _FORGE_WRITE = re.compile(
@@ -91,11 +160,6 @@ _FORGE_WRITE = re.compile(
     rf"|(?:\b(?:cp|mv|install)\b[^\n;|&]{{0,160}}[\"']?(?:\./)?{_PLAN_FILE}\b)"
     rf"|(?:\b(?:cat|printf|echo|sed|awk|sponge)\b[^\n;|&]{{0,200}}(?:>>|>)\s*[\"']?(?:\./)?{_PLAN_FILE}\b)",
     re.I,
-)
-_PROMOTE = re.compile(
-    r"(?i)(\|\s*Status\s*\|\s*(APPROVED|IN PROGRESS|VALIDATING|COMPLETE)\s*\|"
-    r"|Status:\s*(APPROVED|IN PROGRESS|VALIDATING|COMPLETE)"
-    r"|\b(APPROVED|IN PROGRESS|VALIDATING|COMPLETE)\b)",
 )
 
 
@@ -131,60 +195,60 @@ def shell_forges_plan(cmd: str) -> bool:
 
 
 def shell_promotes(cmd: str) -> bool:
-    return bool(_PROMOTE.search(cmd))
+    if not cmd:
+        return False
+    expanded = cmd.replace("\\n", "\n")
+    for match in _CMD_STATUS.finditer(expanded):
+        raw = match.group(1) if match.group(1) is not None else match.group(2)
+        if _norm_status(_unwrap(raw)) in ALLOWED_STATES:
+            return True
+    return False
 
 
-def parse_status(text: str) -> str:
-    # Prefer metadata table: | Status | VALUE |
-    m = re.search(
-        r"(?im)^\|\s*Status\s*\|\s*([^|]+?)\s*\|",
-        text,
-    )
-    if m:
-        return m.group(1).strip()
-    m = re.search(r"(?im)^-\s*Status:\s*(.+)$", text)
-    if m:
-        return m.group(1).strip()
-    m = re.search(r"(?im)^\*\*?Status\*\*?\s*[:=]\s*(.+)$", text)
-    if m:
-        return m.group(1).strip()
-    return ""
-
-
-def parse_field(text: str, names: tuple[str, ...]) -> str:
-    for name in names:
-        m = re.search(
-            rf"(?im)^\|\s*{re.escape(name)}\s*\|\s*([^|]+?)\s*\|",
-            text,
-        )
-        if m:
-            return m.group(1).strip()
-        m = re.search(rf"(?im)^-\s*{re.escape(name)}:\s*(.+)$", text)
-        if m:
-            return m.group(1).strip()
-    return ""
+def check_status(text: str) -> tuple[str, str]:
+    """Return (status, reason); reason is '' when status permits product edits."""
+    states = _extract_fields(text)["status"]
+    if len(states) > 1:
+        return "", "conflicting_metadata"
+    if not states:
+        return "", "missing_metadata"
+    state = next(iter(states))
+    if state not in ALLOWED_STATES:
+        return state, "state_denied"
+    return state, ""
 
 
 def is_approved_status(status: str) -> bool:
-    return bool(status and APPROVED_RE.search(status))
+    return bool(status and status.isascii() and _norm_status(status) in ALLOWED_STATES)
 
 
 def approval_record_ok(text: str) -> bool:
-    by = parse_field(text, ("Approved by", "Approved By"))
-    date = parse_field(text, ("Approval date", "Approval Date"))
+    fields = _extract_fields(text)
+    bys = fields["approved by"]
+    dates = fields["approval date"]
+    if len(bys) != 1 or len(dates) != 1:
+        return False
+    by = next(iter(bys))
+    approval_date = next(iter(dates))
     if not by or PLACEHOLDER_BY.match(by.strip()):
         return False
-    if not date or PLACEHOLDER_DATE.match(date.strip()):
+    if not approval_date or PLACEHOLDER_DATE.match(approval_date.strip()):
         return False
-    # Heading alone (shipped template) is not enough — fields must be filled.
-    if not re.search(r"(?im)^##\s+Approval Record\b", text):
-        # Allow metadata-table-only plans if by/date are real.
-        pass
     return True
 
 
 def git_show_plan() -> str | None:
     try:
+        meta = subprocess.run(
+            ["git", "ls-tree", "HEAD", "--", "IMPLEMENTATION_PLAN.md"],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        if meta.returncode != 0 or not meta.stdout.strip():
+            return None
+        if meta.stdout.lstrip().startswith("120000"):
+            return None
         proc = subprocess.run(
             ["git", "show", "HEAD:IMPLEMENTATION_PLAN.md"],
             capture_output=True,
@@ -273,15 +337,8 @@ if rel == "IMPLEMENTATION_PLAN.md":
             "COMPASS_CAPTAIN_APPROVE=1 to promote Status to APPROVED, or edit "
             "with a payload the hook can inspect."
         )
-    new_status = parse_status(payload)
-    # Also catch approval promotion via new_string fragments without full table
-    promotes = is_approved_status(new_status) or bool(
-        re.search(
-            r"(?i)(\|\s*Status\s*\|\s*(APPROVED|IN PROGRESS|VALIDATING|COMPLETE)\s*\|"
-            r"|Status:\s*(APPROVED|IN PROGRESS|VALIDATING|COMPLETE))",
-            payload,
-        )
-    )
+    payload_states = _extract_fields(payload)["status"]
+    promotes = any(state in ALLOWED_STATES for state in payload_states)
     if promotes and not captain:
         deny(
             "Plan-approval hook: refusing self-serve approval of "
@@ -310,18 +367,18 @@ if committed is None:
         f"Captain must commit an APPROVED plan before changing product files ({rel})."
     )
 
-status = parse_status(committed)
-if not is_approved_status(status):
+status, reason = check_status(committed)
+if reason:
     deny(
         f"Plan-approval hook: committed IMPLEMENTATION_PLAN.md is not APPROVED "
-        f"(found Status: {status or 'none'}). Working-tree edits to the plan do "
-        f"not unlock product files — commit Captain approval first before editing {rel}."
+        f"(reason: {reason}, found Status: {status or 'none'}). Working-tree edits "
+        f"to the plan do not unlock product files — commit Captain approval first before editing {rel}."
     )
 
 if not approval_record_ok(committed):
     deny(
-        f"Plan-approval hook: committed plan lacks a real Approval Record "
-        f"(Approved by + Approval date must be filled, not placeholders) before "
+        f"Plan-approval hook: committed plan lacks an unambiguous, real Approval Record "
+        f"(Approved by + Approval date must be filled once or match, not placeholders) before "
         f"editing {rel}."
     )
 

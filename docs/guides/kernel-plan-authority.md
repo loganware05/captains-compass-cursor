@@ -29,6 +29,21 @@ Use `northstar plan waves status --plan-id sample` to inspect the ledger after a
 
 For isolated T3 tests only, `--allow-fixture-plan` permits the fixture adapter to simulate a missing plan in a test root without a `.git` entry. An existing plan always governs. Live mode always requires the active plan.
 
+## Kernel K2 hook alignment (#413)
+
+Both `.cursor/hooks/plan-approval-check.sh` (critical, fail-closed) and `.cursor/hooks/pr-evidence-validation.sh` (soft, fail-open) now enforce the same exact-value status parsing rules as `orchestrator/kernel/authority.py`:
+
+| Exact status | `plan-approval-check.sh` (product edits) | `pr-evidence-validation.sh` (`gh pr create`) | K1 T3 start | K1 Wave ops |
+| --- | --- | --- | --- | --- |
+| APPROVED, IN PROGRESS | Allow (with unambiguous Approval Record & non-protected branch) | Allow (with `.agent/evidence/` files) | Eligible | Eligible |
+| VALIDATING | Allow (with unambiguous Approval Record & non-protected branch) | Allow (with `.agent/evidence/` files) | Eligible | Denied |
+| COMPLETE | Allow (with unambiguous Approval Record & non-protected branch) | Allow (with `.agent/evidence/` files) | Denied | Denied |
+| Other, negated, missing, conflicting, or symlinked | Denied (fail-closed) | Denied (unless soft skip set) | Denied | Denied |
+
+Because `scripts/install.sh` copies `.cursor/hooks/` into product repositories without `orchestrator/`, both hooks stay self-contained and are verified for parity via `tests/orchestrator/test_kernel_hook_authority.py`.
+
+`plan-approval-check.sh` also applies the same fenced-block, HTML-comment, and conflict checks to `Approved by` and `Approval date`, and distinguishes negated shell writes (denied as opaque) from exact status promotions (denied as shell forge). The existing M38 inline `COMPASS_CAPTAIN_APPROVE=1` command-string prefix contract remains unchanged.
+
 ## Rollback
 
-Pause affected dispatch, revert the K1 commit and rerun the adapter and wave suites. No schema migration is required. Keep dispatch paused until the earlier substring and stale-ledger weaknesses are addressed.
+Pause affected dispatch, revert the K1/K2 commits, refresh installed product-repo hooks with `./scripts/update.sh`, and rerun the adapter, wave, and hook suites. No schema migration is required. Reverting K1 or K2 reintroduces the earlier substring, conflict-handling, and stale-ledger weaknesses; keep dispatch paused until addressed.
