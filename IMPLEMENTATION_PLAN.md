@@ -1,59 +1,37 @@
-# NorthStar Kernel K2 — align shell hooks with K1 plan authority
+# NorthStar Kernel K3 — harden the plan approval writer
 
 - Status: **APPROVED**
-- Plan ID: kernel-hook-authority
-- Issue: #413
+- Plan ID: kernel-approval-writer
+- Issue: #415
 - Approved December 24, 2026
 
 ## Transition decision
 
-PR #410 (Kernel K1 — `kernel-plan-authority`, issue #409) merged to `main` at `52c375ff092e15ff9d58ad86f3b9fb2cf2e13cd6` on December 25, 2026 UTC with all five checks passing. Issue #409 and #407 are closed; only the suspended/deferred issues remain open (#237, #392, #393).
+PR #414 (Kernel K2 — `kernel-hook-authority`, issue #413) merged to `main` at `8da46f1737d24f52b132f0d023ac8971a4bbbbe1` on December 25, 2026 UTC with all five checks passing. Only suspended/deferred issues remain open (#237, #392, #393).
 
-K1 explicitly excluded shell hooks from scope. Live inspection of `origin/main` (`52c375f`) found three concrete plan-authority gaps in the hooks installed into both control and product repositories:
-
-1. **`.cursor/hooks/plan-approval-check.sh` (critical fail-closed hook)**
-   - `is_approved_status()` uses substring regex `re.compile(r"(?i)\b(APPROVED|IN PROGRESS|VALIDATING|COMPLETE)\b")`, so a committed `Status: NOT APPROVED` or `| Status | APPROVED (revoked) |` unlocks product edits.
-   - `parse_status()` returns the first match (`table` → `bullet` → `bold`) without rejecting conflicting duplicate declarations, stripping fenced code blocks, stripping indented code blocks, or guarding against HTML comments.
-   - `approval_record_ok()` similarly ignores fenced/commented lines and conflicting `Approved by` / `Approval date` entries.
-   - `shell_forges_plan()` still accepts an inline `COMPASS_CAPTAIN_APPROVE=1` prefix inside the shell command string (`test_m38_shell_forge_gate.py::test_allows_captain_env_in_command_string`). Preserved per approved default plan.
-
-2. **`.cursor/hooks/pr-evidence-validation.sh` (soft PR gate hook)**
-   - Uses `grep -E '^- Status:'` followed by `grep -Eqi 'APPROVED|IN PROGRESS|VALIDATING|COMPLETE'`.
-   - Accepts negated bullets (`- Status: NOT APPROVED`), ignores conflicting Status declarations, and fails to recognize the canonical metadata table format (`| Status | APPROVED |`) shipped in `templates/docs/IMPLEMENTATION_PLAN.md`.
-
-3. **Product-repo standalone constraint**
-   - `scripts/install.sh` copies `.cursor/hooks/` into product repositories without `orchestrator/` or `scripts/`. Both hooks remain self-contained while matching K1's exact parsing and normalization semantics.
+K1 (`orchestrator/kernel/authority.py`) and K2 (`.cursor/hooks/plan-approval-check.sh`, `.cursor/hooks/pr-evidence-validation.sh`) hardened the readers of `IMPLEMENTATION_PLAN.md`. This plan hardens the sole Python writer of `IMPLEMENTATION_PLAN.md` approval status: `orchestrator/openui/approval.py`.
 
 ## Scope
 
-1. Align `.cursor/hooks/plan-approval-check.sh` with K1's exact-value plan parsing and status rules, keeping `from __future__ import annotations` / Python `<3.10` compatibility and preserving M38's command-string contract.
-2. Harden `approval_record_ok()` and `shell_promotes()` to reject conflicting/fenced/commented values and avoid misclassifying negated statuses as promotions (while keeping all unapproved shell writes fail-closed).
-3. Align `.cursor/hooks/pr-evidence-validation.sh` with K1's exact-value plan parsing (table rows and dedicated lines, symlink guard, fenced/comment/conflict hygiene), preserving soft skips and `.agent/evidence/` checks.
-4. Add `tests/orchestrator/test_kernel_hook_authority.py` verifying the frozen matrix, parity with `orchestrator.kernel.authority.parse_plan_document`, approval-record hygiene, and standalone installed product-repo execution.
-5. Update `docs/guides/kernel-plan-authority.md`, `.cursor/hooks/README.md`, `PROGRESS.md`, and `TESTING.md`.
-6. Run `scripts/doctor.sh`, `./tests/run.sh`, `./tests/evals/run.sh`, focused hook/kernel suites, fixtures check, and `.agent` inventory guard. Prepare one PR against `main`. Merge remains Captain-only.
-
-## Policy
-
-| Observed exact Status (after K1-equivalent parsing) | `plan-approval-check.sh` (product edits) | `pr-evidence-validation.sh` (`gh pr create`) | K1 T3 start | K1 Wave ops |
-| --- | --- | --- | --- | --- |
-| `APPROVED`, `IN PROGRESS` | Allow (with valid Approval Record & non-protected branch) | Allow (with `.agent/evidence/` files) | Eligible | Eligible |
-| `VALIDATING` | Allow (with valid Approval Record & non-protected branch) | Allow (with `.agent/evidence/` files) | Eligible | Deny |
-| `COMPLETE` | Allow (with valid Approval Record & non-protected branch) | Allow (with `.agent/evidence/` files) | Deny | Deny |
-| `DRAFT`, `PAUSED`, `STOPPED`, `REJECTED`, `AWAITING APPROVAL`, negated, substring, missing, conflicting, or unrecognized | Deny (fail-closed) | Deny (unless soft skip set) | Deny | Deny |
+1. Reject symlinked or missing `IMPLEMENTATION_PLAN.md` (and symlinked `.agent/sessions/openui-plan-reject.md` or `.agent/sessions` directory).
+2. Validate existing `Status` declarations with K1 rules before mutating; refuse missing or conflicting `Status` declarations with `ApprovalError` without modifying disk.
+3. Line-aware updates skipping fenced code blocks (backticks/tildes), indented blocks, and HTML comments (matching K1 comment tracking). Update all active `Status` declarations consistently (supporting bullet, bare `Status:`, and two-column Markdown table rows; plain, `*`, `**`, and backtick values).
+4. Validate `approved_by` (single-line, non-empty, non-placeholder, no `|` or control/newline characters) and update active `Approved by` / `Approval date` / `Notes` declarations consistently without touching fenced/indented/commented blocks.
+5. Contain rejection `feedback` in a fenced Markdown block (using a backtick fence longer than any backtick run in `feedback`) so feedback text cannot inject `Status:`, `Plan ID:`, or `Approved by:` declarations.
+6. Verify candidate output in-memory with `orchestrator.kernel.authority.parse_plan_document()` before writing: `approve` must parse to `APPROVED` with preserved `Plan ID`; `reject` must parse to `AWAITING APPROVAL` with preserved `Plan ID`.
+7. Write atomically via temp file + `os.replace`; write `openui-plan-reject.md` only after the plan update succeeds. Return `previous_revision` and `revision` hashes alongside existing return keys.
+8. Add frozen tests in `tests/orchestrator/test_kernel_approval_writer.py`, update `docs/guides/kernel-plan-authority.md`, `PROGRESS.md`, and `TESTING.md`, and run full validation.
 
 ## Non-goals
 
 - No changes to `orchestrator/kernel/authority.py` decision rules for T3/waves.
-- No changes to `orchestrator/openui/approval.py`, human-identity auth, or cryptographic signing.
-- No changes to `hooks.json` failClosed split.
-- No runtime import of `orchestrator/` from `.cursor/hooks/`.
-- No changes to M38 inline `COMPASS_CAPTAIN_APPROVE=1` command-string contract.
-- No changes to suspended issues (#237, #392, #393) or UI/deployment code.
+- No changes to `.cursor/hooks/` or M38 inline `COMPASS_CAPTAIN_APPROVE=1` contract.
+- No human-identity authentication or cryptographic signing.
+- No changes to OpenUI frontend/emitters, suspended issues (#237, #392, #393), or deployment code.
 
 ## Rollback
 
-Revert the K2 commit and refresh hooks in product repos via `./scripts/update.sh`. No schema migration. Reverting reintroduces the substring and conflict-handling weaknesses in both hooks.
+Revert the K3 commit. No schema migration or persistent state format change.
 
 ## Autonomy budget
 

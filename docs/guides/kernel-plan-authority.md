@@ -44,6 +44,17 @@ Because `scripts/install.sh` copies `.cursor/hooks/` into product repositories w
 
 `plan-approval-check.sh` also applies the same fenced-block, HTML-comment, and conflict checks to `Approved by` and `Approval date`, and distinguishes negated shell writes (denied as opaque) from exact status promotions (denied as shell forge). The existing M38 inline `COMPASS_CAPTAIN_APPROVE=1` command-string prefix contract remains unchanged.
 
+## Kernel K3 approval writer (#415)
+
+`orchestrator/openui/approval.py` (`apply_plan_decision`) now enforces the same plan invariants on write that K1 and K2 enforce on read:
+
+- Refuses symlinked `IMPLEMENTATION_PLAN.md` and symlinked `.agent` / `.agent/sessions` / `openui-plan-reject.md` paths.
+- Parses the existing document with `orchestrator.kernel.authority.parse_plan_document` before mutating and refuses missing or conflicting `Status` declarations without touching disk.
+- Updates all active (non-fenced, non-indented, non-commented) `Status`, `Approved by`, `Approval date`, and `Notes` declarations consistently across bullet, bare, and two-column Markdown table formats.
+- Validates `approved_by` (single-line, non-empty, non-placeholder, no `|` or control characters).
+- Contains rejection feedback inside a dynamically sized fenced block so feedback prose cannot inject `Status:`, `Plan ID:`, or `Approved by:` declarations.
+- Verifies the candidate output in-memory with `parse_plan_document` before writing atomically via temp file + `os.replace`, and returns `previous_revision` and `revision` hashes.
+
 ## Rollback
 
-Pause affected dispatch, revert the K1/K2 commits, refresh installed product-repo hooks with `./scripts/update.sh`, and rerun the adapter, wave, and hook suites. No schema migration is required. Reverting K1 or K2 reintroduces the earlier substring, conflict-handling, and stale-ledger weaknesses; keep dispatch paused until addressed.
+Pause affected dispatch, revert the K1/K2/K3 commits, refresh installed product-repo hooks with `./scripts/update.sh`, and rerun the adapter, wave, hook, and OpenUI suites. No schema migration is required. Reverting K1, K2, or K3 reintroduces the earlier substring, conflict-handling, stale-ledger, symlink, unscoped-regex, or feedback-injection weaknesses; keep dispatch paused until addressed.

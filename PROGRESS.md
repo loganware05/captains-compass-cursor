@@ -1,5 +1,9 @@
 # Progress
 
+## Kernel approval writer (#415)
+
+Hardened `orchestrator/openui/approval.py` to match [K1/K2 exact-value plan rules](docs/guides/kernel-plan-authority.md): symlink guards, conflict refusal, scoped multi-declaration updates, `approved_by` validation, fenced rejection feedback, atomic writes, pre-write K1 invariant verification, and revision hash returns.
+
 ## Kernel hook authority (#413)
 
 Aligned `.cursor/hooks/plan-approval-check.sh` and `.cursor/hooks/pr-evidence-validation.sh` with [K1 exact-value plan parsing](docs/guides/kernel-plan-authority.md) while keeping both hooks standalone for product repositories. M38's inline `COMPASS_CAPTAIN_APPROVE=1` command-string prefix contract is preserved.
