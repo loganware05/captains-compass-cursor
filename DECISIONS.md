@@ -1,5 +1,9 @@
 # Decisions
 
+## ADR-126 · December 2026 model defaults, 20% Codex reserve, and live codex.json (#411)
+
+Accepted 2026-12-24. Update default routing models to `claude-opus-5-6` (`cursor` / Grok Build), `gemini-helium` (`antigravity`), and `gpt-6.3-astra` (`codex`). Raise Codex weekly protected reserve from 10% to **20%** with a two-point buffer (**22%** early stop). Read `~/.t3/caches/codex.json` (`primary`/`secondary`) under `t3-status` while keeping active refresh (`REFRESH_PROVIDERS` / `scripts/t3-limits-client.py`) scoped strictly to `cursor` and `antigravity`. Report exact conflict source pairs instead of hardcoding `t3+manual`. Rollback `rollback/pre-provider-routing-dec2026` @ `71ee0a7`.
+
 ## ADR-125 · Scheduled T3 limits requests (#403)
 
 The Captain authorized short-lived local read-only sessions. Use a 30-second orchestration read scope, limits-only requests and no forced refresh. T3 observations determine freshness. No credential persistence or new pairing.

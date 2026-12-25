@@ -38,6 +38,12 @@ class Refresh(unittest.TestCase):
         self.assertEqual(self.run_check(before, rows(0)), {"cursor": "updated"})
         self.assertEqual(self.calls, [["cursor"]])
 
+    def test_codex_is_never_requested_for_refresh(self):
+        codex_stale = dict(provider="codex", source="t3-status", observed_at=500, status="stale")
+        result = self.run_check([rows(20)[0], rows(20)[1], codex_stale], rows(0))
+        self.assertEqual(result, {})
+        self.assertFalse(self.calls)
+
     def test_unchanged_and_backoff(self):
         result = self.run_check(rows(), [rows()[0], rows(0)[1]])
         self.assertEqual(result, {"cursor": "unchanged", "antigravity": "updated"})

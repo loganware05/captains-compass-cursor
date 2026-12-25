@@ -99,10 +99,36 @@ class QuotaTests(unittest.TestCase):
         self.assertNotEqual(self.cli("usage quota", usage="0").returncode, 0)
         args = ("--task","decision","--available","gpt-6.3-astra","--cost","1","--confirm-single-account")
         self.assertNotEqual(self.cli("model provider", *args, route="0").returncode, 0)
+        held = self.cli("model provider", *args)
+        self.assertEqual(held.returncode, 0, held.stderr)
+        held_rec = json.loads(held.stdout)["recommendation"]
+        self.assertIsNone(held_rec["model"])
+        self.assertIn("20%", held_rec["reason"])
+        self.assertNotIn("sensitive", held.stdout)
+        self.limits["secondary"]["usedPercent"] = 71
+        self.write()
         result = self.cli("model provider", *args)
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(json.loads(result.stdout)["recommendation"]["model"], "gpt-6.3-astra")
         self.assertNotIn("sensitive", result.stdout)
-        result = self.cli("model provider", "--task", "execution", "--available", "gemini-4-hydrogen",
+        result = self.cli("model provider", "--task", "execution", "--available", "gemini-helium",
                           "--reading", f"antigravity,daily,30,{self.now},{self.now+100}")
-        self.assertEqual(json.loads(result.stdout)["recommendation"]["model"], "gemini-4-hydrogen")
+        self.assertEqual(json.loads(result.stdout)["recommendation"]["model"], "gemini-helium")
+
+    def test_codex_log_and_status_conflict_label(self):
+        self.write()
+        caches = self.home / "caches"
+        caches.mkdir()
+        stamp = datetime.fromtimestamp(self.now, timezone.utc).isoformat().replace("+00:00", "Z")
+        reset = datetime.fromtimestamp(self.now + 30000, timezone.utc).isoformat().replace("+00:00", "Z")
+        (caches / "codex.json").write_text(json.dumps(dict(
+            instanceId="codex", driver="codex", enabled=True, installed=True, status="ready",
+            auth=dict(status="authenticated"), models=[dict(slug="gpt-6.3-astra")],
+            usageLimits=dict(checkedAt=stamp, windows=[
+                dict(id="primary", kind="session", usedPercent=2, resetsAt=reset),
+                dict(id="secondary", kind="weekly", usedPercent=50, resetsAt=reset),
+            ]))))
+        weekly = self.rows()["weekly"]
+        self.assertEqual(weekly["status"], "conflict")
+        self.assertEqual(weekly["source"], "t3+t3-status")
+        self.assertIsNone(weekly["remaining"])

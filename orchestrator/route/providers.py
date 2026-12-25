@@ -15,13 +15,13 @@ CURSOR = "cursor"
 ANTIGRAVITY = "antigravity"
 CODEX = "codex"
 
-MODEL_GROK = "grok-4.7"
-MODEL_HYDROGEN = "gemini-4-hydrogen"
+MODEL_OPUS = "claude-opus-5-6"
+MODEL_HELIUM = "gemini-helium"
 MODEL_ASTRA = "gpt-6.3-astra"
 
 _MODELS = {
-    CURSOR: MODEL_GROK,
-    ANTIGRAVITY: MODEL_HYDROGEN,
+    CURSOR: MODEL_OPUS,
+    ANTIGRAVITY: MODEL_HELIUM,
     CODEX: MODEL_ASTRA,
 }
 _TASKS = {
@@ -37,8 +37,8 @@ _PURPOSE = {
     "decision": "decision",
 }
 _BAD_STATUS = ("conflict", "expired", "stale", "missing_reset")
-_EARLY_STOP = 12.0
-_PROTECTED = 10.0
+_EARLY_STOP = 22.0
+_PROTECTED = 20.0
 _REQUIRED = ("weekly", "short")
 
 
@@ -49,7 +49,7 @@ def recommend(task, available, windows, *, high_risk=False, cost=None, concurren
     window. ``probed`` lists non-Codex providers whose one unknown-capacity
     probe is already used. Codex is never probed: unknown, stale, conflicting,
     expired, or past-reset readings refresh or defer. Weekly Codex remaining
-    at or below 12% is the early stop (10% protected plus two points).
+    at or below 22% is the early stop (20% protected plus two points).
     """
     if task not in _TASKS:
         return _hold("held: task must be coding, review, execution, or decision")
@@ -179,13 +179,13 @@ def _codex(model, rows, *, cost, concurrent, purpose):
         )
     if weekly <= _PROTECTED:
         return _hold(
-            f"held: codex weekly remaining {_fmt(weekly)}% is inside the protected 10% reserve",
+            f"held: codex weekly remaining {_fmt(weekly)}% is inside the protected 20% reserve",
             "before_retry",
             "weekly",
         )
     if weekly <= _EARLY_STOP:
         return _hold(
-            f"held: codex weekly remaining {_fmt(weekly)}% is at the 12% early stop",
+            f"held: codex weekly remaining {_fmt(weekly)}% is at the 22% early stop",
             "before_retry",
             "weekly",
         )
@@ -212,7 +212,7 @@ def _codex(model, rows, *, cost, concurrent, purpose):
     margin = weekly - _EARLY_STOP
     if points > margin:
         return _hold(
-            f"held: codex weekly cost {_fmt(points)} points would pass the 12% early stop; "
+            f"held: codex weekly cost {_fmt(points)} points would pass the 22% early stop; "
             f"discretionary margin is {_fmt(margin)} points",
             "before_retry",
             "weekly",
@@ -229,7 +229,7 @@ def _codex(model, rows, *, cost, concurrent, purpose):
         CODEX,
         model,
         f"{purpose} selects codex {model}; weekly remaining {_fmt(weekly)}% "
-        f"leaves {_fmt(margin)} points before the 12% early stop",
+        f"leaves {_fmt(margin)} points before the 22% early stop",
         "after_completion",
         _tightest(usable, points),
     )
