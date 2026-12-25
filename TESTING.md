@@ -1,5 +1,28 @@
 # Testing
 
+## NorthStar 2027 Batch 4 (#447/#448/#449) + Closeout, CLI & ADR-130 (#453)
+
+Run the Track A/B/C unit suites and Batch 4 CLI wiring tests:
+
+- **Formal Contracts (#447):** `PYTHONPATH=. python3 -B -m unittest tests.orchestrator.test_formal_contracts -v` (248 contract checks)
+- **Calibration Writer (#448):** `PYTHONPATH=. python3 -B -m unittest tests.orchestrator.test_calibration_writer -v` (15 tests)
+- **K1 Attestation (#449):** `PYTHONPATH=. python3 -B -m unittest tests.orchestrator.test_kernel_attestation -v` (14 tests)
+- **Batch 4 CLI Wiring (#453):** `PYTHONPATH=. python3 -B -m unittest tests.orchestrator.test_northstar_batch4_cli -v`
+
+Combined command:
+
+```bash
+PYTHONPATH=. python3 -B -m unittest tests.orchestrator.test_formal_contracts tests.orchestrator.test_calibration_writer tests.orchestrator.test_kernel_attestation tests.orchestrator.test_northstar_batch4_cli -v
+```
+
+New `northstar` CLI commands (profile-bypassing, fail-closed exit 2 on unknown subcommands):
+
+```bash
+./scripts/northstar formal contracts --json
+./scripts/northstar calibrate append --ledger <ledger.json> --record-json <record.json> [--apply]
+./scripts/northstar kernel verify-attestation --plan <IMPLEMENTATION_PLAN.md> --attestation <attestation.json> --plan-id <id> --key-env <ENV_NAME> --json
+```
+
 ## NorthStar 2027 Batch 3 (#439/#440/#441) + Closeout, CLI & Calibration Fixture (#445)
 
 Run the Track A/B/C unit suites and Batch 3 CLI wiring tests:
