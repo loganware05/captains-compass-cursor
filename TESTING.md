@@ -1,5 +1,29 @@
 # Testing
 
+## NorthStar 2027 Batch 3 (#439/#440/#441) + Closeout, CLI & Calibration Fixture (#445)
+
+Run the Track A/B/C unit suites and Batch 3 CLI wiring tests:
+
+- **Mission Control (#439):** `PYTHONPATH=. python3 -B -m unittest tests.orchestrator.test_mission_control -v`
+- **Dispatch Receipts (#440):** `PYTHONPATH=. python3 -B -m unittest tests.orchestrator.test_execution_receipts -v` (16 tests)
+- **Domain Manifest (#441):** `PYTHONPATH=. python3 -B -m unittest tests.orchestrator.test_domain_manifest -v`
+- **Batch 3 CLI Wiring (#445):** `PYTHONPATH=. python3 -B -m unittest tests.orchestrator.test_northstar_batch3_cli -v`
+
+Combined command:
+
+```bash
+PYTHONPATH=. python3 -B -m unittest tests.orchestrator.test_mission_control tests.orchestrator.test_execution_receipts tests.orchestrator.test_domain_manifest tests.orchestrator.test_northstar_batch3_cli -v
+```
+
+New read-only `northstar` CLI commands (profile-bypassing, zero writes by default, fail-closed exit 2 on unknown subcommands) and factual Batch 1–3 calibration fixture:
+
+```bash
+./scripts/northstar bridge mission-control --repo . --format json
+./scripts/northstar exec verify-receipt --path <receipts.jsonl> --json
+./scripts/northstar domain audit --manifest <manifest.json> --format json
+./scripts/northstar calibrate report --ledger tests/fixtures/calibration/northstar-2027-batches.json --format json
+```
+
 ## NorthStar 2027 Batch 2 (#431/#432/#433) + Unified CLI (#437)
 
 Run the Track A/B/C unit suites and Batch 1+2 CLI wiring tests:
