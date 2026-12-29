@@ -131,3 +131,61 @@ For rollback, unload any residual local.northstar.guide job by its exact
 label, revoke only the new grants, and retire the isolated build. No service
 is installed at login. Check the original file hashes against the private
 pre-test manifest. Never replace the release executable with this build.
+
+## Revision 2 diagnostic build
+
+This stage attributes failures. It grants no exception for cursor windows.
+Use a fresh source checkout, the pinned commit and private build environment
+above. Apply guide.patch and then diagnostics.patch. Do not apply reproduce.patch.
+Use a new empty directory for REV2. Keep the previous binaries unchanged.
+
+```sh
+set -e
+umask 077
+test "$(git rev-parse HEAD)" = 629a2292328dca6d7052e32d193662d581e40d87
+git apply "$P/guide.patch"
+git apply "$P/diagnostics.patch"
+cargo fmt --check
+cargo build --frozen
+cargo test --frozen --lib desktop::macos::screen::tests
+cargo clippy --frozen --lib --bin deskdive --tests
+python3 -B "$P/test_trial.py"
+for name in SurfaceTests CursorDiagnosticTests; do
+  clang -fobjc-arc -Wall -Werror -I src/desktop/macos -framework Security \
+    -framework ScreenCaptureKit -framework AppKit -framework CoreGraphics \
+    "$P/$name.m" -o "$REV2/$name"
+  "$REV2/$name"
+done
+binary="$REV2/GuideProbe481"
+install -m 700 target/debug/deskdive "$binary"
+codesign -f -s - --identifier local.northstar.GuideProbe481 "$binary"
+codesign --verify --strict "$binary"
+shasum -a 256 "$binary"
+```
+
+Review and record the new binary digest as DIGEST. The Captain controls
+Screen Recording and Accessibility for this separate executable. Use only
+synthetic data. Close Settings, then run the temporary login job with
+`python3 -B "$P/trial.py" "$binary" "$DIGEST" doctor`. Stop on refusal.
+An ordinary desktop check can request local pixels if the baseline passes.
+An additional cursor-layer surface still blocks frame delivery.
+
+The phase distinguishes initial coverage, pre-capture, native filter or
+capture, frame geometry, post-capture, frame validation and final coverage.
+The runner prints allowlisted categories and discards other details.
+
+| Reason | Interpretation |
+| --- | --- |
+| excluded_app | An excluded application intersects the display. |
+| metadata | A required display, base-pair or window check failed. |
+| other_overlay / mixed_overlays | An unrelated unidentified surface is present. Stop. |
+| cursor_ambiguous | The cursor-layer ID set is unsupported or duplicated. |
+| cursor_unavailable | The metadata comparison could not complete. |
+| cursor_unmatched | Native enumeration did not match each observed ID exactly once. |
+| cursor_listed | The observed IDs matched once each. Identity and geometry still need proof. |
+
+The second enumeration is asynchronous. A transient window may have already
+changed. No result here authorizes accepting or retrying a frame. Revoke the
+diagnostic grants when finished. Use the existing cleanup steps and preserve
+the private hashes. The revision 1 rollback tag is
+`rollback/pre-deskdive-cursor-481` at 094ec3c.

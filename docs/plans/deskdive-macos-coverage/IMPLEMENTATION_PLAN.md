@@ -1,15 +1,15 @@
 # DeskDive macOS display coverage compatibility pilot
 
-Status: REVISION 2 PENDING CAPTAIN APPROVAL — live pilot on hold (#481)
+Status: REVISION 2 APPROVED by Captain on 2026-12-29 — diagnostic trials only (#481)
 Revision 1: Approved by Captain on 2026-12-29, preserved below.
 Date: 2026-12-29
 Related work: #475, ADR-133. Separate from the approved Batch 6 harness.
 
 ## Revision 2 — transient cursor surfaces
 
-### Decision requested
+### Approved scope
 
-Authorize an isolated diagnostic build and synthetic trials under #481 and
+Build an isolated diagnostic build and synthetic trials under #481 and
 draft PR #482. Change only how a verified cursor surface is handled during
 display capture. Revision 1 still governs all other boundaries. Its approval
 does not authorize this extension. Keep the current candidate on hold.

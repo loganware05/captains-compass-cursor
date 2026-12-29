@@ -10,9 +10,22 @@ import tempfile
 import time
 
 
+PHASES = ("initial_coverage", "pre_capture", "post_capture", "final_coverage")
+REASONS = ("metadata", "excluded_app", "other_overlay", "mixed_overlays",
+           "cursor_ambiguous", "cursor_unavailable", "cursor_unmatched", "cursor_listed")
+
+
 def report_failure(detail):
     # Only share known failure categories. Native errors may contain private data.
-    for reason in ("App exclusion coverage failed", "Guide display proof failed",
+    if isinstance(detail, str):
+        for phase in PHASES:
+            for code in REASONS:
+                if detail.endswith(f"Guide {phase} {code}"):
+                    print("Refusal:", phase, code)
+                    return
+    for reason in ("Guide native_filter failed", "Guide native_capture failed",
+                   "Guide frame_geometry failed", "Guide frame_validation failed",
+                   "App exclusion coverage failed", "Guide display proof failed",
                    "Guide native exclusion failed", "Foreground changed during capture",
                    "HUD windows changed during capture"):
         if isinstance(detail, str) and reason in detail:
@@ -36,7 +49,7 @@ def inspect(command, result):
 
 
 def main(binary, digest, command):
-    if command not in ("doctor", "self-check") or binary.name != "DeskDiveGuide":
+    if command not in ("doctor", "self-check") or binary.name not in ("DeskDiveGuide", "GuideProbe481"):
         raise SystemExit("Expected DeskDiveGuide and doctor or self-check")
     if binary.is_symlink() or hashlib.sha256(binary.read_bytes()).hexdigest() != digest:
         raise SystemExit("Candidate digest mismatch")

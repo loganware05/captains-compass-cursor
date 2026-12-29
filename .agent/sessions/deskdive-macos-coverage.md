@@ -13,3 +13,7 @@ Wait for the separate Accessibility grant before attempting HUD trials.
 
 Iteration 6 supersedes the consent blocker. Both grants confirmed. Additional
 unverified surfaces persist. Hold the pilot under the approved safety stop.
+
+Revision 2 approved. Iteration 7 built an isolated diagnostic candidate.
+Rollback tag rollback/pre-deskdive-cursor-481. See evidence for provenance.
+A stage-specific live refusal is required before changing cursor handling.

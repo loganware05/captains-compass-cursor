@@ -22,6 +22,18 @@ class ReportTests(unittest.TestCase):
                 else:
                     self.assertIn("withheld", out.getvalue())
 
+    def test_stage_codes_are_redacted(self):
+        for stage in trial.PHASES:
+            for code in trial.REASONS:
+                with redirect_stdout(io.StringIO()) as out:
+                    trial.report_failure(f"private Guide {stage} {code}")
+                    self.assertEqual(out.getvalue(), f"Refusal: {stage} {code}\n")
+        for detail in ("Guide post_capture secret", "Guide secret cursor_listed",
+                       "Guide pre_capture cursor_listed_extra"):
+            with redirect_stdout(io.StringIO()) as out:
+                trial.report_failure(detail)
+                self.assertIn("withheld", out.getvalue())
+
     def test_self_check_requires_four_true_booleans(self):
         flags = dict(captured=True, hud_visible=True, capture_excluded=True, monitor_healthy=True)
         with redirect_stdout(io.StringIO()):

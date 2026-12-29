@@ -1,0 +1,267 @@
+diff --git a/src/desktop/driver.rs b/src/desktop/driver.rs
+index b2d6459..eb251af 100644
+--- a/src/desktop/driver.rs
++++ b/src/desktop/driver.rs
+@@ -476,15 +476,17 @@ fn capture_frame(driver: &impl Driver, request: CaptureRequest) -> Result<Captur
+     }
+
+     let apps = driver.core().excluded_apps();
+-    let coverage = || {
++    let coverage = |_phase: &str| {
+         if driver.app_coverage(bounds, apps) != AppCoverage::Covered {
+-            return Err(DesktopError::Unavailable(
+-                "App exclusion coverage failed".into(),
+-            ));
++            #[cfg(target_os = "macos")]
++            let message = format!("Guide {_phase} {}", super::macos::take_refusal());
++            #[cfg(not(target_os = "macos"))]
++            let message = "App exclusion coverage failed".to_owned();
++            return Err(DesktopError::Unavailable(message));
+         }
+         Ok(())
+     };
+-    coverage()?;
++    coverage("initial_coverage")?;
+     let foreground = || {
+         let (window, identity) = driver
+             .active_window(apps)?
+@@ -509,7 +511,7 @@ fn capture_frame(driver: &impl Driver, request: CaptureRequest) -> Result<Captur
+     let captured_at = Instant::now();
+     let frame = driver.capture_scaled(bounds, output)?;
+     let (active_window, identity, geometry) = foreground()?;
+-    coverage()?;
++    coverage("final_coverage")?;
+     if before != identity || before_geometry != geometry {
+         return Err(DesktopError::Unavailable(
+             "Foreground changed during capture".into(),
+diff --git a/src/desktop/macos.rs b/src/desktop/macos.rs
+index 0324603..1cc3b88 100644
+--- a/src/desktop/macos.rs
++++ b/src/desktop/macos.rs
+@@ -23,6 +23,7 @@ pub(crate) mod objc;
+ pub(crate) mod protected;
+ pub(crate) mod review;
+ mod screen;
++pub(crate) use screen::take_refusal;
+ pub(crate) mod voice;
+ pub(crate) use filter::valid_hud;
+ pub(crate) use launcher::ResolvedLaunch;
+diff --git a/src/desktop/macos/pilot.h b/src/desktop/macos/pilot.h
+index 8915dfb..082c074 100644
+--- a/src/desktop/macos/pilot.h
++++ b/src/desktop/macos/pilot.h
+@@ -86,6 +86,38 @@ bool ns_surface(CFDictionaryRef dict, PilotProof *proof) {
+     }
+ }
+
++// Metadata only. A match never grants coverage or causes an image request.
++uint32_t ns_cursor_id(CFDictionaryRef dict) {
++    NSDictionary *w = (__bridge NSDictionary *)dict;
++    NSNumber *layer = w[@"kCGWindowLayer"], *number = w[@"kCGWindowNumber"];
++    if (![layer isKindOfClass:NSNumber.class] || ![number isKindOfClass:NSNumber.class] ||
++        layer.intValue != CGWindowLevelForKey(kCGCursorWindowLevelKey)) return 0;
++    pid_t pid = [w[@"kCGWindowOwnerPID"] intValue];
++    uint64_t start = birth(pid);
++    return start && appleServer(pid) && birth(pid) == start ? number.unsignedIntValue : 0;
++}
++
++// Compare IDs only to establish feasibility. This is not identity or geometry proof.
++int ns_cursor_inventory(uint32_t first, uint32_t second) {
++    if (!first || first == second || [NSThread isMainThread]) return -1;
++    dispatch_semaphore_t done = dispatch_semaphore_create(0);
++    __block int result = -1;
++    [SCShareableContent getShareableContentExcludingDesktopWindows:NO onScreenWindowsOnly:NO
++        completionHandler:^(SCShareableContent *content, NSError *error) {
++            if (!error && content.displays.count == 1) {
++                unsigned a = 0, b = 0;
++                for (SCWindow *w in content.windows) {
++                    if (w.windowID == first) ++a;
++                    if (second && w.windowID == second) ++b;
++                }
++                result = (a == 1 && b == (second != 0)) ? 1 : 0;
++            }
++            dispatch_semaphore_signal(done);
++        }];
++    if (dispatch_semaphore_wait(done, dispatch_time(DISPATCH_TIME_NOW, NSEC_PER_SEC))) return -1;
++    return result;
++}
++
+ static NSArray<SCWindow *> *pilotWindows(SCShareableContent *content, PilotProof p,
+                                           NSArray<SCWindow *> *hud) {
+     if (!hud || content.displays.count != 1 || content.displays.firstObject.displayID != p.display ||
+diff --git a/src/desktop/macos/screen.rs b/src/desktop/macos/screen.rs
+index 0b93fa3..dffda1a 100644
+--- a/src/desktop/macos/screen.rs
++++ b/src/desktop/macos/screen.rs
+@@ -733,9 +733,32 @@ struct PilotProof {
+     strip: u32,
+ }
+ unsafe extern "C" {
++    fn ns_cursor_id(dict: CFRef) -> u32;
++    fn ns_cursor_inventory(first: u32, second: u32) -> i32;
+     fn ns_surface(dict: CFRef, proof: *mut PilotProof) -> bool;
+ }
+
++// The classifier and capture_frame run synchronously on the same worker.
++thread_local! {
++    static REFUSAL: std::cell::Cell<&'static str> = const {std::cell::Cell::new("metadata")};
++}
++pub(crate) fn take_refusal() -> &'static str {
++    REFUSAL.with(|code| code.replace("metadata"))
++}
++
++fn cursor_diagnostic(ids: &[u32], inventory: impl FnOnce(u32, u32) -> i32) -> &'static str {
++    let pair = match ids {
++        [a] if *a != 0 => (*a, 0),
++        [a, b] if *a != 0 && *b != 0 && a != b => (*a, *b),
++        _ => return "cursor_ambiguous",
++    };
++    match inventory(pair.0, pair.1) {
++        1 => "cursor_listed",
++        0 => "cursor_unmatched",
++        _ => "cursor_unavailable",
++    }
++}
++
+ fn pilot_proof(
+     displays: &[Screen],
+     source: Rect,
+@@ -743,6 +766,7 @@ fn pilot_proof(
+     list: &CFArray,
+ ) -> Result<PilotProof, AppCoverage> {
+     use AppCoverage::Uncertain;
++    REFUSAL.set("metadata");
+     let [display] = displays else {
+         return Err(Uncertain);
+     };
+@@ -762,6 +786,8 @@ fn pilot_proof(
+         height: source.height,
+         ..Default::default()
+     };
++    let mut cursor_ids = Vec::new();
++    let mut unknown = false;
+     for dict in list {
+         let rect = window_rect(*dict)
+             .filter(|r| !r.is_empty())
+@@ -779,7 +805,18 @@ fn pilot_proof(
+         }
+         match window_coverage(apps, Some(true), || id) {
+             AppCoverage::Covered => (),
+-            reason => return Err(reason),
++            AppCoverage::Excluded => {
++                REFUSAL.set("excluded_app");
++                return Err(AppCoverage::Excluded);
++            }
++            Uncertain => {
++                let number = unsafe { ns_cursor_id(*dict) };
++                if number == 0 {
++                    unknown = true;
++                } else if cursor_ids.len() < 3 {
++                    cursor_ids.push(number);
++                }
++            }
+         }
+     }
+     if p.menu == 0
+@@ -790,6 +827,19 @@ fn pilot_proof(
+     {
+         return Err(Uncertain);
+     }
++    if unknown || !cursor_ids.is_empty() {
++        let code = if unknown {
++            if cursor_ids.is_empty() {
++                "other_overlay"
++            } else {
++                "mixed_overlays"
++            }
++        } else {
++            cursor_diagnostic(&cursor_ids, |a, b| unsafe { ns_cursor_inventory(a, b) })
++        };
++        REFUSAL.set(code);
++        return Err(Uncertain);
++    }
+     Ok(p)
+ }
+
+@@ -822,7 +872,8 @@ fn pilot_capture(
+         .map_err(|_| fail())?
+         .privacy
+         .excluded_apps;
+-    let snapshot = || {
++    let snapshot = |phase: &str| {
++        let fail = || DesktopError::Unavailable(format!("Guide {phase} metadata"));
+         let _pool = Pool::new();
+         let fresh = screens()?;
+         if !fresh
+@@ -834,13 +885,14 @@ fn pilot_capture(
+         }
+         let list = window::copy_window_info(window::kCGWindowListOptionOnScreenOnly, 0)
+             .ok_or_else(fail)?;
+-        pilot_proof(&fresh, bounds, &apps, &list).map_err(|_| fail())
++        pilot_proof(&fresh, bounds, &apps, &list)
++            .map_err(|_| DesktopError::Unavailable(format!("Guide {phase} {}", take_refusal())))
+     };
+-    let before = snapshot()?;
++    let before = snapshot("pre_capture")?;
+     let (ids, count) = active_ids(hud);
+     let mut request = [Screenshot::new(&current[0])];
+     let mut failure = 0;
+-    if unsafe {
++    let status = unsafe {
+         dd_screenshots(
+             request.as_mut_ptr(),
+             1,
+@@ -850,15 +902,21 @@ fn pilot_capture(
+             &mut failure,
+             &before,
+         )
+-    } != 0
+-        || failure != 0
+-    {
++    };
++    if status == i64::MIN {
++        return Err(DesktopError::Unavailable(
++            "Guide native_filter failed".into(),
++        ));
++    }
++    if status != 0 || failure != 0 {
+         return Err(DesktopError::Unavailable(
+-            "Guide native exclusion failed".into(),
++            "Guide native_capture failed".into(),
+         ));
+     }
+-    let frame = compose_screenshots(bounds, current.iter(), &mut request)?;
+-    seal_frame(frame, before, snapshot()?).ok_or_else(fail)
++    let frame = compose_screenshots(bounds, current.iter(), &mut request)
++        .map_err(|_| DesktopError::Unavailable("Guide frame_geometry failed".into()))?;
++    seal_frame(frame, before, snapshot("post_capture")?)
++        .ok_or_else(|| DesktopError::Unavailable("Guide frame_validation failed".into()))
+ }
+
+ fn list_coverage(
+@@ -1217,6 +1275,25 @@ mod tests {
+         }
+     }
+
++    #[test]
++    fn cursor_inventory_is_diagnostic_only() {
++        for ids in [&[][..], &[0], &[1, 1], &[1, 0], &[1, 2, 3]] {
++            assert_eq!(cursor_diagnostic(ids, |_, _| panic!()), "cursor_ambiguous");
++        }
++        assert_eq!(
++            cursor_diagnostic(&[1], |_, b| {
++                assert_eq!(b, 0);
++                1
++            }),
++            "cursor_listed"
++        );
++        assert_eq!(cursor_diagnostic(&[1, 2], |_, _| 0), "cursor_unmatched");
++        assert_eq!(cursor_diagnostic(&[1, 2], |_, _| -1), "cursor_unavailable");
++        REFUSAL.set("other_overlay");
++        assert_eq!(take_refusal(), "other_overlay");
++        assert_eq!(take_refusal(), "metadata");
++    }
++
+     #[test]
+     fn pilot_mask_and_stale_proof() {
+         let proof = PilotProof {

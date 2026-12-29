@@ -87,3 +87,20 @@ Guide display proof failed. These timings are relative to sampler start.
 The capture path shares that error across snapshot and frame checks, so
 the specific failure point is unproven. No further live trials authorized
 by this result.
+
+## Revision 2 instrumentation
+
+The approved diagnostic build uses the same upstream commit and Guide patch
+followed by diagnostics.patch. Fresh application reproduced the changed
+source files byte for byte. The initial pre-grant job reported both grants
+absent. The candidate refused run, MCP and daemon invocations with exit 2.
+
+- Diagnostic patch SHA-256 58fad1cfc37c803912145a1c353cb217b4bb62514f98175bfc57cb6d55279f35
+- Local ad hoc signed GuideProbe481 SHA-256 3dfd36de2cdaa249c21d6e7f6344581aeea72476d88fd3b45e57554686863a44
+- Frozen build, formatting and Clippy passed. Screen tests passed 30 with
+  seven ignored. Both native assertion suites, three runner tests and
+  20 NorthStar adapter and pilot tests passed.
+- The cursor diagnostic only categorizes refusals. A fixture demonstrated
+  that owner and layer metadata alone can yield an ID without a valid
+  surface. Nothing in this revision accepts a cursor or retries a frame.
+  No successful live trial is claimed.

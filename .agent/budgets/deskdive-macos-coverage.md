@@ -7,7 +7,7 @@
 - Branch: feature/481-deskdive-coverage
 - Created: 2026-12-29
 - Last updated: 2026-12-29
-- Status: HOLD (display coverage)
+- Status: ACTIVE (revision 2 diagnostics)
 
 ## Limits (from approved plan)
 
@@ -21,11 +21,11 @@
 
 ## Usage
 
-- Iterations used: 6
+- Iterations used: 7
 - Failed validation cycles: 4
 - Estimated cost used (USD): 0 external spend, provider usage unavailable
 - Cost is estimate: true
-- Elapsed minutes: 17
+- Elapsed minutes: 20
 
 ## Cycle log
 
@@ -41,6 +41,8 @@
 2026-12-29 | iteration 5 | Screen grant confirmed, Accessibility denied and Desktop failed. Redacted reporting tests passed.
 
 2026-12-29 | iteration 6 | Both grants confirmed. Desktop refused with extra surfaces and during a cursor transition. Safety hold.
+
+2026-12-29 | iteration 7 | Revision 2 approved. Stage diagnostics built and offline validation passed. Separate grants required.
 
 ## Stop condition
 
