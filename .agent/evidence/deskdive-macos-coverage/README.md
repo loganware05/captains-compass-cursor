@@ -60,3 +60,22 @@ successful trials, controlled exclusion test and recovery remain outstanding.
 The runner now reports only recognized refusal categories. Two offline runner
 tests passed, including redaction and strict self-check fields. The 20 adapter
 and pilot tests passed again. No residual login jobs or stock hash changes.
+
+## Live hold after consent was confirmed
+
+Two subsequent candidate launches confirmed both capture and Accessibility.
+Desktop still returned false with App exclusion coverage failed, including
+a trial with a temporary synthetic AppKit window. The window closed and
+no login job remained. No screenshots or window titles were recorded.
+
+Metadata-only observations identified a third WindowServer surface at layer
+-2147483602 and two intermittent cursor-layer surfaces. The third surface
+persisted after the cursors cleared. These layers do not meet the approved
+two-surface rule. Independent metadata samples cannot identify which exact
+window invalidated an individual frame. No display exception was added.
+
+The three required successful doctor and self-check pairs were not obtained.
+The HUD, deliberate Settings exclusion, recovery, Confirm, physical stop and
+telemetry remain unverified. Do not treat a denial on the ordinary desktop
+as success for the controlled exclusion test. Stop live work under the
+approved plan. No release promotion. Stock hashes verified again.

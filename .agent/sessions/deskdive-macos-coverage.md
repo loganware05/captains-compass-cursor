@@ -10,3 +10,6 @@ record for validation limits. Awaiting a synthetic session with new grants.
 
 Iteration 5 confirmed Screen Recording only. The candidate refused Desktop.
 Wait for the separate Accessibility grant before attempting HUD trials.
+
+Iteration 6 supersedes the consent blocker. Both grants confirmed. Additional
+unverified surfaces persist. Hold the pilot under the approved safety stop.
