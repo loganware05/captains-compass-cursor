@@ -7,3 +7,6 @@ the native window set in a stable login session. No capture changes enabled.
 The two-surface metadata trial passed. Built the Guide-only candidate with
 a separate identity. See the ledger for four iterations and the evidence
 record for validation limits. Awaiting a synthetic session with new grants.
+
+Iteration 5 confirmed Screen Recording only. The candidate refused Desktop.
+Wait for the separate Accessibility grant before attempting HUD trials.

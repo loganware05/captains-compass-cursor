@@ -10,6 +10,17 @@ import tempfile
 import time
 
 
+def report_failure(detail):
+    # Only share known failure categories. Native errors may contain private data.
+    for reason in ("App exclusion coverage failed", "Guide display proof failed",
+                   "Guide native exclusion failed", "Foreground changed during capture",
+                   "HUD windows changed during capture"):
+        if isinstance(detail, str) and reason in detail:
+            print("Refusal:", reason)
+            return
+    print("Unclassified failure (detail withheld)")
+
+
 def inspect(command, result):
     if command == "doctor":
         checks = {c["name"]: c for c in result["checks"]}
@@ -19,6 +30,8 @@ def inspect(command, result):
         names = ("captured", "hud_visible", "capture_excluded", "monitor_healthy")
     flags = {n: checks.get(n, {}).get("ok") is True for n in names}
     print(json.dumps(flags))
+    if command == "doctor" and not flags["Desktop"]:
+        report_failure(checks.get("Desktop", {}).get("detail"))
     return all(flags.values())
 
 
@@ -62,6 +75,7 @@ def main(binary, digest, command):
                     report = json.loads(output.read_text())
                     if code != "0":
                         print("Diagnostic exit", code)
+                        report_failure(report.get("detail"))
                     return int(code) or int(not inspect(command, report))
             raise SystemExit("Trial timed out")
         finally:

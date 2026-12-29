@@ -21,11 +21,11 @@
 
 ## Usage
 
-- Iterations used: 4
-- Failed validation cycles: 2
+- Iterations used: 5
+- Failed validation cycles: 3
 - Estimated cost used (USD): 0 external spend, provider usage unavailable
 - Cost is estimate: true
-- Elapsed minutes: 12
+- Elapsed minutes: 15
 
 ## Cycle log
 
@@ -37,6 +37,8 @@
 2026-12-29 | iteration 2 | Native probe matched 2/2. Initial Rust build failed on CGPoint comparison.
 2026-12-29 | iteration 3 | Build rejected unsafe Objective-C message call. Native assertions passed.
 2026-12-29 | iteration 4 | Frozen build and offline suites passed. Separate candidate grants pending.
+
+2026-12-29 | iteration 5 | Screen grant confirmed, Accessibility denied and Desktop failed. Redacted reporting tests passed.
 
 ## Stop condition
 

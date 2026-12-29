@@ -47,3 +47,16 @@ separate identifier local.northstar.DeskDiveGuide481.
 
 Live candidate display, HUD, excluded-app denial and recovery remain pending.
 The candidate must not advance the release scorecard.
+
+## Initial candidate consent check
+
+The reviewed candidate digest and code signature verified. Three fresh login
+jobs saw Screen Recording granted and Accessibility denied. Desktop failed,
+including a Guide display proof refusal. Two additional unidentified windows
+at the cursor layer were present in some samples. These observations do not
+establish causality. No frame was accepted as evidence. The three required
+successful trials, controlled exclusion test and recovery remain outstanding.
+
+The runner now reports only recognized refusal categories. Two offline runner
+tests passed, including redaction and strict self-check fields. The 20 adapter
+and pilot tests passed again. No residual login jobs or stock hash changes.
