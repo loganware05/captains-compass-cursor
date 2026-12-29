@@ -1,0 +1,46 @@
+{
+  "schema_version": "northstar.domains.v1",
+  "notes": "First real non-engineering domain pack manifest (issue #463). All domains disabled by default; offline and read-only.",
+  "domains": [
+    {
+      "domain_id": "prizepicks-research-audit",
+      "title": "PrizePicks Research Audit",
+      "risk_tier": "high",
+      "description": "Offline audit of PrizePicks research packets with live wagering denied and Slack non-authoritative.",
+      "requires_approval": true,
+      "allows_external_effects": true,
+      "enabled_by_default": false,
+      "capabilities": {
+        "dry_run_only": true,
+        "research_only": true,
+        "live_wagers_denied": true,
+        "slack_approves_plans": false,
+        "requires_k1_approval": true,
+        "supported_actions": [
+          "plan",
+          "audit",
+          "validate_evidence"
+        ]
+      }
+    },
+    {
+      "domain_id": "ops-health-briefing",
+      "title": "Ops Health Briefing",
+      "risk_tier": "low",
+      "description": "Offline read-only operational health briefing summary with zero shell execution.",
+      "requires_approval": false,
+      "allows_external_effects": false,
+      "enabled_by_default": false,
+      "capabilities": {
+        "dry_run_only": true,
+        "read_only": true,
+        "executes_shell": false,
+        "supported_actions": [
+          "plan",
+          "brief",
+          "validate_evidence"
+        ]
+      }
+    }
+  ]
+}
