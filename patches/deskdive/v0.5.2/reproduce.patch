@@ -1,0 +1,45 @@
+diff --git a/src/desktop/macos/screen.rs b/src/desktop/macos/screen.rs
+index 162be3d..7040f0a 100644
+--- a/src/desktop/macos/screen.rs
++++ b/src/desktop/macos/screen.rs
+@@ -1060,6 +1060,40 @@ mod tests {
+         }
+     }
+
++    // Exercise the release's own classifier without requesting frame access.
++    #[test]
++    #[ignore = "requires the affected logged-in Quartz session"]
++    fn northstar_reproduce_unknown_window() {
++        let _pool = Pool::new();
++        let displays = screens().unwrap();
++        assert_eq!(displays.len(), 1);
++        let list = window::copy_window_info(window::kCGWindowListOptionOnScreenOnly, 0).unwrap();
++        let apps = ["com.apple.Passwords".to_owned()];
++        let mut uncertain = 0;
++        for dict in &list {
++            let Some(rect) = window_rect(*dict).filter(|r| !r.is_empty()) else {
++                continue;
++            };
++            if !displays[0].points.is_intersects(&rect) {
++                continue;
++            }
++            let id = unsafe {
++                let owner = CFDictionaryGetValue(*dict, window::kCGWindowOwnerPID.cast());
++                assert!(!owner.is_null());
++                bundle_id(msg!(owner, c"intValue", i32))
++            };
++            if id.is_none() {
++                assert_eq!(
++                    window_coverage(&apps, Some(true), || id),
++                    AppCoverage::Uncertain
++                );
++                uncertain += 1;
++            }
++        }
++        eprintln!("Intersecting windows without bundle IDs: {uncertain}");
++        assert!(uncertain > 0, "stock failure condition absent");
++    }
++
+     #[test]
+     fn coverage_uses_native_ids_for_every_intersecting_window() {
+         use AppCoverage::*;
