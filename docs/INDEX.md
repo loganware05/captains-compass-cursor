@@ -24,10 +24,13 @@ Launcher: `scripts/northstar` (control repo only).
 | Exhaustive Python formal contracts | [Formal Contracts](guides/formal-contracts.md) |
 | Dry-run-first calibration ledger writer | [Calibration Writer](guides/calibration-writer.md) |
 | Offline HMAC K1 approval attestation | [Kernel Attestation](guides/kernel-attestation.md) |
+| Supervised live dispatch (dual-gated M5) | [Supervised Live Dispatch](guides/m5-supervised-live-dispatch.md) |
 | NorthStar 2027 Batch 1 plan | [Batch 1 Implementation Plan](plans/northstar-2027-batch-1/IMPLEMENTATION_PLAN.md) |
 | NorthStar 2027 Batch 2 plan | [Batch 2 Implementation Plan](plans/northstar-2027-batch-2/IMPLEMENTATION_PLAN.md) |
 | NorthStar 2027 Batch 3 plan | [Batch 3 Implementation Plan](plans/northstar-2027-batch-3/IMPLEMENTATION_PLAN.md) |
 | NorthStar 2027 Batch 4 plan | [Batch 4 Implementation Plan](plans/northstar-2027-batch-4/IMPLEMENTATION_PLAN.md) |
+| Sandbox `v1.103.0` rollout plan | [Sandbox v1.103.0 Rollout Plan](plans/sandbox-v1-103-0-rollout/IMPLEMENTATION_PLAN.md) |
+| M5 supervised live dispatch plan | [M5 Supervised Live Dispatch Plan](plans/m5-supervised-live-dispatch/IMPLEMENTATION_PLAN.md) |
 | Review First Mate decisions | [A/B evaluation guide](guides/first-mate-evaluation.md) |
 | Discover sprint candidates | [Local and GitHub discovery](guides/sprint-discovery.md) |
 | Propose an engineering sprint | [First Mate sprint proposals](guides/first-mate-sprint.md) |
