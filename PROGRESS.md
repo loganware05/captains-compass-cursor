@@ -1,5 +1,13 @@
 # Progress
 
+## Post-`v1.103.0` Closeout & ADR-131 (#461)
+
+Recorded three verified post-`v1.103.0` merges under **ADR-131** (rollback tag `rollback/pre-post-v1-103-closeout` @ `be0a5c1`):
+
+- **Sandbox `v1.103.0` rollout (`loganware05/captain-compass-sandbox#63`):** [PR #64](https://github.com/loganware05/captain-compass-sandbox/pull/64) merged @ `334051d` (`2026-12-29T00:19:31Z`) — refreshed `1.71.1 → 1.103.0`, preserved memory docs + `craft-tokens-design-system` (`54` Skills total), K2 hook verified (`NOT APPROVED`/`APPROVED+PAUSED` denied, `APPROVED` allowed), sandbox `build`/`lint` 0 warnings/`vitest` 37/37 passed, real M7 calibration entry written (dry-run → `--apply`). Plan: [`sandbox-v1-103-0-rollout`](docs/plans/sandbox-v1-103-0-rollout/IMPLEMENTATION_PLAN.md).
+- **Worktree installer fix (#457):** [PR #458](https://github.com/loganware05/captains-compass-cursor/pull/458) merged @ `d5e532e` (`2026-12-29T00:31:10Z`) — `scripts/install.sh` and `scripts/uninstall.sh` use `pwd -P` + `git -C "$TARGET" rev-parse --show-toplevel` (accepts Git worktrees, rejects fake `.git` files and subdirectories); `tests/run.sh` expanded `140 → 150`.
+- **M5 supervised dual-gated live dispatch (#459):** [PR #460](https://github.com/loganware05/captains-compass-cursor/pull/460) merged @ `be0a5c1` (`2026-12-29T00:42:29Z`) — `orchestrator/execution/live_dispatch.py` (5 fail-closed gates, dual env `COMPASS_T3_EXEC_LIVE=1` + `COMPASS_M5_LIVE_DISPATCH_ENABLED=1`, exact `confirm_live is True`, K1 + optional HMAC attestation, pre-dispatch verified receipt, sanitized errors, `t3_bridge.py` stays offline). Plan: [`m5-supervised-live-dispatch`](docs/plans/m5-supervised-live-dispatch/IMPLEMENTATION_PLAN.md), [guide](docs/guides/m5-supervised-live-dispatch.md).
+
 ## v1.103.0 release preparation (#455)
 
 Prepared the version bump and changelog. Default CI now runs exhaustive Python contracts after harness evals and before the source inventory check.

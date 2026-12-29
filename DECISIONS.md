@@ -1,5 +1,15 @@
 # Decisions
 
+## ADR-131 · Post-`v1.103.0` sandbox rollout, worktree installer hardening, and dual-gated M5 live dispatch (sandbox #64, #458, #460, #461)
+
+Accepted 2026-12-29. Record three verified post-`v1.103.0` merges and close out issue #461 with docs and evidence only (zero product code changes):
+
+1. **Sandbox `v1.103.0` rollout (`loganware05/captain-compass-sandbox#63` / [PR #64](https://github.com/loganware05/captain-compass-sandbox/pull/64), `334051d`, `2026-12-29T00:19:31Z`):** Upgraded the sandbox repo from `1.71.1 → 1.103.0` while preserving memory docs and `craft-tokens-design-system` (`54` Skills total). Verified K2 hook enforcement (`NOT APPROVED` and `APPROVED+PAUSED` denied, `APPROVED` allowed), sandbox `build`, `lint` (0 warnings), `vitest` (37/37 passed), and a real M7 calibration ledger entry (dry-run → `--apply`).
+2. **Worktree-safe installer/uninstaller (#457 / [PR #458](https://github.com/loganware05/captains-compass-cursor/pull/458), `d5e532e`, `2026-12-29T00:31:10Z`):** Resolve targets using `pwd -P` + `git -C "$TARGET" rev-parse --show-toplevel` in `scripts/install.sh` and `scripts/uninstall.sh` so valid Git worktrees are accepted while fake `.git` files and subdirectories are rejected. Expanded `tests/run.sh` from `140 → 150`.
+3. **Dual-gated M5 supervised live dispatch (#459 / [PR #460](https://github.com/loganware05/captains-compass-cursor/pull/460), `be0a5c1`, `2026-12-29T00:42:29Z`):** Added isolated `orchestrator/execution/live_dispatch.py` enforcing five fail-closed gates: dual environment opt-in (`COMPASS_T3_EXEC_LIVE=1` and `COMPASS_M5_LIVE_DISPATCH_ENABLED=1`), exact `confirm_live is True`, K1 plan approval plus optional detached HMAC attestation, a pre-dispatch verified receipt, and sanitized error reporting. Existing offline `t3_bridge.py` behavior remains unchanged; no client is constructed by the dispatcher.
+
+Rollback tags: `rollback/pre-post-v1-103-closeout` @ `be0a5c1` (closeout), `rollback/pre-m5-supervised-live-dispatch` @ `d5e532e` (#460), `rollback/pre-fix-457-worktree-install` @ `271982c` (#458).
+
 ## ADR-130 · Batch 4 parallel delivery, Rattle pattern harvest, honest formal boundary, and HMAC attestation (`northstar-2027-batch-4`, #447–#449, #453)
 
 Accepted 2026-12-25. Execute Batch 4 under the ADR-127 disjoint-track pattern (`OVERLAP_ANY=False`, zero rebases): PRs [#450](https://github.com/loganware05/captains-compass-cursor/pull/450) (`ab489fc`, M2 K1 Attestation), [#451](https://github.com/loganware05/captains-compass-cursor/pull/451) (`056e1bb`, M7 Calibration Writer), and [#452](https://github.com/loganware05/captains-compass-cursor/pull/452) (`8f6624f`, Formal Contracts & Bend Proof Skill) merged conflict-free (`2026-12-25T07:20:33Z`–`07:26:23Z`). Across Batches 1–4, **12/12 parallel feature PRs** merged conflict-free with `OVERLAP_ANY=False` and zero rebases across 4 closeout PRs (#429, #438, #445, #453).

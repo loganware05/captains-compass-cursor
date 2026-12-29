@@ -1,5 +1,14 @@
 # Testing
 
+## Post-`v1.103.0` Closeout (#461)
+
+Verified test surfaces added after `v1.103.0`:
+
+- **Worktree installer fix (#457 / PR #458):** `./tests/run.sh` expanded `140 → 150` assertions covering `scripts/install.sh` and `scripts/uninstall.sh` (`pwd -P` + `git -C "$TARGET" rev-parse --show-toplevel`: accepts Git worktrees, rejects fake `.git` files and subdirectories).
+- **M5 supervised dual-gated live dispatch (#459 / PR #460):**
+  `PYTHONPATH=. python3 -B -m unittest tests.orchestrator.test_m5_supervised_live_dispatch -v` (offline tests verifying the 5 fail-closed gates, dual env gates, exact `confirm_live is True`, K1 + optional HMAC attestation, pre-dispatch verified receipt, and sanitized errors).
+- **Sandbox `v1.103.0` rollout (`captain-compass-sandbox#63` / PR #64):** Verified in `loganware05/captain-compass-sandbox` @ `334051d` — K2 hook enforcement (`NOT APPROVED` / `APPROVED+PAUSED` denied, `APPROVED` allowed), `build` / `lint` (0 warnings) / `vitest` (37/37 passed), and real M7 calibration entry (dry-run → `--apply`).
+
 ## v1.103.0 release preparation (#455)
 
 Run `./scripts/northstar formal contracts --json` after harness evals to reproduce the new default CI step. Bend law integrity remains opt-in.
