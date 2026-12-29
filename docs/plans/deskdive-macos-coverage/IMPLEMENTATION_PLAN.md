@@ -1,9 +1,135 @@
 # DeskDive macOS display coverage compatibility pilot
 
-Status: REVISION 2 APPROVED by Captain on 2026-12-29 — diagnostic trials only (#481)
+Status: REVISION 3 PENDING CAPTAIN APPROVAL (#481)
+Revision 2: Approved on 2026-12-29 for diagnostic trials. Stopped on cursor geometry.
 Revision 1: Approved by Captain on 2026-12-29, preserved below.
 Date: 2026-12-29
 Related work: #475, ADR-133. Separate from the approved Batch 6 harness.
+
+## Revision 3 — application-scoped ScreenCaptureKit pilot
+
+### Decision requested
+
+Authorize a separate Guide build that observes one explicitly selected
+window of one approved application. Start with the NorthStar synthetic
+fixture only. Approval covers building, testing and documenting this path
+in #481 and draft PR #482. Adding a real application or repository requires
+a separate Captain decision. Both display candidates remain on hold.
+
+The [revision 2 evidence](../../../.agent/evidence/deskdive-macos-coverage/README.md)
+records a cursor rejection before capture. The existing driver checks
+display coverage before and after obtaining its image. Replacing just the
+image call leaves that problem intact. This revision changes the capture
+source and its validation together. It grants no exception to the original
+display classifier and ends the cursor-window investigation.
+
+### Scope and sequence after approval
+
+1. Checkpoint `7c5cdf99fe56a61d08f633be592dad2bae5b19da` and record the
+   approved plan commit. Continue on the isolated #481 branch and worktree.
+   Retain ledger counters, stock hashes and earlier evidence. Use revision
+   1's owned paths, including a standalone window patch, fixture, runner
+   and tests under `patches/deskdive/v0.5.2/`. Start from clean DeskDive
+   `629a2292328dca6d7052e32d193662d581e40d87` without stacking the display
+   patches. Reuse the private locked toolchain and reviewed Guide settings.
+   Do not change the release pin, existing launchers or host registration.
+2. Create a deterministic, opaque synthetic app with a test pattern and
+   distinct markers for a second window, child panel and unrelated app.
+   Bind launch to the reviewed executable digest, signature, bundle ID,
+   user, PID and process birth time. Select the intended main window by
+   an explicit per-launch fixture handshake over a private local channel.
+   Match its nonzero ID to exactly one live SCWindow of the verified owner.
+   Never select by title, enumeration order, foreground status or bundle
+   ID alone. No general input for arbitrary PIDs, paths or window IDs.
+   Reject untrusted or stale handshakes, ambiguity and ID reuse. Discard
+   the binding at session end. Relaunch requires fresh selection.
+3. Add a dedicated, immutable window source for both doctor and self-check.
+   Before any image request, verify the source, owner and policy through
+   metadata only. Apply all six denied and excluded app entries before
+   allowlisting. Reject a forbidden target or foreground app, an unknown
+   target owner, loss of focus, hidden/minimized/off-screen targets, sheets,
+   invalid bounds, spanning displays, unsupported scale or permission loss.
+   Keep the single built-in 2× display limit for this pilot. Require the
+   fixture's clean state. Content rendered inside an approved window can
+   contain secrets, so real apps, browsers and user documents are out of scope.
+4. Construct a fresh [desktop-independent window filter](https://developer.apple.com/documentation/screencapturekit/sccontentfilter/init(desktopindependentwindow:))
+   from that SCWindow alone. Use [SCScreenshotManager](https://developer.apple.com/documentation/screencapturekit/scscreenshotmanager)
+   for one local frame at a time. No display filter, whole-app inclusion,
+   full-screen capture followed by cropping, Quartz image fallback, stream
+   cache or broad retry. Disable cursor, click indicators, shadows, child
+   windows where supported, microphone and audio. Check API availability.
+   Do not rely on [includeChildWindows](https://developer.apple.com/documentation/screencapturekit/scstreamconfiguration/includechildwindows)
+   to prove isolation. Exercise the real filter with adversarial fixtures.
+   Composite transparency onto a constant background in memory. No screen
+   pixels may supply the background.
+5. Replace both display-wide coverage calls only on this dedicated path
+   with target-specific checks. Preserve the original rejection behavior
+   for every other path. Use a fresh post-capture lookup and compare the
+   complete binding, geometry, scale, display, visibility, focus and policy
+   against the preflight snapshot. Discard on any change, error, late
+   callback or timeout. Require explicit reselection after invalidation.
+   No cursor-layer classification or WindowServer exemption is needed.
+   Do not request or expose global window lists, titles, pointer positions,
+   desktop OCR or accessibility trees to observation consumers.
+6. Keep frame bounds and observations window-local. Derive pixel dimensions
+   from the filter content rectangle and scale, validate the returned
+   image dimensions, and reject invalid conversions. Never present a window
+   image as a full monitor. Translate only the synthetic HUD annotations
+   into screen points using the verified window origin and scale. Clip to
+   the selected content and hide on invalidation. Disable global pointer
+   metadata, hit testing, event injection and action dispatch. If the
+   driver cannot represent local coordinates safely, stop at a standalone
+   diagnostic and report integration incomplete.
+7. Use one separately identified, digest-checked diagnostic binary for
+   metadata and capture checks, in a private directory. Accept only
+   `doctor --json` and `self-check --json`. Use the temporary GUI login job
+   with outbound IP blocked, Guide mode, standard review, zero spend and
+   disabled speech and brain. The Captain grants Screen Recording if needed.
+   Start without Accessibility. If HUD or physical stop monitoring requires
+   more permission, identify the exact missing capability before requesting
+   it. Never grant permissions automatically, inherit a release identity,
+   or claim a monitoring pass when unavailable. No MCP, daemon, recording,
+   interactive execution, plan mode or unattended access.
+
+### Validation and stop conditions
+
+- Test production source selection, filter construction and both validation
+  checks. Instrument tests to fail if any display image API, broad fallback
+  or input action runs. Verify zero image requests on failed preflight and
+  zero delivered frames on failed revalidation. Test duplicate and reused
+  IDs, forged identity, owner restart, revoked grants, move, resize, focus
+  change, minimize, closure, display or scale change and late completion.
+  Include all six denied targets and a permitted bundle with a wrong binary.
+- Verify synthetic target pixels in memory, including edges and scale.
+  Require the target marker and reject any sibling, child, overlapping
+  unrelated window, desktop, cursor, click indicator or HUD marker. Cover
+  overlap without focus change, additional windows opening mid-trial,
+  transparency and changed stacking order. Require refusal if isolation
+  cannot be demonstrated. Keep only allowlisted reason codes, aggregate
+  counts and pass/fail fields. No retained images, raw diagnostics, window
+  names, identifiers, coordinates, OCR, clipboard, keystrokes or secrets.
+- Run locked build, formatting, Clippy, relevant upstream capture and HUD
+  tests, NorthStar adapter, pilot and runner tests, privacy review, HUD
+  legibility and keyboard-stop checks, and adversarial review. Verify fresh
+  patch application and rollback. Distinguish fixtures from live evidence.
+- In the isolated synthetic session require three consecutive doctor and
+  self-check pairs with the window source explicitly reported, valid target
+  content, visible and excluded HUD, healthy physical monitoring and zero
+  exit codes. Require intentional denial on a nonsensitive Settings focus
+  change and successful recovery only after fresh selection. Verify sibling
+  isolation separately. Record unobserved checks as unknown. A successful
+  probe does not certify Confirm, double-Esc, telemetry or the release.
+- Stop on ambiguous identity, unresolved pixel isolation, unsupported
+  coordinate mapping, a privacy regression or exhausted budget. Leave
+  PR #482 in draft and record the precise blocker. No release promotion.
+
+### Rollback
+
+Cancel pending capture, discard buffers, close only pilot-owned fixtures,
+unload the exact temporary job and have the Captain revoke candidate-only
+permissions. Verify no residual jobs and compare saved hashes for the stock
+and earlier builds. Revert only revision 3 implementation commits if needed.
+Return to the pre-pivot hold with desktop capture disabled for this pilot.
 
 ## Revision 2 — transient cursor surfaces
 
