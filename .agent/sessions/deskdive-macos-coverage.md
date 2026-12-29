@@ -17,3 +17,7 @@ unverified surfaces persist. Hold the pilot under the approved safety stop.
 Revision 2 approved. Iteration 7 built an isolated diagnostic candidate.
 Rollback tag rollback/pre-deskdive-cursor-481. See evidence for provenance.
 A stage-specific live refusal is required before changing cursor handling.
+
+Iteration 8 reached the revision 2 safety stop. Both grants confirmed.
+Initial coverage refused listed cursor surfaces. Independent geometry
+checks failed. No exception or retry enabled. See the evidence record.

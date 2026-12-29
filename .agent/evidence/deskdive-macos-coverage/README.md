@@ -104,3 +104,33 @@ absent. The candidate refused run, MCP and daemon invocations with exit 2.
   that owner and layer metadata alone can yield an ID without a valid
   surface. Nothing in this revision accepts a cursor or retries a frame.
   No successful live trial is claimed.
+
+## Revision 2 live diagnostic — safety hold
+
+On 2026-12-29 the digest-checked login job reported both Screen Recording
+and Accessibility granted. Desktop was false. The runner returned 1 with
+`initial_coverage cursor_listed`. The initial coverage scan rejected
+cursor-layer surfaces before requesting an image. Native enumeration
+matched each observed cursor ID once. This result does not establish
+geometry, filter enforcement or the cause of every earlier refusal.
+
+A separate metadata-only sample during a synthetic AppKit trial found
+two on-screen Quartz windows at the runtime cursor layer. Their rectangles
+coincided. Neither contained the pointer, neither matched the system cursor
+image size, and neither matched the rectangle computed from Quartz pointer
+position minus the system cursor hotspot. A second sample confirmed the
+mismatch. The pointer was stable across enumeration. Quartz and AppKit
+pointer positions agreed within one point after converting the vertical
+axis. Neither rectangle contained the AppKit pointer even with one point
+of padding. The display scale was 2×. The system cursor image was nonempty,
+with stable size and hotspot. Its size and hotspot differed from the
+standard arrow. No screen contents or coordinates were retained.
+
+The geometry check and login diagnostic were separate observations. They
+cannot bind an ID from one sample to a window from another. The observed
+geometry independently fails the approval criteria. Stop before adding
+any capture exception, masking path or retry. No successful doctor and HUD
+pair, controlled exclusion, recovery or release scorecard pass is claimed.
+Both native assertion suites passed. The synthetic window closed, temporary
+jobs exited and all original and candidate hashes verified. The Captain
+can revoke the temporary grants. No permissions were changed by the agent.

@@ -7,7 +7,7 @@
 - Branch: feature/481-deskdive-coverage
 - Created: 2026-12-29
 - Last updated: 2026-12-29
-- Status: ACTIVE (revision 2 diagnostics)
+- Status: HOLD (revision 2 cursor geometry unverified)
 
 ## Limits (from approved plan)
 
@@ -21,11 +21,11 @@
 
 ## Usage
 
-- Iterations used: 7
-- Failed validation cycles: 4
+- Iterations used: 8
+- Failed validation cycles: 5
 - Estimated cost used (USD): 0 external spend, provider usage unavailable
 - Cost is estimate: true
-- Elapsed minutes: 20
+- Elapsed minutes: 21
 
 ## Cycle log
 
@@ -43,6 +43,8 @@
 2026-12-29 | iteration 6 | Both grants confirmed. Desktop refused with extra surfaces and during a cursor transition. Safety hold.
 
 2026-12-29 | iteration 7 | Revision 2 approved. Stage diagnostics built and offline validation passed. Separate grants required.
+
+2026-12-29 | iteration 8 | Both grants confirmed. Initial coverage refused listed cursor windows. Independent geometry mismatch triggered safety hold.
 
 ## Stop condition
 
