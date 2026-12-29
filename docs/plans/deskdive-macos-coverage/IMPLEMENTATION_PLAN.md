@@ -1,6 +1,6 @@
 # DeskDive macOS display coverage compatibility pilot
 
-Status: REVISION 3 PENDING CAPTAIN APPROVAL (#481)
+Status: REVISION 3 APPROVED by Captain 2026-12-29 (#481)
 Revision 2: Approved on 2026-12-29 for diagnostic trials. Stopped on cursor geometry.
 Revision 1: Approved by Captain on 2026-12-29, preserved below.
 Date: 2026-12-29
@@ -8,7 +8,7 @@ Related work: #475, ADR-133. Separate from the approved Batch 6 harness.
 
 ## Revision 3 — application-scoped ScreenCaptureKit pilot
 
-### Decision requested
+### Approved scope
 
 Authorize a separate Guide build that observes one explicitly selected
 window of one approved application. Start with the NorthStar synthetic

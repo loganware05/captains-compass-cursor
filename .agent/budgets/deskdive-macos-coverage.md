@@ -7,7 +7,7 @@
 - Branch: feature/481-deskdive-coverage
 - Created: 2026-12-29
 - Last updated: 2026-12-29
-- Status: HOLD (revision 2 cursor geometry unverified)
+- Status: ACTIVE (revision 3 window pilot)
 
 ## Limits (from approved plan)
 
