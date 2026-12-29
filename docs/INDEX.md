@@ -28,6 +28,7 @@ Launcher: `scripts/northstar` (control repo only).
 | NorthStar 2027 Batch 1 plan | [Batch 1 Implementation Plan](plans/northstar-2027-batch-1/IMPLEMENTATION_PLAN.md) |
 | NorthStar 2027 Batch 2 plan | [Batch 2 Implementation Plan](plans/northstar-2027-batch-2/IMPLEMENTATION_PLAN.md) |
 | NorthStar 2027 Batch 3 plan | [Batch 3 Implementation Plan](plans/northstar-2027-batch-3/IMPLEMENTATION_PLAN.md) |
+| NorthStar 2027 Batch 6 plan | [Batch 6 Implementation Plan](plans/northstar-2027-batch-6/IMPLEMENTATION_PLAN.md) |
 | NorthStar 2027 Batch 5 plan | [Batch 5 Implementation Plan](plans/northstar-2027-batch-5/IMPLEMENTATION_PLAN.md) |
 | NorthStar 2027 Batch 4 plan | [Batch 4 Implementation Plan](plans/northstar-2027-batch-4/IMPLEMENTATION_PLAN.md) |
 | Sandbox `v1.103.0` rollout plan | [Sandbox v1.103.0 Rollout Plan](plans/sandbox-v1-103-0-rollout/IMPLEMENTATION_PLAN.md) |
@@ -61,6 +62,9 @@ Launcher: `scripts/northstar` (control repo only).
 | `attempts` | SIM attempt memory; C4/C2 + status/oversight bridge | [`plans/SIM_ATTEMPT_MEMORY.md`](plans/SIM_ATTEMPT_MEMORY.md), [`plans/ATTEMPTS_LEARNING_BRIDGE.md`](plans/ATTEMPTS_LEARNING_BRIDGE.md), [`plans/ATTEMPTS_STATUS_OVERSIGHT.md`](plans/ATTEMPTS_STATUS_OVERSIGHT.md) |
 | `memory-mcp` | Local stdio memory and one-way Obsidian export | [Memory MCP](guides/memory-mcp.md) |
 | `models` | List models and compare calibration outcomes | [Model Experiment Registry](guides/model-experiment-registry.md) |
+| `briefing` | Review context and import explicit notes | [Captain Briefing](guides/captain-briefing.md) |
+| `handoff` | Create and verify packets and check MCP configuration | [Crew Handoff](guides/crew-handoff.md) |
+| `deskdive-pilot` | Prepare a checklist and score offline evidence | [DeskDive sandbox pilot](guides/deskdive-sandbox-pilot.md) |
 | `deskdive` | Verify artifacts, generate policy and config, run explicit diagnostics | [DeskDive integration](guides/deskdive-integration.md) |
 | `formal` | Exhaustive Python contracts (`formal contracts`) + opt-in Bend proof spike (#278) | [`guides/formal-contracts.md`](guides/formal-contracts.md), [`integrations/bend-policy-proof.md`](integrations/bend-policy-proof.md) |
 | `kernel` | Offline HMAC-SHA256 verification of K1 approval attestations (`--key-env`) | [`guides/kernel-attestation.md`](guides/kernel-attestation.md) |

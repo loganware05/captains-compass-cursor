@@ -1,5 +1,11 @@
 # Progress
 
+## NorthStar 2027 Batch 6 (#473–#475) and Track D closeout (#479)
+
+On 2026-12-29, the DeskDive sandbox pilot (#476), Captain Briefing (#477) and Crew Handoff (#478) merged in 21 seconds. Each passed 5/5 CI checks. Across six waves, 18/18 feature PRs merged with `OVERLAP_ANY=False` and zero rebases.
+
+Track D added seven subcommands across three command families, six launcher tests and ADR-133. All 37 targeted tests passed. See the [approved plan](docs/plans/northstar-2027-batch-6/IMPLEMENTATION_PLAN.md) for merge evidence, guide links and rollback steps. #393 remains paused.
+
 ## NorthStar 2027 Batch 5 (#465–#467) and Track D closeout (#471)
 
 The [approved plan](docs/plans/northstar-2027-batch-5/IMPLEMENTATION_PLAN.md) records three merges on 2026-12-29 in 22 seconds with `OVERLAP_ANY=False` and zero rebases. The registry (#468, `f2f534a`), DeskDive adapter (#469, `c6ea945`) and memory MCP (#470, `04fc0c8`) passed 22, 11 and 29 tests respectively.
