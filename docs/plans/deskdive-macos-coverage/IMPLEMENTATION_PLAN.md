@@ -1,10 +1,119 @@
 # DeskDive macOS display coverage compatibility pilot
 
-Status: APPROVED by Captain on 2026-12-29 (#481)
+Status: REVISION 2 PENDING CAPTAIN APPROVAL — live pilot on hold (#481)
+Revision 1: Approved by Captain on 2026-12-29, preserved below.
 Date: 2026-12-29
 Related work: #475, ADR-133. Separate from the approved Batch 6 harness.
 
-## Reproduction
+## Revision 2 — transient cursor surfaces
+
+### Decision requested
+
+Authorize an isolated diagnostic build and synthetic trials under #481 and
+draft PR #482. Change only how a verified cursor surface is handled during
+display capture. Revision 1 still governs all other boundaries. Its approval
+does not authorize this extension. Keep the current candidate on hold.
+
+[Live evidence](../../../.agent/evidence/deskdive-macos-coverage/README.md)
+shows that both grants were present. Two cursor-layer windows appeared
+during one failed trial. A different anonymous overlay (layer -2147483602)
+persisted in other trials. The samples were external to the capture checks.
+They establish neither causality nor a safe exception for either layer.
+
+### Implementation sequence after approval
+
+1. Checkpoint the clean #481 branch at
+   `094ec3c638e3ea83db8ed7d7badac38a32bd78f3` before implementation.
+   Continue in the existing isolated worktree and budget ledger without
+   resetting counters. Preserve both previous binaries and their hashes.
+   Build from the same pinned source with a fresh candidate identity, digest,
+   private directory and separate evidence. The Captain controls any new grants.
+   Keep revision 1's owned paths and the diagnostic-only CLI.
+2. First distinguish initial coverage, pre-capture snapshot, native filter
+   construction, post-capture snapshot and final frame validation failures.
+   Use fixed reason codes and aggregate counts only. Never retain coordinates,
+   IDs, pixels, paths, titles or raw errors. Reproduce the specific failure
+   in the capture process. If it is unrelated to cursor windows, report it
+   and stop without introducing an exception.
+3. In the native bridge and Rust coverage checks, use one classifier for
+   preflight and both snapshots. Check ordinary app exclusions first.
+   Preserve the exact menu and background checks. For an additional
+   intersecting surface require all of the following together.
+   - A unique nonzero window ID distinct from the HUD and base pair, verified
+     live Apple signature and expected WindowServer path, UID, PID and birth
+     time matching the base pair. Recheck ownership after resolution.
+   - The runtime Quartz cursor level, valid on-screen metadata, and bounded
+     finite geometry consistent with an independently verified cursor image,
+     hotspot, pointer position and the same single built-in 2× display.
+     Establish the supported geometry from native evidence before enabling
+     it. Reject missing or stale evidence, ambiguous duplicates, unsupported
+     cursor styles, magnification and screen-edge clipping. Neither 28×28
+     dimensions nor the observed pair count establishes identity.
+   - Exactly one matching ScreenCaptureKit window per candidate ID, with
+     consistent owner, layer, bounds and display. Prove these matches in a
+     metadata-only trial before allowing an image request. Do not infer
+     exclusion when a cursor window is absent from the native list.
+4. Start with zero to two individually verified cursor windows. Reject
+   everything else, including the unrelated overlay above, forged or
+   unidentifiable owners and simultaneous unknown surfaces. Never skip a
+   whole layer or modify input targeting, hit testing or approval checks.
+   Keep all six app exclusions, HUD checks and standard review. Do not move
+   or hide the physical pointer or change macOS settings to make tests pass.
+5. Build a fresh native exclusion filter for the union of HUD, menu,
+   background and verified cursor IDs. Preserve
+   [showsCursor](https://developer.apple.com/documentation/screencapturekit/scstreamconfiguration/showscursor)
+   disabled and explicitly disable
+   [showMouseClicks](https://developer.apple.com/documentation/screencapturekit/scstreamconfiguration/showmouseclicks)
+   where available. Neither setting substitutes for native window exclusion.
+   Require successful filtering before capture. Mask the complete cursor
+   footprints, including validated shadow margins, and the menu strip at
+   native resolution before resizing or releasing pixels. Reject uncertain
+   coordinate conversion, overflow, incomplete masks or unsupported filters.
+   No cached frames, stream reuse or fallback capture.
+6. Keep a per-attempt immutable snapshot including display scale, owner
+   identity and the sorted set of IDs and geometry. Recheck the entire proof
+   after capture. A cursor appearing, disappearing, moving or changing ID
+   invalidates the frame. Destroy it before any consumer can see it. Permit
+   at most one fresh attempt per command for a verified cursor-only change,
+   within the existing trial timeout. Both observations must independently
+   pass all other checks. Never retry an excluded app, unknown surface,
+   lost grant, identity mismatch or failed filter. Repeated change means
+   refusal. Matching endpoint snapshots alone cannot rule out transient
+   pixels. If native exclusion during the interval cannot be established,
+   keep capture blocked and report the limitation.
+
+### Acceptance and stop conditions
+
+- Exercise the production classifier, native filter construction and masking
+  with synthetic fixtures, including zero, one and two verified cursors,
+  reordered enumeration, movement, appearance, disappearance, ID reuse,
+  duplicate and missing native matches, stale proofs, and retry exhaustion.
+  Assert that rejected frames never reach a consumer. Use pixel sentinels
+  to verify cursor, shadow and menu removal before and after scaling while
+  preserving unaffected content. Keep all fixture pixels in memory.
+- Negative cases must cover false cursor layers, non-Apple owners, missing
+  identity fields, malformed bounds, incorrect scale, an extra noncursor
+  overlay alongside a valid cursor, all six excluded apps, HUD changes,
+  permission loss and filter errors. Test redaction and confirm no retry
+  for any of these cases. Run revision 1's build, static analysis, regression
+  suites and adversarial review. Record failed attempts separately.
+- Require three consecutive successful doctor/self-check pairs in an
+  isolated synthetic session. Include an observed verified cursor case,
+  a controlled transition with a discarded frame, a deliberate Settings
+  refusal attributed to the excluded app with grants intact, and recovery.
+  Require Desktop true, both grants, exit zero and all four self-check
+  booleans for each positive pair. Missing observations stay unverified.
+  A generic refusal does not count as the exclusion test. No real vaults.
+- Stop on any unresolved proof, privacy regression, persistent unrelated
+  overlay or budget limit. No change to the release pin, host registration,
+  scorecard, authority or live operating mode. Keep PR #482 in draft.
+  On rollback unload only the new temporary job, have the Captain revoke
+  the new grants, check original hashes and revert only revision 2 changes.
+  The prior candidate stays on hold.
+
+## Revision 1 — approved baseline
+
+### Reproduction
 
 On macOS 26.5 arm64, the login-session doctor reports capture, Accessibility,
 event control and input monitoring granted. Desktop is false even though doctor
@@ -20,7 +129,7 @@ an intersecting window without identity makes the scan uncertain. The exclusion-
 path at upstream d2e175e0620d495cd08d168d7fea26f5af0ca343 retains that rule.
 Confirm the exact failing path in the instrumented build before enabling any change.
 
-## Scope and sequence after approval
+### Scope and sequence after approval
 
 1. Create a NorthStar tracking issue, feature branch, rollback checkpoint and isolated
    worktree. Track usage in .agent/budgets/deskdive-macos-coverage.md.
@@ -54,7 +163,7 @@ Confirm the exact failing path in the instrumented build before enabling any cha
    No binaries, screen contents, window names, credentials, host registrations,
    automatic permission changes, plan/run modes or release promotion.
 
-## Acceptance and review
+### Acceptance and review
 
 - Run formatting, static checks, locked build, upstream macOS coverage and capture
   tests, NorthStar pilot and adapter tests, and an adversarial review.
@@ -70,7 +179,7 @@ Confirm the exact failing path in the instrumented build before enabling any cha
 - Stop on any privacy regression, unresolved build provenance or exhausted budget.
   Report the blocker. No production deployment or UI change is proposed.
 
-## Rollback
+### Rollback
 
 Stop the candidate, unload its temporary job, revoke candidate-only permissions,
 and return to the untouched stock launcher. Confirm original hashes and no
