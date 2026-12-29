@@ -79,3 +79,11 @@ The HUD, deliberate Settings exclusion, recovery, Confirm, physical stop and
 telemetry remain unverified. Do not treat a denial on the ordinary desktop
 as success for the controlled exclusion test. Stop live work under the
 approved plan. No release promotion. Stock hashes verified again.
+
+A final diagnostic began after the third surface cleared. A separate
+metadata sampler saw two anonymous surfaces at 36 ms and four at 670 ms,
+including two cursor-layer windows. Both grants were true and doctor reported
+Guide display proof failed. These timings are relative to sampler start.
+The capture path shares that error across snapshot and frame checks, so
+the specific failure point is unproven. No further live trials authorized
+by this result.

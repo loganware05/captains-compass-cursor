@@ -25,7 +25,7 @@
 - Failed validation cycles: 4
 - Estimated cost used (USD): 0 external spend, provider usage unavailable
 - Cost is estimate: true
-- Elapsed minutes: 16
+- Elapsed minutes: 17
 
 ## Cycle log
 
@@ -40,7 +40,7 @@
 
 2026-12-29 | iteration 5 | Screen grant confirmed, Accessibility denied and Desktop failed. Redacted reporting tests passed.
 
-2026-12-29 | iteration 6 | Both grants confirmed. Desktop refused with extra surfaces. Safety hold.
+2026-12-29 | iteration 6 | Both grants confirmed. Desktop refused with extra surfaces and during a cursor transition. Safety hold.
 
 ## Stop condition
 
