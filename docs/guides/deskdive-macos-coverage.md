@@ -1,6 +1,6 @@
 # DeskDive macOS exclusion diagnostics (#481)
 
-**Hold the live pilot.** This diagnostic patch adds a test only. It cannot
+**Hold the live pilot.** The initial reproduction patch adds a test only. It cannot
 authorize capture. Keep the six exclusions, Guide mode, disabled speech and
 brain, and zero spend. Never grant T3 or Terminal extra privileges.
 
@@ -61,3 +61,73 @@ the specific probe label from the current GUI domain. Reverse the test addition
 with `git apply -R "$P/reproduce.patch"` from the isolated source checkout.
 The stock installation, its permissions and its evidence remain separate.
 NorthStar rollback tag is `rollback/pre-deskdive-macos-481`.
+
+## Isolated Guide candidate
+
+Use a second pristine checkout of the exact release above. The reproduction
+patch is a separate experiment. Do not stack the patches. Keep the stock
+installation and its grants separate. Use a private, newly created directory
+for CANDIDATE and the same P, NS and Rust environment as above.
+
+```sh
+set -e
+umask 077
+test "$(git rev-parse HEAD)" = 629a2292328dca6d7052e32d193662d581e40d87
+git apply --check "$P/guide.patch"
+git apply "$P/guide.patch"
+(cd "$NS" && ./scripts/northstar deskdive policy --task-kind guide --native) | cmp - src/guide.toml
+cargo fmt --check
+cargo build --frozen
+cargo clippy --frozen --lib --bin deskdive --tests
+cargo test --frozen --lib desktop::macos::screen::tests
+clang -fobjc-arc -Wall -Werror -I src/desktop/macos -framework Security \
+  -framework ScreenCaptureKit -framework AppKit -framework CoreGraphics \
+  "$P/SurfaceTests.m" -o "$CANDIDATE/SurfaceTests"
+"$CANDIDATE/SurfaceTests"
+binary="$CANDIDATE/DeskDiveGuide"
+install -m 700 target/debug/deskdive "$binary"
+codesign -f -s - --identifier local.northstar.DeskDiveGuide481 "$binary"
+codesign --verify --strict "$binary"
+shasum -a 256 "$binary"
+```
+
+The candidate is locally ad hoc signed. Record and independently compare
+the digest of that build before supplying it as DIGEST. The release checksum
+cannot validate a custom build. Never register this executable with an MCP
+host. It only accepts doctor and self-check with JSON output. Both use a
+compiled copy of the Guide policy. No recording, IPC server or interactive
+run command is available from the candidate CLI.
+
+The single built-in 2× display must have a visible top menu and a stable
+window set. Unknown windows are denied except for the exact menu and
+below-desktop pair owned by the verified system process. The pilot checks
+the live Apple signing requirement, executable path, effective UID, PID,
+process birth time, display, geometry and layers. It requests fresh native
+window filters in addition to the HUD exclusions and rejects incomplete
+coverage. It rechecks the proof before returning pixels and blacks out the
+menu strip at native resolution before scaling. The stream, warm filter
+cache and Quartz fallback are unavailable on this path. Extra anonymous
+cursor or overlay windows can still cause a deliberate refusal. A before
+and after check cannot prove that a transient window never appeared.
+
+In an isolated login session containing only synthetic data, the Captain
+must grant Screen Recording and Accessibility to DeskDiveGuide alone.
+Close Settings. Run each trial through the temporary login job.
+
+```sh
+python3 -B "$P/trial.py" "$binary" "$DIGEST" doctor
+python3 -B "$P/trial.py" "$binary" "$DIGEST" self-check
+```
+
+Require both commands to pass on three consecutive trials. The runner
+checks the actual Desktop and HUD results as well as the exit codes. Stop
+on any unexpected failure. For a negative test use a nonsensitive Settings
+window in the isolated account. Require Desktop refusal with both grants
+still present, then close Settings and verify recovery. Do not use real
+vaults. This is separate from the stock scorecard and does not prove
+Confirm, double-Esc or telemetry behavior.
+
+For rollback, unload any residual local.northstar.guide job by its exact
+label, revoke only the new grants, and retire the isolated build. No service
+is installed at login. Check the original file hashes against the private
+pre-test manifest. Never replace the release executable with this build.

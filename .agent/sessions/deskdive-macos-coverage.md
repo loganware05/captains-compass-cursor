@@ -3,3 +3,7 @@
 Plan deskdive-macos-coverage, #481. One iteration. See the matching budget
 ledger and evidence directory. Provider cost unavailable. Blocked on verifying
 the native window set in a stable login session. No capture changes enabled.
+
+The two-surface metadata trial passed. Built the Guide-only candidate with
+a separate identity. See the ledger for four iterations and the evidence
+record for validation limits. Awaiting a synthetic session with new grants.

@@ -1,0 +1,556 @@
+diff --git a/build.rs b/build.rs
+index 5b050b8..2ab6aca 100644
+--- a/build.rs
++++ b/build.rs
+@@ -35,8 +35,11 @@ fn main() {
+         let ocr = "src/desktop/semantic/ocr_macos.m";
+         println!("cargo:rerun-if-changed={ocr}");
+         build.clone().file(ocr).compile("deskdive_ocr");
++        println!("cargo:rerun-if-changed=src/desktop/macos/pilot.h");
+         build.file(file).compile("deskdive_capture");
+         for framework in [
++            "Security",
++            "AppKit",
+             "AVFoundation",
+             "VideoToolbox",
+             "Vision",
+diff --git a/src/desktop/macos/pilot.h b/src/desktop/macos/pilot.h
+new file mode 100644
+index 0000000..8915dfb
+--- /dev/null
++++ b/src/desktop/macos/pilot.h
+@@ -0,0 +1,109 @@
++// Private Guide diagnostics only. No window titles or pixels in this proof.
++#import <AppKit/AppKit.h>
++#import <Security/Security.h>
++#include <libproc.h>
++#include <pwd.h>
++#include <sys/sysctl.h>
++
++typedef struct {
++    uint64_t start;
++    uint32_t pid, menu, background, display, width, height, strip;
++} PilotProof;
++
++static uint32_t stripHeight;
++static uid_t serverUID;
++bool ns_prepare(void) {
++    if (![NSThread isMainThread] || NSScreen.screens.count != 1) return false;
++    NSScreen *s = NSScreen.screens.firstObject;
++    CGFloat h = NSMaxY(s.frame) - NSMaxY(s.visibleFrame);
++    struct passwd *pw = getpwnam("_windowserver");
++    if (!pw || !pw->pw_uid || h < 1 || h > 128 || h != floor(h) ||
++        s.backingScaleFactor != 2 || !CGRectEqualToRect(s.frame, CGDisplayBounds(CGMainDisplayID())))
++        return false;
++    serverUID = pw->pw_uid;
++    stripHeight = (uint32_t)h;
++    return true;
++}
++
++static uint64_t birth(pid_t pid) {
++    struct kinfo_proc k = {0};
++    size_t size = sizeof k;
++    int mib[] = {CTL_KERN, KERN_PROC, KERN_PROC_PID, pid};
++    if (pid <= 0 || !serverUID || sysctl(mib, 4, &k, &size, NULL, 0) ||
++        size != sizeof k || k.kp_proc.p_pid != pid ||
++        k.kp_eproc.e_ucred.cr_uid != serverUID || k.kp_proc.p_starttime.tv_sec <= 0) return 0;
++    return (uint64_t)k.kp_proc.p_starttime.tv_sec * 1000000 + k.kp_proc.p_starttime.tv_usec;
++}
++
++static bool appleServer(pid_t pid) {
++    char path[PROC_PIDPATHINFO_MAXSIZE] = {0};
++    if (proc_pidpath(pid, path, sizeof path) <= 0 ||
++        strcmp(path, "/System/Library/PrivateFrameworks/SkyLight.framework/Versions/A/Resources/WindowServer"))
++        return false;
++    SecCodeRef code = NULL;
++    SecRequirementRef req = NULL;
++    NSDictionary *attrs = @{(__bridge NSString *)kSecGuestAttributePid: @(pid)};
++    bool ok = SecCodeCopyGuestWithAttributes(NULL, (__bridge CFDictionaryRef)attrs, 0, &code) == errSecSuccess &&
++        code && SecRequirementCreateWithString(CFSTR("anchor apple and identifier \"com.apple.WindowServer\""), 0, &req) == errSecSuccess &&
++        req && SecCodeCheckValidity(code, 0, req) == errSecSuccess;
++    if (req) CFRelease(req);
++    if (code) CFRelease(code);
++    return ok;
++}
++
++bool ns_surface(CFDictionaryRef dict, PilotProof *proof) {
++    @autoreleasepool {
++        NSDictionary *w = (__bridge NSDictionary *)dict;
++        for (NSString *key in @[@"kCGWindowOwnerPID", @"kCGWindowNumber", @"kCGWindowLayer",
++                                @"kCGWindowIsOnscreen", @"kCGWindowAlpha"])
++            if (![w[key] isKindOfClass:NSNumber.class]) return false;
++        CGRect rect, full = CGDisplayBounds(CGMainDisplayID());
++        uint32_t count = 0;
++        if (!stripHeight || ![w[@"kCGWindowIsOnscreen"] boolValue] ||
++            [w[@"kCGWindowAlpha"] doubleValue] != 1 ||
++            CGGetOnlineDisplayList(0, NULL, &count) != kCGErrorSuccess || count != 1 ||
++            proof->display != CGMainDisplayID() || !CGDisplayIsBuiltin(proof->display) ||
++            !CGRectEqualToRect(full, CGRectMake(0, 0, proof->width / 2., proof->height / 2.)) ||
++            ![w[@"kCGWindowBounds"] isKindOfClass:NSDictionary.class] ||
++            !CGRectMakeWithDictionaryRepresentation((__bridge CFDictionaryRef)w[@"kCGWindowBounds"], &rect))
++            return false;
++        int layer = [w[@"kCGWindowLayer"] intValue];
++        bool menu = layer == CGWindowLevelForKey(kCGMainMenuWindowLevelKey);
++        if (menu) full.size.height = stripHeight;
++        else if (layer != CGWindowLevelForKey(kCGDesktopWindowLevelKey) - 3) return false;
++        if (!CGRectEqualToRect(rect, full)) return false;
++        pid_t pid = [w[@"kCGWindowOwnerPID"] intValue];
++        uint32_t id = [w[@"kCGWindowNumber"] unsignedIntValue];
++        uint64_t start = birth(pid);
++        uint32_t *slot = menu ? &proof->menu : &proof->background;
++        if (!id || *slot || !start || (proof->pid && (proof->pid != (uint32_t)pid || proof->start != start)) ||
++            !appleServer(pid) || birth(pid) != start) return false;
++        proof->pid = pid;
++        proof->start = start;
++        proof->strip = stripHeight * 2;
++        *slot = id;
++        return true;
++    }
++}
++
++static NSArray<SCWindow *> *pilotWindows(SCShareableContent *content, PilotProof p,
++                                          NSArray<SCWindow *> *hud) {
++    if (!hud || content.displays.count != 1 || content.displays.firstObject.displayID != p.display ||
++        !p.menu || !p.background || p.menu == p.background || !p.start || birth(p.pid) != p.start ||
++        !appleServer(p.pid)) return nil;
++    NSMutableArray *all = [hud mutableCopy];
++    bool menu = false, background = false;
++    for (SCWindow *w in content.windows) {
++        if (w.windowID != p.menu && w.windowID != p.background) continue;
++        bool top = w.windowID == p.menu;
++        bool *found = top ? &menu : &background;
++        CGRect expected = CGRectMake(0, 0, p.width / 2., (top ? p.strip : p.height) / 2.);
++        int layer = top ? CGWindowLevelForKey(kCGMainMenuWindowLevelKey) :
++                          CGWindowLevelForKey(kCGDesktopWindowLevelKey) - 3;
++        if (*found || !w.isOnScreen || w.windowLayer != layer || !CGRectEqualToRect(w.frame, expected) ||
++            (w.owningApplication && w.owningApplication.processID != (pid_t)p.pid) || [hud containsObject:w]) return nil;
++        *found = true;
++        [all addObject:w];
++    }
++    return menu && background ? all : nil;
++}
+diff --git a/src/desktop/macos/screen.rs b/src/desktop/macos/screen.rs
+index 162be3d..0b93fa3 100644
+--- a/src/desktop/macos/screen.rs
++++ b/src/desktop/macos/screen.rs
+@@ -184,6 +184,7 @@ unsafe extern "C" {
+         excluded_count: usize,
+         generation: u64,
+         failed_display: *mut u32,
++        proof: *const PilotProof,
+     ) -> i64;
+ }
+
+@@ -350,6 +351,7 @@ fn screenshots(
+             count,
+             generation,
+             &mut failed_display,
++            std::ptr::null(),
+         )
+     };
+     let message = match (status, failed_display) {
+@@ -369,6 +371,9 @@ pub(crate) fn capture_capabilities() -> (bool, bool) {
+     if unsafe { dd_has_screenshots() } {
+         return (true, true);
+     }
++    if !cfg!(test) {
++        return (false, false);
++    }
+     let sample = CGRect::new(&CGPoint::default(), &CGSize::new(1., 1.));
+     let direct = CGDisplay::main().image_for_rect(sample).is_some();
+     let filtered = window::create_window_list(window::kCGWindowListOptionOnScreenOnly, 0)
+@@ -396,13 +401,18 @@ pub(super) fn capture_scaled(
+             DesktopError::Backend("HUD window IDs unavailable for capture".into())
+         })?;
+     let (excluded, generation) = before;
+-    let frame = capture_displays(screens, bounds, output, excluded, generation, stream).or_else(
+-        |error| {
+-            // Access can be revoked while the native batch is in flight.
+-            check_access()?;
+-            Err(error)
+-        },
+-    )?;
++    let frame = if cfg!(test) {
++        capture_displays(screens, bounds, output, excluded, generation, stream).or_else(
++            |error| {
++                // Access can be revoked while the native batch is in flight.
++                check_access()?;
++                Err(error)
++            },
++        )?
++    } else {
++        let _ = stream;
++        pilot_capture(screens, bounds, excluded, generation)?
++    };
+     if !HUD.lock().unwrap().post_capture_covered(before) {
+         return Err(DesktopError::Backend(
+             "HUD windows changed during capture".into(),
+@@ -701,9 +711,156 @@ pub(super) fn app_coverage(source: Rect, apps: &[String]) -> AppCoverage {
+     let Some(list) = window::copy_window_info(window::kCGWindowListOptionOnScreenOnly, 0) else {
+         return AppCoverage::Uncertain;
+     };
++    if !cfg!(test) {
++        return match pilot_proof(&displays, source, apps, &list) {
++            Ok(_) => AppCoverage::Covered,
++            Err(reason) => reason,
++        };
++    }
+     list_coverage(source, apps, &displays, &list)
+ }
+
++#[repr(C)]
++#[derive(Default, Clone, Copy, Debug, PartialEq, Eq)]
++struct PilotProof {
++    start: u64,
++    pid: u32,
++    menu: u32,
++    background: u32,
++    display: u32,
++    width: u32,
++    height: u32,
++    strip: u32,
++}
++unsafe extern "C" {
++    fn ns_surface(dict: CFRef, proof: *mut PilotProof) -> bool;
++}
++
++fn pilot_proof(
++    displays: &[Screen],
++    source: Rect,
++    apps: &[String],
++    list: &CFArray,
++) -> Result<PilotProof, AppCoverage> {
++    use AppCoverage::Uncertain;
++    let [display] = displays else {
++        return Err(Uncertain);
++    };
++    if !ScreenCaptureAccess.preflight()
++        || apps.is_empty()
++        || !display.primary
++        || display.pixels != source
++        || display.scale != 2.
++        || display.points.origin.x != 0.
++        || display.points.origin.y != 0.
++    {
++        return Err(Uncertain);
++    }
++    let mut p = PilotProof {
++        display: display.id,
++        width: source.width,
++        height: source.height,
++        ..Default::default()
++    };
++    for dict in list {
++        let rect = window_rect(*dict)
++            .filter(|r| !r.is_empty())
++            .ok_or(Uncertain)?;
++        if !display.points.is_intersects(&rect) {
++            continue;
++        }
++        let owner = unsafe { CFDictionaryGetValue(*dict, window::kCGWindowOwnerPID.cast()) };
++        if owner.is_null() {
++            return Err(Uncertain);
++        }
++        let id = bundle_id(unsafe { msg!(owner, c"intValue", i32) });
++        if id.is_none() && unsafe { ns_surface(*dict, &mut p) } {
++            continue;
++        }
++        match window_coverage(apps, Some(true), || id) {
++            AppCoverage::Covered => (),
++            reason => return Err(reason),
++        }
++    }
++    if p.menu == 0
++        || p.background == 0
++        || p.menu == p.background
++        || p.strip == 0
++        || p.strip >= p.height
++    {
++        return Err(Uncertain);
++    }
++    Ok(p)
++}
++
++fn seal_frame(mut frame: RgbaImage, before: PilotProof, after: PilotProof) -> Option<RgbaImage> {
++    if before != after
++        || before.start == 0
++        || before.pid == 0
++        || before.strip == 0
++        || before.strip >= before.height
++        || frame.dimensions() != (before.width, before.height)
++    {
++        return None;
++    }
++    for row in frame.rows_mut().take(before.strip as usize) {
++        for pixel in row {
++            *pixel = image::Rgba([0, 0, 0, 255]);
++        }
++    }
++    Some(frame)
++}
++
++fn pilot_capture(
++    current: &[Screen],
++    bounds: Rect,
++    hud: [u32; 3],
++    generation: u64,
++) -> Result<RgbaImage, DesktopError> {
++    let fail = || DesktopError::Unavailable("Guide display proof failed".into());
++    let apps = crate::config::AppConfig::from_toml_str(include_str!("../../guide.toml"))
++        .map_err(|_| fail())?
++        .privacy
++        .excluded_apps;
++    let snapshot = || {
++        let _pool = Pool::new();
++        let fresh = screens()?;
++        if !fresh
++            .iter()
++            .map(Screen::info)
++            .eq(current.iter().map(Screen::info))
++        {
++            return Err(fail());
++        }
++        let list = window::copy_window_info(window::kCGWindowListOptionOnScreenOnly, 0)
++            .ok_or_else(fail)?;
++        pilot_proof(&fresh, bounds, &apps, &list).map_err(|_| fail())
++    };
++    let before = snapshot()?;
++    let (ids, count) = active_ids(hud);
++    let mut request = [Screenshot::new(&current[0])];
++    let mut failure = 0;
++    if unsafe {
++        dd_screenshots(
++            request.as_mut_ptr(),
++            1,
++            ids.as_ptr(),
++            count,
++            generation,
++            &mut failure,
++            &before,
++        )
++    } != 0
++        || failure != 0
++    {
++        return Err(DesktopError::Unavailable(
++            "Guide native exclusion failed".into(),
++        ));
++    }
++    let frame = compose_screenshots(bounds, current.iter(), &mut request)?;
++    seal_frame(frame, before, snapshot()?).ok_or_else(fail)
++}
++
+ fn list_coverage(
+     source: Rect,
+     apps: &[String],
+@@ -1060,6 +1217,76 @@ mod tests {
+         }
+     }
+
++    #[test]
++    fn pilot_mask_and_stale_proof() {
++        let proof = PilotProof {
++            start: 123,
++            pid: 42,
++            display: 1,
++            menu: 2,
++            background: 3,
++            width: 16,
++            height: 10,
++            strip: 3,
++        };
++        let mut synthetic = RgbaImage::new(16, 10);
++        for pixel in synthetic.pixels_mut() {
++            *pixel = image::Rgba([255, 1, 2, 255]);
++        }
++        let masked = seal_frame(synthetic.clone(), proof, proof).unwrap();
++        for (_, y, pixel) in masked.enumerate_pixels() {
++            assert_eq!(
++                pixel.0,
++                if y < 3 {
++                    [0, 0, 0, 255]
++                } else {
++                    [255, 1, 2, 255]
++                }
++            );
++        }
++        for changed in [
++            PilotProof { pid: 43, ..proof },
++            PilotProof {
++                start: 124,
++                ..proof
++            },
++            PilotProof { menu: 0, ..proof },
++            PilotProof {
++                background: 4,
++                ..proof
++            },
++            PilotProof {
++                display: 2,
++                ..proof
++            },
++            PilotProof { strip: 4, ..proof },
++            PilotProof {
++                width: 8,
++                height: 5,
++                ..proof
++            },
++        ] {
++            assert!(seal_frame(synthetic.clone(), proof, changed).is_none());
++        }
++        assert!(seal_frame(RgbaImage::new(8, 5), proof, proof).is_none());
++    }
++
++    #[test]
++    fn pilot_guide_exclusions() {
++        use AppCoverage::*;
++        let config =
++            crate::config::AppConfig::from_toml_str(include_str!("../../guide.toml")).unwrap();
++        let apps = &config.privacy.excluded_apps;
++        assert_eq!(apps.len(), 6);
++        for id in apps {
++            assert_eq!(
++                window_coverage(apps, Some(true), || Some(id.clone())),
++                Excluded
++            );
++        }
++        assert_eq!(window_coverage(apps, Some(true), || None), Uncertain);
++    }
++
+     #[test]
+     fn coverage_uses_native_ids_for_every_intersecting_window() {
+         use AppCoverage::*;
+diff --git a/src/desktop/macos/screenshot.m b/src/desktop/macos/screenshot.m
+index 40bec28..c3d4ddf 100644
+--- a/src/desktop/macos/screenshot.m
++++ b/src/desktop/macos/screenshot.m
+@@ -240,8 +240,22 @@ bool dd_has_screenshots(void) {
+     return matches;
+ }
+
++#ifndef dd_screenshots
++#include "pilot.h"
++#endif
++
+ int64_t dd_screenshots(DDScreenshot *screens, size_t count, const uint32_t *excluded_ids,
+-                       size_t excluded_count, uint64_t generation, uint32_t *failure) {
++                       size_t excluded_count, uint64_t generation, uint32_t *failure
++#ifndef dd_screenshots
++                       , const PilotProof *proof
++#endif
++                       ) {
++#ifndef dd_screenshots
++    PilotProof pilot = proof ? *proof : (PilotProof){0};
++    const bool isolated = proof != NULL;
++#else
++    const bool isolated = false;
++#endif
+     *failure = 0;
+     if (!count) return 0;
+     if (excluded_count > 3 || (excluded_count && !excluded_ids)) return INT64_MIN;
+@@ -266,7 +280,7 @@ int64_t dd_screenshots(DDScreenshot *screens, size_t count, const uint32_t *excl
+                 key.display = screens[i].display;
+                 NSNumber *number = @(key.display);
+                 DDFilterEntry *entry = filters[number];
+-                if (entry && dd_filter_covers(entry.key, key)) {
++                if (!isolated && entry && dd_filter_covers(entry.key, key)) {
+                     cached[number] = entry;
+                 }
+             }
+@@ -282,6 +296,9 @@ int64_t dd_screenshots(DDScreenshot *screens, size_t count, const uint32_t *excl
+             if (content) {
+                 DDFilterKey current = key;
+                 NSArray<SCWindow *> *matches = match_exclusions(content, &current, excluded_count);
++#ifndef dd_screenshots
++                if (isolated) matches = pilotWindows(content, pilot, matches);
++#endif
+                 if (!matches) {
+                     [batch fail:INT64_MIN display:0];
+                     return;
+@@ -342,8 +359,8 @@ int64_t dd_screenshots(DDScreenshot *screens, size_t count, const uint32_t *excl
+         if (!missing) submit(nil, nil);
+         else {
+             atomic_fetch_add(&pendingCallbacks, 1);
+-            [SCShareableContent getShareableContentExcludingDesktopWindows:excluded_count == 0
+-                onScreenWindowsOnly:excluded_count == 0
++            [SCShareableContent getShareableContentExcludingDesktopWindows:!isolated && excluded_count == 0
++                onScreenWindowsOnly:!isolated && excluded_count == 0
+                 completionHandler:^(SCShareableContent *content, NSError *error) {
+                     submit(content, error);
+                     atomic_fetch_sub(&pendingCallbacks, 1);
+@@ -379,7 +396,7 @@ int64_t dd_screenshots(DDScreenshot *screens, size_t count, const uint32_t *excl
+             if (!status) screens[i].image = image;
+             else if (image) CGImageRelease(image);
+         }
+-        if (status || !created.count) return status;
++        if (isolated || status || !created.count) return status;
+         @synchronized ([DDFilterEntry class]) {
+             if (!filters) filters = [NSMutableDictionary new];
+             for (NSNumber *number in created) {
+diff --git a/src/guide.toml b/src/guide.toml
+new file mode 100644
+index 0000000..deefaa7
+--- /dev/null
++++ b/src/guide.toml
+@@ -0,0 +1,21 @@
++version = 1
++
++[routing]
++speech = "disabled"
++brain = "disabled"
++decide = "local"
++motor = "direct"
++verify = "os"
++
++[control]
++review_policy = "standard"
++max_session_micro_usd = 0
++execution_mode = "guide"
++
++[policy]
++denied_actions = ["open_url"]
++allowed_apps = []
++denied_apps = ["com.1password.1password", "com.bitwarden.desktop", "org.keepassxc.keepassxc", "com.apple.keychainaccess", "com.apple.Passwords", "com.apple.systempreferences"]
++
++[privacy]
++excluded_apps = ["com.1password.1password", "com.bitwarden.desktop", "org.keepassxc.keepassxc", "com.apple.keychainaccess", "com.apple.Passwords", "com.apple.systempreferences"]
+diff --git a/src/main.rs b/src/main.rs
+index b2f2ce4..7134237 100644
+--- a/src/main.rs
++++ b/src/main.rs
+@@ -108,7 +108,7 @@ fn management_app_config(cli: &Cli) -> Result<(PathBuf, AppConfig), Error> {
+         Some(file) => std::path::absolute(file)?,
+         None => default_toml_path()?,
+     };
+-    Ok((path, deskdive::cli::owner_settings(cli.config.as_deref())?))
++    Ok((path, AppConfig::from_toml_str(include_str!("guide.toml"))?))
+ }
+
+ fn run_dir() -> io::Result<PathBuf> {
+@@ -1184,7 +1184,7 @@ async fn execute(mut cli: Cli, bootstrap: &mut Bootstrap, stderr: &Stderr) -> Re
+             print_result_localized(&report, cli.json, cli.hud_options(&app).locale)?;
+             return Ok(());
+         }
+-        let app = cli_app_config(&cli)?;
++        let app = AppConfig::from_toml_str(include_str!("guide.toml"))?;
+         let hud = cli.hud_options(&app);
+         return doctor::run(&app, all_routes, auth, cli.json, hud).await;
+     }
+@@ -1723,6 +1723,18 @@ fn install_logging(
+ }
+
+ fn main() -> ExitCode {
++    #[cfg(target_os = "macos")]
++    {
++        unsafe extern "C" {
++            fn ns_prepare() -> bool;
++        }
++        let args: Vec<_> = std::env::args_os().skip(1).collect();
++        if !(args == ["doctor", "--json"] || args == ["self-check", "--json"])
++            || !unsafe { ns_prepare() }
++        {
++            return ExitCode::from(2);
++        }
++    }
+     #[cfg(all(target_os = "linux", feature = "wayland"))]
+     if let Some(code) = desktop::wayland::portal::raw::try_run_helper() {
+         return code;

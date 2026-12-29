@@ -21,11 +21,11 @@
 
 ## Usage
 
-- Iterations used: 1
-- Failed validation cycles: 0
+- Iterations used: 4
+- Failed validation cycles: 2
 - Estimated cost used (USD): 0 external spend, provider usage unavailable
 - Cost is estimate: true
-- Elapsed minutes: 4
+- Elapsed minutes: 12
 
 ## Cycle log
 
@@ -33,6 +33,10 @@
 
 2026-12-29 | setup | Stock hashes saved and source tag verified. Provider cost unavailable.
 2026-12-29 | iteration 1 | Stock reproduction and fixtures passed. Native filter feasibility pending.
+
+2026-12-29 | iteration 2 | Native probe matched 2/2. Initial Rust build failed on CGPoint comparison.
+2026-12-29 | iteration 3 | Build rejected unsafe Objective-C message call. Native assertions passed.
+2026-12-29 | iteration 4 | Frozen build and offline suites passed. Separate candidate grants pending.
 
 ## Stop condition
 

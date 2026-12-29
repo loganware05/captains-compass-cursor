@@ -21,3 +21,29 @@ filter proof, permission inheritance or scorecard advancement is claimed.
 Cargo fmt and Clippy passed. The test patch applies cleanly to a pristine
 copy and reproduces the tested source byte for byte. The Swift metadata
 probe compiled with warnings treated as errors. No login job remained.
+
+## Candidate build
+
+Four consecutive native metadata trials matched both WindowServer IDs after
+two extra cursor-layer windows cleared. The unexpected set was rejected.
+The probe did not read pixels. The immutable embedded Guide profile matches
+the NorthStar generator. The isolated debug build uses the same source and
+lockfile as the baseline, plus guide.patch. Local ad hoc signing uses the
+separate identifier local.northstar.DeskDiveGuide481.
+
+- Patch SHA-256 800a6499f9d84a796979eb2bfef6faba146562a7d4ae611e8b387541072322e2
+- Local signed candidate SHA-256 c5ad29945601e7dc455616536768690a1645593108641a689dd8a5668cb39222
+- Fresh application of guide.patch matched all six tested files byte for byte.
+- Two build attempts failed on a CGPoint comparison and an unsafe FFI call.
+  Both were corrected. The frozen build, formatting and Clippy passed.
+- macOS screen suite 29 passed, 7 ignored. The original synthetic fixture
+  bridge exercises the stock path. Separate tests cover menu masking, stale
+  identity, changed dimensions, six app exclusions and anonymous windows.
+- Native metadata assertions passed on the pilot Mac, including changed
+  owner, birth time, scale, missing metadata and missing native content.
+- All 20 NorthStar tests passed. Manual run, daemon and MCP command probes
+  returned 2. Pre-grant doctor reported no inherited access. The login runner
+  rejected false check fields. Original release hashes remain unchanged.
+
+Live candidate display, HUD, excluded-app denial and recovery remain pending.
+The candidate must not advance the release scorecard.
