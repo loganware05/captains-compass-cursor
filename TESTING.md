@@ -1,5 +1,27 @@
 # Testing
 
+## NorthStar 2027 Batch 6 (#473–#475, #479)
+
+Run 37 tests covering briefing (14), handoff (8), pilot (9) and launcher (6).
+
+```sh
+PYTHONPATH=. python3 -B -m unittest tests.orchestrator.test_captain_briefing tests.orchestrator.test_crew_handoff tests.orchestrator.test_deskdive_pilot tests.orchestrator.test_northstar_batch6_cli -v
+```
+
+Exercise the read-only and preview paths from the repository root. Supply local packet, MCP configuration and pilot evidence files for the three checks that read JSON.
+
+```sh
+./scripts/northstar briefing show --format json
+printf 'Review test results\n' | ./scripts/northstar briefing import-dictation --stdin --json
+./scripts/northstar handoff create --plan-id batch-6 --from-provider cursor --from-model a --to-provider codex --to-model b --task-class review --objective 'Check logs' --next-action 'Review findings'
+./scripts/northstar handoff verify --path packet.json
+./scripts/northstar handoff check-mcp --path mcp.json
+./scripts/northstar deskdive-pilot prepare --format json
+./scripts/northstar deskdive-pilot score --evidence evidence.json --format json
+```
+
+Unknown subcommands and unsafe evidence exit 2. Valid evidence exits 0 even when the verdict is `hold`.
+
 ## NorthStar 2027 Batch 5 (#465–#467, #471)
 
 Run the memory MCP, registry, DeskDive, launcher and cognitive retrieval suites together (79 tests).

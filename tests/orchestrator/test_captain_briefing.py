@@ -252,11 +252,11 @@ class BriefingBuilderTests(unittest.TestCase):
             self.assertEqual(len(obs["items"]), 1)
             self.assertEqual(obs["items"][0]["observation_id"], "obs-existing-1")
 
-    def test_real_repo_decisions_include_adr_128_through_132(self) -> None:
+    def test_real_repo_decisions_include_adr_128_through_133(self) -> None:
         with mock.patch.dict(os.environ, {}, clear=True):
-            briefing = build_captain_briefing(REPO_ROOT, max_adrs=5)
+            briefing = build_captain_briefing(REPO_ROOT, max_adrs=6)
         adr_ids = [item["adr_id"] for item in briefing["recent_adrs"]["items"]]
-        for expected in ("adr-128", "adr-129", "adr-130", "adr-131", "adr-132"):
+        for expected in ("adr-128", "adr-129", "adr-130", "adr-131", "adr-132", "adr-133"):
             self.assertIn(expected, adr_ids)
 
     def test_learning_prompts_are_deterministic_and_fact_grounded(self) -> None:

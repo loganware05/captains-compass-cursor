@@ -1,5 +1,13 @@
 # Decisions
 
+## ADR-133 · Batch 6 parallel delivery: Captain Briefing, Crew Handoff, DeskDive Pilot Harness & cumulative 18/18 wave record (#473–#475, #479)
+
+Accepted 2026-12-29. DeskDive pilot (#476, `6261980`), Captain Briefing (#477, `cce4fb7`) and Crew Handoff (#478, `511bb19`) merged in 21 seconds with `OVERLAP_ANY=False` and zero rebases. All 18 parallel feature PRs across six waves merged conflict-free. Following ADR-132, we preferred Codex over Cursor and observed 0.0 pts of Cursor spend.
+
+Track D routes `briefing`, `handoff` and `deskdive-pilot` directly to their isolated Python CLIs before profile expansion. Preserve their exit codes so callers can distinguish invalid input from a valid score that recommends a hold. Never automatically read Handy’s `history.db` or `recordings/`. Dictation requires an explicit export or stdin. Handoff verification grants no authority. DeskDive installation and OS permission grants remain manual. #393 remains paused.
+
+The [plan](docs/plans/northstar-2027-batch-6/IMPLEMENTATION_PLAN.md) records rollback points `rollback/pre-batch6-closeout` at `511bb19` and `rollback/pre-northstar-2027-batch-6` at `c139e9d`.
+
 ## ADR-132 · Batch 5 parallel delivery: Shared Memory MCP, Model Registry, DeskDive boundary & Codex routing preference (#465–#467, #471)
 
 Accepted 2026-12-29. Under ADR-127, the Model Experiment Registry ([#468](https://github.com/loganware05/captains-compass-cursor/pull/468), `f2f534a`), DeskDive v0.5.2 adapter ([#469](https://github.com/loganware05/captains-compass-cursor/pull/469), `c6ea945`) and Shared Memory MCP with Obsidian mirror ([#470](https://github.com/loganware05/captains-compass-cursor/pull/470), `04fc0c8`) merged in 22 seconds with `OVERLAP_ANY=False` and zero rebases.
