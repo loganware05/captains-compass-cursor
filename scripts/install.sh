@@ -60,10 +60,11 @@ if [[ -z "$TARGET" ]]; then
 fi
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-SOURCE_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
-TARGET="$(cd "$TARGET" && pwd)"
+SOURCE_ROOT="$(cd "$SCRIPT_DIR/.." && pwd -P)"
+TARGET="$(cd "$TARGET" && pwd -P)"
 
-if [[ ! -d "$TARGET/.git" ]]; then
+TARGET_TOPLEVEL="$(git -C "$TARGET" rev-parse --show-toplevel 2>/dev/null || true)"
+if [[ -z "$TARGET_TOPLEVEL" || "$(cd "$TARGET_TOPLEVEL" && pwd -P)" != "$TARGET" ]]; then
   echo "error: target is not a Git repository: $TARGET" >&2
   exit 1
 fi

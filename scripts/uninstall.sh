@@ -42,9 +42,10 @@ if [[ "$YES" -ne 1 || -z "$TARGET" ]]; then
   exit 1
 fi
 
-TARGET="$(cd "$TARGET" && pwd)"
+TARGET="$(cd "$TARGET" && pwd -P)"
 
-if [[ ! -d "$TARGET/.git" ]]; then
+TARGET_TOPLEVEL="$(git -C "$TARGET" rev-parse --show-toplevel 2>/dev/null || true)"
+if [[ -z "$TARGET_TOPLEVEL" || "$(cd "$TARGET_TOPLEVEL" && pwd -P)" != "$TARGET" ]]; then
   echo "error: not a git repository: $TARGET" >&2
   exit 1
 fi
