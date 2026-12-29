@@ -1,5 +1,104 @@
 # DeskDive macOS exclusion diagnostics (#481)
 
+## Revision 3 — single-window Guide diagnostic
+
+The active pilot uses one signed synthetic window. The display experiments
+below remain on hold. This separate executable links DeskDive's Rust policy
+and window-local synthetic pixel validator to a Swift AppKit and
+ScreenCaptureKit diagnostic. It does not implement a general DeskDive desktop
+driver. The stock observation model describes virtual desktop coordinates.
+No synthetic monitor, desktop pointer or action backend is created here.
+
+### Build from the pinned source
+
+Use a fresh checkout of DeskDive v0.5.2 and a private output directory on
+Apple Silicon macOS 15.2 or later with Xcode. Set NS to the NorthStar
+worktree, OUT to an empty private build directory, and CARGO_TARGET_DIR to
+an absolute isolated Cargo directory. Use the isolated toolchain with the
+locked packages fetched as described below. Do not apply the display patches.
+
+```sh
+set -eu
+umask 077
+test "$(git rev-parse HEAD)" = 629a2292328dca6d7052e32d193662d581e40d87
+P="$NS/patches/deskdive/v0.5.2/window"
+git apply --check "$P/window.patch"
+git apply "$P/window.patch"
+(cd "$NS" && ./scripts/northstar deskdive policy --task-kind guide --native) | cmp - src/guide.toml
+export CARGO_PROFILE_DEV_DEBUG=0
+cargo fmt --check
+cargo rustc --frozen --lib --crate-type staticlib -- --print native-static-libs
+cargo test --frozen --lib window_pilot
+cargo test --frozen --lib desktop::macos::screen::tests
+cargo test --frozen --lib diagnostics::tests
+cargo clippy --frozen --lib --tests
+python3 -B "$P/pins.py" "$OUT"
+swiftc -parse-as-library -DFIXTURE_TESTING "$P/Fixture.swift" "$P/FixtureTests.swift" -o "$OUT/FixtureTests"
+"$OUT/FixtureTests"
+bash "$P/link.sh" "$OUT" WindowTests
+"$OUT/WindowTests"
+python3 -B "$P/test_window.py"
+bash "$P/link.sh" "$OUT"
+shasum -a 256 "$OUT/WindowGuide481"
+```
+
+The build embeds hashes for two ad hoc signed local fixture bundles. The
+second bundle supplies an unrelated overlapping marker only. Review the
+build and record its digest as DIGEST. Never substitute the release hash.
+Keep this directory private and preserve the reviewed build for every trial.
+
+### What the check establishes
+
+The launcher checks the digest and starts a temporary GUI job with outbound
+IP blocked. A private pipe selects the main window of the exact fixture
+process. The pilot checks its executable, live signature requirement,
+parent, UID, process start time, frontmost status and foreground event
+monitor. Each capture uses a fresh desktop-independent SCWindow filter.
+The window must remain visible, key, unchanged and on the single built-in
+2× display. A sheet, focus loss, missing metadata, changed identity or
+permission loss invalidates the trial. There is no retry or display fallback.
+
+The fixture paints four solid quadrants. The Rust checker examines all
+960 × 640 pixels after conversion to opaque sRGB over black. Each channel
+must be within 12 levels of its expected value. This detects the distinct
+fixture markers, including the black HUD background. Matching colors cannot
+prove arbitrary content isolation. The test is restricted to synthetic data.
+The monitor flag reports a responding fixture with an installed local key
+monitor. It does not certify a physical keypress or system-wide stop control.
+
+### Live tests and rollback
+
+Grant only Screen Recording to WindowGuide481. Leave Accessibility off.
+Close Settings and use the isolated synthetic session. Run the following
+pair three times, stopping on the first unexpected failure.
+
+```sh
+python3 -B "$P/trial.py" "$OUT/WindowGuide481" "$DIGEST" doctor
+python3 -B "$P/trial.py" "$OUT/WindowGuide481" "$DIGEST" self-check
+```
+
+Require source window, valid pattern, monitor and permission. Doctor must
+accept one frame. Self-check must accept two and show the HUD. Inspect
+legibility and clipping locally. Pass an optional final argument to exercise
+each scenario separately.
+
+| Argument | Required result |
+| --- | --- |
+| sibling | The adjacent same-app marker stays out. |
+| overlap | The floating same-app marker stays out. |
+| child | The attached non-key panel stays out. |
+| foreign | A new unrelated cyan panel appears after selection and stays out. |
+| denial | The launcher opens Settings after fixture focus. Expect excluded, zero requested and accepted, exit 4. Close Settings and repeat clean with a new binding. |
+| stop | During self-check press Escape twice within 350 ms after the HUD appears. Require observed fixture termination. Timeout or an unrelated failure is inconclusive. |
+
+Do not save frames or raw errors. Tests never require real passwords.
+On interruption close the synthetic fixture and unload only the specific
+local.northstar.window job if it remains. Revoke the candidate's grant.
+Confirm prior digests. Rollback tag `rollback/pre-deskdive-window-481`
+points to 7c5cdf9. Leave both display pilots on hold.
+
+## Historical display diagnostics
+
 **Hold the live pilot.** The initial reproduction patch adds a test only. It cannot
 authorize capture. Keep the six exclusions, Guide mode, disabled speech and
 brain, and zero spend. Never grant T3 or Terminal extra privileges.

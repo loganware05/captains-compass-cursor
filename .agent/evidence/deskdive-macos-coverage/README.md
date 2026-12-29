@@ -134,3 +134,38 @@ pair, controlled exclusion, recovery or release scorecard pass is claimed.
 Both native assertion suites passed. The synthetic window closed, temporary
 jobs exited and all original and candidate hashes verified. The Captain
 can revoke the temporary grants. No permissions were changed by the agent.
+
+## Revision 3 single-window build
+
+Approval commit 5e6a1e2. Rollback tag rollback/pre-deskdive-window-481.
+Clean archive of upstream 629a2292328dca6d7052e32d193662d581e40d87 with
+window.patch only. Prior display patches were not applied. The Rust static
+library supplies Guide policy and synthetic window raster validation.
+The Swift diagnostic uses only a desktop-independent window filter.
+The general desktop driver is not integrated. Its observation model assumes
+virtual desktop coordinates. This is a separate pilot, not a release.
+
+- Window patch SHA-256 65a730e22b33b26a66b3526fbdc34af9d80235f90150a7157707db3f8ac1c39f
+- Local ad hoc signed WindowGuide481 SHA-256 fabc6bc5c17993ac6661af72172992f817e909d0081ca6e4b598a35028c282b4
+- Clean reapplication reproduced all three patched files. The embedded
+  profile matched the generated native Guide policy. Prior hashes verified.
+- Initial development launch refused focus before requesting pixels.
+  A Swift concurrency build check then rejected the activation call.
+  The callback-based activation verifies the returned child PID. The signed
+  candidate passed the identity, selection handshake and local monitor ping
+  before reporting missing screen permission. Zero images were requested.
+  No Accessibility grant was requested. No residual launch job or fixture.
+- Frozen static build and formatting passed. Clippy passed with one style
+  warning recommending as_chunks over chunks_exact. The linked upstream
+  archive retains Objective-C class metadata including a display selector.
+  Source checks confirm the pilot uses exactly one single-window constructor.
+  This static check does not prove runtime isolation.
+- Rust policy and pixel tests 2 passed. Upstream macOS screen suite 27 passed,
+  7 ignored. Upstream diagnostics 4 passed. Synthetic fixture tests 6 passed.
+  Swift selection and delivery tests passed. Window runner tests 3 passed,
+  prior runner tests 3 passed, NorthStar adapter and pilot tests 20 passed.
+  Invalid run, MCP and daemon commands exited 2. No live success is claimed.
+
+Pending the new binary's Screen Recording grant, three live pairs, synthetic
+overlap and child isolation, intentional Settings refusal and recovery, and
+physical keyboard verification. Keep #482 in draft.

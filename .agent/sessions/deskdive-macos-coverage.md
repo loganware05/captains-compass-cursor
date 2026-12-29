@@ -21,3 +21,8 @@ A stage-specific live refusal is required before changing cursor handling.
 Iteration 8 reached the revision 2 safety stop. Both grants confirmed.
 Initial coverage refused listed cursor surfaces. Independent geometry
 checks failed. No exception or retry enabled. See the evidence record.
+
+Revision 3 approved at 5e6a1e2. Gemini Helium implemented the fixture and
+its tests. Codex integrated the Guide checks and single-window diagnostic.
+Initial focus rejection and Swift build error resolved. The candidate stopped
+before any image request pending Screen Recording. No global input grants.

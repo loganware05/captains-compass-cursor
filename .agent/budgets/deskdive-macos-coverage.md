@@ -21,11 +21,11 @@
 
 ## Usage
 
-- Iterations used: 8
-- Failed validation cycles: 5
+- Iterations used: 11
+- Failed validation cycles: 7
 - Estimated cost used (USD): 0 external spend, provider usage unavailable
 - Cost is estimate: true
-- Elapsed minutes: 21
+- Elapsed minutes: 29
 
 ## Cycle log
 
@@ -45,6 +45,10 @@
 2026-12-29 | iteration 7 | Revision 2 approved. Stage diagnostics built and offline validation passed. Separate grants required.
 
 2026-12-29 | iteration 8 | Both grants confirmed. Initial coverage refused listed cursor windows. Independent geometry mismatch triggered safety hold.
+
+2026-12-29 | iteration 9 | Revision 3 approved. Synthetic fixture and static library built. Initial activation refused focus before pixels.
+2026-12-29 | iteration 10 | Swift concurrency diagnostic blocked the first activation revision.
+2026-12-29 | iteration 11 | Verified child PID on activation. Offline tests passed. Awaiting candidate-only Screen Recording. Provider costs unavailable.
 
 ## Stop condition
 

@@ -1,0 +1,180 @@
+diff --git a/src/guide.toml b/src/guide.toml
+new file mode 100644
+index 0000000..deefaa7
+--- /dev/null
++++ b/src/guide.toml
+@@ -0,0 +1,21 @@
++version = 1
++
++[routing]
++speech = "disabled"
++brain = "disabled"
++decide = "local"
++motor = "direct"
++verify = "os"
++
++[control]
++review_policy = "standard"
++max_session_micro_usd = 0
++execution_mode = "guide"
++
++[policy]
++denied_actions = ["open_url"]
++allowed_apps = []
++denied_apps = ["com.1password.1password", "com.bitwarden.desktop", "org.keepassxc.keepassxc", "com.apple.keychainaccess", "com.apple.Passwords", "com.apple.systempreferences"]
++
++[privacy]
++excluded_apps = ["com.1password.1password", "com.bitwarden.desktop", "org.keepassxc.keepassxc", "com.apple.keychainaccess", "com.apple.Passwords", "com.apple.systempreferences"]
+diff --git a/src/lib.rs b/src/lib.rs
+index 19f93e5..fafb7f4 100644
+--- a/src/lib.rs
++++ b/src/lib.rs
+@@ -35,3 +35,6 @@ mod utc;
+ #[cfg(all(test, target_os = "linux"))]
+ #[path = "../tests/fixtures/xvfb.rs"]
+ mod xvfb;
++
++#[cfg(target_os = "macos")]
++mod window_pilot;
+diff --git a/src/window_pilot.rs b/src/window_pilot.rs
+new file mode 100644
+index 0000000..8a3a021
+--- /dev/null
++++ b/src/window_pilot.rs
+@@ -0,0 +1,136 @@
++// Narrow C ABI for the synthetic Guide-only diagnostic. No desktop driver.
++use crate::{
++    config::AppConfig,
++    control::{ExecutionMode, ReviewPolicy},
++    desktop::Rect,
++};
++use std::ffi::{CStr, c_char};
++use std::sync::LazyLock;
++
++const FIXTURE: &str = "local.northstar.Synthetic481";
++const BLOCKED: [&str; 6] = [
++    "com.1password.1password",
++    "com.bitwarden.desktop",
++    "org.keepassxc.keepassxc",
++    "com.apple.keychainaccess",
++    "com.apple.Passwords",
++    "com.apple.systempreferences",
++];
++static CONFIG: LazyLock<Option<AppConfig>> =
++    LazyLock::new(|| AppConfig::from_toml_str(include_str!("guide.toml")).ok());
++
++fn policy(c: &AppConfig, id: &str) -> u8 {
++    let has = |ids: &[String], name: &str| ids.iter().any(|v| v.eq_ignore_ascii_case(name));
++    if has(&c.policy.denied_apps, id) || has(&c.privacy.excluded_apps, id) {
++        return 2;
++    }
++    if id != FIXTURE
++        || c.control.execution_mode != ExecutionMode::Guide
++        || c.control.review_policy != ReviewPolicy::Standard
++        || c.control.max_session_micro_usd != Some(0)
++        || c.routing.speech != "disabled".into()
++        || c.routing.brain != "disabled".into()
++        || c.routing.decide != "local".into()
++        || c.routing.motor != "direct".into()
++        || c.routing.verify != "os".into()
++        || !BLOCKED
++            .iter()
++            .all(|name| has(&c.policy.denied_apps, name) && has(&c.privacy.excluded_apps, name))
++    {
++        return 0;
++    }
++    1
++}
++
++// SAFETY: Swift passes a live nul-terminated UTF-8 buffer for the call.
++#[unsafe(no_mangle)]
++unsafe extern "C" fn ns_policy(raw: *const c_char) -> u8 {
++    if raw.is_null() {
++        return 0;
++    }
++    let Ok(id) = (unsafe { CStr::from_ptr(raw) }).to_str() else {
++        return 0;
++    };
++    CONFIG.as_ref().map_or(0, |c| policy(c, id))
++}
++
++// This raster has a window-local origin. It is never a virtual monitor.
++const LOCAL: Rect = Rect {
++    x: 0,
++    y: 0,
++    width: 960,
++    height: 640,
++};
++fn valid(bytes: &[u8]) -> bool {
++    let width = LOCAL.width as usize;
++    bytes.len() == width * LOCAL.height as usize * 4
++        && bytes.chunks_exact(4).enumerate().all(|(i, p)| {
++            let right = i % width >= width / 2;
++            let bottom = i / width >= LOCAL.height as usize / 2;
++            let expected = match (bottom, right) {
++                (false, false) => [255, 0, 0],
++                (false, true) => [0, 255, 0],
++                (true, false) => [0, 0, 255],
++                (true, true) => [255, 255, 255],
++            };
++            p[3] == 255
++                && p[..3]
++                    .iter()
++                    .zip(expected)
++                    .all(|(v, w)| v.abs_diff(w) <= 12)
++        })
++}
++
++// SAFETY: Swift borrows an sRGB RGBA buffer of the specified size synchronously.
++#[unsafe(no_mangle)]
++unsafe extern "C" fn ns_pattern(raw: *const u8, len: usize) -> u8 {
++    if raw.is_null() || len != 960 * 640 * 4 {
++        return 0;
++    }
++    u8::from(valid(unsafe { std::slice::from_raw_parts(raw, len) }))
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    #[test]
++    fn policy_rejects_scope_changes() {
++        let mut c = CONFIG.as_ref().unwrap().clone();
++        assert_eq!(policy(&c, FIXTURE), 1);
++        for id in BLOCKED {
++            assert_eq!(policy(&c, &id.to_uppercase()), 2);
++        }
++        assert_eq!(policy(&c, "untrusted"), 0);
++        c.privacy.excluded_apps.clear();
++        assert_eq!(policy(&c, FIXTURE), 0);
++    }
++    #[test]
++    fn checks_every_pixel() {
++        let mut data = Vec::new();
++        for y in 0..640 {
++            for x in 0..960 {
++                data.extend_from_slice(&match (x < 480, y < 320) {
++                    (true, true) => [255, 0, 0, 255],
++                    (false, true) => [0, 255, 0, 255],
++                    (true, false) => [0, 0, 255, 255],
++                    _ => [255; 4],
++                });
++            }
++        }
++        assert!(valid(&data));
++        assert!(!valid(&data[4..]));
++        for i in [0, 479, 480, 960 * 320, 960 * 640 - 1] {
++            for marker in [
++                [255, 0, 255, 255],
++                [255, 255, 0, 255],
++                [0, 255, 255, 255],
++                [0, 0, 0, 255],
++                [0, 0, 0, 0],
++            ] {
++                let mut dirty = data.clone();
++                dirty[i * 4..i * 4 + 4].copy_from_slice(&marker);
++                assert!(!valid(&dirty));
++            }
++        }
++    }
++}
