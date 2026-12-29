@@ -1,5 +1,26 @@
 # Testing
 
+## NorthStar 2027 Batch 5 (#465–#467, #471)
+
+Run the memory MCP, registry, DeskDive, launcher and cognitive retrieval suites together (79 tests).
+
+```bash
+PYTHONPATH=. python3 -B -m unittest tests.orchestrator.test_memory_mcp tests.orchestrator.test_model_registry tests.orchestrator.test_deskdive_adapter tests.orchestrator.test_northstar_batch5_cli tests.orchestrator.test_c2_cognitive_core_memory_retrieval -v
+```
+
+Exercise the launcher from the control repository. The mirror defaults to a dry run. The registry and configuration commands print results without changing routing or registering a host.
+
+```bash
+./scripts/northstar memory-mcp serve --repo . < /dev/null
+./scripts/northstar memory-mcp export-obsidian --repo . --output-dir ../northstar-mirror --json
+./scripts/northstar models list --json
+./scripts/northstar models compare --ledger tests/fixtures/calibration/northstar-2027-batches.json --task-class execution-registry --primary claude-opus-5-6 --challenger gemini-helium --json
+./scripts/northstar deskdive policy --format json
+./scripts/northstar deskdive config --host codex --json
+```
+
+Use `northstar deskdive verify --artifact PATH --json` with a local release archive. Only run `northstar deskdive preflight --binary PATH --json` outside CI with a trusted executable. The launcher suite checks CI refusal, artifact mismatch, unknown subcommands (exit 2), MCP version negotiation, export errors and ADR boundaries.
+
 ## Post-`v1.103.0` Closeout (#461)
 
 Verified test surfaces added after `v1.103.0`:

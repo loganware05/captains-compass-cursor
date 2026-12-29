@@ -1,5 +1,11 @@
 # Progress
 
+## NorthStar 2027 Batch 5 (#465–#467) and Track D closeout (#471)
+
+The [approved plan](docs/plans/northstar-2027-batch-5/IMPLEMENTATION_PLAN.md) records three merges on 2026-12-29 in 22 seconds with `OVERLAP_ANY=False` and zero rebases. The registry (#468, `f2f534a`), DeskDive adapter (#469, `c6ea945`) and memory MCP (#470, `04fc0c8`) passed 22, 11 and 29 tests respectively.
+
+Track D adds the three launcher commands, restores middle-dot ADR retrieval and records the Captain’s Codex routing preference in ADR-132. All 79 targeted tests passed. The closeout checkpoint is `rollback/pre-batch5-closeout` @ `04fc0c8`.
+
 ## Post-`v1.103.0` Closeout & ADR-131 (#461)
 
 Recorded three verified post-`v1.103.0` merges under **ADR-131** (rollback tag `rollback/pre-post-v1-103-closeout` @ `be0a5c1`):

@@ -8,7 +8,7 @@ from typing import Any
 
 from orchestrator.knowledge.index import tokenize
 
-_ADR_HEADING = re.compile(r"^##\s+(ADR-\d+:\s*.+)$", re.MULTILINE)
+_ADR_HEADING = re.compile(r"^##[ \t]+((ADR-\d+)[ \t]*[:·—–-][ \t]*\S.*)$", re.MULTILINE)
 
 
 def load_decision_entries(repo_root: Path) -> list[dict[str, Any]]:
@@ -26,7 +26,7 @@ def load_decision_entries(repo_root: Path) -> list[dict[str, Any]]:
         body = text[start:end].strip()
         summary = body.split("\n\n")[0].strip() if body else heading
         summary = summary[:2000] if summary else heading
-        adr_id = heading.split(":")[0].strip().lower().replace(" ", "-")
+        adr_id = match.group(2).lower()
         entries.append(
             {
                 "adr_id": adr_id,

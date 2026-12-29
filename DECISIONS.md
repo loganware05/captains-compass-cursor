@@ -1,5 +1,15 @@
 # Decisions
 
+## ADR-132 · Batch 5 parallel delivery: Shared Memory MCP, Model Registry, DeskDive boundary & Codex routing preference (#465–#467, #471)
+
+Accepted 2026-12-29. Under ADR-127, the Model Experiment Registry ([#468](https://github.com/loganware05/captains-compass-cursor/pull/468), `f2f534a`), DeskDive v0.5.2 adapter ([#469](https://github.com/loganware05/captains-compass-cursor/pull/469), `c6ea945`) and Shared Memory MCP with Obsidian mirror ([#470](https://github.com/loganware05/captains-compass-cursor/pull/470), `04fc0c8`) merged in 22 seconds with `OVERLAP_ANY=False` and zero rebases.
+
+- **Local memory.** Reject OpenMausBot as a runtime dependency. Use it only as a pattern reference for bounded MCP tools, secret handling and non-authoritative memory. Obsidian export is one-way and defaults to a dry run.
+- **Routing.** The Captain prefers `codex` / `gpt-6.3-astra` over `cursor` / `claude-opus-5-6` for coding and heavy work to conserve Cursor’s monthly pool while Codex weekly capacity remains comfortably above the 22% early-stop reserve. The [plan](docs/plans/northstar-2027-batch-5/IMPLEMENTATION_PLAN.md) records passive quota observations. Model comparisons remain advisory with no automatic promotion or provider substitution.
+- **Integration.** DeskDive defaults to guide mode, zero spend and password-manager protection. Track D (#471) exposes `memory-mcp`, `models` and `deskdive` before profile expansion. The cognitive parser now recognizes colon, middle-dot and dash separators, restoring recent ADRs to `brain context` and `northstar_memory_brief` queries.
+
+Rollback checkpoints are `rollback/pre-batch5-closeout` @ `04fc0c8` for Track D and `rollback/pre-northstar-2027-batch-5` @ `5095d74` for the batch.
+
 ## ADR-131 · Post-`v1.103.0` sandbox rollout, worktree installer hardening, and dual-gated M5 live dispatch (sandbox #64, #458, #460, #461)
 
 Accepted 2026-12-29. Record three verified post-`v1.103.0` merges and close out issue #461 with docs and evidence only (zero product code changes):
