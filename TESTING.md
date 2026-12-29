@@ -1,5 +1,9 @@
 # Testing
 
+## v1.103.0 release preparation (#455)
+
+Run `./scripts/northstar formal contracts --json` after harness evals to reproduce the new default CI step. Bend law integrity remains opt-in.
+
 ## NorthStar 2027 Batch 4 (#447/#448/#449) + Closeout, CLI & ADR-130 (#453)
 
 Run the Track A/B/C unit suites and Batch 4 CLI wiring tests:

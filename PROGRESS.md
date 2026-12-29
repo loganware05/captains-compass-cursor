@@ -1,5 +1,9 @@
 # Progress
 
+## v1.103.0 release preparation (#455)
+
+Prepared the version bump and changelog. Default CI now runs exhaustive Python contracts after harness evals and before the source inventory check.
+
 ## NorthStar 2027 Batch 4 (#447/#448/#449) + Closeout, CLI & ADR-130 (#453)
 
 Completed three disjoint parallel tracks under approved plan [`northstar-2027-batch-4`](docs/plans/northstar-2027-batch-4/IMPLEMENTATION_PLAN.md) with zero file overlap (`OVERLAP_ANY=False`) and zero rebases (`2026-12-25T07:20:33Z`–`07:26:23Z`):

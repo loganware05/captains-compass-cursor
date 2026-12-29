@@ -28,6 +28,9 @@ jobs:
       - name: Harness evals
         run: ./tests/evals/run.sh
 
+      - name: Formal contracts (exhaustive Python checks)
+        run: ./scripts/northstar formal contracts --json
+
       - name: Check source .agent inventory
         if: ${{ always() && steps.inventory.outcome == 'success' }}
         run: python3 tests/agent_inventory.py check "$RUNNER_TEMP/agent-inventory-${{ github.run_attempt }}.json"
