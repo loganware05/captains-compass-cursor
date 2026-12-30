@@ -1232,3 +1232,9 @@ Run `PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=. python3 -m unittest discover -s test
 ## First Mate evaluation (#407)
 
 Run `PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=. python3 -m unittest discover -s tests/first_mate -v` separately from the orchestrator suite. The [evaluation guide](docs/guides/first-mate-evaluation.md) covers offline replay and private rating import. Tests use synthetic judgments only.
+
+## DeskDive single-window workflow (#483)
+
+Run `python3 -B -m unittest discover -s tests/orchestrator -p 'test_window*.py'`
+and repeat with `test_deskdive*.py`. See the [macOS runbook](docs/guides/deskdive-window-workflow.md)
+for the native build, fixture checks and isolated trial.

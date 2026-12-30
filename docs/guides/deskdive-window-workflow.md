@@ -1,0 +1,97 @@
+# DeskDive window Guide on macOS
+
+Use the NorthStar checkout containing #483 on Apple Silicon macOS 15.2 or
+later. This workflow is opt-in. The original DeskDive commands, MCP config
+and pilot scoring remain separate. Neither display experiment is enabled.
+
+## Check the installation
+
+```sh
+./scripts/northstar deskdive window status
+./scripts/northstar deskdive window doctor
+./scripts/northstar deskdive window self-check
+```
+
+Status verifies the fixture executable offline. It does not test TCC.
+`guide_present` reports file presence only. The other commands briefly
+activate a signed synthetic target. Expect one accepted frame for doctor,
+two and a visible panel for self-check. Exit 2 means rejected or failed.
+Results use version 1. Check stage, reason and counts before interpreting
+success. No CLI option accepts a path, bundle, prompt or window ID.
+
+## Build and review
+
+Follow [the pilot build](deskdive-macos-coverage.md) from clean pinned
+source. Keep the reviewed fixture and its two bundles together. For a
+separate Guide build, apply the additional patch **after** window.patch
+in a fresh source tree. Use an empty private Cargo target and the pilot
+toolchain, frozen dependencies and policy comparison.
+
+```sh
+P="$NS/patches/deskdive/v0.5.2/window"
+git apply --check "$P/guide/policy.patch"
+git apply "$P/guide/policy.patch"
+cargo fmt --check
+cargo rustc --frozen --lib --crate-type staticlib
+cargo test --frozen --lib window_pilot
+cargo clippy --frozen --lib --tests
+bash "$P/guide/build.sh" "$OUT" test
+"$OUT/GuideTests"
+bash "$P/guide/build.sh" "$OUT"
+shasum -a 256 "$OUT/TextGuide483"
+```
+
+Use a physical absolute output path with mode 0700. Keep the reviewed
+install in `~/.local/share/northstar-deskdive-481/window-pilot`. Its parent
+and the install directory must be owner-only, executables 0700, private
+`reviewed.json` 0600. The manifest maps `WindowGuide481` to the independently
+reviewed lowercase SHA-256 of that local executable. Add `TextGuide483`
+only for an isolated trial after independently reviewing that build and
+account. Never repin a changed binary automatically. Ad hoc signatures and
+a private manifest assume a trusted account and host. They cannot defend
+against another process controlling that account. The sandbox denies direct
+outbound IP sockets. It does not isolate every local IPC service.
+
+## Isolated exercise only
+
+The live trial is pending. Use a dedicated disposable standard macOS
+account named `nswindowtest` without user documents, cloud sync or personal
+accounts. Verify that isolation manually before installing Guide. The name
+check alone cannot establish it. Grant Screen Recording to the fixture.
+The Guide requires its own Screen Recording and Accessibility grants for
+single-window sampling, metadata and keyboard monitoring. Verify the
+responsible helper in System Settings. Stop if a host-wide grant would be
+needed. Never grant a terminal or IDE access for this exercise.
+
+1. Use one display and one English-language Apple TextEdit instance.
+   Close other documents and sheets. Create a blank, unsaved plain-text
+   document named Untitled. Confirm plain-text mode manually. Leave space
+   for the panel at top left.
+2. Run `./scripts/northstar deskdive window guide --exercise textedit`.
+   The CLI checks isolation and pins, repeats the fixture self-check and
+   starts a separate temporary job. Focus the empty document when prompted.
+3. Press Escape twice within 350 ms to test the stop route before Start.
+   The first pair enables Start. After that, double Escape or Stop ends
+   Guide. Start confirms this single target. Wait for the typing prompt.
+4. Type NORTHSTAR without Return and select all nine characters. Confirm
+   completion using the button or Control-Option-Command-G, which also
+   activates Start. Only selection length, visible change and your
+   confirmation are checked. No text is read for spelling verification.
+5. Discard the document manually. Guide leaves TextEdit open. Check the
+   result and verify no lingering job with
+   `launchctl list | grep local.northstar.window`.
+
+Stop on ambiguity, inaccessible controls or unsupported metadata. Never
+work around a refusal by selecting a display. On permission loss, stop,
+review the helper grants and rerun the synthetic checks. A session expires
+within 60 seconds. On abrupt launcher death the helper checks the launcher
+PID and exits. Inspect any residual job before removing only that exact
+label with `launchctl bootout "gui/$(id -u)/$LABEL"`.
+
+## Rollback
+
+Stop the session. Revoke only the new helper grants, remove its entry
+from the private manifest and remove the new helper. Preserve the fixture
+and its original grants. Revert the integration commit using the pilot
+checkpoint `rollback/pre-window-guide-483` for comparison. Recheck stock
+policy and pilot diagnostics. Keep all hashes and launch files local.

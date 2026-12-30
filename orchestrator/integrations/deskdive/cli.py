@@ -20,6 +20,12 @@ class _Parser(argparse.ArgumentParser):
 def main(argv=None):
     parser = _Parser(prog="deskdive-adapter")
     commands = parser.add_subparsers(dest="command", required=True)
+    actions = commands.add_parser("window").add_subparsers(dest="action", required=True)
+    for action in ("status", "doctor", "self-check"):
+        actions.add_parser(action)
+    actions.add_parser("guide").add_argument(
+        "--exercise", required=True, action="append", choices=["textedit"]
+    )
     verify = commands.add_parser("verify")
     verify.add_argument("--artifact", required=True)
     verify.add_argument("--target", default=DEFAULT_TARGET)
@@ -40,7 +46,14 @@ def main(argv=None):
     try:
         args = parser.parse_args(argv)
         ok = True
-        if args.command == "verify":
+        if args.command == "window":
+            from . import window
+
+            if args.action == "guide" and args.exercise != ["textedit"]:
+                raise ValueError("duplicate exercise")
+            data = window.run(args.action)
+            ok = data["ok"]
+        elif args.command == "verify":
             data = verify_artifact_sha256(args.artifact, target=args.target)
             ok = data["verified"]
         elif args.command == "policy":

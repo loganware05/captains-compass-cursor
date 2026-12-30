@@ -193,6 +193,8 @@ Usage:
   northstar handoff create|verify|check-mcp [options]
   northstar deskdive-pilot prepare|score [options]
   northstar deskdive verify|policy|config|preflight [options]
+  northstar deskdive window status|doctor|self-check
+  northstar deskdive window guide --exercise textedit
   northstar kernel verify-attestation --plan PATH --attestation PATH --plan-id ID --key-env ENV_NAME [--json]
   northstar domain list [--json]
   northstar domain audit --manifest PATH [--format markdown|json]

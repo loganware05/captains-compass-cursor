@@ -1,0 +1,95 @@
+# NorthStar DeskDive single-window Guide workflow
+
+**APPROVED by Captain for #483** · 2026-12-29 · Plan ID `deskdive-window-workflow`
+
+## Decision requested
+
+Integrate the ScreenCaptureKit pilot into NorthStar as an opt-in, local
+Guide workflow. Approval includes building and testing one real application,
+Apple TextEdit with a new disposable plain-text document containing only
+a supplied synthetic exercise in an isolated test account. No existing
+documents, product repositories, additional apps or unattended sessions.
+If isolation cannot be established, stop at fixture validation and report
+the live check as blocked.
+
+## Starting point
+
+Issue #481 and draft PR #482 at e0fdf2d establish a signed fixture diagnostic.
+The Captain saw the banner, clicked Start and closed it with double Escape.
+That proves the focused fixture interaction. It leaves external-app focus,
+real document isolation and the general Guide session unverified. Keep the
+stock pilot score unchanged and both display experiments on hold.
+
+## Implementation sequence
+
+1. After approval open a linked issue, record a rollback checkpoint and
+   create a dedicated worktree and feature branch from the reviewed pilot
+   commit or its merged equivalent. Keep the new PR separate and dependent
+   on #482. Revalidate the base before merging. No automatic merge.
+2. Extend `scripts/northstar` and `orchestrator/integrations/deskdive` with
+   `deskdive window status`, `doctor`, `self-check` and `guide --exercise textedit`
+   under the same window prefix. Status is read-only and never prompts or
+   captures. Doctor and self-check exercise only the signed fixture through
+   the existing runner. Require a passing fresh self-check before Guide.
+   Preserve stock verify, policy, config, preflight, MCP and offline scoring.
+3. Package a distinct Guide helper from pinned DeskDive sources. Keep the
+   original fixture validator intact. Verify each build against a reviewed
+   private install manifest, ownership, signature and digest before launch.
+   Reject unsafe paths, substitution, untrusted environment overrides and
+   incompatible protocols. Keep isolated runtime state, no outbound network,
+   Guide-only policy, protected-app exclusions and zero model routing.
+4. Bind explicit native selection to one verified Apple-signed TextEdit
+   instance, process start identity and window ID. Require a single eligible
+   document, a visible target and fresh consent per session. Verify the
+   binding and exclusions before and after each sample. Use only a
+   single-window filter and window-local coordinates. Reject ambiguous,
+   stale or incomplete frames, focus loss to unrelated apps, sheets, new
+   documents, target changes and permission loss. If the platform cannot
+   establish isolation, refuse capture. Never retry through display capture.
+5. Show a persistent accessible Guide panel with target, Start, Stop and
+   short local steps. The Captain manually enters a supplied sample and
+   selects it. Use local frame changes only to signal visible activity.
+   Require manual confirmation of step completion. Discard pixels in memory.
+   No OCR, input injection, clipboard access, remote models or MCP launch.
+   Before capture verify an independent stop route with TextEdit focused.
+   Test double Escape across focus without recording keystrokes. If unavailable,
+   block live Guide pending a reviewed alternative. Stop on cancellation,
+   parent exit, helper failure or a 60-second timeout. Release capture,
+   shortcuts and helper jobs without quitting TextEdit or changing its data.
+6. Return only versioned, bounded results with allowlisted reason codes,
+   outcome and frame counts. Treat malformed output, unexpected exit codes,
+   hangs and interrupted runs as failures. Record no titles, document text,
+   screenshots, raw logs or machine identifiers. Keep fixture success,
+   live readiness and user-confirmed completion separate.
+
+## Acceptance and review
+
+- Run Python CLI, policy, preflight and scoring regressions, Swift tests,
+  Rust format, lint and locked tests, and a clean macOS build. CI uses
+  deterministic fakes without desktop access or permission prompts.
+- Test tampering, rejected targets, ID reuse, races, overlapping same-app
+  and foreign windows, child surfaces, cancellation and cleanup. Reproduce
+  fixture doctor 1/1 and self-check 2/2, denial before capture and recovery.
+- On the isolated Mac account verify no sample before Start, readable
+  keyboard-accessible controls, the manual exercise, independent Stop and
+  double Escape with TextEdit focused, timeout and no surviving capture.
+  Verify sibling and foreign markers never appear in accepted frames.
+  Require independent adversarial review before enabling the real-app trial.
+  Use Gemini Helium for independent test work when available and needed.
+- Document commands, limitations, permission recovery, redacted evidence,
+  test outcomes and rollback in the guide and project records. Inspect the
+  final diff and prepare a draft PR. Keep live support gated if any check
+  is inconclusive. No browser surface changes.
+
+## Autonomy budget
+
+Allow 5 implementation iterations, 3 failed validation cycles, 120 active
+minutes and no incremental paid API spend. Track usage in
+`.agent/budgets/deskdive-window-workflow.md`. Stop at any limit and write
+a Budget Stop Report in `.agent/evidence/`.
+
+## Rollback
+
+End the session, unload only its private jobs, remove the new helper and
+manifest, revoke grants specific to that helper and revert the integration
+commit. Verify stock commands and the original fixture remain unchanged.

@@ -158,3 +158,9 @@ Approve ⇒ implement → validate → commit → open PR. Merge remains Captain
 ## Blockers
 
 None.
+
+## DeskDive window workflow (#483, draft)
+
+The opt-in CLI passed live fixture checks and rejected Guide in a regular
+account. The isolated TextEdit exercise remains unverified. See the
+[validation record](.agent/evidence/deskdive-window-workflow/README.md).

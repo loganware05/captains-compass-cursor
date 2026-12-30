@@ -11,18 +11,27 @@ static uint64_t birth(int pid) {
     int mib[] = {CTL_KERN, KERN_PROC, KERN_PROC_PID, pid};
     if (pid <= 0 || sysctl(mib, 4, &k, &n, NULL, 0) || n != sizeof k ||
         k.kp_eproc.e_ucred.cr_uid != getuid() || k.kp_proc.p_pid != pid ||
-        k.kp_eproc.e_ppid != getpid() || k.kp_proc.p_starttime.tv_sec <= 0) return 0;
+        k.kp_proc.p_starttime.tv_sec <= 0) return 0;
+#ifndef TEXTEDIT_GUIDE
+    if (k.kp_eproc.e_ppid != getpid()) return 0;
+#endif
     return (uint64_t)k.kp_proc.p_starttime.tv_sec * 1000000 + k.kp_proc.p_starttime.tv_usec;
 }
 
-// Require the exact running child and a build-pinned code directory hash.
+// The pilot requires its child. The separate Guide build admits only system TextEdit.
 uint64_t verified_birth(int pid, const char *path, const char *requirement) {
+    if (!path || !requirement) return 0;
+#ifdef TEXTEDIT_GUIDE
+    if (strcmp(path, "/System/Applications/TextEdit.app/Contents/MacOS/TextEdit") ||
+        strcmp(requirement, "anchor apple and identifier \"com.apple.TextEdit\"")) return 0;
+#endif
     uint64_t start = birth(pid);
     char buf[PROC_PIDPATHINFO_MAXSIZE] = {0};
     if (!start || proc_pidpath(pid,buf,sizeof buf)<=0 || strcmp(path,buf)) return 0;
     SecCodeRef code = NULL;
     SecRequirementRef req = NULL;
     CFNumberRef number = CFNumberCreate(NULL,kCFNumberIntType,&pid);
+    if (!number) return 0;
     const void *key = kSecGuestAttributePid, *value = number;
     CFDictionaryRef attributes = CFDictionaryCreate(NULL,&key,&value,1,
         &kCFTypeDictionaryKeyCallBacks,&kCFTypeDictionaryValueCallBacks);
