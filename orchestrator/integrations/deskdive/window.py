@@ -161,22 +161,35 @@ def _cleanup(ctl, service, job, registered):
     """Reconcile even a lost bootstrap reply. Only remove our private plist."""
     expected = os.fsencode(job)
     removals = 0
-    for attempt in range(5):
+    # After a lost reply, allow a full launchctl timeout for registration.
+    # Bound retries even when the service manager is unresponsive.
+    seen = registered
+    deadline = time.monotonic() + 4
+    for attempt in range(14):
         if attempt:
-            time.sleep(0.1)
+            time.sleep(0.1 if seen else 0.4)
         try:
             state = ctl("print", service)
         except subprocess.CalledProcessError as exc:
+            if exc.returncode != 113 and time.monotonic() >= deadline:
+                return False
             # launchctl's service-not-found status. On ambiguous bootstrap,
             # give a possibly pending registration another chance to appear.
-            if exc.returncode == 113 and (registered or attempt >= 2):
+            if exc.returncode == 113 and (
+                seen or time.monotonic() >= deadline or attempt >= 11
+            ):
                 return True
             continue
         except (OSError, subprocess.TimeoutExpired):
+            if time.monotonic() >= deadline:
+                return False
             continue
         paths = re.findall(rb"^[ \t]*path = (.+)$", state, re.M)
-        if paths != [expected] or removals >= 2:
+        if paths != [expected]:
             return False
+        seen = True
+        if removals >= 2:
+            continue
         try:
             removals += 1
             ctl("bootout", service)
@@ -262,7 +275,9 @@ def launch(binary, action):
         except subprocess.TimeoutExpired:
             outcome = result("timeout", stage=action)
         except (OSError, subprocess.SubprocessError):
-            outcome = result("launch_failed", stage=action)
+            outcome = result(
+                "monitor_failed" if registered else "launch_failed", stage=action
+            )
         except (ValueError, RecursionError):
             outcome = result("verification_failed", stage=action)
         finally:

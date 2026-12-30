@@ -101,3 +101,12 @@ findings in source. The previously provisioned helper remains unchanged.
 The new signed build passed offline checks. The prior attended completion,
 Stop, Escape and timeout results apply only to the earlier installed build.
 Keep the PR in draft pending live retesting. No production clearance.
+
+Independent recheck prompted a longer reconciliation window for late
+registration and additional checks after a second removal attempt.
+The launcher allows four seconds for an ambiguous registration to become
+visible. Post-registration polling errors report monitor_failed. Tests
+covered delayed registration, delayed removal, polling failure and
+KeyboardInterrupt. The interrupt propagated after cleanup even when
+absence was uncertain. Final validation passed 45 focused Python tests,
+native GuideTests, signature verification and the three inert-job cases.

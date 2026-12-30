@@ -115,3 +115,16 @@ Captain decision pending for any further implementation. Recommend a
 focused offline hardening cycle before another live trial. No permission
 refresh or new account setup is required for the completed checks.
 Captain approved three more iterations on 2026-12-30 for offline hardening.
+
+## Fifth stop · 2026-12-30
+
+15/15 iterations, 8/10 failed cycles, about 98/120 active minutes and
+$0 estimated incremental spend. Offline hardening complete. The launcher
+and stricter inventory checks passed the focused tests in SAFETY_REVIEW.md.
+No current automated test failures. The changed native build has not
+been provisioned or exercised with TextEdit. The original transient
+surface cause is unknown. Last attended build 64d9c55. Preserve the
+existing install and rollback/pre-window-guide-483 checkpoint.
+
+Captain decision pending. Recommend one separately budgeted supervised
+validation cycle for the new build before lifting the draft gate.

@@ -202,6 +202,8 @@ class WindowWorkflowTests(unittest.TestCase):
         for case, reason, removals in [
             ("lost", "timeout", 1),
             ("delayed", "timeout", 1),
+            ("monitor", "monitor_failed", 1),
+            ("slow_removal", "missing_report", 2),
             ("rejected", "launch_failed", 0),
             ("foreign", "cleanup_failed", 0),
             ("denied", "cleanup_failed", 0),
@@ -232,9 +234,13 @@ class WindowWorkflowTests(unittest.TestCase):
                         self.assertEqual(argv[2], service)
                         if argv[1] == "print":
                             prints += 1
+                            if case == "monitor" and prints == 1:
+                                raise subprocess.CalledProcessError(5, argv)
+                            if case == "slow_removal" and removed == 2 and prints >= 6:
+                                path = None
                             if case == "denied":
                                 raise subprocess.CalledProcessError(1, argv)
-                            if not path or (case == "delayed" and prints == 1):
+                            if not path or (case == "delayed" and prints <= 8):
                                 raise subprocess.CalledProcessError(113, argv)
                             owner = "/foreign" if case == "foreign" else str(path)
                             state = (
@@ -247,7 +253,9 @@ class WindowWorkflowTests(unittest.TestCase):
                             )
                         self.assertEqual(argv[1], "bootout")
                         removed += 1
-                        if case == "stuck" or (case == "retry" and removed == 1):
+                        if case in ("stuck", "slow_removal") or (
+                            case == "retry" and removed == 1
+                        ):
                             raise subprocess.CalledProcessError(5, argv)
                         path = None
                         if case == "lost_removal":
@@ -262,3 +270,12 @@ class WindowWorkflowTests(unittest.TestCase):
                 if case == "stuck":
                     self.assertEqual(report["session_reason"], "missing_report")
                 self.assertEqual(list(Path(tmp).iterdir()), [])
+
+    @unittest.skipUnless(os.name == "posix", "launchd protocol")
+    def test_interrupt_propagates_even_if_cleanup_uncertain(self):
+        with tempfile.TemporaryDirectory() as tmp, patch.object(
+            subprocess, "run", side_effect=KeyboardInterrupt
+        ), patch.object(w, "_cleanup", return_value=False) as cleanup:
+            with self.assertRaises(KeyboardInterrupt):
+                w.launch(Path(tmp) / w.GUIDE, "guide")
+            cleanup.assert_called_once()

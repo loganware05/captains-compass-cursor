@@ -150,3 +150,8 @@ Keep the draft gated for the remaining findings. Paused at 12 iterations.
 Three additional iterations (15 total). Keep 10 failed cycles, 120 active
 minutes and zero incremental API spend. Harden launch cleanup, report
 counts and transient-window checks offline. Preserve the verified install.
+
+### Offline hardening complete
+
+Paused at 15 iterations. The new build needs separate supervised
+validation before replacing the previously tested installation.
