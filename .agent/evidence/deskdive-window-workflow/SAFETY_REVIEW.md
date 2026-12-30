@@ -130,3 +130,7 @@ job or helper process was observed. No further live tests were run.
 Keep the PR in draft. The successful completion and safety results on
 64d9c55 cannot be applied to this build. Do not weaken the inventory
 guard or substitute the earlier build to claim a successful retest.
+
+The [retrospective metadata diagnostic](TRANSIENT_DIAGNOSTIC.md) matched
+the extra surface to a 68 ms lifetime in the hardened trial. Provenance
+remains unverified. The refusal remains in force.

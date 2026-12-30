@@ -203,3 +203,8 @@ installed trial still uses the previous build. See the [review follow-up](.agent
 The hardened #483 trial failed safely at post_multiple_layer_zero before
 accepting its first sample. [Trial evidence](.agent/evidence/deskdive-window-workflow/SAFETY_REVIEW.md)
 supersedes the earlier pending-installation status. The PR remains draft.
+
+A [metadata-only comparison](.agent/evidence/deskdive-window-workflow/TRANSIENT_DIAGNOSTIC.md)
+found the same short-lived surface in three rejected inventories.
+The hardened build remains gated pending verified attribution or a
+different capture design.

@@ -167,3 +167,17 @@ spend. Preserve the previous verified installation for rollback.
 Iteration 16 did not complete. The hardened build refused multiple
 visible layer-zero surfaces after the first request. Keep the draft
 gated and pause pending the Captain decision in the sixth stop report.
+
+### Sixth Captain-approved extension · 2026-12-30
+
+Two metadata-only diagnostic iterations (18 cumulative). Keep 10 failed
+cycles, 120 active minutes and $0 incremental spend. Analyze the prior
+extra layer-zero surface and sample only window metadata in the isolated
+account. No pixels, document text, title reporting, input injection,
+additional grants, or changes to capture acceptance.
+
+### Diagnostic stop
+
+Both metadata iterations completed at 18/18. No capture rule changed.
+See the seventh stop report and TRANSIENT_DIAGNOSTIC.md. Further design
+work requires a new Captain decision.

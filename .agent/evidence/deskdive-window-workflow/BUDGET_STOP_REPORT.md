@@ -146,3 +146,17 @@ bounded metadata-only diagnostic for target window count, layer and
 persistence across checks. Do not collect window titles, document
 contents or pixels for that diagnostic. Completion and safety retests
 remain pending before release.
+Captain approved two metadata-only diagnostic iterations on 2026-12-30.
+
+## Seventh stop · 2026-12-30
+
+18/18 iterations, 9/10 failed cycles, approximately 108/120 active
+minutes and $0 estimated incremental spend. Both approved diagnostic
+iterations completed. See TRANSIENT_DIAGNOSTIC.md. No new frames or
+permission changes. Hardened e633123 remains installed. The last passing
+attended build was 64d9c55. Preserve the existing private backup and
+rollback/pre-window-guide-483 checkpoint.
+
+The failure is correlated with a short-lived surface. Its trusted origin
+is unverified. Keep #484 in draft. Captain decision pending on further
+design work. No capture exception or automated retry is authorized here.

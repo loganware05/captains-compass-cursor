@@ -15,3 +15,4 @@ Offline hardening and independent recheck complete. See the fifth stop
 and safety review follow-up. The live installation was preserved.
 
 Hardened build provisioned and previous build backed up. See sixth stop.
+Two retrospective diagnostics complete. See TRANSIENT_DIAGNOSTIC.md and the seventh stop.

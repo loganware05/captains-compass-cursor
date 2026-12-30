@@ -101,3 +101,15 @@ iterations, 8/10 failed cycles, 98/120 active minutes and $0 incremental.
 Iteration 16, 2026-12-30. 16/16 iterations, 9/10 failed cycles, estimated
 103/120 active minutes and $0 incremental. Hardened trial refused first
 sample at post_multiple_layer_zero. Cleanup verified. Budget stop.
+
+Captain approved two metadata-only diagnostic iterations. Starting at
+16/18 iterations, 9/10 failed cycles, 103/120 active minutes, $0 incremental.
+
+Iteration 17. 17/18 iterations, 9/10 failed cycles. Estimated 106/120
+active minutes, $0 incremental. Matched a single newly visible surface
+in the failing inventory to a 68 ms WindowServer lifetime. No new capture.
+
+Iteration 18. 18/18 iterations, 9/10 failed cycles. Estimated 108/120
+active minutes, $0 incremental. Compared 11 existing stream request
+timelines and verified the relative geometry against sharing metadata.
+No implementation changes or new live trials. Stop at iteration limit.
