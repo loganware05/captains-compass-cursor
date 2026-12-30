@@ -122,3 +122,27 @@ These checks repeat after every sample. The previous build reported
 Wait for **Document ready** before pressing Escape twice. After Start,
 wait for the typing prompt. Select all nine letters with Command-A.
 The panel indicates when Confirm completion becomes available.
+
+## Testing the first frame
+
+The screenshot path rejected the first live sample with
+`frame_attachments`. This means the sample lacked exactly one usable
+attachment dictionary. No pixels from that request were accepted. There
+is no automatic retry or display fallback.
+
+For a separate attended trial, discard the previous sample without saving
+and create one new empty Untitled plain-text document. Focus it after
+the fixture closes. Select **Use one-frame stream** before Start. The
+choice locks at Start. Each request uses the same single-window filter
+and inspects only the first stream sample. The stream must stop before
+the result can be delivered. Both paths require fresh timestamps, complete
+status, valid image dimensions and readable BGRA pixels. The local activity
+digest excludes row padding.
+
+Leave the document blank until the panel explicitly asks you to type.
+Typing early triggers `ax_not_empty`. After typing NORTHSTAR, press
+Command-A. **Confirm completion** replaces Start in the existing floating
+panel. It becomes available after two accepted samples, visible change
+and selection of all nine characters. Control-Option-Command-G also
+confirms when enabled. A closed panel means the trial ended. Check the
+redacted result in Terminal before doing anything else.

@@ -4,6 +4,10 @@ import CryptoKit
 import ScreenCaptureKit
 
 enum Block: String, Error {
+  case frame_error, frame_invalid, frame_unready, frame_time_invalid, frame_before_request,
+    frame_future, frame_timeout, frame_attachments, frame_status, frame_incomplete, frame_image,
+    frame_dimensions, frame_format, frame_lock, frame_layout, frame_address, frame_start,
+    frame_stop, binding_changed, binding_identity, confirmation_changed
   case identity, policy, permission, selection, focus, stale, geometry, capture, hud, timeout,
     stopped, stop_probe
   case window_missing, window_multiple, window_hidden_extra, window_auxiliary, window_owner,
@@ -32,7 +36,7 @@ struct Exercise {
     accepted >= 2 && changed && selected
   }
   static func fresh(_ time: CMTime, from start: CMTime, to end: CMTime) -> Bool {
-    time.isNumeric && start <= time && time <= end && (end - start).seconds <= 1
+    Sample.timeFailure(time, start: start, end: end) == nil
   }
   var tested = false
   var started = false
@@ -58,10 +62,13 @@ struct Exercise {
   var changed = false
   var selected = false
   let panel = NSPanel(
-    contentRect: NSRect(x: 0, y: 0, width: 430, height: 155),
+    contentRect: NSRect(x: 0, y: 0, width: 430, height: 190),
     styleMask: [.titled, .nonactivatingPanel], backing: .buffered, defer: false)
   let label = NSTextField(wrappingLabelWithString: "")
   let advance = NSButton()
+  let singleFrame = NSButton(
+    checkboxWithTitle: "Use one-frame stream for this trial", target: nil, action: nil)
+  var useStream = false
   var monitor: Any?
   var target: Target?
   var exercise = Exercise()
@@ -88,6 +95,8 @@ struct Exercise {
       guard advance.isEnabled, accepted >= 2, changed, selected else { return }
       confirming = true
     } else {
+      useStream = singleFrame.state == .on
+      singleFrame.isEnabled = false
       exercise.start()
       advance.title = "Confirm completion"
       advance.isEnabled = false
@@ -100,7 +109,7 @@ struct Exercise {
     panel.hidesOnDeactivate = false
     panel.collectionBehavior = [.moveToActiveSpace, .fullScreenAuxiliary]
     panel.isFloatingPanel = true
-    label.frame = NSRect(x: 16, y: 65, width: 395, height: 78)
+    label.frame = NSRect(x: 16, y: 100, width: 395, height: 78)
     label.font = .systemFont(ofSize: 15)
     label.stringValue =
       "Focus one empty Untitled plain-text document. Wait for the Escape test before typing."
@@ -112,7 +121,12 @@ struct Exercise {
     advance.action = #selector(nextStep)
     let stop = NSButton(title: "Stop", target: self, action: #selector(stop))
     stop.frame = NSRect(x: 275, y: 15, width: 135, height: 36)
-    for control in [label, advance, stop] as [NSView] { panel.contentView?.addSubview(control) }
+    singleFrame.frame = NSRect(x: 16, y: 60, width: 395, height: 28)
+    singleFrame.setAccessibilityHelp(
+      "Optional. Use a separate single-window stream for each sample. No audio.")
+    for control in [label, advance, stop, singleFrame] as [NSView] {
+      panel.contentView?.addSubview(control)
+    }
     advance.setAccessibilityHelp(
       "Control Option Command G to start or confirm. Double Escape to stop.")
     stop.setAccessibilityHelp("Stop this Guide without closing TextEdit.")
@@ -273,9 +287,9 @@ struct Exercise {
     let current = Target(
       pid: pid, birth: birth, id: w.windowID, frame: w.frame, scale: scale,
       display: content.displays[0].displayID)
-    if let target, target != current { throw Block.stale }
+    if let target, target != current { throw Block.binding_changed }
     try document(pid, frame: w.frame)
-    guard try identity() == (pid, birth) else { throw Block.stale }
+    guard try identity() == (pid, birth) else { throw Block.binding_identity }
     return (current, filter)
   }
 
@@ -292,9 +306,9 @@ struct Exercise {
     guard requested < 120, exercise.started && exercise.tested else { throw Block.policy }
     requested += 1
     config.pixelFormat = kCVPixelFormatType_32BGRA
-    let digest = try await Self.activity(filter, config)
+    let digest = try await Self.activity(filter, config, stream: useStream)
     let (after, _) = try await snapshot()
-    guard binding == after else { throw Block.stale }
+    guard binding == after else { throw Block.binding_changed }
     if let previous, previous != digest { changed = true }
     previous = digest
     accepted += 1
@@ -306,39 +320,30 @@ struct Exercise {
       : "Type NORTHSTAR, then press Command–A to select all nine letters. Double Escape stops Guide."
   }
 
-  static func activity(_ filter: SCContentFilter, _ config: SCStreamConfiguration) async throws
-    -> SHA256.Digest
+  static func activity(_ filter: SCContentFilter, _ config: SCStreamConfiguration, stream: Bool)
+    async throws -> SHA256.Digest
   {
     let width = config.width
     let height = config.height
-    let clock = CMClockGetHostTimeClock()
-    let start = CMClockGetTime(clock)
+    if stream {
+      // The stream is scoped to one request. Only its first sample can be inspected.
+      config.queueDepth = 1
+      config.minimumFrameInterval = CMTime(value: 1, timescale: 1)
+      return try await withCheckedThrowingContinuation { continuation in
+        let request = OneFrame(width: width, height: height, reply: continuation)
+        request.start(filter, config)
+      }
+    }
+    let start = CMClockGetTime(CMClockGetHostTimeClock())
     return try await withCheckedThrowingContinuation { continuation in
       SCScreenshotManager.captureSampleBuffer(contentFilter: filter, configuration: config) {
         frame, error in
-        guard let frame, error == nil, frame.isValid, frame.dataReadiness == .ready,
-          Exercise.fresh(frame.presentationTimeStamp, from: start, to: CMClockGetTime(clock)),
-          let info = CMSampleBufferGetSampleAttachmentsArray(frame, createIfNecessary: false)
-            as? [[SCStreamFrameInfo: Any]],
-          info.count == 1, info[0][.status] as? Int == SCFrameStatus.complete.rawValue,
-          let pixels = frame.imageBuffer, CVPixelBufferGetWidth(pixels) == width,
-          CVPixelBufferGetHeight(pixels) == height,
-          CVPixelBufferGetPixelFormatType(pixels) == kCVPixelFormatType_32BGRA,
-          CVPixelBufferLockBaseAddress(pixels, .readOnly) == kCVReturnSuccess
-        else {
-          continuation.resume(throwing: Block.stale)
+        guard let frame, error == nil else {
+          continuation.resume(throwing: Block.frame_error)
           return
         }
-        defer { CVPixelBufferUnlockBaseAddress(pixels, .readOnly) }
-        guard let bytes = CVPixelBufferGetBaseAddress(pixels) else {
-          continuation.resume(throwing: Block.capture)
-          return
-        }
-        let digest = SHA256.hash(
-          data: Data(
-            bytesNoCopy: bytes, count: CVPixelBufferGetBytesPerRow(pixels) * height,
-            deallocator: .none))
-        continuation.resume(returning: digest)
+        continuation.resume(
+          with: Result { try Sample.digest(frame, start: start, width: width, height: height) })
       }
     }
   }
@@ -366,7 +371,7 @@ struct Exercise {
         ready = true
       }
       if confirming {
-        guard selected && changed else { throw Block.stale }
+        guard selected && changed else { throw Block.confirmation_changed }
         finish(nil)
       }
       if started { try await sample(binding, filter) }
@@ -403,3 +408,113 @@ struct Exercise {
     }
   }
 #endif
+
+// Both sources share the same fail-closed validation. Raw samples stay in their callback.
+enum Sample {
+  static func timeFailure(_ time: CMTime, start: CMTime, end: CMTime) -> Block? {
+    guard time.isNumeric, start.isNumeric, end.isNumeric, start <= end,
+      time.epoch == start.epoch, end.epoch == start.epoch
+    else { return .frame_time_invalid }
+    if time < start { return .frame_before_request }
+    if time > end { return .frame_future }
+    if (end - start).seconds > 1 { return .frame_timeout }
+    return nil
+  }
+  static func checkStatus(_ attachments: [[SCStreamFrameInfo: Any]]?) throws {
+    guard let attachments, attachments.count == 1 else { throw Block.frame_attachments }
+    guard let code = attachments[0][.status] as? Int else { throw Block.frame_status }
+    guard code == SCFrameStatus.complete.rawValue else { throw Block.frame_incomplete }
+  }
+  static func digest(_ frame: CMSampleBuffer, start: CMTime, width: Int, height: Int) throws
+    -> SHA256.Digest
+  {
+    guard frame.isValid else { throw Block.frame_invalid }
+    guard frame.dataReadiness == .ready else { throw Block.frame_unready }
+    if let reason = timeFailure(
+      frame.presentationTimeStamp, start: start, end: CMClockGetTime(CMClockGetHostTimeClock()))
+    {
+      throw reason
+    }
+    try checkStatus(
+      CMSampleBufferGetSampleAttachmentsArray(frame, createIfNecessary: false)
+        as? [[SCStreamFrameInfo: Any]])
+    guard let pixels = frame.imageBuffer else { throw Block.frame_image }
+    return try hashPixels(pixels, width: width, height: height)
+  }
+  static func hashPixels(_ pixels: CVPixelBuffer, width: Int, height: Int) throws -> SHA256.Digest {
+    guard (1...4096).contains(width), (1...4096).contains(height),
+      CVPixelBufferGetWidth(pixels) == width, CVPixelBufferGetHeight(pixels) == height
+    else { throw Block.frame_dimensions }
+    guard CVPixelBufferGetPixelFormatType(pixels) == kCVPixelFormatType_32BGRA else {
+      throw Block.frame_format
+    }
+    guard CVPixelBufferLockBaseAddress(pixels, .readOnly) == kCVReturnSuccess else {
+      throw Block.frame_lock
+    }
+    defer { CVPixelBufferUnlockBaseAddress(pixels, .readOnly) }
+    guard let bytes = CVPixelBufferGetBaseAddress(pixels) else { throw Block.frame_address }
+    let stride = CVPixelBufferGetBytesPerRow(pixels)
+    guard stride >= width * 4, stride <= CVPixelBufferGetDataSize(pixels) / height else {
+      throw Block.frame_layout
+    }
+    // Padding can change without a visible edit.
+    var hash = SHA256()
+    for row in 0..<height {
+      hash.update(
+        bufferPointer: UnsafeRawBufferPointer(
+          start: bytes.advanced(by: row * stride), count: width * 4))
+    }
+    return hash.finalize()
+  }
+}
+
+// Serialize callback, startup error and deadline. No frame is delivered until stop succeeds.
+final class OneFrame: NSObject, SCStreamOutput, @unchecked Sendable {
+  private let queue = DispatchQueue(label: "local.northstar.single-frame")
+  private let width: Int, height: Int
+  private var reply: CheckedContinuation<SHA256.Digest, Error>?
+  private var source: SCStream?
+  private var startTime = CMTime.invalid
+  private var stopping = false
+
+  init(width: Int, height: Int, reply: CheckedContinuation<SHA256.Digest, Error>) {
+    self.width = width
+    self.height = height
+    self.reply = reply
+  }
+  func start(_ filter: SCContentFilter, _ config: SCStreamConfiguration) {
+    let stream = SCStream(filter: filter, configuration: config, delegate: nil)
+    do { try stream.addStreamOutput(self, type: .screen, sampleHandlerQueue: queue) } catch {
+      finish(.failure(Block.frame_start))
+      return
+    }
+    source = stream
+    startTime = CMClockGetTime(CMClockGetHostTimeClock())
+    queue.asyncAfter(deadline: .now() + 1) { [self] in stop(.failure(Block.frame_timeout)) }
+    stream.startCapture { [self] error in
+      if error != nil { queue.async { self.stop(.failure(Block.frame_start)) } }
+    }
+  }
+  func stream(
+    _ stream: SCStream, didOutputSampleBuffer sampleBuffer: CMSampleBuffer,
+    of type: SCStreamOutputType
+  ) {
+    guard !stopping, source === stream, type == .screen else { return }
+    stop(Result { try Sample.digest(sampleBuffer, start: startTime, width: width, height: height) })
+  }
+  private func stop(_ result: Result<SHA256.Digest, Error>) {
+    guard !stopping, let source else { return }
+    stopping = true
+    queue.asyncAfter(deadline: .now() + 1) { [self] in finish(.failure(Block.frame_stop)) }
+    source.stopCapture { [self] error in
+      queue.async { self.finish(error == nil ? result : .failure(Block.frame_stop)) }
+    }
+  }
+  private func finish(_ result: Result<SHA256.Digest, Error>) {
+    guard let reply else { return }
+    self.reply = nil
+    if let source { try? source.removeStreamOutput(self, type: .screen) }
+    source = nil
+    reply.resume(with: result)
+  }
+}

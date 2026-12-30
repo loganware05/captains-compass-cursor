@@ -40,3 +40,13 @@ The subsequent isolated trial at 0477ddd passed window selection and the
 pre-Start Escape test. The first TextEdit request returned stale with 1
 requested, 0 accepted and confirmation false. No helper job or process
 remained. See the second stop in BUDGET_STOP_REPORT.md.
+
+### First-frame diagnostics
+
+A synthetic CMSampleBuffer test covered timing, attachment status,
+format, dimensions, invalidation and pixel changes versus row padding.
+The native tests and 34 focused Python tests passed. The live screenshot
+reported frame_attachments (1 requested, 0 accepted). The next launch
+reported ax_not_empty before capture (0 requested). Neither reached
+confirmation. A separate attended stream trial was prepared against the
+same signed binary and grants.

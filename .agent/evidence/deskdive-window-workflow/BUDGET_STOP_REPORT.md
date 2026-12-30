@@ -73,3 +73,6 @@ isolated account as part of this stop.
 Recommended next step pending Captain decision is to separate first-frame
 rejection categories with offline sample tests and an attended trial.
 Preserve the one-window restriction and discard any unverified frame.
+
+Captain approved resumption with two additional iterations and two
+additional failed validation cycles on 2026-12-29.

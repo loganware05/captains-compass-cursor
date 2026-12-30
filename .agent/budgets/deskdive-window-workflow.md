@@ -44,3 +44,13 @@ API spend $0. Native tests passed, 34 focused Python tests passed. Live
 doctor passed 1/1. Guide passed selection, the stop probe and Start.
 First sample refused as stale, requested 1, accepted 0, confirmed false.
 Stopped at both extended limits.
+
+Second Captain-approved extension. Starting usage 7 iterations, 5 failed
+cycles, 65 minutes and $0 incremental spend. Revised limits 9 iterations,
+7 failed cycles, 120 minutes and zero incremental API spend.
+
+Iteration 8, 2026-12-30. 8/9 iterations, 6/7 failed validation cycles.
+Estimated 70 active minutes, excluding overnight inactivity. $0 incremental.
+Native and 34 Python tests passed. Live screenshot refused missing or
+ambiguous sample attachments. The second launch refused a nonempty
+document before capture. Installed helper verified for a clean retry.

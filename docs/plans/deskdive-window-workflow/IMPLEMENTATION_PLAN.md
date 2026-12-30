@@ -112,3 +112,11 @@ account. Preserve capture restrictions and existing refusals.
 
 Extended limits reached at 7 iterations and 5 failed cycles. Selection
 passed but the first frame was rejected. Pending Captain decision.
+
+### Second Captain-approved extension · 2026-12-29
+
+Resume #483 with two additional iterations and two additional failed
+validation cycles (9 and 7 cumulative). Preserve the 120-minute limit,
+zero incremental spend and all isolation and stop requirements. Diagnose
+the first-frame refusal using only bounded reason codes, test offline,
+and retry the attended TextEdit exercise.

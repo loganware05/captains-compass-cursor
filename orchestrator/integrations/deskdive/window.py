@@ -15,7 +15,17 @@ import time
 FIXTURE = "WindowGuide481"
 GUIDE = "TextGuide483"
 GUIDE_REFUSALS = frozenset(
-    "window_missing window_multiple window_hidden_extra window_auxiliary window_owner window_inactive window_title overlap_owner ax_windows ax_binding ax_children ax_sheet ax_document_saved ax_document_unknown ax_focus ax_role ax_length ax_not_empty ax_range".split()
+    (
+        "window_missing window_multiple window_hidden_extra window_auxiliary "
+        "window_owner window_inactive window_title overlap_owner ax_windows "
+        "ax_binding ax_children ax_sheet ax_document_saved ax_document_unknown "
+        "ax_focus ax_role ax_length ax_not_empty ax_range frame_error frame_invalid "
+        "frame_unready frame_time_invalid frame_before_request frame_future "
+        "frame_timeout frame_attachments frame_status frame_incomplete frame_image "
+        "frame_dimensions frame_format frame_lock frame_layout frame_address "
+        "frame_start frame_stop binding_changed binding_identity "
+        "confirmation_changed "
+    ).split()
 )
 REASONS = frozenset(
     (
