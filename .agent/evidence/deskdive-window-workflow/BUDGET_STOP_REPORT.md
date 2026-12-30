@@ -98,3 +98,6 @@ Pending Captain decision. Recommend a metadata-only diagnostic that
 distinguishes unreadable bounds, unequal geometry and editor membership
 before another capture trial. Preserve all refusals and keep both old
 display paths disabled.
+
+Captain approved three additional iterations and three additional failed
+validation cycles on 2026-12-30.

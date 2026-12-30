@@ -54,3 +54,26 @@ same signed binary and grants.
 The subsequent attended retry returned ax_binding, 0 requested, 0 accepted
 and confirmed false. It did not reach frame acquisition. No remaining
 helper process or temporary job was observed. See the third budget stop.
+
+### First verified attended TextEdit completion · 2026-12-30
+
+The later trial of the earlier binary reached the typing prompt and then
+failed stream shutdown (2 requested, 1 accepted). The revised helper stopped
+sampling while the Captain typed. Two trials then rejected additional
+visible surfaces in the immediate post-capture inventory.
+
+The successful build checked focus, process birth and the single accessible
+document four times during a 400 ms stream teardown interval, followed by
+the full window inventory. Extra visible surfaces still fail that inventory.
+The observations do not establish what caused those earlier surfaces.
+
+The signed and pinned helper ran under the isolated standard account.
+Doctor accepted 1/1 and the mandatory fixture self-check passed. The
+Captain reported Terminal confirmation. The separate redacted Guide record
+matched with reason ok, requested 2, accepted 2 and confirmed true. No
+temporary window jobs or helper processes remained. No text or pixels were
+stored in evidence. Native tests and all 34 focused Python tests passed.
+
+This is one successful supervised exercise. The Guide relies on user
+confirmation of the actual spelling. Live post-Start physical cancellation,
+timeout and broader app compatibility remain outside this result.

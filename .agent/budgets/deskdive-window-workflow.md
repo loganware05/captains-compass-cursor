@@ -59,3 +59,16 @@ Iteration 9, 2026-12-30. 9/9 iterations and 7/7 failed cycles. Estimated
 76/120 active minutes cumulative, $0 incremental spend. Direct attended
 retry using the same installed helper returned ax_binding before any frame
 request. No helper process or temporary job remained. Stopped at both limits.
+
+Third Captain-approved extension. Limits 12 iterations and 10 failed
+cycles, 120 active minutes, $0 incremental. Starting at 9, 7 and 76 minutes.
+
+Iteration 10, 2026-12-30. 10/12 iterations, 8/10 failed cycles.
+Estimated 83 active minutes, $0 incremental. Reconciled later frame_stop
+result (1/2). New build passed native and 34 Python tests. Two attended
+checks of this build reported window_multiple after sampling (1/2, 0/1).
+
+Iteration 11, 2026-12-30. 11/12 iterations, 8/10 failed cycles.
+Estimated 86/120 active minutes cumulative, $0 incremental. Native tests
+and 34 Python tests passed. Live doctor 1/1 and Guide 2/2 confirmed.
+No residual helper jobs or processes. Attended completion objective met.

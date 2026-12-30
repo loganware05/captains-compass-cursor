@@ -29,6 +29,12 @@ import ScreenCaptureKit
     }
     precondition((try? Exercise.visibleIndex([false, true, false])) == 1)
     precondition((try? Exercise.visibleIndex([true])) == 0)
+    for selected in [true, false] {
+      precondition(!Exercise.needsSample(started: false, accepted: 0, selected: selected))
+      precondition(Exercise.needsSample(started: true, accepted: 0, selected: selected))
+      precondition(Exercise.needsSample(started: true, accepted: 1, selected: selected) == selected)
+      precondition(!Exercise.needsSample(started: true, accepted: 2, selected: selected))
+    }
     var exercise = Exercise()
     exercise.start()
     precondition(!exercise.started)

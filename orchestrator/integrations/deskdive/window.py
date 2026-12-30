@@ -24,7 +24,10 @@ GUIDE_REFUSALS = frozenset(
         "frame_timeout frame_attachments frame_status frame_incomplete frame_image "
         "frame_dimensions frame_format frame_lock frame_layout frame_address "
         "frame_start frame_stop binding_changed binding_identity "
-        "confirmation_changed "
+        "confirmation_changed ax_bounds_unreadable ax_bounds_mismatch "
+        "ax_owner_unreadable ax_owner_mismatch frame_stop_timeout "
+        "frame_stop_error frame_unchanged post_multiple_layer_zero "
+        "post_multiple_surfaces post_window_lost"
     ).split()
 )
 REASONS = frozenset(

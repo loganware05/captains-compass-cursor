@@ -4,6 +4,9 @@ import CryptoKit
 import ScreenCaptureKit
 
 enum Block: String, Error {
+  case post_multiple_layer_zero, post_multiple_surfaces, post_window_lost
+  case ax_bounds_unreadable, ax_bounds_mismatch, ax_owner_unreadable, ax_owner_mismatch,
+    frame_stop_timeout, frame_stop_error, frame_unchanged
   case frame_error, frame_invalid, frame_unready, frame_time_invalid, frame_before_request,
     frame_future, frame_timeout, frame_attachments, frame_status, frame_incomplete, frame_image,
     frame_dimensions, frame_format, frame_lock, frame_layout, frame_address, frame_start,
@@ -31,6 +34,9 @@ struct Exercise {
     guard let index = visible.firstIndex(of: true) else { throw Block.window_missing }
     guard index == visible.lastIndex(of: true) else { throw Block.window_multiple }
     return index
+  }
+  static func needsSample(started: Bool, accepted: Int, selected: Bool) -> Bool {
+    started && (accepted == 0 || (accepted == 1 && selected))
   }
   static func canConfirm(accepted: Int, changed: Bool, selected: Bool) -> Bool {
     accepted >= 2 && changed && selected
@@ -121,6 +127,7 @@ struct Exercise {
     advance.action = #selector(nextStep)
     let stop = NSButton(title: "Stop", target: self, action: #selector(stop))
     stop.frame = NSRect(x: 275, y: 15, width: 135, height: 36)
+    singleFrame.state = .on
     singleFrame.frame = NSRect(x: 16, y: 60, width: 395, height: 28)
     singleFrame.setAccessibilityHelp(
       "Optional. Use a separate single-window stream for each sample. No audio.")
@@ -201,9 +208,9 @@ struct Exercise {
       let position, let size, CFGetTypeID(position) == AXValueGetTypeID(),
       CFGetTypeID(size) == AXValueGetTypeID(),
       AXValueGetValue(position as! AXValue, .cgPoint, &origin),
-      AXValueGetValue(size as! AXValue, .cgSize, &dimensions),
-      CGRect(origin: origin, size: dimensions) == frame
-    else { throw Block.ax_binding }
+      AXValueGetValue(size as! AXValue, .cgSize, &dimensions)
+    else { throw Block.ax_bounds_unreadable }
+    guard CGRect(origin: origin, size: dimensions) == frame else { throw Block.ax_bounds_mismatch }
     var children: CFTypeRef?
     guard
       AXUIElementCopyAttributeValue(list[0], kAXChildrenAttribute as CFString, &children)
@@ -231,8 +238,9 @@ struct Exercise {
     let editor = focused as! AXUIElement
     var owner: CFTypeRef?
     guard AXUIElementCopyAttributeValue(editor, kAXWindowAttribute as CFString, &owner) == .success,
-      let owner, CFEqual(owner, list[0])
-    else { throw Block.ax_binding }
+      let owner
+    else { throw Block.ax_owner_unreadable }
+    guard CFEqual(owner, list[0]) else { throw Block.ax_owner_mismatch }
     var role: CFTypeRef?
     var count: CFTypeRef?
     guard AXUIElementCopyAttributeValue(editor, kAXRoleAttribute as CFString, &role) == .success,
@@ -256,11 +264,21 @@ struct Exercise {
     selected = length == 9 && selection.location == 0 && selection.length == 9
   }
 
-  func snapshot() async throws -> (Target, SCContentFilter) {
+  func snapshot(afterCapture: Bool = false) async throws -> (Target, SCContentFilter) {
     let (pid, birth) = try identity()
     let content = try await SCShareableContent.excludingDesktopWindows(
       true, onScreenWindowsOnly: false)
     let windows = content.windows.filter { $0.owningApplication?.processID == pid }
+    if afterCapture, let target {
+      let visible = windows.filter { $0.isOnScreen }
+      guard visible.contains(where: { $0.windowID == target.id }) else {
+        throw Block.post_window_lost
+      }
+      if visible.count > 1 {
+        throw visible.filter({ $0.windowLayer == 0 }).count > 1
+          ? Block.post_multiple_layer_zero : Block.post_multiple_surfaces
+      }
+    }
     let w = windows[try Exercise.visibleIndex(windows.map { $0.isOnScreen })]
     guard w.windowID != 0, w.windowLayer == 0 else { throw Block.window_auxiliary }
     guard w.owningApplication?.bundleIdentifier == "com.apple.TextEdit" else {
@@ -303,15 +321,31 @@ struct Exercise {
     config.ignoreShadowsSingleWindow = true
     config.capturesAudio = false
     config.captureMicrophone = false
-    guard requested < 120, exercise.started && exercise.tested else { throw Block.policy }
+    guard requested == accepted, requested < 2, exercise.tested,
+      Exercise.needsSample(started: exercise.started, accepted: accepted, selected: selected)
+    else { throw Block.policy }
     requested += 1
     config.pixelFormat = kCVPixelFormatType_32BGRA
     let digest = try await Self.activity(filter, config, stream: useStream)
-    let (after, _) = try await snapshot()
+    // Continue checking focus, process birth and the single AX window during
+    // teardown. No pixels are requested or accepted during this interval.
+    if useStream {
+      for _ in 0..<4 {
+        guard try identity() == (binding.pid, binding.birth) else { throw Block.binding_identity }
+        try document(binding.pid, frame: binding.frame)
+        try await Task.sleep(for: .milliseconds(100))
+      }
+    }
+    let (after, _) = try await snapshot(afterCapture: true)
     guard binding == after else { throw Block.binding_changed }
     if let previous, previous != digest { changed = true }
     previous = digest
     accepted += 1
+    if accepted == 2 && !changed { throw Block.frame_unchanged }
+    updatePrompt()
+  }
+
+  func updatePrompt() {
     advance.isEnabled = Exercise.canConfirm(
       accepted: accepted, changed: changed, selected: selected)
     label.stringValue =
@@ -374,7 +408,12 @@ struct Exercise {
         guard selected && changed else { throw Block.confirmation_changed }
         finish(nil)
       }
-      if started { try await sample(binding, filter) }
+      // While the Captain types, keep checking the binding but request no pixels.
+      if Exercise.needsSample(started: started, accepted: accepted, selected: selected) {
+        try await sample(binding, filter)
+      } else if accepted > 0 {
+        updatePrompt()
+      }
     }
   }
 }
@@ -476,6 +515,8 @@ final class OneFrame: NSObject, SCStreamOutput, @unchecked Sendable {
   private var source: SCStream?
   private var startTime = CMTime.invalid
   private var stopping = false
+  private var started = false
+  private var first: Result<SHA256.Digest, Error>?
 
   init(width: Int, height: Int, reply: CheckedContinuation<SHA256.Digest, Error>) {
     self.width = width
@@ -492,22 +533,35 @@ final class OneFrame: NSObject, SCStreamOutput, @unchecked Sendable {
     startTime = CMClockGetTime(CMClockGetHostTimeClock())
     queue.asyncAfter(deadline: .now() + 1) { [self] in stop(.failure(Block.frame_timeout)) }
     stream.startCapture { [self] error in
-      if error != nil { queue.async { self.stop(.failure(Block.frame_start)) } }
+      queue.async {
+        guard !self.stopping else { return }
+        guard error == nil else {
+          self.stop(.failure(Block.frame_start))
+          return
+        }
+        self.started = true
+        if let first = self.first { self.stop(first) }
+      }
     }
   }
   func stream(
     _ stream: SCStream, didOutputSampleBuffer sampleBuffer: CMSampleBuffer,
     of type: SCStreamOutputType
   ) {
-    guard !stopping, source === stream, type == .screen else { return }
-    stop(Result { try Sample.digest(sampleBuffer, start: startTime, width: width, height: height) })
+    guard !stopping, first == nil, source === stream, type == .screen else { return }
+    let result = Result {
+      try Sample.digest(sampleBuffer, start: startTime, width: width, height: height)
+    }
+    first = result
+    // A sample can arrive before startCapture completes. Stop after both callbacks return.
+    if started { queue.async { self.stop(result) } }
   }
   private func stop(_ result: Result<SHA256.Digest, Error>) {
     guard !stopping, let source else { return }
     stopping = true
-    queue.asyncAfter(deadline: .now() + 1) { [self] in finish(.failure(Block.frame_stop)) }
+    queue.asyncAfter(deadline: .now() + 3) { [self] in finish(.failure(Block.frame_stop_timeout)) }
     source.stopCapture { [self] error in
-      queue.async { self.finish(error == nil ? result : .failure(Block.frame_stop)) }
+      queue.async { self.finish(error == nil ? result : .failure(Block.frame_stop_error)) }
     }
   }
   private func finish(_ result: Result<SHA256.Digest, Error>) {

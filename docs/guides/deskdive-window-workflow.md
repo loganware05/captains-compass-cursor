@@ -111,8 +111,9 @@ These checks repeat after every sample. The previous build reported
 
 - `window_multiple` or `ax_windows` means the single-window requirement
   failed. Close other documents, including minimized ones.
-- `ax_binding` indicates that the focused editor or its window bounds
-  could not be matched to the capture target.
+- Earlier builds reported `ax_binding` for either editor ownership or
+  window geometry. Current builds distinguish `ax_bounds_unreadable`,
+  `ax_bounds_mismatch`, `ax_owner_unreadable` and `ax_owner_mismatch`.
 - `window_title`, `ax_document_saved` and `ax_document_unknown` stop the
   trial when an unsaved Untitled document cannot be verified.
 - `ax_not_empty`, `ax_length` and `ax_range` indicate failed checks of
@@ -132,7 +133,7 @@ is no automatic retry or display fallback.
 
 For a separate attended trial, discard the previous sample without saving
 and create one new empty Untitled plain-text document. Focus it after
-the fixture closes. Select **Use one-frame stream** before Start. The
+the fixture closes. Leave **Use one-frame stream** checked (the default) before Start. The
 choice locks at Start. Each request uses the same single-window filter
 and inspects only the first stream sample. The stream must stop before
 the result can be delivered. Both paths require fresh timestamps, complete
@@ -146,3 +147,29 @@ panel. It becomes available after two accepted samples, visible change
 and selection of all nine characters. Control-Option-Command-G also
 confirms when enabled. A closed panel means the trial ended. Check the
 redacted result in Terminal before doing anything else.
+
+## Sampling while typing
+
+Guide requests an empty baseline after Start. It continues to check the
+window binding, focus, document metadata and permissions while you type.
+It requests the second and final frame only after all nine characters
+are selected. Keep that selection until you confirm. Both samples must
+be validated and the visible pixels must differ. The session deadline
+remains 60 seconds from helper launch.
+
+For each one-frame stream, delivery waits for both startup and sample
+callbacks, then successful shutdown. The frame freshness limit is one
+second. Shutdown has a separate three-second deadline. A stop error or
+timeout discards the result and ends the trial.
+
+After each stream stops, Guide rechecks focus, process birth and the sole
+accessible document every 100 ms over a 400 ms interval before the final
+window inventory. The sample remains unaccepted until the same verified
+window passes every check. No extra frame is requested during teardown.
+
+On the provisioned test account, use Stream Trial.command for another
+attended run of the unchanged signed build. Test Guide.command includes
+the permission refresh steps for a changed binary. The successful result
+is a Guide record with reason ok, requested 2, accepted 2 and confirmed
+true. Terminal prints Confirmed. Discard the disposable document without
+saving. Do not treat a Terminal session-save message as confirmation.

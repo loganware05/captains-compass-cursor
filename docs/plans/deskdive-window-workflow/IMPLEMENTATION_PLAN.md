@@ -125,3 +125,16 @@ and retry the attended TextEdit exercise.
 
 Paused 2026-12-30 at 9 iterations and 7 failed validation cycles. The
 latest trial stopped before sampling at ax_binding. Captain decision pending.
+
+### Third Captain-approved extension · 2026-12-30
+
+Resume with three additional iterations and three additional failed
+validation cycles (12 and 10 cumulative). Preserve the 120 active minute
+limit, zero incremental spend and 60-second session limit. Reconcile the
+later typing prompt with the redacted log, distinguish window binding
+failures and minimize repeated capture and manual setup during the trial.
+
+### Attended completion verified · 2026-12-30
+
+Iteration 11 passed the supervised TextEdit exercise (2/2 confirmed).
+Keep the draft gated pending separate live cancellation and timeout checks.

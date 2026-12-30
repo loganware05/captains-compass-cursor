@@ -181,3 +181,10 @@ exhausted. See the second stop in the linked report.
 The screenshot path lacked a usable attachment dictionary. The isolated
 retry stopped before capture at ax_binding. Confirmation remains unverified.
 Work paused at the third budget stop on 2026-12-30.
+
+## DeskDive #483 · 2026-12-30
+
+First verified live TextEdit completion in the isolated account. Guide
+accepted two of two requested frames and recorded explicit confirmation.
+No helper jobs or processes remained. The draft remains scoped to the
+attended exercise. No stock pilot score change.
