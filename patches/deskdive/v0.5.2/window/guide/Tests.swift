@@ -5,6 +5,20 @@ import CoreMedia
   static func main() {
     precondition(ns_textedit() == 1)
     precondition(verified_birth(getpid(), "/wrong", "wrong") == 0)
+    for n in 0...2 {
+      for changed in [true, false] {
+        for selected in [true, false] {
+          precondition(
+            Exercise.canConfirm(accepted: n, changed: changed, selected: selected)
+              == (n == 2 && changed && selected))
+        }
+      }
+    }
+    for flags in [[], [false], [true, true], [false, true, false, true]] {
+      precondition((try? Exercise.visibleIndex(flags)) == nil)
+    }
+    precondition((try? Exercise.visibleIndex([false, true, false])) == 1)
+    precondition((try? Exercise.visibleIndex([true])) == 0)
     var exercise = Exercise()
     exercise.start()
     precondition(!exercise.started)

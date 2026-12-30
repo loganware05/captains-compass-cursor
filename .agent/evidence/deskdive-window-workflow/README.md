@@ -24,3 +24,14 @@
   plain-text setup, native readability, keyboard access, physical stop,
   disconnect, timeout and real target isolation remain unverified. No
   stock score change. No browser UI or deployment.
+
+### Approved extension
+
+The isolated account passed fixture checks. After refreshing the rebuilt
+helper grants, the attended diagnostic reported window_hidden_extra.
+ScreenCaptureKit returned one on-screen target and additional hidden
+surfaces. No frame was requested. The next build requires one visible
+candidate and separately checks the single AX window, focused editor
+membership and matching bounds. Native selection and confirmation tests
+passed. All 14 focused window tests and 20 stock tests passed. Live
+confirmation remains unverified.

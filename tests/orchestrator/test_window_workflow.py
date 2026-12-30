@@ -153,3 +153,23 @@ class WindowWorkflowTests(unittest.TestCase):
                 w.launch(binary, "guide")
             self.assertEqual(calls, ["bootstrap", "print", "bootout"] * 2)
             self.assertEqual(list(Path(temp).iterdir()), [])
+
+    def test_selection_reasons_are_guide_only(self):
+        guide = dict(source="window", requested=0, accepted=0, confirmed=False)
+        fixture = dict(
+            source="window",
+            requested=0,
+            accepted=0,
+            monitor=False,
+            permission=True,
+            pattern=False,
+            hud=False,
+        )
+        for reason in w.GUIDE_REFUSALS:
+            report = w.parse(dict(guide, reason=reason), 4, "guide")
+            self.assertEqual(report["reason"], reason)
+            self.assertFalse(report["ok"])
+            with self.assertRaises(ValueError):
+                w.parse(dict(fixture, reason=reason), 4, "doctor")
+        with self.assertRaises(ValueError):
+            w.parse(dict(guide, reason="window_title:private"), 4, "guide")

@@ -21,3 +21,19 @@ passed offline Guide tests and the live 1/1 and 2/2 repeat. $0 incremental.
 Iteration 4, 10 active minutes cumulative, 2 failed cycles cumulative.
 Four isolation scenarios, denial, recovery, launcher, protocol and cleanup
 checks passed. Estimated incremental spend $0. Isolated trial blocked.
+
+Iteration 5, 2026-12-29. Cumulative 5/5 iterations and 3/3 failed
+validation cycles. Conservative elapsed estimate 36/120 minutes including
+attended setup. Incremental API cost estimated $0. Account and signed
+installation verified. Corrected test-account fixture grant during setup.
+Doctor 1/1, fresh self-check passed, live Guide selection refused 0/0.
+Stopped at the approved limits. See the Budget Stop Report.
+
+Captain approved resumption on 2026-12-29. Revised limits 7 iterations
+and 5 failed cycles. Starting usage 5 and 3, 36 minutes, $0 incremental.
+Time and spend unchanged.
+
+Iteration 6, 2026-12-29. 6/7 iterations, 4/5 failed validation cycles,
+59/120 minutes cumulative including attended setup, $0 incremental.
+Native and Python checks passed. After refreshing the rebuilt helper's
+grants, Guide returned window_hidden_extra with zero samples requested.

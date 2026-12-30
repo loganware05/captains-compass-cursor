@@ -93,3 +93,17 @@ a Budget Stop Report in `.agent/evidence/`.
 End the session, unload only its private jobs, remove the new helper and
 manifest, revoke grants specific to that helper and revert the integration
 commit. Verify stock commands and the original fixture remain unchanged.
+
+## Execution status
+
+Paused 2026-12-29 at the approved iteration and failure limits. The isolated
+trial stopped at selection before requesting a TextEdit frame. See
+`.agent/evidence/deskdive-window-workflow/BUDGET_STOP_REPORT.md`.
+
+### Captain-approved extension · 2026-12-29
+
+Resume #483 with two additional iterations and two additional failed
+validation cycles (7 and 5 cumulative). Retain the original 120-minute
+and spend limits. Diagnose TextEdit selection with redacted categories,
+make the panel and confirmation state clear, and retest in the isolated
+account. Preserve capture restrictions and existing refusals.

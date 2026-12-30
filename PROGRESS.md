@@ -164,3 +164,12 @@ None.
 The opt-in CLI passed live fixture checks and rejected Guide in a regular
 account. The isolated TextEdit exercise remains unverified. See the
 [validation record](.agent/evidence/deskdive-window-workflow/README.md).
+
+The isolated account subsequently passed fixture diagnostics. TextEdit
+Guide refused selection before capture. Validation paused at the approved
+limits. See the [Budget Stop Report](.agent/evidence/deskdive-window-workflow/BUDGET_STOP_REPORT.md).
+
+The Captain extended the budget by two iterations and two failed cycles.
+The first diagnostic isolated hidden TextEdit surfaces. The revised build
+checks a single visible candidate against the sole Accessibility window.
+Keep the integration in draft pending live confirmation.

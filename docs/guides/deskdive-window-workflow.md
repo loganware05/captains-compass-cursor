@@ -95,3 +95,30 @@ from the private manifest and remove the new helper. Preserve the fixture
 and its original grants. Revert the integration commit using the pilot
 checkpoint `rollback/pre-window-guide-483` for comparison. Recheck stock
 policy and pilot diagnostics. Keep all hashes and launch files local.
+
+## Selection diagnostics
+
+After a rebuild, refresh the test account's exact TextGuide483 entry in
+both permission panes if a stale ad hoc signature blocks preflight. Remove
+that entry with the minus button and add the reviewed file again. Leave
+the fixture and unrelated entries alone.
+
+Only one on-screen TextEdit surface may be selected. Off-screen surfaces
+cannot be candidates. Accessibility must independently expose exactly one
+window whose bounds match the candidate and whose editor has focus.
+These checks repeat after every sample. The previous build reported
+`window_hidden_extra` when one visible surface had hidden siblings.
+
+- `window_multiple` or `ax_windows` means the single-window requirement
+  failed. Close other documents, including minimized ones.
+- `ax_binding` indicates that the focused editor or its window bounds
+  could not be matched to the capture target.
+- `window_title`, `ax_document_saved` and `ax_document_unknown` stop the
+  trial when an unsaved Untitled document cannot be verified.
+- `ax_not_empty`, `ax_length` and `ax_range` indicate failed checks of
+  document length or selection metadata. Never paste document contents
+  into a report.
+
+Wait for **Document ready** before pressing Escape twice. After Start,
+wait for the typing prompt. Select all nine letters with Command-A.
+The panel indicates when Confirm completion becomes available.

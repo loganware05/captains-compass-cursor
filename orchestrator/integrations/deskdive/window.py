@@ -14,6 +14,9 @@ import time
 
 FIXTURE = "WindowGuide481"
 GUIDE = "TextGuide483"
+GUIDE_REFUSALS = frozenset(
+    "window_missing window_multiple window_hidden_extra window_auxiliary window_owner window_inactive window_title overlap_owner ax_windows ax_binding ax_children ax_sheet ax_document_saved ax_document_unknown ax_focus ax_role ax_length ax_not_empty ax_range".split()
+)
 REASONS = frozenset(
     (
         "permission unsupported policy identity handshake focus excluded "
@@ -108,7 +111,7 @@ def parse(data, code, action):
     require(
         data["source"] == "window"
         and type(data["reason"]) is str
-        and data["reason"] in REASONS
+        and (data["reason"] in REASONS or (guide and data["reason"] in GUIDE_REFUSALS))
     )
     require(all(type(data[key]) is bool for key in flags))
     n, m = data["requested"], data["accepted"]
