@@ -35,3 +35,8 @@ candidate and separately checks the single AX window, focused editor
 membership and matching bounds. Native selection and confirmation tests
 passed. All 14 focused window tests and 20 stock tests passed. Live
 confirmation remains unverified.
+
+The subsequent isolated trial at 0477ddd passed window selection and the
+pre-Start Escape test. The first TextEdit request returned stale with 1
+requested, 0 accepted and confirmation false. No helper job or process
+remained. See the second stop in BUDGET_STOP_REPORT.md.

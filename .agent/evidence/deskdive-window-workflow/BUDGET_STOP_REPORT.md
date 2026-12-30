@@ -46,3 +46,30 @@ pixels. Do not enable display capture.
 ## Captain decision
 
 Captain approved two additional iterations and two additional failed cycles on 2026-12-29.
+
+## Second stop after the approved extension · 2026-12-29
+
+Both extended limits reached. 7 iterations used of 7, 5 failed validation
+cycles of 5. About 65 minutes including attended setup and estimated $0
+incremental API spend. Implementation paused.
+
+The refreshed diagnostic identified extra hidden TextEdit surfaces.
+At 0477ddd, selection checked one visible candidate against the focused
+editor and the sole Accessibility window. Live doctor passed 1/1. The
+Guide helper progressed through the stop probe and Start, requested
+one frame, accepted zero and returned stale with confirmed false.
+No helper job or process remained. No screenshots or text were retained.
+
+The refusal may originate in binding revalidation, sample timing, readiness,
+attachments, frame status, pixel layout or buffer locking. It does not
+identify the specific failed predicate. Live confirmation, physical
+cancellation after Start and timeout remain unverified.
+
+0477ddd is the latest fixture-tested implementation. There is no verified
+end-to-end TextEdit build. Keep draft #484 and the rollback checkpoint
+rollback/pre-window-guide-483. Do not change permissions or remove the
+isolated account as part of this stop.
+
+Recommended next step pending Captain decision is to separate first-frame
+rejection categories with offline sample tests and an attended trial.
+Preserve the one-window restriction and discard any unverified frame.

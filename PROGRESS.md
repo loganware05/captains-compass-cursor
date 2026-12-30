@@ -173,3 +173,7 @@ The Captain extended the budget by two iterations and two failed cycles.
 The first diagnostic isolated hidden TextEdit surfaces. The revised build
 checks a single visible candidate against the sole Accessibility window.
 Keep the integration in draft pending live confirmation.
+
+The isolated retest passed selection and Start. The first frame was
+rejected as stale (1 requested, 0 accepted). The extended budget is
+exhausted. See the second stop in the linked report.

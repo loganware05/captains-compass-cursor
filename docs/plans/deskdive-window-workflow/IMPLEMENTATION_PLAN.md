@@ -107,3 +107,8 @@ validation cycles (7 and 5 cumulative). Retain the original 120-minute
 and spend limits. Diagnose TextEdit selection with redacted categories,
 make the panel and confirmation state clear, and retest in the isolated
 account. Preserve capture restrictions and existing refusals.
+
+### Second execution stop
+
+Extended limits reached at 7 iterations and 5 failed cycles. Selection
+passed but the first frame was rejected. Pending Captain decision.

@@ -37,3 +37,10 @@ Iteration 6, 2026-12-29. 6/7 iterations, 4/5 failed validation cycles,
 59/120 minutes cumulative including attended setup, $0 incremental.
 Native and Python checks passed. After refreshing the rebuilt helper's
 grants, Guide returned window_hidden_extra with zero samples requested.
+
+Iteration 7, 2026-12-29. 7/7 iterations and 5/5 failed validation cycles.
+65/120 minutes cumulative including attended setup, estimated incremental
+API spend $0. Native tests passed, 34 focused Python tests passed. Live
+doctor passed 1/1. Guide passed selection, the stop probe and Start.
+First sample refused as stale, requested 1, accepted 0, confirmed false.
+Stopped at both extended limits.
