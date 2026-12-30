@@ -169,3 +169,42 @@ virtual desktop coordinates. This is a separate pilot, not a release.
 Pending the new binary's Screen Recording grant, three live pairs, synthetic
 overlap and child isolation, intentional Settings refusal and recovery, and
 physical keyboard verification. Keep #482 in draft.
+
+## Revision 3 live window pilot, December 29 (Chicago)
+
+Verified the signature and digest of the previously reviewed WindowGuide481.
+Screen Recording was available. No Accessibility permission was requested.
+The first doctor requested one frame but rejected it as stale and delivered
+zero. This is a failed trial. The candidate and checks remained unchanged.
+A separate metadata sampler observed changes in the synthetic window bounds
+on a fresh run. This does not establish which field changed on the first run.
+
+| Fresh selection | Requested | Accepted | Outcome |
+| --- | ---: | ---: | --- |
+| Three consecutive doctor and self-check pairs | 9 | 9 | All six exited 0, window source and pattern verified |
+| Adjacent same-app window | 2 | 2 | Marker absent |
+| Overlapping same-app window | 2 | 2 | Marker absent |
+| Attached child panel | 2 | 2 | Marker absent |
+| Foreign panel launched after selection | 2 | 2 | Marker absent |
+| System Settings focus change | 0 | 0 | Expected excluded refusal, exit 4, screen grant retained |
+| Fresh doctor and self-check after closing Settings | 3 | 3 | Recovered, both exited 0 |
+
+All positive self-checks reported a visible HUD, a responding fixture monitor
+and the correct target pattern with the HUD present. The 20 accepted frames
+in these positive checks were validated in memory. No pixels or coordinates
+were saved. Results apply only to the signed synthetic test and the configured
+color tolerance. This is not a general desktop driver, nor does it establish
+the safety of real app content. No release score was changed.
+
+The first physical stop attempt reached the end of the observation interval
+with reason scenario and exit 4. Do not count this as an observed stop.
+The window and fixture checks, three runner tests and 20 NorthStar tests
+passed again. The stock and all three reviewed executable hashes matched.
+
+On a user-timed second attempt the stop scenario reported stopped and
+exit 4 after both frames were accepted. This is evidence of termination.
+The aggregate HUD, monitor and pattern flags are false for every interrupted
+run by construction. The exit code alone cannot distinguish double Escape
+from any other fixture termination. Physical keypress, latency and visual
+legibility require Captain confirmation. No fixture process or temporary
+pilot job remained. No global input privileges were granted by the pilot.

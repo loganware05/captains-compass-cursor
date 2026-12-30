@@ -26,3 +26,9 @@ Revision 3 approved at 5e6a1e2. Gemini Helium implemented the fixture and
 its tests. Codex integrated the Guide checks and single-window diagnostic.
 Initial focus rejection and Swift build error resolved. The candidate stopped
 before any image request pending Screen Recording. No global input grants.
+
+Revision 3 live tests. A stale frame was discarded. Fresh selections passed
+three consecutive pairs, all four window isolation scenarios, Settings
+denial and recovery. No change to the tested binary or its permission scope.
+The user-timed stop trial reported stopped after two accepted frames.
+Await human confirmation before marking the physical stop verified.

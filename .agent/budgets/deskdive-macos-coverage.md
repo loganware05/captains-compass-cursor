@@ -21,11 +21,11 @@
 
 ## Usage
 
-- Iterations used: 11
-- Failed validation cycles: 7
+- Iterations used: 14
+- Failed validation cycles: 9
 - Estimated cost used (USD): 0 external spend, provider usage unavailable
 - Cost is estimate: true
-- Elapsed minutes: 29
+- Elapsed minutes: 32
 
 ## Cycle log
 
@@ -49,6 +49,11 @@
 2026-12-29 | iteration 9 | Revision 3 approved. Synthetic fixture and static library built. Initial activation refused focus before pixels.
 2026-12-29 | iteration 10 | Swift concurrency diagnostic blocked the first activation revision.
 2026-12-29 | iteration 11 | Verified child PID on activation. Offline tests passed. Awaiting candidate-only Screen Recording. Provider costs unavailable.
+
+2026-12-29 | iteration 12 | First granted trial discarded a stale frame. No delivery.
+2026-12-29 | iteration 13 | Three fresh pairs and isolation, denial and recovery passed. Physical stop trial timed out.
+
+2026-12-29 | iteration 14 | User-timed stop trial recorded stopped. Human confirmation pending.
 
 ## Stop condition
 

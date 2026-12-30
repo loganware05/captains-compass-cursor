@@ -91,6 +91,13 @@ each scenario separately.
 | denial | The launcher opens Settings after fixture focus. Expect excluded, zero requested and accepted, exit 4. Close Settings and repeat clean with a new binding. |
 | stop | During self-check press Escape twice within 350 ms after the HUD appears. Require observed fixture termination. Timeout or an unrelated failure is inconclusive. |
 
+For a physical stop test, wait for the HUD and press Escape twice within
+350 ms while the four-color window has focus. Record the operator's
+observation of closure and banner readability separately. A stopped run
+returns exit 4. The final pass flags are false for interrupted runs even
+if both frames were accepted. The stopped reason alone cannot establish
+which event terminated the fixture.
+
 Do not save frames or raw errors. Tests never require real passwords.
 On interruption close the synthetic fixture and unload only the specific
 local.northstar.window job if it remains. Revoke the candidate's grant.
