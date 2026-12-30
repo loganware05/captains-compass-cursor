@@ -110,3 +110,23 @@ covered delayed registration, delayed removal, polling failure and
 KeyboardInterrupt. The interrupt propagated after cleanup even when
 absence was uncertain. Final validation passed 45 focused Python tests,
 native GuideTests, signature verification and the three inert-job cases.
+
+## Supervised hardened-build trial · 2026-12-30
+
+The signed helper and launcher for e633123 were provisioned in the
+isolated test account with a private backup of the previous build.
+Native and 16 focused window tests passed. The installation and doctor
+checks passed (1/1), and the mandatory synthetic self-check permitted
+Guide launch. The Captain observed Trial stopped.
+
+Guide reported post_multiple_layer_zero with 1 requested, 0 accepted
+and confirmed false. At one of the post-capture observations the bound
+window was present and more than one on-screen layer-zero window belonged
+to the TextEdit process. This is a safe refusal and a failed completion
+test. The observation does not prove another document was open, identify
+the other surface or establish how long it lasted. No residual matching
+job or helper process was observed. No further live tests were run.
+
+Keep the PR in draft. The successful completion and safety results on
+64d9c55 cannot be applied to this build. Do not weaken the inventory
+guard or substitute the earlier build to claim a successful retest.

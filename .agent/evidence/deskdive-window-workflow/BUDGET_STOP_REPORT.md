@@ -128,3 +128,21 @@ existing install and rollback/pre-window-guide-483 checkpoint.
 
 Captain decision pending. Recommend one separately budgeted supervised
 validation cycle for the new build before lifting the draft gate.
+Captain approved one supervised validation cycle of the hardened build.
+
+## Sixth stop · 2026-12-30
+
+Reached 16/16 iterations. 9/10 failed validation cycles and approximately
+103/120 active minutes used, $0 estimated incremental API cost. Live
+validation of e633123 failed at post_multiple_layer_zero. Doctor passed
+1/1. No TextEdit frame was accepted and no matching job remained.
+The active helper is the hardened build. A private backup of the prior
+64d9c55 installation is retained under update16/backup in the test
+runtime directory. Restoring that binary may require refreshing grants.
+Repository rollback checkpoint rollback/pre-window-guide-483.
+
+Captain decision pending. Recommend an offline design review plus a
+bounded metadata-only diagnostic for target window count, layer and
+persistence across checks. Do not collect window titles, document
+contents or pixels for that diagnostic. Completion and safety retests
+remain pending before release.

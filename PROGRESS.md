@@ -199,3 +199,7 @@ Launcher cleanup now checks ownership and absence, and success requires
 exactly two Guide frames. The native helper checks full window inventories
 at five points after a stream sample. Offline validation passed. The
 installed trial still uses the previous build. See the [review follow-up](.agent/evidence/deskdive-window-workflow/SAFETY_REVIEW.md).
+
+The hardened #483 trial failed safely at post_multiple_layer_zero before
+accepting its first sample. [Trial evidence](.agent/evidence/deskdive-window-workflow/SAFETY_REVIEW.md)
+supersedes the earlier pending-installation status. The PR remains draft.

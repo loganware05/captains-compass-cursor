@@ -94,3 +94,10 @@ Iteration 15, 2026-12-30. 15/15 iterations, 8/10 failed cycles, estimated
 98/120 active minutes and $0 incremental. Independent review follow-up,
 45 focused Python tests, native checks and three inert launch scenarios
 passed. Stop at the iteration limit. No live capture was performed.
+
+Captain approved one supervised validation cycle. Starting usage 15/16
+iterations, 8/10 failed cycles, 98/120 active minutes and $0 incremental.
+
+Iteration 16, 2026-12-30. 16/16 iterations, 9/10 failed cycles, estimated
+103/120 active minutes and $0 incremental. Hardened trial refused first
+sample at post_multiple_layer_zero. Cleanup verified. Budget stop.

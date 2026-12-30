@@ -155,3 +155,15 @@ counts and transient-window checks offline. Preserve the verified install.
 
 Paused at 15 iterations. The new build needs separate supervised
 validation before replacing the previously tested installation.
+
+### Fifth Captain-approved extension · 2026-12-30
+
+One supervised validation cycle (16 cumulative) for the hardened helper
+and launcher. Keep 10 failed cycles, 120 active minutes and $0 incremental
+spend. Preserve the previous verified installation for rollback.
+
+### Supervised validation stop
+
+Iteration 16 did not complete. The hardened build refused multiple
+visible layer-zero surfaces after the first request. Keep the draft
+gated and pause pending the Captain decision in the sixth stop report.
