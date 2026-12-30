@@ -53,7 +53,7 @@
 2026-12-29 | iteration 12 | First granted trial discarded a stale frame. No delivery.
 2026-12-29 | iteration 13 | Three fresh pairs and isolation, denial and recovery passed. Physical stop trial timed out.
 
-2026-12-29 | iteration 14 | User-timed stop trial recorded stopped. Human confirmation pending.
+2026-12-29 | iteration 14 | User-timed stop trial recorded stopped. Captain confirmed banner visibility and immediate closure on double Escape.
 
 ## Stop condition
 

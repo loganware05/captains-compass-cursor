@@ -205,6 +205,9 @@ On a user-timed second attempt the stop scenario reported stopped and
 exit 4 after both frames were accepted. This is evidence of termination.
 The aggregate HUD, monitor and pattern flags are false for every interrupted
 run by construction. The exit code alone cannot distinguish double Escape
-from any other fixture termination. Physical keypress, latency and visual
-legibility require Captain confirmation. No fixture process or temporary
+from any other fixture termination. The Captain confirmed clicking Start, seeing
+the Guide banner and pressing Escape twice. The test window closed
+immediately by direct observation. This verifies the focused fixture's
+physical stop and banner visibility. No elapsed time was measured, and
+readability and clipping were not separately assessed. No fixture process or temporary
 pilot job remained. No global input privileges were granted by the pilot.

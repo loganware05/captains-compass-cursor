@@ -31,4 +31,5 @@ Revision 3 live tests. A stale frame was discarded. Fresh selections passed
 three consecutive pairs, all four window isolation scenarios, Settings
 denial and recovery. No change to the tested binary or its permission scope.
 The user-timed stop trial reported stopped after two accepted frames.
-Await human confirmation before marking the physical stop verified.
+Captain confirmed the Guide banner appeared and double Escape immediately
+closed the focused test window. This verifies the local stop only.
