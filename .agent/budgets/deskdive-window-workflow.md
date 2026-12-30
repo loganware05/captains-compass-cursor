@@ -54,3 +54,8 @@ Estimated 70 active minutes, excluding overnight inactivity. $0 incremental.
 Native and 34 Python tests passed. Live screenshot refused missing or
 ambiguous sample attachments. The second launch refused a nonempty
 document before capture. Installed helper verified for a clean retry.
+
+Iteration 9, 2026-12-30. 9/9 iterations and 7/7 failed cycles. Estimated
+76/120 active minutes cumulative, $0 incremental spend. Direct attended
+retry using the same installed helper returned ax_binding before any frame
+request. No helper process or temporary job remained. Stopped at both limits.

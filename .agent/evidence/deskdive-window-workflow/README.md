@@ -50,3 +50,7 @@ reported frame_attachments (1 requested, 0 accepted). The next launch
 reported ax_not_empty before capture (0 requested). Neither reached
 confirmation. A separate attended stream trial was prepared against the
 same signed binary and grants.
+
+The subsequent attended retry returned ax_binding, 0 requested, 0 accepted
+and confirmed false. It did not reach frame acquisition. No remaining
+helper process or temporary job was observed. See the third budget stop.

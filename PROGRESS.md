@@ -177,3 +177,7 @@ Keep the integration in draft pending live confirmation.
 The isolated retest passed selection and Start. The first frame was
 rejected as stale (1 requested, 0 accepted). The extended budget is
 exhausted. See the second stop in the linked report.
+
+The screenshot path lacked a usable attachment dictionary. The isolated
+retry stopped before capture at ax_binding. Confirmation remains unverified.
+Work paused at the third budget stop on 2026-12-30.

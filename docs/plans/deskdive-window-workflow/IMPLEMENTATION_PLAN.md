@@ -120,3 +120,8 @@ validation cycles (9 and 7 cumulative). Preserve the 120-minute limit,
 zero incremental spend and all isolation and stop requirements. Diagnose
 the first-frame refusal using only bounded reason codes, test offline,
 and retry the attended TextEdit exercise.
+
+### Third execution stop
+
+Paused 2026-12-30 at 9 iterations and 7 failed validation cycles. The
+latest trial stopped before sampling at ax_binding. Captain decision pending.

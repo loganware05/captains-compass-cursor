@@ -76,3 +76,25 @@ Preserve the one-window restriction and discard any unverified frame.
 
 Captain approved resumption with two additional iterations and two
 additional failed validation cycles on 2026-12-29.
+
+## Third stop · 2026-12-30
+
+Approved limits reached with 9/9 iterations and 7/7 failed validation
+cycles. Estimated 76 active minutes of 120, excluding overnight inactivity.
+Estimated incremental API cost $0.
+
+At a640e7e, native and 34 focused Python tests passed. The first screenshot
+had no usable single attachment dictionary (frame_attachments, 1 requested,
+0 accepted). Another session stopped at ax_not_empty before capture.
+A fresh attended retry with the same reviewed build reached ax_binding.
+The failing check covers AX bounds acquisition and equality or focused
+editor window membership. No frames were requested on this retry, so
+the stream path and confirmation remain unverified. No residual job
+or process was found. No privileges were altered by the retry launcher.
+
+Keep draft #484. Last fixture-tested commit a640e7e. No verified live
+completion yet. Rollback checkpoint rollback/pre-window-guide-483.
+Pending Captain decision. Recommend a metadata-only diagnostic that
+distinguishes unreadable bounds, unequal geometry and editor membership
+before another capture trial. Preserve all refusals and keep both old
+display paths disabled.
