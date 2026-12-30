@@ -160,3 +160,6 @@ rollback/pre-window-guide-483 checkpoint.
 The failure is correlated with a short-lived surface. Its trusted origin
 is unverified. Keep #484 in draft. Captain decision pending on further
 design work. No capture exception or automated retry is authorized here.
+
+The Captain approved a design review only. See [capture lifecycle review](CAPTURE_DESIGN.md).
+The iteration limit remains in force pending a separate fixture decision.

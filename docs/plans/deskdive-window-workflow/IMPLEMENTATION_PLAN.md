@@ -181,3 +181,40 @@ additional grants, or changes to capture acceptance.
 Both metadata iterations completed at 18/18. No capture rule changed.
 See the seventh stop report and TRANSIENT_DIAGNOSTIC.md. Further design
 work requires a new Captain decision.
+
+### Captain-approved design review · 2026-12-30
+
+The [capture lifecycle review](../../../.agent/evidence/deskdive-window-workflow/CAPTURE_DESIGN.md)
+found no documented signal that authenticates the extra window. Keep the
+current refusal. This review did not authorize a new build or trial.
+
+### Proposed fixture comparison · awaiting Captain approval
+
+Limit the next step to #483 on the existing feature worktree. Record the
+starting commit as a rollback checkpoint. Use a separate budget ledger
+for `deskdive-fixture-comparison` with three iterations, one failed
+validation cycle, 30 active minutes and $0 incremental spend. Stop at
+the first limit and record a stop report. The original 18 iterations
+remain closed. A measured unsupported API is a result and ends the
+candidate experiment immediately.
+
+1. Build a fixture-only diagnostic using the existing synthetic window,
+   with no production command or adapter changes. Test the metadata
+   classifier and rejection paths offline before requesting pixels.
+2. In nswindowtest only, compare one existing one-frame stream control
+   and one screenshot sample-buffer request in separately started,
+   attended fixture sessions. Require existing grants and matching
+   fixture identity. Stop on unavailable permissions or identity drift.
+   Follow the review's observation and disposal rules. No TextEdit,
+   automatic retries, installation over existing helpers or new grants.
+3. Review the aggregate evidence and adversarial tests. Document either
+   rejection, insufficient evidence or eligibility for a separately
+   approved integration plan. Remove temporary diagnostic artifacts and
+   verify installed hashes and grants were untouched. Keep #484 in draft.
+
+Acceptance requires a reproducible offline test result, a recorded
+decision under the review's gates and a verified cleanup. A blocked
+attended check stays explicitly unverified. No fixture outcome authorizes
+a live Guide change. Roll back by removing only the isolated diagnostic
+build and reverting its scoped commits. Preserve the private backup,
+installed e633123 and rollback/pre-window-guide-483.
