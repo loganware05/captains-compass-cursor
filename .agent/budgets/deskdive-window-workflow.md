@@ -72,3 +72,8 @@ Iteration 11, 2026-12-30. 11/12 iterations, 8/10 failed cycles.
 Estimated 86/120 active minutes cumulative, $0 incremental. Native tests
 and 34 Python tests passed. Live doctor 1/1 and Guide 2/2 confirmed.
 No residual helper jobs or processes. Attended completion objective met.
+
+Iteration 12, 2026-12-30. 12/12 iterations, 8/10 failed cycles, estimated
+93/120 active minutes and $0 incremental API spend. All four safety trials
+passed. Offline review reproduced two hardening findings. Stop at the
+iteration limit. No further implementation or validation in this cycle.

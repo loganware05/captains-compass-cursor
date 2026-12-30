@@ -188,3 +188,7 @@ First verified live TextEdit completion in the isolated account. Guide
 accepted two of two requested frames and recorded explicit confirmation.
 No helper jobs or processes remained. The draft remains scoped to the
 attended exercise. No stock pilot score change.
+
+DeskDive #483 passed all four attended cancellation and timeout checks.
+The [final safety review](.agent/evidence/deskdive-window-workflow/SAFETY_REVIEW.md)
+records cleanup and result integrity findings. #484 remains draft.

@@ -138,3 +138,9 @@ failures and minimize repeated capture and manual setup during the trial.
 
 Iteration 11 passed the supervised TextEdit exercise (2/2 confirmed).
 Keep the draft gated pending separate live cancellation and timeout checks.
+
+### Final supervised safety review · 2026-12-30
+
+Both physical cancellation routes, Stop before Start and automatic timeout
+passed. See .agent/evidence/deskdive-window-workflow/SAFETY_REVIEW.md.
+Keep the draft gated for the remaining findings. Paused at 12 iterations.

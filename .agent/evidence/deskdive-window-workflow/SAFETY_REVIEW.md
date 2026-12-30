@@ -1,0 +1,75 @@
+# Final safety review for the supervised TextEdit trial
+
+Reviewed 2026-12-30 against 64d9c55, including independent Gemini Helium
+review. The installed Guide digest matched the successful local build.
+The adapter matched the reviewed copy. The checks used the same signed
+helper, with no change to permissions. All four attended safety trials
+passed. Keep #484 in draft pending cleanup and report validation fixes.
+This review does not clear general desktop capture or unattended use.
+
+## Observed results
+
+The Captain exercised the physical controls and reported all four
+closures. The launcher required CLI exit 2, a Guide-stage result, the
+expected reason and counts, confirmed false, and no remaining helper
+or temporary launchd job. Each run included a fresh fixture self-check.
+The user left one disposable blank document open and entered no text.
+
+| Trial | Reason | Accepted / requested | Confirmed | Cleanup |
+| --- | --- | --- | --- | --- |
+| Stop before Start | stopped | 0/0 | false | clean |
+| Double Escape after Start with TextEdit focused | stopped | 1/1 | false | clean |
+| Stop button after Start | stopped | 1/1 | false | clean |
+| Leave TextEdit focused until automatic timeout | timeout | 1/1 | false | clean |
+
+The measured timeout was approximately 59.39 seconds from first observed
+helper process to disappearance, sampled about every 150 ms with a
+monotonic clock. The normal timer is 59 seconds from helper startup.
+This was a native timeout report, not an outer launcher timeout. The
+measurement excludes fixture startup. No key-to-exit latency was measured.
+A separate final check found no matching helper, fixture process or job.
+The two cancellation routes emit the same reason. Route attribution
+comes from the attended sequence and Captain report.
+
+The native Guide test binary and 43 focused Python tests passed (14
+window, 20 stock DeskDive, 6 launcher, 3 fixture runner). Separate offline
+fault probes reproduced two issues below. They launched no desktop jobs.
+
+## Findings and required follow-up
+
+1. **Launch cleanup.** The bootstrap call in window.py precedes the
+   cleanup block. Simulating a bootstrap timeout observed only bootstrap,
+   with no bootout attempt. A job registered before a lost reply could
+   remain loaded. A bootout error can also mask the original outcome.
+   Handle ambiguous registration, remove only the exact owned job, and
+   independently verify absence. Test failed registration, lost reply and
+   failed cleanup. No leak was observed in the attended trials.
+2. **Result integrity.** The Guide caps requests at two. The Python
+   parser accepted a synthetic successful 3/3 report. Enforce the actual
+   two-frame contract and reject impossible confirmations. Distinguish
+   missing helper output and signal termination from a missing install
+   or session timeout. No real session reported more than two requests.
+3. **Window inventory.** The 400 ms interval follows stream stop. Focus,
+   process identity and the sole accessible document are checked in that
+   interval. The full ScreenCaptureKit inventory is checked afterward.
+   A transient surface absent from Accessibility may appear and disappear
+   between inventories. The earlier extra surfaces remain unexplained.
+   Keep the dedicated single-window filter and restrictive target checks.
+   Establish transient behavior before expanding access.
+
+## Boundaries
+
+The tested cancellation points were before Start and at the typing
+prompt, after baseline capture had stopped. Termination inside a pending
+native capture relies on process exit and was not verified here. The
+watchdog uses a PID without process birth and repeated sleeps. The normal
+timeout result does not prove a strict deadline under scheduler stalls,
+sleep or a blocked main thread. Global Escape depends on macOS event
+delivery. The independent Stop button and preflight remain necessary.
+The private manifest assumes a trusted local account. The direct IP
+sandbox is not complete IPC isolation. No input injection, OCR, display
+fallback, model routing or saved screenshots were used.
+
+Rollback and helper-specific permission removal are documented in
+docs/guides/deskdive-window-workflow.md. Keep the isolated account and
+grants unchanged unless the Captain requests removal.

@@ -77,3 +77,9 @@ stored in evidence. Native tests and all 34 focused Python tests passed.
 This is one successful supervised exercise. The Guide relies on user
 confirmation of the actual spelling. Live post-Start physical cancellation,
 timeout and broader app compatibility remain outside this result.
+
+### Final attended safety verification
+
+All four controls passed on 64d9c55, including an approximately 59.39 s
+native timeout. See the [safety review](SAFETY_REVIEW.md) for scope,
+remaining cleanup and report-validation issues, and test limitations.

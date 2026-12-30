@@ -7,3 +7,6 @@ Guide validation in progress. No isolated TextEdit account confirmed.
 Independent review addressed in the draft. See the evidence record for
 the remaining live checks. No real application or desktop capture enabled
 on the development account.
+
+Final review of 64d9c55 completed. Four attended checks passed. The
+iteration cap was reached. See SAFETY_REVIEW.md in the evidence directory.
