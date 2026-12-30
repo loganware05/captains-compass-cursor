@@ -45,12 +45,14 @@ class WindowWorkflowTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             w.parse(good, 0, "doctor")
         guide = dict(
-            source="window", requested=3, accepted=3, confirmed=True, reason="ok"
+            source="window", requested=2, accepted=2, confirmed=True, reason="ok"
         )
         self.assertTrue(w.parse(guide, 0, "guide")["confirmed"])
         for change in (
             dict(confirmed=False),
             dict(confirmed=1),
+            dict(requested=1, accepted=1),
+            dict(requested=3, accepted=3),
             dict(requested=121),
             dict(reason="private"),
         ):
@@ -58,6 +60,15 @@ class WindowWorkflowTests(unittest.TestCase):
                 w.parse(dict(guide, **change), 0, "guide")
         stopped = dict(guide, reason="stopped", confirmed=False)
         self.assertFalse(w.parse(stopped, 4, "guide")["ok"])
+        for n in (0, 1, 2):
+            for m in range(max(0, n - 1), n + 1):
+                self.assertFalse(
+                    w.parse(dict(stopped, requested=n, accepted=m), 4, "guide")["ok"]
+                )
+        with self.assertRaises(ValueError):
+            w.parse(dict(stopped, requested=3), 4, "guide")
+        with self.assertRaises(ValueError):
+            w.parse(dict(stopped, requested=2, accepted=0), 4, "guide")
 
     def test_reviewed_install(self):
         with tempfile.TemporaryDirectory() as temp, patch.object(
@@ -122,9 +133,13 @@ class WindowWorkflowTests(unittest.TestCase):
 
         calls = []
 
+        job_path = None
+
         def ctl(argv, **opts):
+            nonlocal job_path
             calls.append(argv[1])
             if argv[1] == "bootstrap":
+                job_path = argv[-1]
                 job = plistlib.loads(Path(argv[-1]).read_bytes())
                 args = job["ProgramArguments"]
                 self.assertEqual(args[:2], ["/usr/bin/env", "-i"])
@@ -132,7 +147,13 @@ class WindowWorkflowTests(unittest.TestCase):
                 self.assertNotIn("GUIDE_FIXTURE=clean", args)
                 self.assertIn(w.SANDBOX, args)
                 Path(job["StandardOutPath"]).write_bytes(report)
-            return SimpleNamespace(stdout=b"last exit code = 0\n")
+            if argv[1] == "bootout":
+                job_path = None
+            elif job_path is None:
+                raise subprocess.CalledProcessError(113, argv)
+            return SimpleNamespace(
+                stdout=f"path = {job_path}\nlast exit code = 0\n".encode()
+            )
 
         with tempfile.TemporaryDirectory() as temp, patch.object(
             subprocess, "run", side_effect=ctl
@@ -149,9 +170,10 @@ class WindowWorkflowTests(unittest.TestCase):
             ).encode()
             self.assertTrue(w.launch(binary, "guide")["confirmed"])
             report = b"malformed"
-            with self.assertRaises(ValueError):
-                w.launch(binary, "guide")
-            self.assertEqual(calls, ["bootstrap", "print", "bootout"] * 2)
+            self.assertEqual(w.launch(binary, "guide")["reason"], "verification_failed")
+            self.assertEqual(
+                calls, ["bootstrap", "print", "print", "bootout", "print"] * 2
+            )
             self.assertEqual(list(Path(temp).iterdir()), [])
 
     def test_selection_reasons_are_guide_only(self):
@@ -173,3 +195,70 @@ class WindowWorkflowTests(unittest.TestCase):
                 w.parse(dict(fixture, reason=reason), 4, "doctor")
         with self.assertRaises(ValueError):
             w.parse(dict(guide, reason="window_title:private"), 4, "guide")
+
+    @unittest.skipUnless(os.name == "posix", "launchd protocol")
+    @patch("time.sleep")
+    def test_registration_and_removal_faults(self, _):
+        for case, reason, removals in [
+            ("lost", "timeout", 1),
+            ("delayed", "timeout", 1),
+            ("rejected", "launch_failed", 0),
+            ("foreign", "cleanup_failed", 0),
+            ("denied", "cleanup_failed", 0),
+            ("signal", "helper_signaled", 1),
+            ("missing", "missing_report", 1),
+            ("lost_removal", "missing_report", 1),
+            ("retry", "missing_report", 2),
+            ("stuck", "cleanup_failed", 2),
+        ]:
+            with self.subTest(case=case), tempfile.TemporaryDirectory() as tmp:
+                path = None
+                service = None
+                prints = removed = 0
+
+                def ctl(argv, **kwargs):
+                    nonlocal path, service, prints, removed
+                    if argv[1] == "bootstrap":
+                        path = argv[-1]
+                        service = (
+                            argv[2] + "/local.northstar.window." + path.parent.name
+                        )
+                        if case == "rejected":
+                            path = None
+                            raise subprocess.CalledProcessError(5, argv)
+                        if case in ("lost", "delayed", "foreign", "denied"):
+                            raise subprocess.TimeoutExpired(argv, 4)
+                    else:
+                        self.assertEqual(argv[2], service)
+                        if argv[1] == "print":
+                            prints += 1
+                            if case == "denied":
+                                raise subprocess.CalledProcessError(1, argv)
+                            if not path or (case == "delayed" and prints == 1):
+                                raise subprocess.CalledProcessError(113, argv)
+                            owner = "/foreign" if case == "foreign" else str(path)
+                            state = (
+                                "last terminating signal = Killed: 9"
+                                if case == "signal"
+                                else "last exit code = 4"
+                            )
+                            return SimpleNamespace(
+                                stdout=f"\tpath = {owner}\n\t{state}\n".encode()
+                            )
+                        self.assertEqual(argv[1], "bootout")
+                        removed += 1
+                        if case == "stuck" or (case == "retry" and removed == 1):
+                            raise subprocess.CalledProcessError(5, argv)
+                        path = None
+                        if case == "lost_removal":
+                            raise subprocess.TimeoutExpired(argv, 4)
+                    return SimpleNamespace(stdout=b"")
+
+                with patch.object(subprocess, "run", side_effect=ctl):
+                    report = w.launch(Path(tmp) / w.GUIDE, "guide")
+                self.assertFalse(report["ok"])
+                self.assertEqual(report["reason"], reason)
+                self.assertEqual(removed, removals)
+                if case == "stuck":
+                    self.assertEqual(report["session_reason"], "missing_report")
+                self.assertEqual(list(Path(tmp).iterdir()), [])

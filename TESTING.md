@@ -1238,3 +1238,9 @@ Run `PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=. python3 -m unittest discover -s test
 Run `python3 -B -m unittest discover -s tests/orchestrator -p 'test_window*.py'`
 and repeat with `test_deskdive*.py`. See the [macOS runbook](docs/guides/deskdive-window-workflow.md)
 for the native build, fixture checks and isolated trial.
+
+For #483 hardening, run the window workflow tests on a host without
+desktop grants. They inject launchctl failures and do not capture frames.
+The native GuideTests target in the macOS runbook injects transient
+surfaces at each post-stream observation and checks immediate refusal.
+A new signed build still requires an attended trial in the isolated account.

@@ -12,7 +12,7 @@ import ScreenCaptureKit
       fatalError("unexpected error")
     }
   }
-  static func main() throws {
+  @MainActor static func main() async throws {
     precondition(ns_textedit() == 1)
     precondition(verified_birth(getpid(), "/wrong", "wrong") == 0)
     for n in 0...2 {
@@ -118,6 +118,47 @@ import ScreenCaptureKit
       Target(pid: 1, birth: 3, id: 4, frame: .zero, scale: 2, display: 6),
       Target(pid: 1, birth: 3, id: 4, frame: .zero, scale: 1, display: 5),
     ] { precondition(changed != base) }
+    try Exercise.checkInventory(target: 4, visible: [(4, 0)])
+    rejected(.post_window_lost) { try Exercise.checkInventory(target: 4, visible: [(5, 0)]) }
+    rejected(.post_multiple_layer_zero) {
+      try Exercise.checkInventory(target: 4, visible: [(4, 0), (5, 0)])
+    }
+    for index in 0..<5 {
+      var calls = 0
+      var pauses = 0
+      do {
+        try await Exercise.verifyAfterCapture(
+          base, stream: true,
+          snapshot: {
+            defer { calls += 1 }
+            let visible: [(CGWindowID, Int)] = calls == index ? [(4, 0), (5, 8)] : [(4, 0)]
+            try Exercise.checkInventory(target: 4, visible: visible)
+            return base
+          }, pause: { pauses += 1 })
+        fatalError("transient surface accepted")
+      } catch Block.post_multiple_surfaces {
+        precondition(calls == index + 1 && pauses == index)
+      }
+    }
+    for stream in [true, false] {
+      var calls = 0
+      var pauses = 0
+      try await Exercise.verifyAfterCapture(
+        base, stream: stream,
+        snapshot: {
+          calls += 1
+          return base
+        }, pause: { pauses += 1 })
+      precondition(calls == (stream ? 5 : 1) && pauses == calls - 1)
+    }
+    do {
+      try await Exercise.verifyAfterCapture(
+        base, stream: true,
+        snapshot: {
+          Target(pid: 1, birth: 3, id: 8, frame: .zero, scale: 2, display: 5)
+        }, pause: {})
+      fatalError("replaced target accepted")
+    } catch Block.binding_changed {}
     print("Guide policy, identity, freshness and Escape checks passed")
   }
 }

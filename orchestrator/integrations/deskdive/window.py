@@ -128,11 +128,17 @@ def parse(data, code, action):
     )
     require(all(type(data[key]) is bool for key in flags))
     n, m = data["requested"], data["accepted"]
-    require(type(n) is int and type(m) is int and 0 <= m <= n <= (120 if guide else 2))
+    require(
+        type(n) is int
+        and type(m) is int
+        and 0 <= m <= n <= (1 if action == "doctor" else 2)
+    )
     passed = data["reason"] == "ok"
     require(code == (0 if passed else 4))
     if guide:
-        require(data["confirmed"] == passed and (not passed or n == m >= 2))
+        # Sampling is sequential. A refusal can leave at most one unaccepted frame.
+        require(n - m <= 1)
+        require(data["confirmed"] == passed and (not passed or n == m == 2))
     elif passed:
         check = action == "self-check"
         require(
@@ -149,6 +155,54 @@ def parse(data, code, action):
         accepted=m,
         **{k: data[k] for k in flags},
     )
+
+
+def _cleanup(ctl, service, job, registered):
+    """Reconcile even a lost bootstrap reply. Only remove our private plist."""
+    expected = os.fsencode(job)
+    removals = 0
+    for attempt in range(5):
+        if attempt:
+            time.sleep(0.1)
+        try:
+            state = ctl("print", service)
+        except subprocess.CalledProcessError as exc:
+            # launchctl's service-not-found status. On ambiguous bootstrap,
+            # give a possibly pending registration another chance to appear.
+            if exc.returncode == 113 and (registered or attempt >= 2):
+                return True
+            continue
+        except (OSError, subprocess.TimeoutExpired):
+            continue
+        paths = re.findall(rb"^[ \t]*path = (.+)$", state, re.M)
+        if paths != [expected] or removals >= 2:
+            return False
+        try:
+            removals += 1
+            ctl("bootout", service)
+        except (OSError, subprocess.SubprocessError):
+            # A lost bootout reply is also ambiguous. Recheck before retrying.
+            pass
+    return False
+
+
+def _wait_for_report(ctl, service, output, action):
+    deadline = time.monotonic() + (65 if action == "guide" else 30)
+    while time.monotonic() < deadline:
+        time.sleep(0.2)
+        state = ctl("print", service)
+        if re.search(rb"^\s*last terminating signal = ", state, re.M):
+            return result("helper_signaled", stage=action)
+        match = re.search(rb"^\s*last exit code = (\d+)$", state, re.M)
+        if match:
+            try:
+                if not output.stat().st_size:
+                    return result("missing_report", stage=action)
+                report = read(output)
+            except FileNotFoundError:
+                return result("missing_report", stage=action)
+            return parse(report, int(match[1]), action)
+    return result("timeout", stage=action)
 
 
 def launch(binary, action):
@@ -199,21 +253,25 @@ def launch(binary, action):
                 stderr=subprocess.DEVNULL,
             ).stdout
 
-        ctl("bootstrap", domain, job)
+        service = domain + "/" + label
+        registered = False
         try:
-            deadline = time.monotonic() + (65 if action == "guide" else 30)
-            while time.monotonic() < deadline:
-                time.sleep(0.2)
-                match = re.search(
-                    rb"^\s*last exit code = (\d+)$",
-                    ctl("print", domain + "/" + label),
-                    re.M,
-                )
-                if match:
-                    return parse(read(output), int(match[1]), action)
-            return result("timeout")
+            ctl("bootstrap", domain, job)
+            registered = True
+            outcome = _wait_for_report(ctl, service, output, action)
+        except subprocess.TimeoutExpired:
+            outcome = result("timeout", stage=action)
+        except (OSError, subprocess.SubprocessError):
+            outcome = result("launch_failed", stage=action)
+        except (ValueError, RecursionError):
+            outcome = result("verification_failed", stage=action)
         finally:
-            ctl("bootout", domain + "/" + label)
+            cleared = _cleanup(ctl, service, job, registered)
+        if not cleared:
+            return result(
+                "cleanup_failed", stage=action, session_reason=outcome["reason"]
+            )
+        return outcome
 
 
 def run(action):

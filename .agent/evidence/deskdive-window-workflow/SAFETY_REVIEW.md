@@ -73,3 +73,31 @@ fallback, model routing or saved screenshots were used.
 Rollback and helper-specific permission removal are documented in
 docs/guides/deskdive-window-workflow.md. Keep the isolated account and
 grants unchanged unless the Captain requests removal.
+
+## Hardening follow-up · 2026-12-30
+
+The review above describes 64d9c55. Follow-up changes address the three
+findings in source. The previously provisioned helper remains unchanged.
+
+- The launcher reconciles registration on failure, timeout or normal
+  completion. It matches the exact private plist, limits removal attempts
+  and verifies absence. An unverifiable cleanup fails the operation.
+  Offline tests covered delayed registration, wrong owner path, denied
+  lookup, signal exit, missing output and stuck removal. On this Mac,
+  launchd reported status 113 after removal. Three inert jobs running
+  the system true executable verified normal cleanup and simulated lost
+  registration and removal replies. The injected timeout came after
+  launchctl completed. These tests cannot rule out arbitrarily late
+  registration, abrupt launcher death or host failure.
+- The adapter rejected 3/3 success and accepted 2/2 confirmed. The helper
+  retains its independent two-request ceiling.
+- The new stream path repeats full inventory checks five times. Synthetic
+  tests injected an extra visible surface at each observation in turn and
+  verified immediate rejection. Tests also covered target replacement,
+  disappearance, a second layer-zero window and stable observations.
+  This closes the deliberate 400 ms inventory gap. It cannot establish
+  continuous visibility or identify the original transient surfaces.
+
+The new signed build passed offline checks. The prior attended completion,
+Stop, Escape and timeout results apply only to the earlier installed build.
+Keep the PR in draft pending live retesting. No production clearance.

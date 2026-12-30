@@ -35,6 +35,26 @@ struct Exercise {
     guard index == visible.lastIndex(of: true) else { throw Block.window_multiple }
     return index
   }
+  static func checkInventory(target: CGWindowID, visible: [(id: CGWindowID, layer: Int)]) throws {
+    guard visible.contains(where: { $0.id == target }) else { throw Block.post_window_lost }
+    guard visible.count == 1 else {
+      throw visible.filter({ $0.layer == 0 }).count > 1
+        ? Block.post_multiple_layer_zero : Block.post_multiple_surfaces
+    }
+  }
+
+  // No retry on ambiguity. A failed observation invalidates the entire sample.
+  @MainActor static func verifyAfterCapture(
+    _ original: Target, stream: Bool,
+    snapshot: () async throws -> Target,
+    pause: () async throws -> Void = { try await Task.sleep(for: .milliseconds(100)) }
+  ) async throws {
+    for index in 0..<(stream ? 5 : 1) {
+      if index > 0 { try await pause() }
+      guard try await snapshot() == original else { throw Block.binding_changed }
+    }
+  }
+
   static func needsSample(started: Bool, accepted: Int, selected: Bool) -> Bool {
     started && (accepted == 0 || (accepted == 1 && selected))
   }
@@ -270,14 +290,9 @@ struct Exercise {
       true, onScreenWindowsOnly: false)
     let windows = content.windows.filter { $0.owningApplication?.processID == pid }
     if afterCapture, let target {
-      let visible = windows.filter { $0.isOnScreen }
-      guard visible.contains(where: { $0.windowID == target.id }) else {
-        throw Block.post_window_lost
-      }
-      if visible.count > 1 {
-        throw visible.filter({ $0.windowLayer == 0 }).count > 1
-          ? Block.post_multiple_layer_zero : Block.post_multiple_surfaces
-      }
+      try Exercise.checkInventory(
+        target: target.id,
+        visible: windows.filter { $0.isOnScreen }.map { ($0.windowID, Int($0.windowLayer)) })
     }
     let w = windows[try Exercise.visibleIndex(windows.map { $0.isOnScreen })]
     guard w.windowID != 0, w.windowLayer == 0 else { throw Block.window_auxiliary }
@@ -327,17 +342,12 @@ struct Exercise {
     requested += 1
     config.pixelFormat = kCVPixelFormatType_32BGRA
     let digest = try await Self.activity(filter, config, stream: useStream)
-    // Continue checking focus, process birth and the single AX window during
-    // teardown. No pixels are requested or accepted during this interval.
-    if useStream {
-      for _ in 0..<4 {
-        guard try identity() == (binding.pid, binding.birth) else { throw Block.binding_identity }
-        try document(binding.pid, frame: binding.frame)
-        try await Task.sleep(for: .milliseconds(100))
-      }
-    }
-    let (after, _) = try await snapshot(afterCapture: true)
-    guard binding == after else { throw Block.binding_changed }
+    try await Exercise.verifyAfterCapture(
+      binding, stream: useStream,
+      snapshot: {
+        let (after, _) = try await self.snapshot(afterCapture: true)
+        return after
+      })
     if let previous, previous != digest { changed = true }
     previous = digest
     accepted += 1

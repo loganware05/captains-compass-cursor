@@ -114,3 +114,4 @@ in draft. Rollback checkpoint rollback/pre-window-guide-483.
 Captain decision pending for any further implementation. Recommend a
 focused offline hardening cycle before another live trial. No permission
 refresh or new account setup is required for the completed checks.
+Captain approved three more iterations on 2026-12-30 for offline hardening.

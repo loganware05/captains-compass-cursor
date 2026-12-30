@@ -192,3 +192,10 @@ attended exercise. No stock pilot score change.
 DeskDive #483 passed all four attended cancellation and timeout checks.
 The [final safety review](.agent/evidence/deskdive-window-workflow/SAFETY_REVIEW.md)
 records cleanup and result integrity findings. #484 remains draft.
+
+## DeskDive #483 hardening · 2026-12-30
+
+Launcher cleanup now checks ownership and absence, and success requires
+exactly two Guide frames. The native helper checks full window inventories
+at five points after a stream sample. Offline validation passed. The
+installed trial still uses the previous build. See the [review follow-up](.agent/evidence/deskdive-window-workflow/SAFETY_REVIEW.md).

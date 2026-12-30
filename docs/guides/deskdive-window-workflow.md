@@ -162,10 +162,31 @@ callbacks, then successful shutdown. The frame freshness limit is one
 second. Shutdown has a separate three-second deadline. A stop error or
 timeout discards the result and ends the trial.
 
-After each stream stops, Guide rechecks focus, process birth and the sole
-accessible document every 100 ms over a 400 ms interval before the final
-window inventory. The sample remains unaccepted until the same verified
-window passes every check. No extra frame is requested during teardown.
+After each stream stops, the hardened build takes a full inventory
+immediately and four more times with a 100 ms pause between checks.
+Each observation checks the target binding, window inventory, protected
+overlaps, focus, process identity and accessible document. An observed
+mismatch ends the trial immediately, even if a later check would pass.
+No additional frames are requested during verification. This is discrete
+sampling. A surface that appears and disappears entirely between checks
+may go undetected. The single-window capture filter remains mandatory.
+
+Guide success requires exactly two requested and accepted frames and
+explicit confirmation. Any other successful count is invalid. A missing
+or empty output file produces `missing_report`. A reported terminating
+signal produces `helper_signaled`.
+
+The launcher checks the exact private plist path before unloading a job
+and checks for absence afterward. If cleanup cannot be verified, the
+result is `cleanup_failed`, even when the session itself succeeded.
+`session_reason` preserves the underlying outcome. Stop testing and inspect
+the exact launchd job before manual cleanup. Never remove a job based on
+a matching name prefix alone.
+
+The previously provisioned build has the older inventory schedule and
+launcher. Rebuild and verify the changed helper and adapter before using
+the new behavior in a live trial. Keep the installed copy separate until
+the new build is reviewed and ready for supervised retesting.
 
 On the provisioned test account, use Stream Trial.command for another
 attended run of the unchanged signed build. Test Guide.command includes

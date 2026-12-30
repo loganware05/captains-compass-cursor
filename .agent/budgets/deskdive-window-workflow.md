@@ -77,3 +77,15 @@ Iteration 12, 2026-12-30. 12/12 iterations, 8/10 failed cycles, estimated
 93/120 active minutes and $0 incremental API spend. All four safety trials
 passed. Offline review reproduced two hardening findings. Stop at the
 iteration limit. No further implementation or validation in this cycle.
+
+Captain approved three more iterations. Resume at 12/15 iterations,
+8/10 failed cycles, 93/120 active minutes and $0 incremental spend.
+
+Iteration 13, 2026-12-30. 13/15 iterations, 8/10 failed cycles, estimated
+95/120 active minutes, $0 incremental. Python tests and inert launchd
+cleanup checks passed, including a simulated lost bootstrap reply.
+
+Iteration 14, 2026-12-30. 14/15 iterations, 8/10 failed cycles, estimated
+97/120 active minutes, $0 incremental. Signed offline build and native
+transient tests passed. 44 focused Python tests, doctor, and three
+inert launchd scenarios passed. No permissions or installed files changed.
