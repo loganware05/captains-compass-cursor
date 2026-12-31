@@ -5,6 +5,10 @@ set -euo pipefail
 usage() {
   cat <<'USAGE'
 Usage: install.sh [--force] <target-repo-path>
+       install.sh --with-cooperative PRODUCT | --cooperative-only PRODUCT
+
+Cooperative guidance is optional. Only explicit kit commands manage the offline
+kit. See docs/PRODUCT_ONBOARDING.md for prerequisites and removal.
 
 Install NorthStar (Captain's Compass) workflow package into a product Git
 repository: .cursor Skills/rules/agents, memory doc templates (if missing),
@@ -22,6 +26,16 @@ Example:
   ./scripts/install.sh ~/Projects/my-app
 USAGE
 }
+
+# Dispatch before ordinary parsing or any product checks.
+for arg in "$@"; do
+  case "$arg" in
+    --*cooperative*)
+      script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
+      exec python3 -I -B -S "$script_dir/cooperative_kit.py" install "$@"
+      ;;
+  esac
+done
 
 FORCE=0
 TARGET=""

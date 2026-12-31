@@ -1,0 +1,21 @@
+[
+  {
+    "files": {
+      "CONTRACT.md": "d1e774b3b78a1945281945968428dd27879657f33d75268298046d1c392e6bd0",
+      "README.md": "a5bbb95a6c8473e58813a2e4cddcba04b0c966dcaeef8a7e5a933dccdd15a1a5",
+      "conformance.py": "310dcd81a7357f1ddfbb51708d954c2a345c20a42eadb1a459a6baa781f8b35a",
+      "contract.py": "001e4789ca27199ac924043121cdd0da5b615e0b7c47740c255eb6e5f5e886a4",
+      "demo.py": "f6ac2a57929418c5d28e6f8bc4b8153aefa8a9aeb014ade9d760b78a81fcc8a1",
+      "invalid.json": "46eaf4bab615179c79b3e7a57359f6c08191d5009a72a79f6ae23dda3c987520",
+      "invalid.jsonl": "9dda153c89f96970c5b9cd18bce58b4e52af970bb94543b30766ff565fd353c9",
+      "practice-v1.json": "77000b55face80c5e99e699440b75024108f85b2d507897bb39f8f89830d9978",
+      "practice.json": "1da352c149f289ef3d39339650db9a55f7e40973a9881a02f8720a6e63114c3e",
+      "practice.jsonl": "f41154f655dbcf7157e8465818d46f3b189461a6186f1bcd2cc1130e2fa8a2c3",
+      "setup.json": "dd81346ee16607bbfd1c5c83ee92da69eb8d54bb0b53e703d8456ca4371e1dec",
+      "setup.jsonl": "4cf42d9efe0114c13af3265a26c2a8a5e30c8628b658f75714670bf5b81bc236",
+      "workflow.schema.json": "7f1d4f7f4873c2e22a05ea270d839942dea25c1f472d7cac23e29986a8fbf37c"
+    },
+    "format": 1,
+    "revision": "f28fd61d661c2a7a55ec669f30865051d4647f6b"
+  }
+]

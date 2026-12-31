@@ -33,8 +33,10 @@ Steps:
    /ABSOLUTE/PATH/TO/captains-compass-cursor/scripts/doctor.sh
 2. Confirm this directory is a Git repo and is not the control repo.
 3. Create/checkout chore/install-captains-compass.
-4. Run:
+4. Default to the standard install. Offer the optional offline cooperative guidance kit when relevant. Skip it unless the Captain opts in.
    /ABSOLUTE/PATH/TO/captains-compass-cursor/scripts/install.sh "$(pwd)"
+   If requested, use --with-cooperative before the physical product path instead. For an existing install use --cooperative-only. Follow the optional guidance section in docs/PRODUCT_ONBOARDING.md.
+   Verify an opted-in kit separately with the control scripts/doctor.sh --cooperative "$(pwd -P)". Never execute product-side kit code during onboarding.
 5. Verify:
    /ABSOLUTE/PATH/TO/captains-compass-cursor/scripts/doctor.sh "$(pwd)"
 6. Summarize what was added (especially .cursor/, root docs, .agent/COMPASS_VERSION).
