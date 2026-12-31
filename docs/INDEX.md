@@ -66,6 +66,7 @@ Launcher: `scripts/northstar` (control repo only).
 | `handoff` | Create and verify packets and check MCP configuration | [Crew Handoff](guides/crew-handoff.md) |
 | `deskdive-pilot` | Prepare a checklist and score offline evidence | [DeskDive sandbox pilot](guides/deskdive-sandbox-pilot.md) |
 | `deskdive` | Verify artifacts, generate policy and config, run explicit diagnostics | [DeskDive integration](guides/deskdive-integration.md) |
+| `deskdive cooperative` | Run the local practice editor | [Cooperative practice](guides/deskdive-cooperative.md) |
 | `formal` | Exhaustive Python contracts (`formal contracts`) + opt-in Bend proof spike (#278) | [`guides/formal-contracts.md`](guides/formal-contracts.md), [`integrations/bend-policy-proof.md`](integrations/bend-policy-proof.md) |
 | `kernel` | Offline HMAC-SHA256 verification of K1 approval attestations (`--key-env`) | [`guides/kernel-attestation.md`](guides/kernel-attestation.md) |
 | `conversation` | ChatGPT / Obsidian trajectory ingest | [`integrations/conversation-ingest.md`](integrations/conversation-ingest.md) |

@@ -26,6 +26,11 @@ def main(argv=None):
     actions.add_parser("guide").add_argument(
         "--exercise", required=True, action="append", choices=["textedit"]
     )
+    cooperative = commands.add_parser("cooperative").add_subparsers(dest="action", required=True)
+    cooperative.add_parser("status")
+    cooperative.add_parser("guide").add_argument(
+        "--exercise", required=True, action="append", choices=["practice"]
+    )
     verify = commands.add_parser("verify")
     verify.add_argument("--artifact", required=True)
     verify.add_argument("--target", default=DEFAULT_TARGET)
@@ -52,6 +57,13 @@ def main(argv=None):
             if args.action == "guide" and args.exercise != ["textedit"]:
                 raise ValueError("duplicate exercise")
             data = window.run(args.action)
+            ok = data["ok"]
+        elif args.command == "cooperative":
+            from .cooperative import run
+
+            if args.action == "guide" and args.exercise != ["practice"]:
+                raise ValueError("duplicate exercise")
+            data = run(args.action)
             ok = data["ok"]
         elif args.command == "verify":
             data = verify_artifact_sha256(args.artifact, target=args.target)
