@@ -1,0 +1,439 @@
+diff --git a/.agent/cooperative/workflows/setup.json b/.agent/cooperative/workflows/setup.json
+new file mode 100644
+index 0000000..272de6d
+--- /dev/null
++++ b/.agent/cooperative/workflows/setup.json
+@@ -0,0 +1 @@
++{"protocol":"cooperative.v2","app":"trial","workflow":"setup","release":"r1","steps":["workspace","settings"]}
+diff --git a/.agent/evidence/setup/README.md b/.agent/evidence/setup/README.md
+new file mode 100644
+index 0000000..3cbf592
+--- /dev/null
++++ b/.agent/evidence/setup/README.md
+@@ -0,0 +1,9 @@
++# Local setup validation
++
++The committed approval unlocked source edits. The initial missing-program
++test failed as expected. Seven unit and CLI tests passed, plus a 60-second
++partial-input expiry. Both normal and corrected sessions completed.
++Explicit cancellation, invalid settings at EOF and timeout closed cancelled.
++All five replays passed compatibility. Invalid order, stale revision and
++truncated close failed. The invalid input sentinel stayed out of output.
++Rollback by reverting the feature merge to the approved baseline.
+diff --git a/DECISIONS.md b/DECISIONS.md
+index 9be84a7..a716402 100644
+--- a/DECISIONS.md
++++ b/DECISIONS.md
+@@ -1,13 +1,7 @@
+ # Decisions
+
+-Record architectural and process decisions here (ADR style).
++## ADR-001 · Keep cooperative setup optional
+
+-## Template
+-
+-### ADR-XXX: Title
+-
+-- **Status:** Proposed | Accepted | Superseded | Deprecated
+-- **Date:**
+-- **Context:**
+-- **Decision:**
+-- **Consequences:**
++The product checks workspace and settings locally. Only fixed protocol codes
++and synthetic session metadata cross the replay boundary. Confirmation
++requires a fresh check. Editing workspace revokes dependent settings.
+diff --git a/PROGRESS.md b/PROGRESS.md
+index 5da2fbd..5542795 100644
+--- a/PROGRESS.md
++++ b/PROGRESS.md
+@@ -1,11 +1,6 @@
+ # Progress
+
+-## Current status
++## Setup assistant trial
+
+-## Completed
+-
+-## In progress
+-
+-## Next
+-
+-## Blockers
++The local feature passed eight tests including the real deadline and eight
++replay checks. Local integration and rollback are next. No hosted release.
+diff --git a/TESTING.md b/TESTING.md
+index 2acb971..a6e1448 100644
+--- a/TESTING.md
++++ b/TESTING.md
+@@ -1,3 +1,16 @@
+ # Testing
+
+ Run python3 -B -m unittest discover -s tests and replay synthetic CLI transcripts through the trusted NorthStar cooperative checker.
++
++Use a trusted control checkout. From this product root run
++
++```sh
++python3 -B -m unittest discover -s tests -p test_setup.py
++python3 -B tests/test_timeout.py "$TEMP_DIR/timeout.jsonl"
++python3 -B check_replay.py "$CONTROL/scripts/northstar" "$TEMP_DIR/timeout.jsonl"
++```
++
++Use a fresh private temporary directory for TEMP_DIR. Allow 65 seconds
++for the deadline test. Supply start, workspace local, settings safe and
++confirm on separate lines to assistant.py. Use --guided for synthetic
++exchanges. Exit 2 signals cancellation or expiry.
+diff --git a/assistant.py b/assistant.py
+new file mode 100644
+index 0000000..fb060a1
+--- /dev/null
++++ b/assistant.py
+@@ -0,0 +1,125 @@
++"""Local setup exercise. Guided mode emits synthetic v2 exchanges only."""
++
++import argparse
++import json
++import os
++import secrets
++import select
++import sys
++import time
++
++STEPS = ("workspace", "settings")
++OPTIONS = (("local", "sandbox"), ("safe", "strict"))
++
++
++class Setup:
++    def __init__(self):
++        self.started = False
++        self.values = []
++
++    def change(self, command):
++        if not self.started:
++            if command == "start":
++                self.started = True
++                yield "start", None
++            return
++        if command == "confirm":
++            if len(self.values) == len(STEPS) and all(
++                value in allowed for value, allowed in zip(self.values, OPTIONS)
++            ):
++                yield "confirm", None
++            return
++        name, _, value = command.partition(" ")
++        if name not in STEPS:
++            return
++        index = STEPS.index(name)
++        if index > len(self.values):
++            return
++        if index < len(self.values):
++            if value == self.values[index]:
++                return
++            del self.values[index:]
++            yield "invalidate", name
++        if value in OPTIONS[index]:
++            self.values.append(value)
++            yield "advance", name
++
++    def prompt(self):
++        return (
++            "review"
++            if len(self.values) == len(STEPS)
++            else "do_" + STEPS[len(self.values)]
++        )
++
++
++def read_command(deadline):
++    data = bytearray()
++    while len(data) <= 128:
++        remaining = deadline - time.monotonic()
++        if remaining <= 0 or not select.select([0], [], [], remaining)[0]:
++            return None
++        char = os.read(0, 1)
++        if not char:
++            return "cancel"
++        if char == b"\n":
++            return data.decode("ascii", errors="replace").rstrip("\r")
++        data.extend(char)
++    return "cancel"
++
++
++def run(guided):
++    setup = Setup()
++    binding = dict(
++        protocol="cooperative.v2",
++        app="trial",
++        workflow="setup",
++        release="r1",
++        session=secrets.token_hex(16),
++    )
++    seq = rev = 0
++    start = time.monotonic()
++
++    def emit(event, prompt, ms, step=None):
++        nonlocal seq, rev
++        if step:
++            rev += 1
++        if guided:
++            common = dict(binding, seq=seq, rev=rev)
++            request = dict(common, ms=ms, event=event)
++            if step:
++                request["step"] = step
++            print(json.dumps(request))
++            print(json.dumps(dict(common, prompt=prompt)), flush=True)
++        elif event == "close":
++            print(prompt)
++        seq += 1
++
++    emit("ready", "ask", 0)
++    # Bound inputs so even repeated edits stay inside the protocol frame limit.
++    for _ in range(40):
++        command = read_command(start + 60)
++        ms = int((time.monotonic() - start) * 1000)
++        if command is None or ms >= 60000 or command == "cancel":
++            break
++        for event, step in setup.change(command):
++            if event == "confirm":
++                emit("confirm", "finish", ms)
++                end = int((time.monotonic() - start) * 1000)
++                if end < 60000:
++                    emit("close", "complete", end)
++                    return 0
++                break
++            emit(event, setup.prompt(), ms, step)
++        else:
++            continue
++        break
++    end = int((time.monotonic() - start) * 1000)
++    emit("expire" if end >= 60000 else "cancel", "stop", end)
++    emit("close", "cancelled", end)
++    return 2
++
++
++if __name__ == "__main__":
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("--guided", action="store_true")
++    sys.exit(run(parser.parse_args().guided))
+diff --git a/check_replay.py b/check_replay.py
+new file mode 100644
+index 0000000..c90d4c8
+--- /dev/null
++++ b/check_replay.py
+@@ -0,0 +1,77 @@
++"""Run from the product root with the trusted absolute launcher path."""
++
++import json
++from pathlib import Path
++import subprocess
++import sys
++import tempfile
++
++descriptor = Path(".agent/cooperative/workflows/setup.json").resolve()
++launcher = Path(sys.argv[1]).resolve()
++normal = ["start", "workspace local", "settings safe", "confirm"]
++
++
++def check(rows, expected, label):
++    with tempfile.TemporaryDirectory() as directory:
++        path = Path(directory).resolve() / "synthetic.jsonl"
++        path.write_text("".join(json.dumps(row) + "\n" for row in rows))
++        result = subprocess.run(
++            [
++                launcher,
++                "deskdive",
++                "cooperative",
++                "check",
++                descriptor,
++                "--transcript",
++                path,
++            ],
++            text=True,
++            capture_output=True,
++            timeout=10,
++        )
++        status = json.loads(result.stdout)["status"]
++        if (result.returncode, status) != expected:
++            raise RuntimeError((label, result.returncode, status))
++        print(label, status)
++
++
++good = (0, "compatible")
++bad = (2, "transcript")
++sessions = set()
++for label, actions, outcome in [
++    ("success", normal, "complete"),
++    ("cancel", ["start", "cancel"], "cancelled"),
++    ("invalid", normal[:-1] + ["settings sentinel_492", "confirm"], "cancelled"),
++    (
++        "corrected",
++        normal[:-1]
++        + ["settings sentinel_492", "confirm", "settings strict", "confirm"],
++        "complete",
++    ),
++]:
++    run = subprocess.run(
++        [sys.executable, "-I", "-B", "-S", "assistant.py", "--guided"],
++        text=True,
++        input="\n".join(actions) + "\n",
++        capture_output=True,
++        timeout=4,
++    )
++    rows = [json.loads(line) for line in run.stdout.splitlines()]
++    if rows[-1]["prompt"] != outcome or run.returncode != (
++        0 if outcome == "complete" else 2
++    ):
++        raise RuntimeError(label)
++    if "sentinel_492" in run.stdout + run.stderr or rows[0]["session"] in sessions:
++        raise RuntimeError("unexpected content or session reuse")
++    sessions.add(rows[0]["session"])
++    check(rows, good, label)
++    if label == "success":
++        check(rows[:2] + rows[4:6] + rows[2:4] + rows[6:], bad, "order")
++        check(rows[:4] + [dict(rows[4], rev=0)] + rows[5:], bad, "stale")
++        check(rows[:-2], bad, "incomplete")
++if len(sys.argv) == 3:
++    check(
++        [json.loads(line) for line in Path(sys.argv[2]).read_text().splitlines()],
++        good,
++        "timeout",
++    )
+diff --git a/tests/test_setup.py b/tests/test_setup.py
+new file mode 100644
+index 0000000..a9653ca
+--- /dev/null
++++ b/tests/test_setup.py
+@@ -0,0 +1,86 @@
++import json
++import subprocess
++import sys
++import unittest
++from pathlib import Path
++
++ROOT = Path(__file__).resolve().parents[1]
++VALID = ["start", "workspace local", "settings safe", "confirm"]
++
++
++def drive(actions, guided=True):
++    cmd = [sys.executable, "-I", "-B", "-S", "assistant.py"]
++    if guided:
++        cmd.append("--guided")
++    return subprocess.run(
++        cmd,
++        cwd=ROOT,
++        input="\n".join(actions) + "\n",
++        text=True,
++        capture_output=True,
++        timeout=4,
++    )
++
++
++class SetupTests(unittest.TestCase):
++    def test_complete(self):
++        result = drive(VALID)
++        self.assertEqual(result.returncode, 0, result.stderr)
++        self.assertEqual(
++            json.loads(result.stdout.splitlines()[-1])["prompt"], "complete"
++        )
++
++    def test_no_implicit_start_or_confirmation(self):
++        for actions in (
++            VALID[1:],
++            VALID[:-1],
++            ["confirm"],
++            ["start", "cancel"],
++            ["cancel"],
++        ):
++            result = drive(actions)
++            self.assertEqual(result.returncode, 2)
++            self.assertEqual(
++                json.loads(result.stdout.splitlines()[-1])["prompt"], "cancelled"
++            )
++
++    def test_settings_invalidates_review(self):
++        actions = VALID[:-1] + ["settings sentinel_492", "confirm"]
++        result = drive(actions)
++        self.assertEqual(result.returncode, 2)
++        self.assertNotIn("sentinel_492", result.stdout + result.stderr)
++        self.assertIn("invalidate", result.stdout)
++        self.assertNotIn('"event": "confirm"', result.stdout)
++        fixed = drive(actions + ["settings strict", "confirm"])
++        self.assertEqual(fixed.returncode, 0)
++        self.assertEqual(fixed.stdout.count('"prompt": "review"'), 2)
++
++    def test_workspace_change_revokes_settings(self):
++        self.assertEqual(
++            drive(VALID[:-1] + ["workspace sandbox", "confirm"]).returncode, 2
++        )
++
++    def test_unguided(self):
++        result = drive(VALID, False)
++        self.assertEqual((result.returncode, result.stdout), (0, "complete\n"))
++        self.assertEqual(drive(["cancel"], False).stdout, "cancelled\n")
++
++    def test_predicates(self):
++        from assistant import Setup
++
++        setup = Setup()
++        self.assertEqual(list(setup.change("workspace local")), [])
++        list(setup.change("start"))
++        self.assertEqual(list(setup.change("settings strict")), [])
++        list(setup.change("workspace local"))
++        list(setup.change("settings safe"))
++        self.assertEqual(
++            list(setup.change("settings strict")),
++            [("invalidate", "settings"), ("advance", "settings")],
++        )
++        setup.values[0] = "invalid"
++        self.assertEqual(list(setup.change("confirm")), [])
++
++    def test_limits(self):
++        for actions in [["start"] * 40, ["x" * 129]]:
++            self.assertEqual(drive(actions + VALID).returncode, 2)
+diff --git a/tests/test_timeout.py b/tests/test_timeout.py
+new file mode 100644
+index 0000000..990d6df
+--- /dev/null
++++ b/tests/test_timeout.py
+@@ -0,0 +1,43 @@
++"""Real-time deadline check with stdin held open after Start."""
++
++import json
++import subprocess
++import sys
++import time
++import unittest
++from pathlib import Path
++
++
++class Deadline(unittest.TestCase):
++    def test_partial_input(self):
++        start = time.monotonic()
++        with subprocess.Popen(
++            [sys.executable, "-I", "-B", "-S", "assistant.py", "--guided"],
++            cwd=Path(__file__).resolve().parents[1],
++            stdin=subprocess.PIPE,
++            stdout=subprocess.PIPE,
++            text=True,
++        ) as proc:
++            try:
++                proc.stdin.write("start\nworkspace loc")
++                proc.stdin.flush()
++                self.assertEqual(proc.wait(timeout=65), 2)
++                self.assertGreaterEqual(time.monotonic() - start, 60)
++                rows = [json.loads(line) for line in proc.stdout]
++                self.assertEqual(
++                    [row["event"] for row in rows[::2]],
++                    ["ready", "start", "expire", "close"],
++                )
++                self.assertTrue(60000 <= rows[-2]["ms"] <= 62000)
++                self.assertEqual(rows[-1]["prompt"], "cancelled")
++                if len(sys.argv) == 2 and sys.argv[1].endswith(".jsonl"):
++                    Path(sys.argv[1]).write_text(
++                        "".join(json.dumps(row) + "\n" for row in rows)
++                    )
++            finally:
++                if proc.poll() is None:
++                    proc.kill()
++
++
++if __name__ == "__main__":
++    unittest.main(argv=[sys.argv[0]])
