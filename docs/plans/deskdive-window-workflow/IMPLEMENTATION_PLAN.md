@@ -188,7 +188,19 @@ The [capture lifecycle review](../../../.agent/evidence/deskdive-window-workflow
 found no documented signal that authenticates the extra window. Keep the
 current refusal. This review did not authorize a new build or trial.
 
-### Proposed fixture comparison · awaiting Captain approval
+### Fixture comparison · STOPPED at budget limit (2026-12-30)
+
+Approved on 2026-12-30 under separate budget ledger
+`.agent/budgets/deskdive-fixture-comparison.md` (3 iterations, 1 failed
+validation cycle, 30 active minutes, $0 incremental spend). Rollback
+checkpoint: `rollback/pre-deskdive-fixture-comparison` @ `60f263f`.
+Original 18 iterations remain closed. Stopped at 2/1 failed validation
+cycles (2/3 iterations, ~8/30 active minutes, $0 spend) after
+`CompareTests` failed the `NSNumber(value: 99)` out-of-range status
+check. See `.agent/evidence/deskdive-fixture-comparison/BUDGET_STOP_REPORT.md`.
+Gate decision remains `inconclusive`; attended `nswindowtest` comparison
+was not run (also blocked by macOS TCC requiring a new grant for a new
+signed binary). Installed helpers and #484 draft status remain unchanged.
 
 Limit the next step to #483 on the existing feature worktree. Record the
 starting commit as a rollback checkpoint. Use a separate budget ledger
@@ -218,3 +230,24 @@ attended check stays explicitly unverified. No fixture outcome authorizes
 a live Guide change. Roll back by removing only the isolated diagnostic
 build and reverting its scoped commits. Preserve the private backup,
 installed e633123 and rollback/pre-window-guide-483.
+
+### 2026-12-31 · Offline continuation
+
+Captain directed continuation after the stop report. Apply the proposed
+offline extension to three cumulative failed validation cycles, retaining
+three iterations, 30 active minutes and $0 incremental spend. Use the
+last iteration for strict frame status, timeout and refusal checks.
+No grant change or attended trial. Keep the diagnostic entry point
+closed until consent and emergency controls have been independently verified.
+
+### Offline stop · 2026-12-31
+
+Tests passed. Diagnostic compilation failed on actor isolation. Both
+limits reached at 3/3. Pending approval for one additional offline
+iteration and one additional failed cycle with unchanged time and cost
+limits. Move tracker into execute, rebuild and verify refusal for both
+methods. Keep live execution disabled. See the second stop report.
+
+Captain approved the fourth offline iteration on 2026-12-31. Limits are four iterations and four failed cycles, 30 active minutes and $0 incremental spend.
+
+Offline iteration 4 passed both builds, tests and outside-account refusal checks. Stop at the iteration limit. Live comparison remains unverified. See the [fourth iteration report](../../../.agent/evidence/deskdive-fixture-comparison/BUDGET_STOP_REPORT.md).
