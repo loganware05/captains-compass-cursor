@@ -5,6 +5,21 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 
+if [[ "${1:-}" == --help || "${1:-}" == -h ]]; then
+  echo "Usage: doctor.sh [PRODUCT] | doctor.sh --cooperative PRODUCT (read-only kit check)"
+  exit 0
+fi
+
+# Dispatch before ordinary parsing or any product checks.
+for arg in "$@"; do
+  case "$arg" in
+    --*cooperative*)
+      script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
+      exec python3 -I -B -S "$script_dir/cooperative_kit.py" doctor "$@"
+      ;;
+  esac
+done
+
 if [[ $# -gt 0 ]]; then
   ROOT="$(cd "$1" && pwd)"
 fi

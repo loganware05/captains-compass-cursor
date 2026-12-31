@@ -6,6 +6,10 @@ set -euo pipefail
 usage() {
   cat <<'USAGE'
 Usage: uninstall.sh --yes <target-repo-path>
+       uninstall.sh --yes --cooperative-only PRODUCT
+
+Cooperative guidance is optional. Only explicit kit commands manage the offline
+kit. See docs/PRODUCT_ONBOARDING.md for prerequisites and removal.
 
 Removes .cursor rules/skills/agents/hooks installed by Captain's Compass and
 .agent/COMPASS_VERSION. Product docs (AGENTS.md, PROJECT_CONTEXT.md, ...) are
@@ -17,6 +21,16 @@ Example:
   ./scripts/uninstall.sh --yes ~/Projects/my-app
 USAGE
 }
+
+# Dispatch before ordinary parsing or any product checks.
+for arg in "$@"; do
+  case "$arg" in
+    --*cooperative*)
+      script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
+      exec python3 -I -B -S "$script_dir/cooperative_kit.py" uninstall "$@"
+      ;;
+  esac
+done
 
 YES=0
 PURGE_DOCS=0

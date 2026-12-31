@@ -40,6 +40,82 @@ Run Learning Loop and Code Reviewer commands **from the control repo**, pointing
 ./scripts/northstar help
 ```
 
+## Optional cooperative guidance
+
+Skip this step unless the Captain wants to design guided tasks inside an
+application the product team controls. The offline [starter kit](../examples/cooperative-guidance/README.md)
+includes a workflow contract, checker and synthetic examples. The product
+still implements its own UI, consent, cancellation, identity and completion
+checks. Installation grants no trust, permissions or approval authority.
+It starts no sessions and registers no applications.
+
+Use a trusted NorthStar Git checkout, Python 3.10+ on macOS or Linux, and
+a physical product Git root (including a linked product worktree). Run
+from the control root on a quiet checkout. Avoid symlink components, use
+`pwd -P` when needed and keep other writers out during installation.
+
+```bash
+PRODUCT="/absolute/physical/path/to/my product"
+
+# For Path A or B, replace the ordinary install command with this one
+./scripts/install.sh --with-cooperative "$PRODUCT"
+
+# OR, for an installed product, add or refresh just the kit
+./scripts/install.sh --cooperative-only "$PRODUCT"
+
+# Inspect without running any product scripts
+./scripts/doctor.sh --cooperative "$PRODUCT"
+```
+
+Only `current` exits zero. An `absent` kit is fine for ordinary onboarding.
+Use the kit-only command for an absent or reviewed older (`outdated`) kit.
+For `changed`, `unsupported`, or an interrupted `.northstar-*` transaction,
+preserve the files for review. Compare with version control and restore
+only reviewed originals before retrying. A newer release requires a
+control checkout that recognizes it. The helper verifies exact contents
+against [pinned releases](../scripts/cooperative-kit.json). It rejects
+mixed options, including `--force`. If the base installed but publication
+failed, resolve the reported issue and retry with `--cooperative-only`.
+
+### Start a product workflow
+
+Leave the managed `.agent/cooperative/kit/` unchanged. In a reviewed checkout,
+copy the sample once to a **new** product-owned directory. The subshell
+stops if the directory already exists. Edit only your copies, use synthetic
+inputs and run the trusted control checker again after changes.
+
+```bash
+(
+  set -e
+  home="$PRODUCT/.agent/cooperative"
+  mkdir "$home/workflows"
+  cp "$home/kit/setup.json" "$home/kit/setup.jsonl" "$home/workflows/"
+  ./scripts/northstar deskdive cooperative check "$home/workflows/setup.json" \
+    --transcript "$home/workflows/setup.jsonl"
+)
+```
+
+Expect `compatible`. This checks the supplied data only. Never execute
+unreviewed product code. For CI, copy the reviewed kit alone into a clean
+temporary directory, then run these commands from inside that copy.
+
+```bash
+python3 -I -B -S conformance.py
+python3 -I -B -S contract.py setup.json --transcript setup.jsonl
+python3 -I -B -S contract.py practice.json --transcript practice.jsonl
+```
+
+### Opt out or roll back
+
+Ordinary install, update and uninstall (even with `--purge-docs`) leave the
+kit and workflows alone. To remove a verified kit, preferably before base
+uninstallation, run the following from the control root. It also works
+after base removal and preserves product workflows.
+
+```bash
+./scripts/uninstall.sh --yes --cooperative-only "$PRODUCT"
+```
+
 ## Path A — New project
 
 Generate or create the product repository first, then install NorthStar.
