@@ -361,7 +361,7 @@ struct InventoryTracker: Equatable {
   }
 
   var coverage: ObservationCoverage {
-    if !beforeObserved || hadObservationError { return .incomplete }
+    if !beforeObserved || !inFlightObserved || hadObservationError { return .incomplete }
     if postObservationsRecorded == Self.expectedPostObservations { return .complete }
     return .incomplete
   }
@@ -424,9 +424,9 @@ struct SessionSummary: Codable, Equatable {
 enum DecisionGate {
   static func evaluate(
     control: SessionSummary,
-    controlEventTransient: Bool,
+    controlEventTransient: Bool?,
     candidate: SessionSummary,
-    candidateEventTransient: Bool
+    candidateEventTransient: Bool?
   ) -> GateDecision {
     guard control.method == .stream, candidate.method == .screenshot_sample_buffer else {
       return .inconclusive
@@ -437,11 +437,11 @@ enum DecisionGate {
       candidate.cleanupOutcome == .clean
     else { return .inconclusive }
     // A useful control must reproduce the transient in event history and still refuse.
-    guard controlEventTransient, control.reason == .post_multiple_layer_zero,
+    guard controlEventTransient == true, let candidateEventTransient, control.reason == .post_multiple_layer_zero,
       control.frameReason == .ok, control.transientSeen, control.extraLayerZeroMax > 0,
       !control.duplicateCallbackRejected, !control.lateCallbackRejected,
       control.accepted == 0, [control, candidate].allSatisfy({
-        $0.requested == 1 && $0.beforeObserved &&
+        $0.requested == 1 && $0.beforeObserved && $0.inFlightObserved &&
           $0.postObservationsExpected == InventoryTracker.expectedPostObservations &&
           $0.postObservationsRecorded == InventoryTracker.expectedPostObservations
       }) else {
@@ -493,7 +493,9 @@ final class ScreenshotReply: @unchecked Sendable {
     return id
   }
 
-  @MainActor final class FixtureHandle {
+  actor FixtureHandle {
+    private var closed = false
+    func identity() -> (Int32, UInt64, CGWindowID) { (pid, birth, id) }
     let child = Process()
     let input = Pipe()
     let output = Pipe()
@@ -516,7 +518,9 @@ final class ScreenshotReply: @unchecked Sendable {
       let deadline = ContinuousClock.now.advanced(by: .seconds(4))
       while bytes.count <= 10 && .now < deadline {
         var byte: UInt8 = 0
-        guard poll(&poller, 1, 4000) == 1 && read(fd, &byte, 1) == 1 else {
+        let remaining = ContinuousClock.now.duration(to: deadline).components
+        let milliseconds = remaining.seconds * 1000 + remaining.attoseconds / 1_000_000_000_000_000
+        guard milliseconds > 0, poll(&poller, 1, Int32(milliseconds)) == 1 && read(fd, &byte, 1) == 1 else {
           throw Reason.cancelled
         }
         if byte == 10 { return String(decoding: bytes, as: UTF8.self) }
@@ -543,6 +547,7 @@ final class ScreenshotReply: @unchecked Sendable {
     }
 
     func launch() throws {
+      guard !closed else { throw Reason.cancelled }
       try verifyFile()
       child.executableURL = url
       child.arguments = ["clean"]
@@ -555,12 +560,14 @@ final class ScreenshotReply: @unchecked Sendable {
     }
 
     func ping() throws {
+      guard !closed else { throw Reason.cancelled }
       _ = try verifyProcess()
       try input.fileHandleForWriting.write(contentsOf: Data([80]))
       guard try readLineBounded() == "K" else { throw Reason.cancelled }
     }
 
     func close() -> Bool {
+      closed = true
       try? input.fileHandleForWriting.close()
       if child.isRunning {
         child.terminate()
@@ -584,7 +591,10 @@ final class ScreenshotReply: @unchecked Sendable {
     private var stopping = false
     private var first: Reason?
 
-    init(width: Int, height: Int, reply: CheckedContinuation<Reason, Never>) {
+    private let admission: Admission
+    func cancel() { queue.async { self.stop(.cancelled) } }
+    init(admission: Admission, width: Int, height: Int, reply: CheckedContinuation<Reason, Never>) {
+      self.admission = admission
       self.width = width
       self.height = height
       self.reply = reply
@@ -616,10 +626,13 @@ final class ScreenshotReply: @unchecked Sendable {
       _ stream: SCStream, didOutputSampleBuffer sampleBuffer: CMSampleBuffer,
       of type: SCStreamOutputType
     ) {
-      guard !stopping, first == nil, source === stream, type == .screen else { return }
+      guard source === stream, type == .screen else { return }
       let endTime = CMClockGetTime(CMClockGetHostTimeClock())
-      let result = SampleValidator.validateSample(
-        sampleBuffer, start: startTime, end: endTime, width: width, height: height)
+      let result = admission.inspect {
+        SampleValidator.validateSample(
+          sampleBuffer, start: startTime, end: endTime, width: width, height: height)
+      }
+      guard !stopping, first == nil else { return }
       first = result
       if started { queue.async { self.stop(result) } }
     }
@@ -636,21 +649,62 @@ final class ScreenshotReply: @unchecked Sendable {
     private func finish(_ reason: Reason) {
       guard let reply else { return }
       self.reply = nil
-      if let source { try? source.removeStreamOutput(self, type: .screen) }
+      var outcome = reason
+      if let source {
+        do { try source.removeStreamOutput(self, type: .screen) }
+        catch { if outcome != .frame_stop_timeout { outcome = .frame_stop_error } }
+      }
       source = nil
-      reply.resume(returning: reason)
+      reply.resume(returning: outcome)
     }
   }
 
-  @MainActor final class CompareRunner {
-    let method: CaptureMethod
+  @MainActor final class NativeDriver: FixtureDriver {
     let target = FixtureHandle(targetPin)
-    var gate = OneShotGate()
-    var frameReason: Reason = .capture
-    let deadline = ContinuousClock.now.advanced(by: .seconds(15))
+    let panel = ConsentPanel()
+    let parent = getppid()
+    var now: TimeInterval { ProcessInfo.processInfo.systemUptime }
+    var pid: Int32 = 0
+    var birth: UInt64 = 0
+    var id: CGWindowID = 0
+    var selected: SCContentFilter?
+    var activeStream: StreamOnce?
+    var screenshot: ScreenshotReply?
+    var shutdownOK = true
 
-    init(method: CaptureMethod) {
-      self.method = method
+    func present(_ runner: CompareRunner) throws {
+      guard NSUserName() == "nswindowtest", getuid() == geteuid(), getgid() == getegid(),
+        parent > 1, CGPreflightScreenCaptureAccess() else { throw Reason.policy }
+      try panel.show(runner)
+    }
+    func health() throws {
+      guard getppid() == parent, kill(parent, 0) == 0 else { throw Reason.parent_lost }
+      guard panel.ready else { throw Reason.cancelled }
+      guard CGPreflightScreenCaptureAccess() else { throw Reason.permission }
+      if pid > 0 { try checkFocus() }
+    }
+    func readyForProbe() { panel.readyForProbe() }
+    func retirePanel() { panel.close() }
+    func enableStart(_ enabled: Bool) { panel.enable(enabled) }
+    func prepare() async throws {
+      try allowed(targetPin.bundle)
+      try await target.launch()
+      try Task.checkCancellation()
+      (pid, birth, id) = await target.identity()
+    }
+    func pause() async throws { try await Task.sleep(for: .milliseconds(100)) }
+    func interrupt() {
+      activeStream?.cancel()
+      screenshot?.resolve { .cancelled }
+    }
+    func cleanup() async -> Bool {
+      let limit = ContinuousClock.now + .seconds(3)
+      while activeStream != nil && ContinuousClock.now < limit {
+        try? await Task.sleep(for: .milliseconds(10))
+      }
+      pid = 0
+      let clean = await target.close()
+      return clean && activeStream == nil && shutdownOK
     }
 
     func checkFocus() throws {
@@ -658,40 +712,42 @@ final class ScreenshotReply: @unchecked Sendable {
         throw Reason.focus
       }
       if name.withCString({ ns_policy($0) }) == 2 { throw Reason.excluded }
-      guard app.processIdentifier == target.pid, !app.isHidden, app.isActive else {
+      guard app.processIdentifier == pid, !app.isHidden, app.isActive else {
         throw Reason.focus
       }
       try allowed(name)
     }
 
-    func snapshot() async throws -> (WindowBinding, SCContentFilter, InventoryCheckResult) {
+    func observe() async throws -> Observation {
       guard CGPreflightScreenCaptureAccess() else { throw Reason.permission }
       try checkFocus()
-      try target.ping()
+      try await target.ping()
+      try Task.checkCancellation()
       let content = try await SCShareableContent.excludingDesktopWindows(
         true, onScreenWindowsOnly: true)
       try checkFocus()
-      try target.ping()
+      try await target.ping()
+      try Task.checkCancellation()
       guard content.displays.count == 1, NSScreen.screens.count == 1 else { throw Reason.geometry }
       let display = content.displays[0]
       let screen = NSScreen.screens[0]
-      let matching = content.windows.filter { $0.windowID == target.id }
+      let matching = content.windows.filter { $0.windowID == id }
       guard matching.count == 1 else { throw Reason.selection }
       let window = matching[0]
       guard let owner = window.owningApplication else { throw Reason.identity }
       try allowed(owner.bundleIdentifier)
       guard window.isOnScreen, window.isActive, window.windowLayer == 0,
-        owner.processID == target.pid
+        owner.processID == pid
       else { throw Reason.selection }
       let visibleForTarget = content.windows.filter {
-        $0.isOnScreen && $0.owningApplication?.processID == target.pid
+        $0.isOnScreen && $0.owningApplication?.processID == pid
       }.map { ($0.windowID, Int($0.windowLayer)) }
       let invCheck = InventoryTracker.classifyInventory(
-        targetID: target.id, visible: visibleForTarget)
+        targetID: id, visible: visibleForTarget)
       let filter = SCContentFilter(desktopIndependentWindow: window)
       let scale = CGFloat(filter.pointPixelScale)
       let binding = WindowBinding(
-        pid: target.pid, birth: target.birth, id: target.id, display: display.displayID,
+        pid: pid, birth: birth, id: id, display: display.displayID,
         frame: window.frame, content: filter.contentRect, scale: scale,
         width: Int(filter.contentRect.width * scale),
         height: Int(filter.contentRect.height * scale))
@@ -700,115 +756,55 @@ final class ScreenshotReply: @unchecked Sendable {
         screen.backingScaleFactor == 2, display.frame.origin == .zero, filter.style == .window,
         binding.validate()
       else { throw Reason.geometry }
-      return (binding, filter, invCheck)
+      selected = filter
+      return (binding, invCheck)
     }
 
-    func execute() async -> SessionSummary {
-      var tracker = InventoryTracker()
-      var cleanupOK = true
-      do {
-        guard NSUserName() == "nswindowtest", getuid() == geteuid(), getgid() == getegid() else {
-          throw Reason.policy
+    func capture(_ method: CaptureMethod, _ admission: Admission) async -> Reason {
+      guard let filter = selected else { return .selection }
+      selected = nil
+      let config = SCStreamConfiguration()
+      config.width = 960
+      config.height = 640
+      config.pixelFormat = kCVPixelFormatType_32BGRA
+      config.showsCursor = false
+      config.showMouseClicks = false
+      config.includeChildWindows = false
+      config.ignoreShadowsSingleWindow = true
+      config.capturesAudio = false
+      config.captureMicrophone = false
+      config.shouldBeOpaque = false
+      let result: Reason
+      if method == .stream {
+        config.queueDepth = 1
+        config.minimumFrameInterval = CMTime(value: 1, timescale: 1)
+        result = await withCheckedContinuation { cont in
+          let streamOnce = StreamOnce(admission: admission, width: 960, height: 640, reply: cont)
+          self.activeStream = streamOnce
+          streamOnce.start(filter, config)
         }
-        // Fail immediately before launching anything if existing grant is unavailable.
-        guard CGPreflightScreenCaptureAccess() else { throw Reason.permission }
-        try allowed(target.pin.bundle)
-        try target.launch()
-        let bundle = target.url.deletingLastPathComponent().deletingLastPathComponent()
-          .deletingLastPathComponent()
-        let options = NSWorkspace.OpenConfiguration()
-        options.activates = true
-        options.createsNewApplicationInstance = false
-        let active: Int32? = await withCheckedContinuation { cb in
-          NSWorkspace.shared.openApplication(at: bundle, configuration: options) { app, _ in
-            cb.resume(returning: app?.processIdentifier)
+      } else {
+        let startTime = CMClockGetTime(CMClockGetHostTimeClock())
+        result = await withCheckedContinuation { cont in
+          let reply = ScreenshotReply(cont)
+          self.screenshot = reply
+          SCScreenshotManager.captureSampleBuffer(
+            contentFilter: filter, configuration: config
+          ) { sample, error in
+            let outcome = admission.inspect {
+              guard let sample, error == nil else { return .frame_error }
+              return SampleValidator.validateSample(
+                sample, start: startTime, end: CMClockGetTime(CMClockGetHostTimeClock()),
+                width: 960, height: 640)
+            }
+            reply.resolve { outcome }
           }
         }
-        guard active == target.pid else { throw Reason.identity }
-        try await Task.sleep(for: .milliseconds(300))
-        let (before, filter, beforeInv) = try await snapshot()
-        tracker.recordBefore(beforeInv)
-        if beforeInv.reason != .ok {
-          gate.stop(beforeInv.reason)
-        } else if .now >= deadline {
-          gate.stop(.timeout)
-        } else {
-          let reqGate = gate.beginRequest()
-          if reqGate != .ok {
-            gate.stop(reqGate)
-          } else {
-            let config = SCStreamConfiguration()
-            config.width = before.width
-            config.height = before.height
-            config.pixelFormat = kCVPixelFormatType_32BGRA
-            config.showsCursor = false
-            config.showMouseClicks = false
-            config.includeChildWindows = false
-            config.ignoreShadowsSingleWindow = true
-            config.capturesAudio = false
-            config.captureMicrophone = false
-            config.shouldBeOpaque = false
-            let result: Reason
-            if method == .stream {
-              config.queueDepth = 1
-              config.minimumFrameInterval = CMTime(value: 1, timescale: 1)
-              result = await withCheckedContinuation { cont in
-                let streamOnce = StreamOnce(width: before.width, height: before.height, reply: cont)
-                streamOnce.start(filter, config)
-              }
-            } else {
-              let startTime = CMClockGetTime(CMClockGetHostTimeClock())
-              result = await withCheckedContinuation { cont in
-                let reply = ScreenshotReply(cont)
-                SCScreenshotManager.captureSampleBuffer(
-                  contentFilter: filter, configuration: config
-                ) { sample, error in
-                  reply.resolve {
-                    guard let sample, error == nil else { return .frame_error }
-                    return SampleValidator.validateSample(
-                      sample, start: startTime, end: CMClockGetTime(CMClockGetHostTimeClock()),
-                      width: before.width, height: before.height)
-                  }
-                }
-              }
-            }
-            frameReason = result
-            _ = gate.deliverCallback(result)
-            let postReason = await tracker.runPostSequence(
-              original: before,
-              observe: {
-                let (b, _, inv) = try await self.snapshot()
-                return (b, inv)
-              })
-            if postReason != .ok {
-              gate.applyPostObservation(postReason)
-            }
-          }
-        }
-      } catch let reason as Reason {
-        gate.stop(reason)
-      } catch {
-        gate.stop(.capture)
       }
-      cleanupOK = target.close()
-      let finalReason = gate.finalize(teardownOK: cleanupOK)
-      return SessionSummary(
-        method: method,
-        reason: finalReason,
-        frameReason: frameReason,
-        requested: gate.requestedCount,
-        accepted: finalReason == .ok ? gate.acceptedCount : 0,
-        beforeObserved: tracker.beforeObserved,
-        inFlightObserved: tracker.inFlightObserved,
-        postObservationsRecorded: tracker.postObservationsRecorded,
-        postObservationsExpected: InventoryTracker.expectedPostObservations,
-        observationCoverage: tracker.coverage,
-        transientSeen: tracker.transientSeen,
-        extraLayerZeroMax: tracker.extraLayerZeroMax,
-        extraOtherLayerMax: tracker.extraOtherLayerMax,
-        duplicateCallbackRejected: gate.duplicateCallbackRejected,
-        lateCallbackRejected: gate.lateCallbackRejected,
-        cleanupOutcome: cleanupOK ? .clean : .failed)
+      shutdownOK = result != .frame_stop_error && result != .frame_stop_timeout
+      activeStream = nil
+      screenshot = nil
+      return result
     }
   }
 

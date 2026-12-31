@@ -286,6 +286,7 @@ import ScreenCaptureKit
 
     for impostorSlot in 0..<InventoryTracker.expectedPostObservations {
       var tracker = InventoryTracker()
+      tracker.recordInFlight(InventoryTracker.classifyInventory(targetID: 42, visible: [(42, 0)]))
       tracker.recordBefore(
         InventoryTracker.classifyInventory(targetID: 42, visible: [(42, 0)]))
       var call = 0
@@ -339,7 +340,7 @@ import ScreenCaptureKit
     ) -> SessionSummary {
       SessionSummary(
         method: method, reason: reason, frameReason: frameReason, requested: 1,
-        accepted: accepted, beforeObserved: true, inFlightObserved: false,
+        accepted: accepted, beforeObserved: true, inFlightObserved: true,
         postObservationsRecorded: coverage == .complete ? 5 : 1,
         postObservationsExpected: 5, observationCoverage: coverage,
         transientSeen: transient, extraLayerZeroMax: transient ? 1 : 0,
@@ -403,6 +404,9 @@ import ScreenCaptureKit
       expect(jsonObj[key] == nil, "forbidden key \(key) absent")
     }
 
+    expect(DecisionGate.evaluate(control: goodControl, controlEventTransient: true,
+      candidate: cleanCandidate, candidateEventTransient: nil) == .inconclusive, "unknown event coverage")
+    await exerciseControls(baseBinding)
     print("Fixture comparison metadata, sample, lifecycle, inventory and gate checks passed")
   }
 }

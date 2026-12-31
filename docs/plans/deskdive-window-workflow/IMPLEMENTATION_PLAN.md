@@ -251,3 +251,86 @@ methods. Keep live execution disabled. See the second stop report.
 Captain approved the fourth offline iteration on 2026-12-31. Limits are four iterations and four failed cycles, 30 active minutes and $0 incremental spend.
 
 Offline iteration 4 passed both builds, tests and outside-account refusal checks. Stop at the iteration limit. Live comparison remains unverified. See the [fourth iteration report](../../../.agent/evidence/deskdive-fixture-comparison/BUDGET_STOP_REPORT.md).
+
+## Fixture consent and emergency controls · 2026-12-31 · Captain approved
+
+Plan ID `deskdive-fixture-controls` · Issue #483 · draft PR #484
+
+### Scope and checkpoint
+
+Use the existing feature/483-window-guide worktree. After approval, record
+a rollback checkpoint at 264291c. Change only the native fixture diagnostic
+under patches/deskdive/v0.5.2/window/compare, its tests, build support and
+related documentation, budget and evidence. Keep CompareMain closed for
+both methods, including in nswindowtest. Exercise the real coordinator
+through injected synthetic dependencies. No screen access, global input
+monitoring during tests, permission changes, installation, live fixture
+trial, TextEdit, production adapter changes or change to pilot scoring.
+
+### Implementation
+
+1. Replace automatic request dispatch in CompareRunner with a single-use
+   consent state machine. Provide a visible, nonactivating, accessible
+   panel naming the synthetic target, method, single sample, disposal
+   and time limit. Stop works immediately. Enable Start only after the
+   pinned fixture is ready, the panel and stop monitors are healthy,
+   and two distinct unmodified Escape presses within 350 ms prove the
+   emergency path. Ignore repeat events. Require a separate explicit
+   Start action. Recheck focus, exclusions, identity, binding, permission
+   and inventory immediately before the sole request. Never retry.
+2. Route Stop, panel loss, subsequent double Escape, parent exit, session
+   deadline and failed guards through one terminal cancellation path.
+   Use a 60-second maximum session, one-second frame and three-second
+   stream shutdown bounds. Watch parent lifetime and deadlines across
+   awaits. Keep blocking fixture I/O off the UI thread. Serialize result
+   delivery and shutdown. Cancel pending work, stop any stream and
+   discard late screenshot replies before sample inspection. Never
+   inspect a duplicate. Revoke provisional acceptance on cancellation,
+   duplicate delivery or teardown failure. Preserve separate failure
+   evidence and remove monitors, timers, panel and owned child exactly once.
+3. Wire the currently unused in-flight inventory into both methods.
+   Distinguish an observation completed during the request from one
+   arriving afterward. Never prolong capture to collect evidence. Check
+   immediately after capture and four more times at 100 ms intervals
+   while safe. Reject identity drift and extra surfaces even if they
+   disappear. Missing or ambiguous coverage cannot qualify a candidate.
+   Require independently corroborated event coverage for a positive
+   control and clean candidate. Never infer continuous absence from polls.
+   Report only bounded reasons, counts, coverage and cleanup. Persist
+   no raw events, identifiers, text, images or hashes from samples.
+
+### Acceptance and review
+
+- Deterministic fake clock, event, inventory and capture tests must drive
+  the coordinator for both methods. Assert zero requests before consent,
+  at most one afterward and zero accepted on every cancellation path.
+  Exercise pre-Start, in-flight, validation, post-check and teardown
+  races, absent callbacks, duplicate replies, parent loss, missing stop
+  monitors, timeout, focus loss, replacement and a one-poll impostor.
+- Test incomplete and late observation evidence against the decision
+  gate. Verify output redaction and exactly-once resource cleanup.
+  Review native accessibility labels, keyboard operation, focus and
+  stop visibility without real input or capture. Mark attended checks
+  unverified. No browser surface changes.
+- Build tests and diagnostic with warnings as errors, verify signatures,
+  run existing and new offline tests and both outside-account refusal
+  checks. Review cancellation races and privacy independently of the
+  happy path. Check the diff, remove temporary builds and verify local
+  reference copies. Record evidence on #484 and keep it in draft.
+- Roll back by reverting only this phase's commits and deleting its
+  private build output. Preserve prior evidence and installed helpers.
+  A separate decision is required for any live trial.
+
+### Autonomy budget
+
+Approved six implementation and validation iterations, four failed cycles,
+60 active minutes and $0 incremental spend. Keep earlier ledgers closed.
+Track each cycle in .agent/budgets/deskdive-fixture-controls.md and stop
+at the first limit, unresolved high security finding or scope expansion.
+Record a stop report under .agent/evidence/deskdive-fixture-controls/.
+
+### Offline validation complete · 2026-12-31
+
+Four iterations, one failed build, approximately ten active minutes and
+$0 estimated incremental spend. See the [controls review](../../../.agent/evidence/deskdive-fixture-controls/README.md).
+Both entry points remain closed. Attended validation is pending a separate decision.
