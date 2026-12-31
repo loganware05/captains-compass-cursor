@@ -196,6 +196,7 @@ Usage:
   northstar deskdive window status|doctor|self-check
   northstar deskdive window guide --exercise textedit
   northstar deskdive cooperative status
+  northstar deskdive cooperative check DESCRIPTOR [--transcript FILE]
   northstar deskdive cooperative guide --exercise practice
   northstar kernel verify-attestation --plan PATH --attestation PATH --plan-id ID --key-env ENV_NAME [--json]
   northstar domain list [--json]

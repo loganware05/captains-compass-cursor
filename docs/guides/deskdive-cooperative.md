@@ -93,3 +93,10 @@ directory `~/.local/share/northstar-practice-486` should contain only
 `Editor`, `Supervisor` and `manifest`. Move that directory aside to disable
 practice. Verify status returns unavailable. Revert the feature commit
 to remove the commands. Preserve the separate DeskDive installation.
+
+## For product teams
+
+Use the [portable v2 starter kit](../../examples/cooperative-guidance/README.md)
+to validate a workflow and synthetic transcript before proposing a new
+integration. The offline checker never opens this editor or registers
+another application. The signed practice workflow remains on v1.

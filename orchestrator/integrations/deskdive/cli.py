@@ -28,6 +28,9 @@ def main(argv=None):
     )
     cooperative = commands.add_parser("cooperative").add_subparsers(dest="action", required=True)
     cooperative.add_parser("status")
+    checker = cooperative.add_parser("check")
+    checker.add_argument("descriptor")
+    checker.add_argument("--transcript", action="append")
     cooperative.add_parser("guide").add_argument(
         "--exercise", required=True, action="append", choices=["practice"]
     )
@@ -59,11 +62,25 @@ def main(argv=None):
             data = window.run(args.action)
             ok = data["ok"]
         elif args.command == "cooperative":
-            from .cooperative import run
+            if args.action == "check":
+                from pathlib import Path
+                import runpy
 
-            if args.action == "guide" and args.exercise != ["practice"]:
-                raise ValueError("duplicate exercise")
-            data = run(args.action)
+                if args.transcript and len(args.transcript) != 1:
+                    raise ValueError("duplicate transcript")
+                # Only load the control checkout's kit, never a product path.
+                root = Path(__file__).resolve().parents[3]
+                kit = root / "examples" / "cooperative-guidance" / "contract.py"
+                if kit.resolve(strict=True) != kit or not kit.is_file():
+                    raise ValueError("missing contract checker")
+                check = runpy.run_path(str(kit))["check"]
+                data = check(args.descriptor, args.transcript[0] if args.transcript else None)
+            else:
+                from .cooperative import run
+
+                if args.action == "guide" and args.exercise != ["practice"]:
+                    raise ValueError("duplicate exercise")
+                data = run(args.action)
             ok = data["ok"]
         elif args.command == "verify":
             data = verify_artifact_sha256(args.artifact, target=args.target)
