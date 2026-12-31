@@ -87,6 +87,7 @@ def _check_reject_targets(repo_root: Path) -> Path:
 def _replace_active_fields(
     text: str,
     replacements: dict[str, tuple[str, bool]],
+    *, unique: bool = False,
 ) -> tuple[str, set[str]]:
     """Replace active (non-fenced, non-indented, non-commented) metadata declarations.
 
@@ -130,6 +131,8 @@ def _replace_active_fields(
                 value, bold = replacements[norm_key]
                 rendered = f"**{value}**" if bold else value
                 out_lines.append(f"{leading}{prefix}{key}{colon} {rendered}")
+                if unique and norm_key in updated:
+                    raise ApprovalError(f'duplicate approval field: {norm_key}')
                 updated.add(norm_key)
                 continue
         else:
@@ -141,6 +144,8 @@ def _replace_active_fields(
                     value, bold = replacements[norm_key]
                     rendered = f"**{value}**" if bold else value
                     out_lines.append(f"{leading}{left}{key}{mid} {rendered} |")
+                    if unique and norm_key in updated:
+                        raise ApprovalError(f'duplicate approval field: {norm_key}')
                     updated.add(norm_key)
                     continue
         out_lines.append(line)

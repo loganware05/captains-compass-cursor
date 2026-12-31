@@ -399,7 +399,7 @@ Commands:
   northstar ui validate --surface SURFACE [--repo PATH] [--enable-gates]
   northstar ui preview [--surface SURFACE] [--repo PATH] [--enable-gates]
   northstar ui serve [--surface SURFACE] [--host 127.0.0.1] [--port N] [--timeout SEC] [--repo PATH] [--enable-gates]
-  northstar ui approve [--repo PATH] [--enable-gates]   # requires COMPASS_CAPTAIN_APPROVE=1
+  northstar ui approve [--repo PATH] [--enable-gates] [--commit --expected-revision REV]   # requires COMPASS_CAPTAIN_APPROVE=1
   northstar ui reject --feedback TEXT [--repo PATH] [--enable-gates]
   northstar provenance capture --execution-id ID [--repo PATH]
   northstar provenance list [--repo PATH]

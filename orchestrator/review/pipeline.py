@@ -64,6 +64,7 @@ def run_code_review(
     min_confidence: float = DEFAULT_MIN_CONFIDENCE,
     hermetic: bool = True,
     boundary_check: bool = True,
+    auto_index: bool = False,
     boundary_store_dir: Path | None = None,
     post_github_draft: bool = False,
     github_repo: str = "",
@@ -92,6 +93,23 @@ def run_code_review(
             f"invalid candidates_mode {candidates_mode!r}; "
             f"expected one of {sorted(_VALID_CANDIDATE_MODES)}"
         )
+
+    revision = None
+    if auto_index and boundary_check and base_ref and diff_text is None and diff_file is None:
+        from orchestrator.review.indexed import commit
+        from orchestrator.product_checkout import git
+        try:
+            revision = commit(root, head_ref or "HEAD")
+            base_ref = commit(root, base_ref)
+            head_ref = revision
+            # NUL-delimited Git paths retain spaces, deletes and non-ASCII names.
+            changes = git(root, "diff", "--name-only", "-z", "--no-renames", f"{base_ref}...{revision}")
+            changed_paths = sorted(set(changed_paths or []) | {
+                path.decode() for path in changes.split(b"\0") if path
+            })
+            diff_text = git(root, "diff", "--no-ext-diff", "--no-textconv", f"{base_ref}...{revision}").decode("utf-8", "replace")
+        except (OSError, ValueError) as exc:
+            raise ReviewError("cannot resolve review revisions") from exc
 
     if diff_text is None:
         if diff_file is not None:
@@ -162,12 +180,21 @@ def run_code_review(
     if boundary_check:
         from orchestrator.review.boundary import emit_boundary_candidates
 
-        boundary_candidates, boundary_notes = emit_boundary_candidates(
-            root,
-            changed_paths=list(detection.get("changed_paths") or []),
-            diff_text=diff_text or "",
-            store_dir=boundary_store_dir,
-        )
+        paths = list(detection.get("changed_paths") or [])
+        if auto_index:
+            from orchestrator.review.indexed import indexed_check
+            try:
+                boundary_candidates, boundary_notes, details = indexed_check(
+                    root, revision, paths, diff_text or ""
+                )
+            except (OSError, ValueError, RuntimeError) as exc:
+                raise ReviewError(f"boundary index preparation failed: {exc}") from exc
+            boundary_meta.update(details)
+        else:
+            boundary_candidates, boundary_notes = emit_boundary_candidates(
+                root, changed_paths=paths, diff_text=diff_text or "",
+                store_dir=boundary_store_dir,
+            )
         boundary_meta["notes"] = boundary_notes
         boundary_meta["candidates"] = len(boundary_candidates)
         if boundary_candidates:

@@ -46,7 +46,7 @@ Options:
   --github-allowlist PATH  Allowlist YAML/JSON (default: .agent/review/github-allowlist.yml)
   --severity-floor LEVEL    critical|high|medium|low|info (default from allowlist)
   --github-commit SHA      Optional commit_id for the draft review
-  --boundary-check         M40: cross-boundary verification against inode store (default: on)
+  --boundary-check         Cross-file verification with a private index (default: on)
   --no-boundary-check      Disable the M40 boundary gate
   -h, --help               Show help
 
@@ -87,11 +87,12 @@ if [[ -z "$REPO_ROOT" ]]; then
 fi
 
 export PYTHONPATH="$ROOT${PYTHONPATH:+:$PYTHONPATH}"
-python3 - "$REPO_ROOT" "$BASE_REF" "$HEAD_REF" "$DIFF_FILE" "$CANDIDATES" "$PLAN_PATH" "$INTENT_JSON" "$PLAN_ID" "$RUN_ID" "$CHANGED" "$CANDIDATES_MODE" "$POST_GITHUB_DRAFT" "$GITHUB_REPO" "$PULL_NUMBER" "$GITHUB_ALLOWLIST" "$SEVERITY_FLOOR" "$GITHUB_COMMIT" "$BOUNDARY_CHECK" <<'PY'
+python3 -I -B - "$ROOT" "$REPO_ROOT" "$BASE_REF" "$HEAD_REF" "$DIFF_FILE" "$CANDIDATES" "$PLAN_PATH" "$INTENT_JSON" "$PLAN_ID" "$RUN_ID" "$CHANGED" "$CANDIDATES_MODE" "$POST_GITHUB_DRAFT" "$GITHUB_REPO" "$PULL_NUMBER" "$GITHUB_ALLOWLIST" "$SEVERITY_FLOOR" "$GITHUB_COMMIT" "$BOUNDARY_CHECK" <<'PY'
 import json
 import sys
 from pathlib import Path
 
+sys.path.insert(0, sys.argv.pop(1))
 from orchestrator.review.pipeline import ReviewError, run_code_review
 
 repo = Path(sys.argv[1]).resolve()
@@ -122,6 +123,7 @@ kwargs = {
     "candidates_mode": candidates_mode or "specialists",
     "post_github_draft": post_github_draft,
     "boundary_check": boundary_check,
+    "auto_index": True,
 }
 if diff_file:
     kwargs["diff_file"] = Path(diff_file)

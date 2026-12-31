@@ -8,6 +8,9 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 REPO_ROOT="$ROOT"
 CMD=""
+COMMIT=0
+EXPECTED=""
+EXPLICIT_REPO=0
 SURFACE=""
 FEEDBACK=""
 ENABLE_GATES=0
@@ -26,6 +29,7 @@ Usage:
   run-openui.sh serve [--surface SURFACE] [--host 127.0.0.1] [--port 8765]
                       [--timeout SECONDS] [--repo-root PATH]
   run-openui.sh approve [--repo-root PATH]          # requires COMPASS_CAPTAIN_APPROVE=1
+  run-openui.sh approve --repo-root PATH --commit --expected-revision REV
   run-openui.sh reject --feedback TEXT [--repo-root PATH]
 
 Requires COMPASS_OPENUI_ENABLED=1 (or --enable-gates).
@@ -45,7 +49,11 @@ shift
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
-    --repo-root|--repo) REPO_ROOT="$2"; shift 2 ;;
+    --repo-root|--repo)
+      [[ "$EXPLICIT_REPO" == 0 && -n "${2:-}" ]] || exit 2
+      EXPLICIT_REPO=1; REPO_ROOT="$2"; shift 2 ;;
+    --commit) [[ "$COMMIT" == 0 ]] || exit 2; COMMIT=1; shift ;;
+    --expected-revision) [[ -z "$EXPECTED" && -n "${2:-}" ]] || exit 2; EXPECTED="$2"; shift 2 ;;
     --surface) SURFACE="$2"; shift 2 ;;
     --feedback) FEEDBACK="$2"; shift 2 ;;
     --host) HOST="$2"; shift 2 ;;
@@ -63,6 +71,10 @@ while [[ $# -gt 0 ]]; do
   esac
 done
 
+if [[ "$COMMIT" == 1 || -n "$EXPECTED" ]]; then
+  [[ "$CMD" == approve && "$EXPLICIT_REPO" == 1 && "$COMMIT" == 1 && -n "$EXPECTED" ]] || { usage >&2; exit 2; }
+fi
+
 if [[ "$ENABLE_GATES" -eq 1 ]]; then
   export COMPASS_OPENUI_ENABLED=1
 fi
@@ -75,7 +87,7 @@ fi
 export COMPASS_CONTROL_ROOT="${COMPASS_CONTROL_ROOT:-$ROOT}"
 export PYTHONPATH="$ROOT${PYTHONPATH:+:$PYTHONPATH}"
 
-python3 - "$ROOT" "$REPO_ROOT" "$CMD" "$SURFACE" "$FEEDBACK" "$NO_FENCE" "$NO_PERSIST" "$HOST" "$PORT" "$TIMEOUT" <<'PY'
+python3 -I -B - "$ROOT" "$REPO_ROOT" "$CMD" "$SURFACE" "$FEEDBACK" "$NO_FENCE" "$NO_PERSIST" "$HOST" "$PORT" "$TIMEOUT" "$EXPECTED" <<'PY'
 import sys
 from pathlib import Path
 
@@ -104,7 +116,13 @@ if not openui_enabled():
     sys.exit(2)
 
 try:
-    if cmd == "emit":
+    if sys.argv[11]:
+        from orchestrator.openui.commit_plan import commit_approval
+        try:
+            print(dump_json(commit_approval(sys.argv[2], sys.argv[11])))
+        except (OSError, ValueError) as exc:
+            sys.exit(f"approval commit refused: {exc}")
+    elif cmd == "emit":
         result = run_ui_command(
             repo_root,
             "emit",

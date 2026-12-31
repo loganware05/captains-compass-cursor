@@ -7,12 +7,13 @@ ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 
 usage() {
   cat <<'USAGE'
-Usage: capability-plan.sh [--plan-id ID] [--sections-only] "<objective>"
+Usage: capability-plan.sh [--repo PRODUCT] [--plan-id ID] [--sections-only] "<objective>"
 
 Builds resolve.json, task-graph.json, manifests.json under .agent/plans/<plan-id>/
 and prints IMPLEMENTATION_PLAN.md capability sections to stdout.
 
 Options:
+  --repo PRODUCT     Plan from installed product context with control profiles (new ID)
   --plan-id ID       Plan identifier (default: draft)
   --sections-only    Print markdown sections only (default)
   --json             Print summary JSON instead of markdown
@@ -20,12 +21,18 @@ Options:
 USAGE
 }
 
+PRODUCT=""
 PLAN_ID="draft"
 MODE="sections"
 OBJECTIVE=""
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
+    --repo)
+      [[ -z "$PRODUCT" && -n "${2:-}" && "$2" != -* ]] || exit 2
+      PRODUCT="$2"
+      shift 2
+      ;;
     --plan-id)
       PLAN_ID="${2:-}"
       shift 2
@@ -60,13 +67,22 @@ if [[ -z "$OBJECTIVE" ]]; then
   exit 1
 fi
 
-PYTHONPATH="$ROOT" python3 - "$ROOT" "$OBJECTIVE" "$PLAN_ID" "$MODE" <<'PY'
+python3 -I -B - "$ROOT" "$OBJECTIVE" "$PLAN_ID" "$MODE" "$PRODUCT" <<'PY'
 import json, sys
+from pathlib import Path
+sys.path.insert(0,sys.argv[1])
 from orchestrator.plan_writer.build import build_capability_plan
 from orchestrator.plan_writer.render import render_capability_plan_sections
 
 repo_root, objective, plan_id, mode = sys.argv[1:5]
-artifacts = build_capability_plan(repo_root, objective, plan_id=plan_id)
+if sys.argv[5]:
+    from orchestrator.plan_writer.product import product_plan
+    try:
+        artifacts = product_plan(Path(repo_root), sys.argv[5], objective, plan_id)
+    except (OSError, ValueError) as exc:
+        sys.exit(f"product plan refused: {exc}")
+else:
+    artifacts = build_capability_plan(repo_root, objective, plan_id=plan_id)
 if mode == "json":
     print(json.dumps({
         "plan_id": artifacts.plan_id,
