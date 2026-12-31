@@ -421,3 +421,95 @@ Three offline cycles passed. A fresh review found unresolved safety
 and event attribution issues. The [stop report](../../../.agent/evidence/deskdive-supervised-fixture/BUDGET_STOP_REPORT.md)
 records the review, remaining work and rollback. No attended trial or
 permission request. Keep the ordinary entry point closed and #484 in draft.
+
+## Dedicated synthetic test environment · 2026-12-31
+
+**Captain approved 2026-12-31** · #483 · plan ID `deskdive-synthetic-lab`
+
+### Goal and boundaries
+
+Build a repeatable local macOS test command that answers three questions.
+Can the diagnostic prove why its probe stopped? Can it detect a controlled
+overlap that starts and ends between observations? Can an independent
+supervisor end a stuck session and verify cleanup?
+
+Use real signed child processes, private pipes and an independent deadline.
+Model window lifetimes on a deterministic clock and use generated in-memory
+samples. Exercise the existing CompareRunner, EscapeTracker, inventory and
+sample checks through a dedicated FixtureDriver. The lab can verify its own
+events only. Keep lab results separate from live evidence, PR release
+criteria and pilot scoring. Preserve both ordinary CLI refusals. No live
+capture, desktop enumeration, global key monitoring, input injection,
+TextEdit, TCC changes, user switching, privileged installation or network
+access by the lab.
+
+### Implementation sequence after approval
+
+1. Use the existing #483 worktree and feature branch. Checkpoint 2d307eb.
+   Add a separate target and one build-and-test command under
+   patches/deskdive/v0.5.2/window/compare/lab. Limit supporting changes
+   to comparison code and tests, build support, documentation and evidence.
+   Reuse the fixture's test compilation mode. Leave pinned helpers intact.
+2. Build a private supervisor and worker with role-specific signatures.
+   Check private directory ownership, permissions, canonical paths,
+   manifest, executable hashes, signing requirements, actual parent/child
+   relationship and process birth before accepting messages. Use a
+   per-session challenge, bounded framed messages, sequence numbers and
+   strict role/phase checks. Reject stale, malformed or replayed data.
+   Use the existing child verification pattern and separately verify the
+   supervisor in the worker. Treat the local owner and build as trusted.
+3. Send synthetic key events through the real Escape tracker. Only the
+   double-Escape branch may emit the explicit session-bound acknowledgment.
+   Require matching probe identity, both presses, acknowledgment and
+   expected termination before a fresh target and a distinct Start.
+   Exercise asynchronous delivery in both orders. EOF, signal, silent
+   exit zero, timeout and identity reuse must never arm Start.
+4. Drive both comparison methods with synthetic data. Keep an independent
+   expected timeline in the test harness. Send ordered add/remove events
+   and interval boundaries from the worker, with session, target and
+   sequence checks. Reconcile this evidence with sampled inventories.
+   Include a 32 ms overlap entirely between 100 ms polls. A clean poll
+   cannot override an overlap. Missing, ambiguous, incomplete or late
+   evidence cannot certify a clean run. Compare actual decisions against
+   the independent timeline, never a success flag supplied by the worker.
+5. Keep supervision outside validation and callback queues. Require
+   cancellation acknowledgment and confirmed exit within bounded time.
+   Terminate only verified owned children, reap them and check for
+   leftovers. Test blocked validation, missing shutdown callback, worker
+   crash, supervisor loss, broken pipes and delayed or duplicate replies.
+   Use only disposable children for all fault tests.
+6. Emit bounded synthetic-only counts, reasons and pass/fail results with
+   a nonzero exit on unexpected outcomes. Keep event payloads, challenge
+   values, process identifiers, paths, sample bytes and hashes out of
+   saved evidence. Document prerequisites, invocation and expected output.
+
+### Acceptance, review and rollback
+
+Run warnings-as-errors builds and strict signature checks, protocol and
+state tests, real subprocess failure tests, tamper and wrong-parent cases,
+clean and adverse overlap cases, repeated end-to-end runs, the existing
+comparison suite and both ordinary refusal checks. Verify no processes
+or temporary artifacts remain and local reference hashes still match.
+Review the final diff for safety, accessible CLI output and separation
+from native capture. No browser UI is involved. Record findings on draft
+PR #484. No synthetic result authorizes a live trial.
+
+Rollback by reverting only this phase's scoped commits and removing the
+lab's verified private temporary directory after owned children exit.
+Keep existing helpers, grants and earlier rollback checkpoints intact.
+
+### Autonomy budget
+
+Approved limits are eight implementation and validation iterations, five
+failed cycles, 75 active minutes and $0 incremental spend. Track cycles
+in .agent/budgets/deskdive-synthetic-lab.md. Stop at the first limit,
+unresolved high safety risk, scope change or destructive action and write
+.agent/evidence/deskdive-synthetic-lab/BUDGET_STOP_REPORT.md. Earlier
+ledgers stay closed.
+
+### Synthetic lab completion · 2026-12-31
+
+[Reproducible lab](../../../patches/deskdive/v0.5.2/window/compare/lab/README.md)
+and [results](../../../.agent/evidence/deskdive-synthetic-lab/README.md).
+Five cycles, one initial compile failure, approximately 13 active minutes,
+$0 estimated incremental spend. Live safety stop remains in force.

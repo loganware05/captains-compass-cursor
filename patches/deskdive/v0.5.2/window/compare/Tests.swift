@@ -3,7 +3,10 @@ import CoreMedia
 import Foundation
 import ScreenCaptureKit
 
-@main struct CompareTests {
+#if !SYNTHETIC_LAB
+@main
+#endif
+struct CompareTests {
   static func expect(_ condition: Bool, _ message: String) {
     guard condition else {
       fputs("FAIL: \(message)\n", stderr)
