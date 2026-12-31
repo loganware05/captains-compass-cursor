@@ -158,3 +158,53 @@ Approve ⇒ implement → validate → commit → open PR. Merge remains Captain
 ## Blockers
 
 None.
+
+## DeskDive window workflow (#483, draft)
+
+The opt-in CLI passed live fixture checks and rejected Guide in a regular
+account. The isolated TextEdit exercise remains unverified. See the
+[validation record](.agent/evidence/deskdive-window-workflow/README.md).
+
+The isolated account subsequently passed fixture diagnostics. TextEdit
+Guide refused selection before capture. Validation paused at the approved
+limits. See the [Budget Stop Report](.agent/evidence/deskdive-window-workflow/BUDGET_STOP_REPORT.md).
+
+The Captain extended the budget by two iterations and two failed cycles.
+The first diagnostic isolated hidden TextEdit surfaces. The revised build
+checks a single visible candidate against the sole Accessibility window.
+Keep the integration in draft pending live confirmation.
+
+The isolated retest passed selection and Start. The first frame was
+rejected as stale (1 requested, 0 accepted). The extended budget is
+exhausted. See the second stop in the linked report.
+
+The screenshot path lacked a usable attachment dictionary. The isolated
+retry stopped before capture at ax_binding. Confirmation remains unverified.
+Work paused at the third budget stop on 2026-12-30.
+
+## DeskDive #483 · 2026-12-30
+
+First verified live TextEdit completion in the isolated account. Guide
+accepted two of two requested frames and recorded explicit confirmation.
+No helper jobs or processes remained. The draft remains scoped to the
+attended exercise. No stock pilot score change.
+
+DeskDive #483 passed all four attended cancellation and timeout checks.
+The [final safety review](.agent/evidence/deskdive-window-workflow/SAFETY_REVIEW.md)
+records cleanup and result integrity findings. #484 remains draft.
+
+## DeskDive #483 hardening · 2026-12-30
+
+Launcher cleanup now checks ownership and absence, and success requires
+exactly two Guide frames. The native helper checks full window inventories
+at five points after a stream sample. Offline validation passed. The
+installed trial still uses the previous build. See the [review follow-up](.agent/evidence/deskdive-window-workflow/SAFETY_REVIEW.md).
+
+The hardened #483 trial failed safely at post_multiple_layer_zero before
+accepting its first sample. [Trial evidence](.agent/evidence/deskdive-window-workflow/SAFETY_REVIEW.md)
+supersedes the earlier pending-installation status. The PR remains draft.
+
+A [metadata-only comparison](.agent/evidence/deskdive-window-workflow/TRANSIENT_DIAGNOSTIC.md)
+found the same short-lived surface in three rejected inventories.
+The hardened build remains gated pending verified attribution or a
+different capture design.

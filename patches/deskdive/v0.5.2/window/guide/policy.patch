@@ -1,0 +1,29 @@
+--- a/src/window_pilot.rs
++++ b/src/window_pilot.rs
+@@ -24,7 +24,25 @@
+     if has(&c.policy.denied_apps, id) || has(&c.privacy.excluded_apps, id) {
+         return 2;
+     }
+-    if id != FIXTURE
++    check(c, id, FIXTURE)
++}
++
++#[unsafe(no_mangle)]
++extern "C" fn ns_textedit() -> u8 {
++    CONFIG
++        .as_ref()
++        .map_or(0, |c| check(c, "com.apple.TextEdit", "com.apple.TextEdit"))
++}
++
++fn check(c: &AppConfig, id: &str, expected: &str) -> u8 {
++    let has = |ids: &[String], name: &str| ids.iter().any(|v| v.eq_ignore_ascii_case(name));
++    if id != expected
++        || !c.policy.allowed_apps.is_empty()
++        || c.policy
++            .denied_apps
++            .iter()
++            .chain(&c.privacy.excluded_apps)
++            .any(|v| v.eq_ignore_ascii_case(id))
+         || c.control.execution_mode != ExecutionMode::Guide
+         || c.control.review_policy != ReviewPolicy::Standard
+         || c.control.max_session_micro_usd != Some(0)
