@@ -209,17 +209,44 @@ func faults() throws {
 }
 
 @main struct Lab {
-  @MainActor static func main() async {
+  @MainActor static func main() {
+    if Bundle.main.executableURL?.lastPathComponent == "Worker" {
+      signal(SIGPIPE, SIG_IGN)
+      alarm(60)
+      do {
+        _ = try Pin.load("Worker")
+        try worker()
+        return
+      } catch { exit(4) }
+    }
+    Task { await supervise(); exit(0) }
+    dispatchMain()
+  }
+
+  @MainActor static func supervise() async {
     signal(SIGPIPE, SIG_IGN)
     alarm(60)
     do {
       let role = Bundle.main.executableURL!.lastPathComponent
       _ = try Pin.load(role)
-      if role == "Worker" {
-        try worker()
+      try require(role == "Supervisor", .identity)
+      if CommandLine.arguments.dropFirst() == ["check"] {
+        try Coverage.selfTest()
+        let child = try Child("preflight")
+        do {
+          try child.command("check")
+          try child.expect("eligible")
+          try child.finish()
+          try child.dispose()
+        } catch { try child.dispose(); throw error }
+        print("Native scoring and session checks passed without windows")
         return
       }
-      try require(role == "Supervisor", .identity)
+      if CommandLine.arguments.dropFirst() == ["native"] {
+        try Coverage.selfTest()
+        try runNative()
+        return
+      }
       if CommandLine.arguments.dropFirst() == ["parent-loss"] {
         let child = try Child("fault")
         try child.command("blocked")

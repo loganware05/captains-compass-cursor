@@ -48,3 +48,23 @@ completeness of macOS event delivery or safety of live capture.
 The runner deletes its temporary directory on exit. If interrupted
 abruptly, verify the exact directory and process ownership before
 cleaning up. Never signal a process based on its name alone.
+
+## Native window experiment
+
+Use the same environment and append `check` to the run command for
+window-free scoring and session checks. Append `native` only for a
+deliberate visible run on an unlocked foreground desktop. Two small
+gray panels appear near the lower right for about eight seconds.
+The signed worker checks session continuity and uses AppKit notifications
+and redacted current-process inventories. It does not sample pixels.
+The default command remains synthetic.
+
+Each native row contains lifecycle (0 create/close, 1 reuse), target
+duration (0 quiet control), measured hold and poll phase in ms, confirmed
+flag, AppKit score, inventory score, inventory gap mask, valid inventory
+count and edge counts for AppKit and inventory. Scores are 0 paired,
+1 partial, 2 missed, 3 unknown, 4 false positive and 5 quiet. Gap bits
+are 1 slow poll, 2 reference absent, 4 query error and 8 no usable or
+recent sample. Ignore unconfirmed rows in coverage denominators and
+report them separately. Output is aggregate per interval. No live
+capture readiness decision is made by this command.

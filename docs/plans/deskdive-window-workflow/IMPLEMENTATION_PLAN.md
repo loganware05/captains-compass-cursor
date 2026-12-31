@@ -513,3 +513,80 @@ ledgers stay closed.
 and [results](../../../.agent/evidence/deskdive-synthetic-lab/README.md).
 Five cycles, one initial compile failure, approximately 13 active minutes,
 $0 estimated incremental spend. Live safety stop remains in force.
+
+## Native macOS event coverage · 2026-12-31 · Captain approved
+
+Plan ID `deskdive-native-coverage` · #483 · draft #484
+
+### Read-only verification at 93c684a
+
+The host runs macOS 26.5 with the macOS 15.2 SDK. A fresh in-memory
+query of the same 41-minute attended interval used in the
+[prior diagnostic](../../../.agent/evidence/deskdive-window-workflow/TRANSIENT_DIAGNOSTIC.md)
+returned 11 WindowServer sharing-context openings and 11 endings.
+The wider process-only query still returned 30 helper and 2,801 server
+records. None contained the earlier stream registration/deregistration
+or window addition/removal markers. Thus zero of the 11 earlier window
+pairs could be independently reconstructed from the current query.
+The cause is unknown. This measures retrospective availability only.
+It does not show that live delivery failed or that any interval was clear.
+No raw records, IDs or titles were retained.
+
+[OSLogStore](https://developer.apple.com/documentation/oslog/oslogstore)
+provides recorded entries. [SCShareableContent](https://developer.apple.com/documentation/screencapturekit/scshareablecontent)
+provides inventory. The SDK's getCurrentProcessShareableContent exposes
+redacted data without a new screen-recording grant. Verify empirically
+whether it includes usable fixture IDs. The AX headers describe creation
+and destruction of accessible elements, not continuous visibility of
+every surface. An already created window may be hidden and shown.
+No verified complete target-specific event source was found.
+
+### Proposed native experiment
+
+1. Checkpoint 93c684a on the existing worktree. Extend only the synthetic
+   lab, tests and evidence. Keep both ordinary entry points closed.
+   Reuse signed process verification, network restrictions, bounded
+   supervision, private pipes and cleanup. Keep synthetic and native
+   reports distinct.
+2. In a foreground, unlocked interactive session, use only new lab-owned
+   AppKit windows with neutral content. Announce the brief visible test
+   before running. No focus stealing, global monitors, input injection,
+   screenshots, sample buffers, persistent raw logs, TextEdit, sudo,
+   installation, new permissions or changes to the isolated account.
+   Stop on a prompt, unexpected identity, missing isolation or lost session.
+3. Establish ground truth from a signed producer's ordered commands and
+   confirmed state transitions, keyed in memory by session and window
+   generation. Measure actual monotonic intervals. Reject missed or
+   ambiguous transitions from the denominator and report their counts.
+   Keep the observer independent of the expected schedule. Test supported
+   native notifications and redacted current-process inventories separately.
+   Evaluate scoped WindowServer add/remove markers during the run only
+   if attributable without broader access. Never use the command log
+   as successful independent observation.
+4. Compare creation/close and order-in/order-out of an existing window.
+   Include clean controls, overlapping windows, short and long intervals
+   (32, 50, 75 and 150 ms targets), varied phase relative to polling and
+   repeated runs. Test the observer against gaps, stale events, wrong
+   identity, late delivery and reordered pairs. Report counts of confirmed
+   episodes, complete pairs, partials, misses, false positives and unknown
+   coverage by source. Count a pair only when both boundaries match.
+5. Verify cleanup and absence of surviving children, rerun the synthetic
+   lab and ordinary refusal checks, review the evidence and publish the
+   scoped results on draft #484. Even perfect fixture results cannot
+   certify arbitrary system overlays, TextEdit or lossless delivery.
+   Retain the live safety stop. Roll back by reverting this phase's
+   commits and removing only owned temporary outputs after child exit.
+
+### Autonomy budget
+
+Approved six iterations, four failed cycles, 60 active minutes and $0
+incremental spend. Track in .agent/budgets/deskdive-native-coverage.md.
+Stop at the first limit, unresolved safety risk or scope expansion and
+write .agent/evidence/deskdive-native-coverage/BUDGET_STOP_REPORT.md.
+
+### Native verification completed · 2026-12-31
+
+[Evidence and limitations](../../../.agent/evidence/deskdive-native-coverage/README.md).
+Both sources failed the coverage requirement. Retain the closed live
+entry points and draft status. Five cycles including one startup failure,
+approximately 11 active minutes, $0 estimated incremental spend.

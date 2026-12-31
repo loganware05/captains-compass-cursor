@@ -27,6 +27,9 @@ for role in Supervisor Worker; do
 done
 chmod 600 manifest
 run() { /usr/bin/sandbox-exec -p '(version 1)(allow default)(deny network-outbound (remote ip "*:*"))' "$@"; }
+if [[ ${1:-} == native || ${1:-} == check ]]; then
+  run ./Supervisor "$1"
+elif [[ $# == 0 ]]; then
 run ./Supervisor
 # A worker without a verified parent must refuse before reading a command.
 refusal() {
@@ -58,9 +61,12 @@ if p.returncode or p.stderr != b'Synthetic parent lost\n' or p.stdout:
 PY
 echo "Synthetic identity, tamper and parent-loss checks passed"
 run ./Supervisor
+else
+  exit 2
+fi
 # Exact executable paths only. Never signal processes found by enumeration.
 if /bin/ps -axo comm= | grep -Fx -e "$out/Worker" -e "$out/Supervisor" >/dev/null; then
   echo "Synthetic helper still running" >&2
   exit 1
 fi
-echo "Synthetic cleanup passed"
+echo "Lab cleanup passed"

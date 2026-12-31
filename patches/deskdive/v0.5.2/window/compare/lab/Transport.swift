@@ -144,7 +144,7 @@ final class Child {
   }
 }
 
-func worker() throws {
+@MainActor func worker() throws {
   let supervisor = try Pin.load("Supervisor")
   let parent = getppid()
   let stamp = lab_parent(supervisor.path, supervisor.requirement)
@@ -157,7 +157,7 @@ func worker() throws {
   let header = try receive(0).split(separator: " ")
   try require(header.count == 2 && UUID(uuidString: String(header[0])) != nil, .protocolError)
   let role = String(header[1])
-  try require(["probe", "target", "fault"].contains(role), .protocolError)
+  try require(["probe", "target", "fault", "native", "preflight"].contains(role), .protocolError)
   let prefix = "\(header[0]) \(role) "
   var seq = 0
   func emit(_ value: String) throws {
@@ -175,6 +175,12 @@ func worker() throws {
   try emit("ready")
   let mode = try action()
   switch role {
+  case "preflight":
+    try require(mode == "check")
+    try NativeExperiment().run({ try emit($0) }, checkOnly: true)
+  case "native":
+    try require(mode == "measure")
+    try NativeExperiment().run { try emit($0) }
   case "probe":
     var tracker = EscapeTracker()
     try require(mode == "escape" && !tracker.recordKeyDown(keyCode: 53, isRepeat: false, nowNs: 0))
