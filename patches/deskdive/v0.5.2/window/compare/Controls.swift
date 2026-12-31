@@ -38,6 +38,7 @@ typealias Observation = (WindowBinding, InventoryCheckResult)
   func present(_ runner: CompareRunner) throws
   func prepare() async throws
   func health() throws
+  func replaceExitedProbe() async throws
   func readyForProbe()
   func retirePanel()
   func enableStart(_ enabled: Bool)
@@ -49,7 +50,7 @@ typealias Observation = (WindowBinding, InventoryCheckResult)
 }
 
 @MainActor final class CompareRunner {
-  enum Phase { case idle, preparing, probe, armed, checking, capturing, post, closing, done }
+  enum Phase { case idle, preparing, probe, replacing, armed, checking, capturing, post, closing, done }
   let method: CaptureMethod
   let driver: FixtureDriver
   private(set) var phase = Phase.idle
@@ -58,6 +59,8 @@ typealias Observation = (WindowBinding, InventoryCheckResult)
   private var tracker = InventoryTracker()
   private var binding: WindowBinding?
   private var lastEscape: TimeInterval?
+  private var armedAt: TimeInterval = .infinity
+  private var probeStart: TimeInterval = 0
   private var deadline: TimeInterval = 0
   private var frameDeadline: TimeInterval = 0
   private var frame: Reason = .capture
@@ -73,7 +76,7 @@ typealias Observation = (WindowBinding, InventoryCheckResult)
   func begin() {
     guard phase == .idle else { return }
     phase = .preparing
-    deadline = driver.now + 60
+    deadline = driver.now + 40
     do { try driver.present(self) } catch { stop(.policy); return }
     guard phase == .preparing else { return }
     work = Task {
@@ -86,6 +89,7 @@ typealias Observation = (WindowBinding, InventoryCheckResult)
         guard target.validate(), check.reason == .ok else { stop(.selection); return }
         binding = target
         lastEscape = nil
+        probeStart = driver.now
         phase = .probe
         driver.readyForProbe()
       } catch { stop(error as? Reason ?? .cancelled) }
@@ -104,7 +108,8 @@ typealias Observation = (WindowBinding, InventoryCheckResult)
     } catch { stop(error as? Reason ?? .policy); return false }
   }
 
-  func escape(_ time: TimeInterval, repeated: Bool, modified: Bool) {
+  func escape(_ time: TimeInterval, repeated: Bool, modified: Bool, global: Bool) {
+    if phase == .probe && (!global || time < probeStart) { return }
     guard !repeated, !modified, healthy() else { return }
     guard let previous = lastEscape, time > previous, time - previous <= 0.35 else {
       lastEscape = time
@@ -112,13 +117,29 @@ typealias Observation = (WindowBinding, InventoryCheckResult)
     }
     lastEscape = nil
     if phase == .probe {
-      phase = .armed
-      driver.enableStart(true)
+      guard let probe = binding else { stop(.identity); return }
+      phase = .replacing
+      work = Task {
+        do {
+          try Task.checkCancellation()
+          try await driver.replaceExitedProbe()
+          try Task.checkCancellation()
+          let (fresh, check) = try await driver.observe()
+          guard phase == .replacing, healthy() else { return }
+          guard fresh.validate(), fresh.pid != probe.pid, fresh.id != probe.id,
+            check.reason == .ok else { throw Reason.identity }
+          binding = fresh
+          lastEscape = nil
+          phase = .armed
+          driver.enableStart(true)
+          armedAt = driver.now
+        } catch { stop(error as? Reason ?? .cancelled) }
+      }
     } else { stop(.cancelled) }
   }
 
-  func start() {
-    guard phase == .armed, healthy() else { return }
+  func start(at timestamp: TimeInterval) {
+    guard phase == .armed, timestamp > armedAt, timestamp <= driver.now, healthy() else { return }
     phase = .checking
     lastEscape = nil
     driver.enableStart(false)
@@ -136,7 +157,6 @@ typealias Observation = (WindowBinding, InventoryCheckResult)
         admission.arm()
         inventory = Task { await observeDuringRequest() }
         frame = await driver.capture(method, admission)
-        inventory?.cancel()
         guard phase == .capturing, healthy() else { return }
         guard frame != .frame_stop_error && frame != .frame_stop_timeout else {
           stop(frame)
@@ -158,6 +178,10 @@ typealias Observation = (WindowBinding, InventoryCheckResult)
             if result.reason != .post_multiple_layer_zero { throw result.reason }
           }
         }
+        // A pending observation cannot prolong capture. Reconcile its result
+        // after the immediate and delayed checks, bounded by the session timer.
+        await inventory?.value
+        guard phase == .post, healthy() else { return }
         if tracker.coverage != .complete { gate.applyPostObservation(.observation_incomplete) }
         finish()
       } catch { stop(error as? Reason ?? .observation_incomplete) }
@@ -168,12 +192,16 @@ typealias Observation = (WindowBinding, InventoryCheckResult)
     guard phase == .capturing, admission.pending else { return }
     do {
       let (target, result) = try await driver.observe()
-      guard phase == .capturing, admission.pending else { return }
+      guard phase == .capturing || phase == .post else { return }
       guard target == binding else { throw Reason.binding_changed }
-      tracker.recordInFlight(result)
+      if phase == .capturing && admission.pending {
+        tracker.recordInFlight(result)
+      } else {
+        tracker.recordLate(result)
+      }
       if result.reason != .ok { stop(result.reason) }
     } catch {
-      if phase == .capturing { stop(error as? Reason ?? .observation_incomplete) }
+      if phase == .capturing || phase == .post { stop(error as? Reason ?? .observation_incomplete) }
     }
   }
 
@@ -214,4 +242,27 @@ typealias Observation = (WindowBinding, InventoryCheckResult)
       inventory = nil
     }
   }
+}
+
+// Independent of the sample queue and the main actor. Only confirmed shutdown
+// disarms the deadline. The production action exits this diagnostic process only.
+final class ShutdownDeadline: @unchecked Sendable {
+  private let lock = NSLock()
+  private var resolved = false
+
+  init(after interval: DispatchTimeInterval, expire: @escaping @Sendable () -> Void) {
+    DispatchQueue.global(qos: .userInitiated).asyncAfter(deadline: .now() + interval) { [self] in
+      if claim() { expire() }
+    }
+  }
+
+  private func claim() -> Bool {
+    lock.withLock {
+      if resolved { return false }
+      resolved = true
+      return true
+    }
+  }
+
+  @discardableResult func confirm() -> Bool { claim() }
 }

@@ -12,7 +12,7 @@ clang -Wall -Werror -c ../Identity.c -o "$obj"
 sources=(Compare.swift Controls.swift Panel.swift)
 name=CompareDiag483
 if [[ "${2:-}" == test ]]; then
-  sources+=(-DCOMPARE_TEST Tests.swift ControlTests.swift)
+  sources+=(-DCOMPARE_TEST -DFIXTURE_TESTING ../Fixture.swift Tests.swift ControlTests.swift)
   name=CompareTests
 else
   pins="${3:?path to fixture Pins.swift}"

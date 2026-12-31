@@ -1,9 +1,19 @@
 import AppKit
 
+// Bind consent to the press, not the later release of a held mouse button.
+@MainActor private final class StartButton: NSButton {
+  private(set) var pressedAt: TimeInterval?
+  override func mouseDown(with event: NSEvent) {
+    pressedAt = event.timestamp
+    defer { pressedAt = nil }
+    super.mouseDown(with: event)
+  }
+}
+
 @MainActor final class ConsentPanel: NSObject {
   private let panel = NSPanel(contentRect: NSRect(x: 0, y: 0, width: 440, height: 175),
     styleMask: [.titled, .nonactivatingPanel], backing: .buffered, defer: false)
-  private let start = NSButton()
+  private let start = StartButton()
   private let prompt = NSTextField(labelWithString: "Waiting for the synthetic window…")
   private weak var runner: CompareRunner?
   private var monitors: [Any] = []
@@ -22,7 +32,7 @@ import AppKit
     panel.isReleasedWhenClosed = false
     let method = runner.method == .stream ? "Stream" : "Screenshot"
     let info = NSTextField(wrappingLabelWithString:
-      "\(method) · One synthetic sample, discarded after validation. No audio. Stop or double Escape to cancel. Ends within 60 seconds.")
+      "\(method) · One synthetic sample, discarded after validation. No audio. Stop or double Escape to cancel. Ends within 40 seconds.")
     info.frame = NSRect(x: 16, y: 95, width: 406, height: 66)
     prompt.frame = NSRect(x: 16, y: 62, width: 408, height: 26)
     start.title = "Start"
@@ -39,10 +49,10 @@ import AppKit
     panel.setFrameTopLeftPoint(NSPoint(x: screen.visibleFrame.minX + 8, y: screen.visibleFrame.maxY - 8))
     panel.orderFrontRegardless()
     if let token = NSEvent.addGlobalMonitorForEvents(matching: .keyDown, handler: {
-      [weak self] event in self?.key(event)
+      [weak self] event in self?.key(event, global: true)
     }) { monitors.append(token) }
     if let token = NSEvent.addLocalMonitorForEvents(matching: .keyDown, handler: {
-      [weak self] event in self?.key(event); return event
+      [weak self] event in self?.key(event, global: false); return event
     }) { monitors.append(token) }
     guard monitors.count == 2 else { throw Reason.policy }
     watch = Task { [weak runner] in
@@ -53,22 +63,25 @@ import AppKit
     }
   }
 
-  private func key(_ event: NSEvent) {
+  private func key(_ event: NSEvent, global: Bool) {
     let flags = event.modifierFlags.intersection(.deviceIndependentFlagsMask)
     if event.keyCode == 53 {
-      runner?.escape(event.timestamp, repeated: event.isARepeat, modified: !flags.isEmpty)
+      runner?.escape(event.timestamp, repeated: event.isARepeat, modified: !flags.isEmpty, global: global)
     } else if !event.isARepeat && event.keyCode == 5 && flags == [.control, .option, .command] {
-      beginCapture()
+      runner?.start(at: event.timestamp)
     }
   }
-  @objc private func beginCapture() { if start.isEnabled { runner?.start() } }
+  @objc private func beginCapture() {
+    guard start.isEnabled, let time = start.pressedAt else { return }
+    runner?.start(at: time)
+  }
   @objc private func cancelTrial() { runner?.stop(.cancelled) }
   func readyForProbe() {
-    prompt.stringValue = "Press Escape twice quickly to test Stop."
+    prompt.stringValue = "Press Escape twice quickly to close the test window."
   }
   func enable(_ enabled: Bool) {
     start.isEnabled = enabled
-    prompt.stringValue = enabled ? "Stop tested. Click Start or press ⌃⌥⌘G." : "Checking sample. Stop remains available."
+    prompt.stringValue = enabled ? "Fresh window ready. Click Start or press ⌃⌥⌘G." : "Checking sample. Stop remains available."
   }
   func close() {
     watch?.cancel()

@@ -334,3 +334,90 @@ Record a stop report under .agent/evidence/deskdive-fixture-controls/.
 Four iterations, one failed build, approximately ten active minutes and
 $0 estimated incremental spend. See the [controls review](../../../.agent/evidence/deskdive-fixture-controls/README.md).
 Both entry points remain closed. Attended validation is pending a separate decision.
+
+## Independent review and supervised fixture trial · 2026-12-31
+
+**Captain approved 2026-12-31** · #483 · plan ID `deskdive-supervised-fixture`
+
+### Review decision at 01e4ebc
+
+Hold live execution. Independent review and a separate offline reproduction
+found that both processes interpret the same double Escape differently.
+The existing suite passed, both builds verified, both commands refused
+outside the test account, and local reference hashes matched. A temporary
+test linked Fixture.swift with FIXTURE_TESTING and the comparison tests.
+With the clean fixture monitor enabled, sending key 53 at 2.0 and 2.2 seconds
+to EscapeTracker and CompareRunner armed the diagnostic while requesting
+fixture exit for each method. No OS events were sent. Temporary files were
+removed. The real fixture also has a 45-second lifetime.
+
+Other findings are in the comparison directory. Compare.swift lines
+595–645 serialize shutdown behind pixel validation. Lines 700–707 can
+retire the panel with shutdown unconfirmed. Controls.swift lines 167–176
+discard late observations. DecisionGate has no live event evidence source.
+The native parent check conflicts with direct launchd hosting, and monitor
+registration alone cannot prove key delivery. CompareMain still refuses
+both methods. Access to the test account's Desktop was unavailable from
+the active account. Diagnostic grants are unverified.
+
+### A. Repair and re-review before any live activity
+
+1. Checkpoint 01e4ebc on the existing #483 branch and worktree. Limit
+   edits to window/compare, its isolated build and launcher, tests, docs
+   and evidence. Keep the ordinary command blocked. Preserve all installed
+   helpers, fixture pins, production adapters and existing grants.
+2. Use a separate noncapturing probe instance of the pinned synthetic
+   fixture. Require both global double-Escape delivery and expected probe
+   exit. Missing evidence aborts. Clear stale events, launch a fresh
+   pinned instance, recheck identity, focus, permissions and inventory
+   and require explicit Start. Double Escape always stops the active
+   target. Bound the session by the fixture lifetime. Permanently test
+   both real key handlers together, including unexpected early exit.
+3. Isolate stream shutdown and deadlines from validation. Preserve
+   emergency controls until verified stop or bounded helper termination
+   by a trusted supervisor. Reject a blocked validator, absent stop
+   callback, parent loss and cleanup uncertainty. Test those paths.
+4. Distinguish observation time from delivery time. Preserve adverse
+   evidence even when late. Never upgrade incomplete coverage. Require
+   independently attributable add/remove evidence for the exact session
+   and target. Process in memory only. If neither method can be assessed
+   with reliable event coverage, stop before requesting permissions.
+5. Verify a private manifest, pinned helper and parent identity, active
+   isolated account, one display, denial of network access and bounded
+   cleanup. Test the exact launch topology with synthetic dependencies
+   and no pixels. Rebuild, verify signatures, rerun refusals and request
+   a fresh independent review. Resolve all blockers before proceeding.
+
+### B. Attended trial only after the review passes
+
+Use a separate signed trial build and private launcher in nswindowtest.
+Permit temporary Screen Recording and Accessibility for CompareDiag483
+only if required and explicitly included in Captain approval. Check the
+responsible identity in Settings. Abort on terminal, IDE, host, additional
+permission, identity drift or failed keyboard delivery. Never alter TCC
+databases. No live trial in the primary account.
+
+First verify visible consent, Stop before Start, double Escape, parent
+loss and timeout without pixels. Only after these pass, run two attended
+sessions, one stream control and one screenshot sample-buffer candidate.
+Each requires independent consent, at most one request, immediate refusal
+on ambiguity and confirmed teardown. No retries, display fallback,
+TextEdit, personal content, audio, injected input or stored samples.
+Retain bounded aggregate results only. Record inconclusive if control
+evidence is insufficient. A clean fixture result cannot promote Guide.
+
+Revoke only newly granted permissions, remove owned temporary jobs and
+files, verify helper integrity and record the result on draft #484.
+Rollback by reverting scoped commits and restoring the closed entry point.
+Stop on identity or permission uncertainty, unresolved high safety risk
+or scope change. Approved limits are eight iterations, five failed cycles,
+75 active minutes and $0 incremental spend. Keep earlier ledgers closed.
+Track under .agent/budgets/deskdive-supervised-fixture.md and issue a
+stop report at the first limit.
+
+### Supervised fixture stop · 2026-12-31
+
+Three offline cycles passed. A fresh review found unresolved safety
+and event attribution issues. The [stop report](../../../.agent/evidence/deskdive-supervised-fixture/BUDGET_STOP_REPORT.md)
+records the review, remaining work and rollback. No attended trial or
+permission request. Keep the ordinary entry point closed and #484 in draft.

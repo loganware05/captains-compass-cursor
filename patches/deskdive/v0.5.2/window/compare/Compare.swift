@@ -333,6 +333,11 @@ struct InventoryTracker: Equatable {
     absorb(check)
   }
 
+  mutating func recordLate(_ check: InventoryCheckResult) {
+    absorb(check)
+    recordObservationError()
+  }
+
   mutating func recordInFlight(_ check: InventoryCheckResult) {
     inFlightObserved = true
     absorb(check)
@@ -566,6 +571,15 @@ final class ScreenshotReply: @unchecked Sendable {
       guard try readLineBounded() == "K" else { throw Reason.cancelled }
     }
 
+    func confirmProbeExit() async throws {
+      let limit = ContinuousClock.now + .seconds(1)
+      while child.isRunning && ContinuousClock.now < limit {
+        try await Task.sleep(for: .milliseconds(10))
+      }
+      guard !closed, !child.isRunning, child.terminationReason == .exit,
+        child.terminationStatus == 0 else { throw Reason.cancelled }
+    }
+
     func close() -> Bool {
       closed = true
       try? input.fileHandleForWriting.close()
@@ -582,6 +596,8 @@ final class ScreenshotReply: @unchecked Sendable {
 
   final class StreamOnce: NSObject, SCStreamOutput, @unchecked Sendable {
     private let queue = DispatchQueue(label: "local.northstar.compare.stream")
+    private let samples = DispatchQueue(label: "local.northstar.compare.samples")
+    private var watchdog: ShutdownDeadline?
     private let width: Int
     private let height: Int
     private var reply: CheckedContinuation<Reason, Never>?
@@ -602,7 +618,7 @@ final class ScreenshotReply: @unchecked Sendable {
 
     func start(_ filter: SCContentFilter, _ config: SCStreamConfiguration) {
       let stream = SCStream(filter: filter, configuration: config, delegate: nil)
-      do { try stream.addStreamOutput(self, type: .screen, sampleHandlerQueue: queue) } catch {
+      do { try stream.addStreamOutput(self, type: .screen, sampleHandlerQueue: samples) } catch {
         finish(.frame_start)
         return
       }
@@ -626,23 +642,28 @@ final class ScreenshotReply: @unchecked Sendable {
       _ stream: SCStream, didOutputSampleBuffer sampleBuffer: CMSampleBuffer,
       of type: SCStreamOutputType
     ) {
-      guard source === stream, type == .screen else { return }
+      guard type == .screen else { return }
+      // This output is registered on exactly one stream. Do not touch queue-owned
+      // lifecycle state on this thread, or move the buffer outside its callback.
       let endTime = CMClockGetTime(CMClockGetHostTimeClock())
       let result = admission.inspect {
         SampleValidator.validateSample(
           sampleBuffer, start: startTime, end: endTime, width: width, height: height)
       }
-      guard !stopping, first == nil else { return }
-      first = result
-      if started { queue.async { self.stop(result) } }
+      queue.async { [self] in
+        guard !stopping, first == nil else { return }
+        first = result
+        if started { stop(result) }
+      }
     }
 
     private func stop(_ reason: Reason) {
       guard !stopping, let source else { return }
       stopping = true
-      queue.asyncAfter(deadline: .now() + 3) { [self] in finish(.frame_stop_timeout) }
+      watchdog = ShutdownDeadline(after: .seconds(3)) { _exit(4) }
       source.stopCapture { [self] error in
-        queue.async { self.finish(error == nil ? reason : .frame_stop_error) }
+        guard error == nil else { _exit(4) }
+        queue.async { self.finish(reason) }
       }
     }
 
@@ -655,12 +676,13 @@ final class ScreenshotReply: @unchecked Sendable {
         catch { if outcome != .frame_stop_timeout { outcome = .frame_stop_error } }
       }
       source = nil
+      watchdog?.confirm()
       reply.resume(returning: outcome)
     }
   }
 
   @MainActor final class NativeDriver: FixtureDriver {
-    let target = FixtureHandle(targetPin)
+    var target = FixtureHandle(targetPin)
     let panel = ConsentPanel()
     let parent = getppid()
     var now: TimeInterval { ProcessInfo.processInfo.systemUptime }
@@ -683,6 +705,18 @@ final class ScreenshotReply: @unchecked Sendable {
       guard CGPreflightScreenCaptureAccess() else { throw Reason.permission }
       if pid > 0 { try checkFocus() }
     }
+    func replaceExitedProbe() async throws {
+      pid = 0
+      selected = nil
+      let probe = target
+      try await probe.confirmProbeExit()
+      try Task.checkCancellation()
+      guard await probe.close() else { throw Reason.teardown_failed }
+      try Task.checkCancellation()
+      target = FixtureHandle(targetPin)
+      try await prepare()
+    }
+
     func readyForProbe() { panel.readyForProbe() }
     func retirePanel() { panel.close() }
     func enableStart(_ enabled: Bool) { panel.enable(enabled) }
@@ -698,10 +732,13 @@ final class ScreenshotReply: @unchecked Sendable {
       screenshot?.resolve { .cancelled }
     }
     func cleanup() async -> Bool {
-      let limit = ContinuousClock.now + .seconds(3)
-      while activeStream != nil && ContinuousClock.now < limit {
+      // Never retire the panel with an outstanding stream. Bound even an
+      // unresponsive control queue using a separate process-local deadline.
+      let deadline = ShutdownDeadline(after: .seconds(3)) { _exit(4) }
+      while activeStream != nil {
         try? await Task.sleep(for: .milliseconds(10))
       }
+      deadline.confirm()
       pid = 0
       let clean = await target.close()
       return clean && activeStream == nil && shutdownOK
