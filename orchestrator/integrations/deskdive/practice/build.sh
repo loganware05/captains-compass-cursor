@@ -30,6 +30,8 @@ sign_pair() {
 case "${1:-}" in
   test)
     compile Tests Tests
+    compile ContractVectors ContractVectors
+    "$out/ContractVectors" ../../../../examples/cooperative-guidance/practice-v1.json
     "$out/Tests"
     compile Supervisor Supervisor -DPRACTICE_TEST
     compile TestPeer Editor

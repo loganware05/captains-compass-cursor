@@ -1,0 +1,18 @@
+[
+  [["ready","start","matched","selected","confirm"],["consent","type","select","confirm","done"]],
+  [["ready","start","editing","matched","selected","matched","selected","confirm"],["consent","type","type","select","confirm","select","confirm","done"]],
+  [["ready","start","matched","selected","editing","matched","selected","stop"],["consent","type","select","confirm","type","select","confirm","cancelled"]],
+  [["ready","start","matched","editing","stop"],["consent","type","select","type","cancelled"]],
+  [["ready","expired"],["consent","timeout"]],
+  [["stop"],["cancelled"]],
+  [["expired"],["timeout"]],
+  [["ready","start","selected"],["consent","type","reject"]],
+  [["ready","start","matched","selected","editing","confirm"],["consent","type","select","confirm","type","reject"]],
+  [["ready","start","matched","confirm"],["consent","type","select","reject"]],
+  [["ready","start","start"],["consent","type","reject"]],
+  [["ready","start","editing","editing"],["consent","type","type","reject"]],
+  [["ready","start","matched","matched"],["consent","type","select","reject"]],
+  [["ready","start","matched","selected","selected"],["consent","type","select","confirm","reject"]],
+  [["ready","stop","start"],["consent","cancelled","reject"]],
+  [["start"],["reject"]]
+]

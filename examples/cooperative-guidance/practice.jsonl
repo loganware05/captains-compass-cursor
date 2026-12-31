@@ -1,0 +1,12 @@
+{"protocol":"cooperative.v2","app":"practice","workflow":"word","release":"r1","session":"0123456789abcdef0123456789abcdef","seq":0,"rev":0,"ms":0,"event":"ready"}
+{"protocol":"cooperative.v2","app":"practice","workflow":"word","release":"r1","session":"0123456789abcdef0123456789abcdef","seq":0,"rev":0,"prompt":"ask"}
+{"protocol":"cooperative.v2","app":"practice","workflow":"word","release":"r1","session":"0123456789abcdef0123456789abcdef","seq":1,"rev":0,"ms":100,"event":"start"}
+{"protocol":"cooperative.v2","app":"practice","workflow":"word","release":"r1","session":"0123456789abcdef0123456789abcdef","seq":1,"rev":0,"prompt":"do_match"}
+{"protocol":"cooperative.v2","app":"practice","workflow":"word","release":"r1","session":"0123456789abcdef0123456789abcdef","seq":2,"rev":1,"ms":200,"event":"advance","step":"match"}
+{"protocol":"cooperative.v2","app":"practice","workflow":"word","release":"r1","session":"0123456789abcdef0123456789abcdef","seq":2,"rev":1,"prompt":"do_select"}
+{"protocol":"cooperative.v2","app":"practice","workflow":"word","release":"r1","session":"0123456789abcdef0123456789abcdef","seq":3,"rev":2,"ms":300,"event":"advance","step":"select"}
+{"protocol":"cooperative.v2","app":"practice","workflow":"word","release":"r1","session":"0123456789abcdef0123456789abcdef","seq":3,"rev":2,"prompt":"review"}
+{"protocol":"cooperative.v2","app":"practice","workflow":"word","release":"r1","session":"0123456789abcdef0123456789abcdef","seq":4,"rev":2,"ms":400,"event":"confirm"}
+{"protocol":"cooperative.v2","app":"practice","workflow":"word","release":"r1","session":"0123456789abcdef0123456789abcdef","seq":4,"rev":2,"prompt":"finish"}
+{"protocol":"cooperative.v2","app":"practice","workflow":"word","release":"r1","session":"0123456789abcdef0123456789abcdef","seq":5,"rev":2,"ms":500,"event":"close"}
+{"protocol":"cooperative.v2","app":"practice","workflow":"word","release":"r1","session":"0123456789abcdef0123456789abcdef","seq":5,"rev":2,"prompt":"complete"}
