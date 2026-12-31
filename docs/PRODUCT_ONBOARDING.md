@@ -202,6 +202,76 @@ Doctor reads `.agent/COMPASS_VERSION` in product repos (there is no product `VER
 | `.agent/COMPASS_VERSION` | Updated to the control-repo version |
 | Control-repo `scripts/` | **Not** copied into the product repo — run them from the control repo |
 
+## From product planning to review
+
+Run these commands from the trusted NorthStar control checkout. Set
+`PRODUCT` to the physical root of an installed product or its linked worktree.
+Use a dedicated feature branch and keep the checkout quiet during approval.
+
+### Plan with the product's context
+
+```sh
+./scripts/capability-plan.sh --repo "$PRODUCT" --plan-id setup-1 "Guide initial setup"
+```
+
+NorthStar reads the product's regular UTF-8 `PROJECT_CONTEXT.md` (up to
+256 KiB) and uses trusted control profiles in a private workspace. Review
+the three artifacts under `.agent/plans/setup-1/`. Use a new ID on each
+run. The planner refuses existing destinations. Incorporate the relevant
+sections into the product's root `IMPLEMENTATION_PLAN.md`. Give it one
+Plan ID, one pending Status (DRAFT or AWAITING APPROVAL), Approved by and
+Approval date fields. Review and commit the draft and intended planning
+artifacts so that the checkout is clean. Planning alone grants no authority.
+
+### Captain-only approval and commit
+
+Use a trusted checkout with reviewed Git hooks and working Git identity
+and signing settings. Inspect the pending plan and obtain its revision.
+
+```sh
+git -C "$PRODUCT" --no-pager show HEAD:IMPLEMENTATION_PLAN.md
+REV=$(shasum -a 256 "$PRODUCT/IMPLEMENTATION_PLAN.md" | cut -c1-16)
+printf '%s\n' "$REV"
+```
+
+Keep that revision fixed after review. Only the Captain runs the following
+command. Never export the Captain flag for an agent or shared session.
+
+```sh
+COMPASS_CAPTAIN_APPROVE=1 ./scripts/northstar ui approve --enable-gates \
+  --repo "$PRODUCT" --commit --expected-revision "$REV"
+```
+
+The command requires the tracked file to match HEAD and the reviewed
+revision. It refuses protected or detached branches, unrelated edits and
+in-progress operations. It commits only the plan and verifies the branch,
+parent, changed paths and approved contents before reporting the commit.
+It never pushes. Without `--commit`, the existing writer only edits the file.
+
+If a hook rejects the commit, read the reported HEAD and inspect
+`git status` and `git diff` in the product. When the original pending plan
+was restored, resolve the Git problem and retry the reviewed revision.
+If HEAD moved or edits remain, inspect the commit and the plan before
+taking any further action. Never force a retry or bypass Git hooks.
+
+### Review the committed feature
+
+Set `BASE` to the approved pre-feature commit. After committing the feature,
+run the local reviewer.
+
+```sh
+./scripts/northstar review --repo "$PRODUCT" --base "$BASE" --head HEAD
+```
+
+The boundary check builds a temporary index of Python and TypeScript sources
+from the selected Git commit. It leaves product indexes untouched and reports
+the revision, checked paths and gaps. Other review stages can still use
+working checkout context. Review `boundary.coverage` alongside findings.
+`incomplete` includes unverified diff-file inputs and missing sources.
+`no-indexable-changes` means no supported source changed. Preparation errors
+fail the command. The explicit `--no-boundary-check` option skips this layer.
+Evidence remains local under `.agent/evidence/code-review/` by default.
+
 ## Next steps after install
 
 1. Customize `PROJECT_CONTEXT.md`, `TESTING.md`, and `DECISIONS.md`.

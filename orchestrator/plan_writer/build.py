@@ -38,10 +38,14 @@ def build_capability_plan(
     context: dict | None = None,
     *,
     plan_id: str = "draft",
+    registry_root: Path | None = None,
 ) -> CapabilityPlanArtifacts:
     repo_root = Path(repo_root)
     context = dict(context or {})
-    write_registry(repo_root)
+    if registry_root is None:
+        write_registry(repo_root)
+    else:
+        write_registry(registry_root, repo_root / ".agent/capabilities/compiled/registry.json")
 
     resolve_result = resolve_capabilities(
         repo_root, objective, context, plan_id=plan_id
